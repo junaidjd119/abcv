@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<!-- Google Consent Mode & Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-J3YYRQ301T');
+        
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+
+        const consent = localStorage.getItem('cookieConsent');
+        if (consent === 'accepted') {
+            gtag('consent', 'update', {
+                'ad_storage': 'granted',
+                'analytics_storage': 'granted'
+            });
+        }
+    </script>
+<link href="https://gymtranning.com/blood-sugar-converter.html" rel="canonical">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Blood Sugar Converter (mg/dL ↔ mmol/L) | GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+<!-- SEO Meta Tags -->
+<meta name="description" content="Free blood sugar converter converting between mg/dL (US) and mmol/L (international). Enter a value to convert both directions with reference ranges for fasting and post-meal glucose.">
+<meta name="keywords" content="blood sugar converter, mg/dL to mmol/L, mmol/L to mg/dL, glucose conversion, diabetes conversion">
+<meta content="GymTranning Coaching Panel" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<!-- Open Graph / Facebook -->
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/blood-sugar-converter.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="Blood Sugar Converter (mg/dL ↔ mmol/L) | GymTranning" property="og:title">
+<meta content="Free blood sugar converter converting between mg/dL (US) and mmol/L (international). Enter a value to convert both directions with reference ranges for fasting and post-meal glucose." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@gymtranning" name="twitter:site">
+<meta content="@gymtranning" name="twitter:creator">
+<meta content="https://gymtranning.com/blood-sugar-converter.html" name="twitter:url">
+<meta content="Blood Sugar Converter (mg/dL ↔ mmol/L) | GymTranning" name="twitter:title">
+<meta content="Free blood sugar converter converting between mg/dL (US) and mmol/L (international). Enter a value to convert both directions with reference ranges for fasting and post-meal glucose." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<!-- Schema.org Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalTest",
+  "name": "Blood Sugar Converter",
+  "description": "Convert blood glucose values between mg/dL and mmol/L units.",
+  "url": "https://gymtranning.com/blood-sugar-converter.html",
+  "provider": {
+    "@type": "Organization",
+    "name": "GymTranning"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert mg/dL to mmol/L?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To convert mg/dL to mmol/L, divide the mg/dL value by 18. For example: 108 mg/dL ÷ 18 = 6.0 mmol/L. To convert mmol/L to mg/dL, multiply the mmol/L value by 18. For example: 6.0 mmol/L × 18 = 108 mg/dL."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are normal blood sugar ranges?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fasting (no caloric intake for at least 8 hours): 70-99 mg/dL (3.9-5.5 mmol/L). Post-meal (1-2 hours after eating): less than 140 mg/dL (7.8 mmol/L) for people without diabetes. These ranges may vary by individual and medical guidance."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- Preconnect & Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+        :root {
+            --primary: #2d5bff;
+            --primary-dark: #1a49e6;
+            --accent: #00c896;
+            --accent-dark: #00a87d;
+            --highlight: #ff6b6b;
+            --dark: #2c3e50;
+            --light: #f8f9ff;
+            --gray: #e6e9f0;
+            --text: #4a5568;
+            --card-shadow: 0 10px 30px rgba(45, 91, 255, 0.1);
+            --transition: all 0.3s ease;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --diabetes: #0ea5e9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-board; }
+
+        body {
+            font-family: 'Poppins', 'Roboto', sans-serif;
+            background-color: #f0f3ff;
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .center-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .calculator-header .icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--diabetes), var(--diabetes-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+        }
+
+        .calculator-header h1 {
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .calculator-header p {
+            font-size: 1.1rem;
+            color: var(--text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Conversion Section */
+        .conversion-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .conversion-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--gray);
+            border-radius: 10px;
+            font-size: 1.5rem;
+            font-family: 'Roboto Mono', monospace;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+
+        .conversion-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .conversion-input::placeholder {
+            color: var(--muted);
+        }
+
+        .conversion-result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f7fa 100%);
+            border-radius: 12px;
+            border: 1px solid var(--primary);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .conversion-result.active { display: flex; }
+
+        .conversion-value {
+            font-size: clamp(3rem, 8vw, 4rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .conversion-unit {
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .conversion-equation {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        .toggle-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: transparent;
+            border: 2px solid var(--gray);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        .toggle-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .toggle-btn:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 2px;
+        }
+
+        /* Reference Ranges */
+        .reference-ranges {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid var(--gray);
+        }
+
+        .reference-ranges h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .reference-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .reference-card {
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .reference-card.fasting {
+            background: #e0f7fa;
+            border: 1pxsolid #81d4e7;
+        }
+
+        .reference-card.post-meal {
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+        }
+
+        .reference-card label {
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .reference-card value {
+            font-weight: 600;
+            color: var(--danger);
+            font-size: 1.2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container { padding: 1rem; }
+            .calculator-header h1 { font-size: 1.75rem; }
+        }
+
+        @media print { .medical-disclaimer-banner, .breadcrumb, .conversion-section .toggle-btn { display: none; } }
+</style>
+</head><body>
+<a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
+
+<div id="navbar-container"></div>
+
+<main id="main-content" class="center-page">
+    <div class="container">
+        <!-- Calculator Header -->
+        <header class="calculator-header">
+            <div class="icon" aria-hidden="true">
+                <i class="fas fa-tint"></i>
+            </div>
+            <h1>Blood Sugar Converter</h1>
+            <p>Convert blood glucose between mg/dL (US convention) and mmol/L (international convention).</p>
+        </header>
+
+        <!-- Conversion Section -->
+        <section class="conversion-section" aria-labelledby="conversion-instructions">
+            <div id="conversion-instructions" style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text);">
+                <strong>Enter a value:</strong> and choose the unit below to convert both directions automatically
+            </div>
+
+            <div class="conversion-section">
+                <input type="number" id="sugarValue" class="conversion-input" placeholder="Enter glucose value" aria-label="Blood glucose value">
+                <select id="sugarUnit" class="toggle-btn" aria-label="Select unit">
+                    <option value="mgdL">mg/dL (milligrams per deciliter)</option>
+                    <option value="mmolL">mmol/L (millimoles per liter)</option>
+                </select>
+            </div>
+
+            <div class="conversion-result" role="region" aria-live="polite">
+                <div class="conversion-value" id="resultValue">—</div>
+                <div class="conversion-unit" id="resultUnit">mg/dL</div>
+                <div class="conversion-equation" id="resultEquation"></div>
+            </div>
+        </section>
+
+        <!-- Reference Ranges -->
+        <section class="reference-ranges" aria-labelledby="reference-ranges-title">
+            <h3 id="reference-ranges-title">Reference Ranges</h3>
+            <div class="reference-grid">
+                <div class="reference-card fasting">
+                    <label>Fasting (8+ hours)</label>
+                    <value>70-99 mg/dL <span style="color:var(--muted)">(3.9-5.5 mmol/L)</span></value>
+                </div>
+                <div class="reference-card post-meal">
+                    <label>Post-meal (1-2 hours)</label>
+                    <value>< 140 mg/dL <span style="color:var(--muted)">(< 7.8 mmol/L)</span></value>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- Medical Disclaimer -->
+        <div id="medical-disclaimer-container"></div>
+    </div>
+</main>
+
+<!-- Footer Container -->
+<div id="footer-container"></div>
+
+<!-- Layout Loader -->
+<script src="layout.js"></script>
+
+<!-- Converter Script -->
+<script>
+    // Blood Sugar Converter Main Logic
+    document.addEventListener('DOMContentLoaded', function() {
+        const valueInput = document.getElementById('sugarValue');
+        const unitSelect = document.getElementById('sugarUnit');
+        const resultValue = document.getElementById('resultValue');
+        const resultUnit = document.getElementById('resultUnit');
+        const resultEquation = document.getElementById('resultEquation');
+
+        function convertBloodSugar() {
+            const value = parseFloat(valueInput.value);
+            const fromUnit = unitSelect.value;
+
+            if (isNaN(value)) {
+                resultValue.textContent = '—';
+                resultUnit.textContent = 'mg/dL';
+                resultEquation.textContent = '';
+                return;
+            }
+
+            let toUnit = 'mg/dL'; // default output unit
+            let convertedValue;
+            let equation;
+
+            // Convert mg/dL ↔ mmol/L
+            if (fromUnit === 'mgdL') {
+                // mg/dL to mmol/L: divide by 18
+                convertedValue = (value / 18).toFixed(1);
+                toUnit = 'mmol/L';
+                equation = `${value} mg/dL ÷ 18 = ${convertedValue} mmol/L`;
+            } else {
+                // mmol/L to mg/dL: multiply by 18
+                convertedValue = (value * 18).toFixed(1);
+                toUnit = 'mg/dL';
+                equation = `${value} mmol/L × 18 = ${convertedValue} mg/dL`;
+            }
+
+            resultValue.textContent = convertedValue;
+            resultUnit.textContent = toUnit;
+            resultEquation.textContent = equation;
+            resultValue.parentElement.classList.add('active');
+        }
+
+        // Event listeners
+        valueInput.addEventListener('input', convertBloodSugar);
+        unitSelect.addEventListener('change', convertBloodSugar);
+    });
+</script>
+</body></html>

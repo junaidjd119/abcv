@@ -1,0 +1,44 @@
+<!-- Shared Medical Disclaimer Component -->
+<!-- Include this in calculator pages with: <div id="medical-disclaimer-container"></div> and load via JS -->
+<div class="medical-disclaimer" role="region" aria-labelledby="medical-disclaimer-title" style="
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    border: 1px solid #ffb74d;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+">
+    <div class="icon" aria-hidden="true" style="
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        background: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    ">
+        <i class="fas fa-exclamation-triangle" style="color: #f39c12; font-size: 1.1rem;"></i>
+    </div>
+    <div class="content" style="flex: 1; min-width: 250px;">
+        <strong id="medical-disclaimer-title" style="color: #bf8600; display: block; margin-bottom: 0.35rem; font-size: 0.95rem;">Medical Disclaimer</strong>
+        <p style="font-size: 0.875rem; color: #6b5b00; margin: 0;">These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p>
+    </div>
+</div>
+
+<script>
+    // Auto-insert into container if present
+    (function() {
+        const container = document.getElementById('medical-disclaimer-container');
+        if (container && !container.querySelector('.medical-disclaimer')) {
+            const template = document.currentScript.previousElementSibling;
+            if (template && template.classList.contains('medical-disclaimer')) {
+                container.appendChild(template.cloneNode(true));
+            }
+        }
+    })();
+</script>

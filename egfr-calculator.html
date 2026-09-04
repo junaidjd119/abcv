@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-J3YYRQ301T');
+        gtag('consent', 'default', { 'ad_storage': 'denied', 'analytics_storage': 'denied', 'wait_for_update': 500 });
+        const consent = localStorage.getItem('cookieConsent');
+        if (consent === 'accepted') { gtag('consent', 'update', { 'ad_storage': 'granted', 'analytics_storage': 'granted' }); }
+    </script>
+<link href="https://gymtranning.com/egfr-calculator.html" rel="canonical">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>eGFR Calculator (CKD-EPI 2021) | GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-ion">
+<meta name="description" content="Free eGFR calculator using 2021 CKD-EPI equation without race coefficient. Enter serum creatinine, age, sex. Results staged per KDIGO guidelines.">
+<meta name="keywords" content="eGFR calculator, CKD-EPI 2021, kidney function, glomerular filtration rate, CKD staging">
+<meta content="GymTranning Coaching Panel" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/egfr-calculator.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="eGFR Calculator (CKD-EPI 2021) | GymTranning" property="og:title">
+<meta content="Free eGFR calculator using 2021 CKD-EPI equation without race coefficient. Enter serum creatinine, age, sex." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@gymtranning" name="twitter:site">
+<meta content="@gymtranning" name="twitter:creator">
+<meta content="https://gymtranning.com/egfr-calculator.html" name="twitter:url">
+<meta content="eGFR Calculator (CKD-EPI 2021) | GymTranning" name="twitter:title">
+<meta content="Free eGFR calculator using 2021 CKD-EPI equation without race coefficient. Enter serum creatinine, age, sex." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MedicalTest","name":"eGFR Calculator","description":"Estimate glomerular filtration rate using 2021 CKD-EPI equation without race coefficient.","url":"https://gymtranning.com/egfr-calculator.html","provider":{"@type":"Organization","name":"GymTranning"}}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+        :root { --primary:#2d5bff;--primary-dark:#1a49e6;--accent:#00c896;--dark:#2c3e50;--gray:#e6e9f0;--text:#4a5568;--card-shadow:0 10px 30px rgba(45,91,255,0.1);--transition:all 0.3s ease;--kidney:#8b5cf6;--kidney-dark:#7c3aed; }
+        *{margin:0;padding:0;box-sizing:border-box} body{font-family:'Poppins','Roboto',sans-serif;background:#f0f3ff;color:var(--text);line-height:1.7;min-height:100vh;overflow-x:hidden}
+        .center-page{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+        .container{max-width:800px;margin:0 auto;padding:2rem 1.5rem}
+        .calculator-header{text-align:center;margin-bottom:3rem}
+        .calculator-header .icon{width:80px;height:80px;background:linear-gradient(135deg,var(--kidney),var(--kidney-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2.5rem;color:white;box-shadow:0 4px 15px rgba(139,92,246,0.4)}
+        .calculator-header h1{font-size:clamp(2rem,3vw,2.5rem);font-weight:800;color:var(--dark);margin-bottom:0.5rem}
+        .input-section{background:white;border-radius:16px;padding:2rem;margin-bottom:2rem;box-shadow:var(--card-shadow)}
+        .input-group{margin-bottom:1.5rem}
+        .input-group label{display:block;font-weight:600;font-size:0.95rem;color:var(--dark);margin-bottom:0.5rem}
+        .input-group small{color:var(--text);font-size:0.8rem;display:block;margin-top:0.25rem}
+        .input-field{width:100%;padding:0.75rem 1rem;border:2px solid var(--gray);border-radius:10px;font-size:1rem;transition:border-color 0.2s;font-family:inherit}
+        .input-field:focus{outline:none;border-color:var(--primary)}
+        .result-section{background:linear-gradient(135deg,#f3e8ff 0%,#e9d5ff 100%);border:1px solid #d8b4fe;border-radius:12px;padding:1.5rem;margin-top:1.5rem;display:none}
+        .result-section.active{display:block}
+        .result-value{font-size:clamp(3rem,8vw,4rem);font-weight:700;color:var(--kidney);margin-bottom:0.5rem;text-align:center}
+        .result-unit{color:var(--muted);font-size:1rem;text-align:center}
+        .btn-calculate{width:100%;padding:1rem;background:linear-gradient(135deg,var(--kidney),var(--kidney-dark));color:white;border:none;border-radius:10px;font-size:1.1rem;font-weight:700;font-family:inherit;cursor:pointer;transition:var(--transition);margin-top:1rem}
+        .btn-calculate:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(139,92,246,0.4)}
+        .reset-btn{width:100%;padding:0.75rem;background:transparent;border:2px solid var(--gray);border-radius:10px;color:var(--text);font-size:0.9rem;font-family:inherit;cursor:pointer;margin-top:0.75rem;transition:var(--transition)}
+        .reset-btn:hover{border-color:var(--kidney);color:var(--kidney)}
+        .stage-section{background:#f8fafc;border-radius:12px;padding:1.5rem;margin-top:2rem;border:1px solid var(--gray)}
+        .stage-section h3{margin-top:0;margin-bottom:1rem;font-size:1rem;font-weight:600;color:var(--dark)}
+        .stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+        .stage-card{padding:0.75rem;border-radius:8px;text-align:center}
+        .stage-card.g1{background:#e8f5e9;border:1px solid #a5d6a7}
+        .stage-card.g2{background:#fff3e0;border:1px solid #ffb74d}
+        .stage-card.g3a{background:#ffe0b2;border:1px solid #ffcc80}
+        .stage-card.g3b{background:#ffccbc;border:1px solid #ffab91}
+        .stage-card.g4{background:#f8d7da;border:1px solid #ef9a9a}
+        .stage-card.g5{background:#f5c6cb;border:1px solid #f5c6cb}
+        .stage-card label{font-size:0.85rem;color:var(--text)}
+        .stage-card value{font-weight:600;color:var(--kidney);font-size:1.2rem}
+        @media(max-width:480px){.container{padding:1rem}.calculator-header h1{font-size:1.75rem}}
+        @media print{.medical-disclaimer-banner,.breadcrumb,.input-section .btn{display:none}}
+</style>
+</head><body>
+<a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
+<div id="navbar-container"></div>
+<main id="main-content" class="center-page">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a><span class="sep">/</span><a href="/health-calculators.html">Health Calculators</a><span class="sep">/</span><a href="/kidney-calculators.html">Kidney Health</a><span class="sep">/</span><span class="current">eGFR Calculator</span>
+        </nav>
+        <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
+            <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
+        </div>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-kidneys"></i></div><h1>eGFR Calculator (CKD-EPI 2021)</h1><p>Estimate glomerular filtration rate using 2021 CKD-EPI equation without race coefficient.</p></header>
+        <section class="input-section" aria-labelledby="egfr-instructions">
+            <div id="egfr-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter:</strong> Serum creatinine (mg/dL), age (years), and sex.</div>
+            <form id="egfrForm" novalidate>
+                <div class="input-group"><label for="creatinine">Serum Creatinine (mg/dL)</label><input type="number" id="creatinine" class="input-field" placeholder="e.g., 1.0" min="0.1" max="20" step="0.01" required><small>Required. Standard units: mg/dL</small></div>
+                <div class="input-group"><label for="age">Age (years)</label><input type="number" id="age" class="input-field" placeholder="e.g., 65" min="18" max="120" required><small>Required. 18+ years</small></div>
+                <div class="input-group"><label for="sex">Sex</label><select id="sex" class="input-field" required><option value="male">Male</option><option value="female">Female</option></select></div>
+                <button type="submit" class="btn-calculate">Calculate eGFR</button>
+                <button type="reset" class="reset-btn">Reset</button>
+            </form>
+        </section>
+        <div class="result-section" role="region" aria-live="polite" id="egfrResult">
+            <div class="result-value" id="egfrValue">—</div>
+            <div class="result-unit">mL/min/1.73m²</div>
+        </div>
+        <div class="stage-section"><h3>KDIGO CKD Staging</h3><div class="stage-grid"><div class="stage-card g1"><label>G1 Normal/High</label><value>&ge; 90</value></div><div class="stage-card g2"><label>G2 Mildly Decreased</label><value>60-89</value></div><div class="stage-card g3a"><label>G3a Mild-Moderate</label><value>45-59</value></div><div class="stage-card g3b"><label>G3b Moderate-Severe</label><value>30-44</value></div><div class="stage-card g4"><label>G4 Severely Decreased</label><value>15-29</value></div><div class="stage-card g5"><label>G5 Kidney Failure</label><value>< 15</value></div></div></div>
+        
+        <div id="medical-disclaimer-container"></div>
+    </div>
+</main>
+<div id="footer-container"></div>
+<script src="layout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+    const form=document.getElementById('egfrForm'),result=document.getElementById('egfrResult'),value=document.getElementById('egfrValue');
+    form.addEventListener('submit',function(e){e.preventDefault();const scr=parseFloat(document.getElementById('creatinine').value),age=parseInt(document.getElementById('age').value),sex=document.getElementById('sex').value;if(isNaN(scr)||isNaN(age)){result.classList.remove('active');return}const kappa=sex==='female'?0.7:0.9;const alpha=sex==='female'?-0.241:-0.302;const minVal=Math.min(scr/kappa,1);const maxVal=Math.max(scr/kappa,1);const egfr=142*Math.pow(minVal,alpha)*Math.pow(maxVal,-1.209)*Math.pow(0.9938,age)*(sex==='female'?1.012:1);value.textContent=Math.round(egfr);result.classList.add('active')});
+    form.querySelector('.reset-btn').addEventListener('click',()=>{form.reset();result.classList.remove('active')});
+});
+</script>
+</body></html>

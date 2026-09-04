@@ -1,0 +1,535 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<!-- Google Consent Mode & Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-J3YYRQ301T');
+        
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+
+        const consent = localStorage.getItem('cookieConsent');
+        if (consent === 'accepted') {
+            gtag('consent', 'update', {
+                'ad_storage': 'granted',
+                'analytics_storage': 'granted'
+            });
+        }
+    </script>
+<link href="https://gymtranning.com/pregnancy-due-date-calculator.html" rel="canonical">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Pregnancy Due Date Calculator | GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+<!-- SEO Meta Tags -->
+<meta name="description" content="Free pregnancy due date calculator using Naegele's rule. Estimate due date from last menstrual period, conception date, or IVF transfer date. Calculated with cycle length adjustment per ACOG guidelines.">
+<meta name="keywords" content="pregnancy due date calculator, due date from LMP, conception date IVF due date, gestational age, Naegele's rule">
+<meta content="GymTranning Coaching Panel" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<!-- Open Graph / Facebook -->
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/pregnancy-due-date-calculator.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="Pregnancy Due Date Calculator | GymTranning" property="og:title">
+<meta content="Free pregnancy due date calculator using Naegele's rule. Estimate due date from last menstrual period, conception date, or IVF transfer date. Calculated with cycle length adjustment per ACOG guidelines." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@gymtranning" name="twitter:site">
+<meta content="@gymtranning" name="twitter:creator">
+<meta content="https://gymtranning.com/pregnancy-due-date-calculator.html" name="twitter:url">
+<meta content="Pregnancy Due Date Calculator | GymTranning" name="twitter:title">
+<meta content="Free pregnancy due date calculator using Naegele's rule. Estimate due date from last menstrual period, conception date, or IVF transfer date. Calculated with cycle length adjustment per ACOG guidelines." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<!-- Schema.org Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalObservable",
+  "name": "Pregnancy Due Date Calculator",
+  "description": "Estimate pregnancy due date from last menstrual period, conception date, or IVF transfer date using Naegele's rule.",
+  "url": "https://gymtranning.com/pregnancy-due-date-calculator.html",
+  "provider": {
+    "@type": "Organization",
+    "name": "GymTranning"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the due date calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Naegele's rule adds one year, subtracts three months, and adds seven days to the first day of the last menstrual period (LMP). For cycle length adjustment: due date = LMP + 9 months + 7 days - (cycle length - 28). Range: ±2 weeks normal (±3 weeks for irregular cycles)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is the due date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ultrasound in the first trimester is the most accurate method (±5-7 days). LMP-based due dates are accurate within ±2 weeks for about 80% of pregnancies. Only about 5% of babies are born exactly on their due date."}
+    }
+  ]
+}
+</script>
+
+<!-- Preconnect & Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+        :root {
+            --primary: #2d5bff;
+            --primary-dark: #1a49e6;
+            --accent: #00c896;
+            --accent-dark: #00a87d;
+            --highlight: #ff6b6b;
+            --dark: #2c3e50;
+            --light: #f8f9ff;
+            --gray: #e6e9f0;
+            --text: #4a5568;
+            --card-shadow: 0 10px 30px rgba(45, 91, 255, 0.1);
+            --transition: all 0.3s ease;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --pregnancy: #ec4899;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', 'Roboto', sans-serif;
+            background-color: #f0f3ff;
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .center-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header Section */
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .calculator-header .icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--pregnancy), var(--pregnancy-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+        }
+
+        .calculator-header h1 {
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .calculator-header p {
+            font-size: 1.1rem;
+            color: var(--text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Result Display */
+        .result-display {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            border: 2px solid #f9a8d4;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            display: none;
+        }
+
+        .result-display.active { display: block; }
+
+        .result-value {
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 800;
+            color: var(--pregnancy);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-label {
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        /* Input Section */
+        .input-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group small {
+            color: var(--text);
+            font-size: 0.8rem;
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .input-field::placeholder {
+            color: var(--muted);
+        }
+
+        /* Buttons */
+        .btn-calculate {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--pregnancy), var(--pregnancy-dark));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-calculate:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 2px;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: transparent;
+            border: 2px solid var(--gray);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .reset-btn:hover {
+            border-color: var(--pregnancy);
+            color: var(--pregnancy);
+        }
+
+        /* Timeline / Calendar info */
+        .timeline-info {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text);
+            border: 1px solid var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container { padding: 1rem; }
+            .calculator-header h1 { font-size: 1.75rem; }
+        }
+</style>
+</head><body>
+<a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
+
+<div id="navbar-container"></div>
+
+<main id="main-content" class="center-page">
+    <div class="container">
+        <!-- Calculator Header -->
+        <header class="calculator-header">
+            <div class="icon" aria-hidden="true">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <h1>Pregnancy Due Date Calculator</h1>
+            <p>Estimated due date based on last menstrual period, conception date, or IVF transfer date.</p>
+        </header>
+
+        <!-- Input Form -->
+        <section class="input-section" aria-labelledby="calculator-instructions">
+            <div id="calculator-instructions" style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text);">
+                <strong>Choose your calculation method:</strong><br>
+                <strong>1.</strong> <strong>Last Menstrual Period (LMP):</strong> First day of your last period<br>
+                <strong>2.</strong> <strong>Conception Date:</strong> Day of conception (if known)<br>
+                <strong>3.</strong> <strong>IVF Transfer Date:</strong> Embryo transfer day (3-day or 5-day embryo)<br><br>
+                <strong>Cycle Length:</strong> Default is 28 days; adjust if yours is typically longer or shorter
+            </div>
+
+            <form id="dueDateForm" novalidate>
+                <div class="input-group">
+                    <label for="lmpDate">Last Menstrual Period (LMP) Date</label>
+                    <input type="date" id="lmpDate" class="input-field" placeholder="First day of last period">
+                    <small>Required for LMP method; use format MM/DD/YYYY</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="conceptionDate">Conception Date</label>
+                    <input type="date" id="conceptionDate" class="input-field" placeholder="Day of conception">
+                    <small>Optional. Day sexual intercourse resulted in conception</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="ivfTransferDate">IVF Transfer Date</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem;">
+                        <div>
+                            <label>Transfer Type</label>
+                            <select id="transferType" class="input-field" style="padding: 0.5rem;">
+                                <option value="3d">3-Day Embryo Transfer</option>
+                                <option value="5d" selected>5-Day Blastocyst Transfer</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Transfer Date</label>
+                            <input type="date" id="ivfTransferDate" class="input-field" placeholder="YYYY-MM-DD">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="cycleLength">Cycle Length (days)</label>
+                    <input type="number" id="cycleLength" class="input-field" value="28" min="20" max="45" placeholder="Typical cycle length">
+                    <small>A 28-day cycle is the default. Adjust if your cycles are typically longer or shorter.</small>
+                </div>
+
+                <button type="submit" class="btn-calculate" id="calcBtn">
+                    Calculate Due Date
+                </button>
+                <button type="reset" class="reset-btn" id="resetBtn">Reset</button>
+            </form>
+        </section>
+
+        <!-- Result Display -->
+        <div class="result-display" role="region" aria-labelledby="result-label" aria-live="polite" style="margin: 2rem 0;">
+            <div class="result-value" id="resultValue">—</div>
+            <div class="result-label" id="resultLabel">Estimated Due Date</div>
+        </div>
+
+        <!-- Timeline Information -->
+        <div class="timeline-info" id="timelineInfo" style="display:none;">
+            <strong>Current Status:</strong> <span id="currentStatus"></span><br>
+            <strong>Conception Window:</strong> <span id="conceptionWindow"></span><br>
+            <strong>Trimester Start:</strong> <span id="trimesterStart"></span>
+        </div>
+
+        
+
+        <!-- Medical Disclaimer Placement -->
+        <div id="medical-disclaimer-container"></div>
+    </div>
+</main>
+
+<!-- Footer Container -->
+<div id="footer-container"></div>
+
+<!-- Layout Loader -->
+<script src="layout.js"></script>
+
+<!-- Calculator Script -->
+<script>
+    // Due Date Calculator Main Logic
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('dueDateForm');
+        const calcBtn = document.getElementById('calcBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultDisplay = document.querySelector('.result-display');
+        const resultValue = document.getElementById('resultValue');
+        const resultLabel = document.getElementById('resultLabel');
+        const timelineInfo = document.getElementById('timelineInfo');
+        const currentStatus = document.getElementById('currentStatus');
+        const conceptionWindow = document.getElementById('conceptionWindow');
+        const trimesterStart = document.getElementById('trimesterStart');
+
+        // Due date calculation logic
+        function calculateDueDate() {
+            const lmpDate = document.getElementById('lmpDate').value;
+            const conceptionDate = document.getElementById('conceptionDate').value;
+            const ivfTransferDate = document.getElementById('ivfTransferDate').value;
+            const transferType = document.getElementById('transferType').value;
+            const cycleLength = parseInt(document.getElementById('cycleLength').value) || 28;
+
+            let dueDate = null;
+            let calculationMethod = '';
+
+            // Method 1: LMP (most common)
+            if (lmpDate) {
+                const lmp = new Date(lmpDate);
+                if (!isNaN(lmp.getTime())) {
+                    // Naegele's rule: add 9 months and 7 days to LMP
+                    // More precisely: add 1 year, subtract 3 months, add 7 days
+                    const due = new Date(lmp);
+                    due.setFullYear(due.getFullYear() + 1);
+                    due.setMonth(due.getMonth() - 3);
+                    due.setDate(due.getDate() + 7);
+                    
+                    // Adjust for cycle length: for each day over 28, add a day; for each day under 28, subtract a day
+                    const cycleAdjustment = cycleLength - 28;
+                    due.setDate(due.getDate() + cycleAdjustment);
+                    
+                    dueDate = new Date(due);
+                    calculationMethod = 'LMP (Last Menstrual Period)';
+                }
+            }
+
+            // Method 2: Conception date
+            if (!dueDate && conceptionDate) {
+                const conception = new Date(conceptionDate);
+                if (!isNaN(conception.getTime())) {
+                    // Due date = conception date + 266 days (approx 38 weeks)
+                    dueDate = new Date(conception);
+                    dueDate.setDate(dueDate.getDate() + 266);
+                    calculationMethod = 'Conception Date';
+                }
+            }
+
+            // Method 3: IVF transfer date
+            if (!dueDate && ivfTransferDate) {
+                const transfer = new Date(ivfTransferDate);
+                if (!isNaN(transfer.getTime())) {
+                    let daysToAdd;
+                    if (transferType === '3d') {
+                        // 3-day embryo: add 263 days (40 - 3 = 37 weeks + 3 days = 263 days)
+                        daysToAdd = 263;
+                    } else {
+                        // 5-day blastocyst: add 261 days (40 - 5 = 35 weeks + 3 days = 261 days)
+                        daysToAdd = 261;
+                    }
+                    dueDate = new Date(transfer);
+                    dueDate.setDate(dueDate.getDate() + daysToAdd);
+                    calculationMethod = 'IVF Transfer (' + transferType + '-day embryo)';
+                }
+            }
+
+            // Display results
+            if (dueDate && !isNaN(dueDate.getTime())) {
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                const formattedDate = dueDate.toLocaleDateString('en-US', options);
+                
+                resultValue.textContent = formattedDate;
+                resultLabel.textContent = 'Estimated Due Date';
+                resultDisplay.classList.add('active');
+                
+                // Timeline info
+                const today = new Date();
+                const daysUntil = Math.round((dueDate - today) / (1000 * 60 * 60 * 24));
+                
+                if (daysUntil > 0) {
+                    currentStatus.textContent = `${daysUntil} days until due date`;
+                    conceptionWindow.textContent = '—';
+                    trimesterStart.textContent = '—';
+                } else if (daysUntil === 0) {
+                    currentStatus.textContent = 'Due today!';
+                    conceptionWindow.textContent = '—';
+                    trimesterStart.textContent = '—';
+                } else {
+                    currentStatus.textContent = `${Math.abs(daysUntil)} days since due date`;
+                    conceptionWindow.textContent = '—';
+                    trimesterStart.textContent = '—';
+                }
+                
+                timelineInfo.style.display = 'block';
+            } else {
+                resultDisplay.classList.remove('active');
+                timelineInfo.style.display = 'none';
+                resultValue.textContent = '—';
+                resultLabel.textContent = 'Estimated Due Date';
+                alert('Please enter at least one valid date (LMP, conception, or IVF transfer).');
+            }
+        }
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateDueDate();
+        });
+
+        // Reset button
+        resetBtn.addEventListener('click', function() {
+            form.reset();
+            resultDisplay.classList.remove('active');
+            resultValue.textContent = '—';
+            resultLabel.textContent = 'Estimated Due Date';
+            timelineInfo.style.display = 'none';
+            document.getElementById('timelineInfo').style.display = 'none';
+        });
+    });
+</script>
+</body></html>

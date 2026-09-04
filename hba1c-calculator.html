@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<!-- Google Consent Mode & Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-J3YYRQ301T');
+        
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+
+        const consent = localStorage.getItem('cookieConsent');
+        if (consent === 'accepted') {
+            gtag('consent', 'update', {
+                'ad_storage': 'granted',
+                'analytics_storage': 'granted'
+            });
+        }
+    </script>
+<link href="https://gymtranning.com/hba1c-calculator.html" rel="canonical">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>HbA1c to eAG Converter | GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+<!-- SEO Meta Tags -->
+<meta name="description" content="Free HbA1c to estimated average glucose (eAG) converter. Enter your HbA1c percentage to get your average blood sugar in mg/dL or mmol/L per ADA/NIDDK formula. Includes reference ranges and clinical interpretation.">
+<meta name="keywords" content="HbA1c calculator, HbA1c to eAG, average blood sugar, glycated hemoglobin, diabetes monitoring">
+<meta content="GymTranning Coaching Panel" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<!-- Open Graph / Facebook -->
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/hba1c-calculator.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="HbA1c to eAG Converter | GymTranning" property="og:title">
+<meta content="Free HbA1c to eAG converter. Enter your HbA1c percentage to get your average blood sugar in mg/dL or mmol/L per ADA/NIDDK formula." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@gymtranning" name="twitter:site">
+<meta content="@gymtranning" name="twitter:creator">
+<meta content="https://gymtranning.com/hba1c-calculator.html" name="twitter:url">
+<meta content="HbA1c to eAG Converter | GymTranning" name="twitter:title">
+<meta content="Free HbA1c to eAG converter. Enter your HbA1c percentage to get your average blood sugar in mg/dL or mmol/L per ADA/NIDDK formula." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<!-- Schema.org Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalTest",
+  "name": "HbA1c to eAG Converter",
+  "description": "Convert HbA1c percentage to estimated average glucose (eAG).",
+  "url": "https://gymtranning.com/hba1c-calculator.html",
+  "provider": {
+    "@type": "Organization",
+    "name": "GymTranning"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does my HbA1c result mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HbA1c measures your average blood sugar over the past 2-3 months. An HbA1c of 5.7-6.4% indicates prediabetes; 6.5% or higher on two separate tests indicates diabetes. Your treatment team will set an individualized target based on your age, health conditions, and risk of low blood sugar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the formula to convert HbA1c to eAG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The ADA/NIDDK formula: eAG (mg/dL) = 28.7 × HbA1c - 46.7. To convert to mmol/L, divide mg/dL by 18. Example: HbA1c of 7% → eAG = 28.7 × 7 - 46.7 = 150.9 mg/dL ≈ 8.4 mmol/L."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- Preconnect & Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+        :root {
+            --primary: #2d5bff;
+            --primary-dark: #1a49e6;
+            --accent: #00c896;
+            --accent-dark: #00a87d;
+            --highlight: #ff6b6b;
+            --dark: #2c3e50;
+            --light: #f8f9ff;
+            --gray: #e6e9f0;
+            --text: #4a5568;
+            --card-shadow: 0 10px 30px rgba(45, 91, 255, 0.1);
+            --transition: all 0.3s ease;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --diabetes: #0ea5e9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-board; }
+
+        body {
+            font-family: 'Poppins', 'Roboto', sans-serif;
+            background-color: #f0f3ff;
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .center-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .calculator-header .icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--diabetes), var(--diabetes-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+        }
+
+        .calculator-header h1 {
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .calculator-header p {
+            font-size: 1.1rem;
+            color: var(--text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* HbA1c Section */
+        .hba1c-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .hba1c-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--gray);
+            border-radius: 10px;
+            font-size: 1.5rem;
+            font-family: 'Roboto Mono', monospace;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+
+        .hba1c-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .hba1c-input::placeholder {
+            color: var(--muted);
+        }
+
+        .hba1c-result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            border-radius: 12px;
+            border: 1px solid #a5d6a7;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .hba1c-result.active { display: flex; }
+
+        .hba1c-value {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-weight: 700;
+            color: var(--diabetes);
+            margin-bottom: 0.5rem;
+        }
+
+        .hba1c-unit {
+            color: var(--muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hba1c-equation {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        /* Reference ranges */
+        .reference-ranges {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid var(--gray);
+        }
+
+        .reference-ranges h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .reference-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .reference-card {
+            padding: 0.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .reference-card.normal {
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+        }
+
+        .reference-card.pre-diabetic {
+            background: #fff3e0;
+            border: 1 solid #ffb74d;
+        }
+
+        .reference-card diabetic {
+            background: #f8d7da;
+            border: 1 solid #ef9a9a;
+        }
+
+        .reference-card label {
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .reference-card value {
+            font-weight: 600;
+            color: var(--danger);
+            font-size: 1.2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container { padding: 1rem; }
+            .calculator-header h1 { font-size: 1.75rem; }
+        }
+
+        @media print { .medical-disclaimer-banner, .breadcrumb, .hba1c-section .toggle-btn { display: none; } }
+</style>
+</head><body>
+<a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
+
+<div id="navbar-container"></div>
+
+<main id="main-content" class="center-page">
+    <div class="container">
+        <!-- Calculator Header -->
+        <header class="calculator-header">
+            <div class="icon" aria-hidden="true">
+                <i class="fas fa-stethoscope"></i>
+            </div>
+            <h1>HbA1c to eAG Converter</h1>
+            <p>Convert your HbA1c percentage to estimated average blood glucose (eAG).</p>
+        </header>
+
+        <!-- HbA1c Section -->
+        <section class="hba1c-section" aria-labelledby="hba1c-instructions">
+            <div id="hba1c-instructions" style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text);">
+                <strong>Enter your HbA1c percentage:</strong> (e.g., 7.0) to get your estimated average glucose
+            </div>
+
+            <div class="hba1c-section">
+                <input type="number" id="hba1cValue" class="hba1c-input" placeholder="Enter HbA1c %" aria-label="HbA1c percentage value">
+                <select id="hba1cUnit" class="toggle-btn" aria-label="Select result unit">
+                    <option value="mgdL">Result in mg/dL</option>
+                    <option value="mmolL">Result in mmol/L</option>
+                </select>
+            </div>
+
+            <div class="hba1c-result" role="region" aria-live="polite">
+                <div class="hba1c-value" id="hba1cValueResult">—</div>
+                <div class="hba1c-unit" id="hba1cUnitResult">mg/dL</div>
+                <div class="hba1c-equation" id="hba1cEquation"></div>
+            </div>
+        </section>
+
+        <!-- Reference Ranges -->
+        <section class="reference-ranges" aria-labelledby="reference-ranges-title">
+            <h3 id="reference-ranges-title">HbA1c Reference Ranges</h3>
+            <div class="reference-grid">
+                <div class="reference-card normal">
+                    <label>Normal</label>
+                    <value>< 5.7% <span style="color:var(--muted)">(< 3.9 mmol/L)</span></value>
+                </div>
+                <div class="reference-card pre-diabetic">
+                    <label>Prediabetes</label>
+                    <value>5.7-6.4% <span style="color:var(--muted)">(3.9-4.6 mmol/L)</span></value>
+                </div>
+                <div class="reference-card diabetic">
+                    <label>Diabetes</label>
+                    <value>≥ 6.5% <span style="color:var(--muted)">(≥ 3.9 mmol/L)</span></value>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- Medical Disclaimer -->
+        <div id="medical-disclaimer-container"></div>
+    </div>
+</main>
+
+<!-- Footer Container -->
+<div id="footer-container"></div>
+
+<!-- Layout Loader -->
+<script src="layout.js"></script>
+
+<!-- HbA1c Script -->
+<script>
+    // HbA1c to eAG Converter Logic
+    document.addEventListener('DOMContentLoaded', function() {
+        const valueInput = document.getElementById('hba1cValue');
+        const unitSelect = document.getElementById('hba1cUnit');
+        const resultValue = document.getElementById('hba1cValueResult');
+        const resultUnit = document.getElementById('hba1cUnitResult');
+        const resultEquation = document.getElementById('hba1cEquation');
+
+        function convertHbA1c() {
+            const value = parseFloat(valueInput.value);
+            const fromUnit = unitSelect.value;
+
+            if (isNaN(value)) {
+                resultValue.textContent = '—';
+                resultUnit.textContent = 'mg/dL';
+                resultEquation.textContent = '';
+                return;
+            }
+
+            let convertedValue;
+            let equation;
+
+            // Convert HbA1c to eAG
+            if (fromUnit) {
+                // eAG (mg/dL) = 28.7 × HbA1c - 46.7
+                convertedValue = (28.7 * value - 46.7).toFixed(1);
+                equation = `28.7 × ${value} - 46.7 = ${convertedValue} mg/dL`;
+                
+                if (unitSelect.value === 'mmolL') {
+                    // Convert mg/dL to mmol/L: divide by 18
+                    const mmolValue = (convertedValue / 18).toFixed(1);
+                    resultUnit.textContent = 'mmol/L';
+                    equation += ` ÷ 18 = ${mmolValue} mmol/L`;
+                } else {
+                    resultUnit.textContent = 'mg/dL';
+                }
+            }
+
+            resultValue.textContent = convertedValue;
+            resultEquation.textContent = equation;
+            resultValue.parentElement.classList.add('active');
+        }
+
+        valueInput.addEventListener('input', convertHbA1c);
+        unitSelect.addEventListener('change', convertHbA1c);
+    });
+</script>
+</body></html>

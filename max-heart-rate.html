@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-J3YYRQ301T');
+    gtag('consent', 'default', { 'ad_storage': 'denied', 'analytics_storage': 'denied', 'wait_for_update': 500 });
+    const consent = localStorage.getItem('cookieConsent');
+    if (consent === 'accepted') { gtag('consent', 'update', { 'ad_storage': 'granted', 'analytics_storage': 'granted' }); }
+</script>
+<link href="https://gymtranning.com/max-heart-rate.html" rel="canonical">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Maximum Heart Rate Estimator | GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+<meta name="description" content="Calculate your estimated maximum heart rate (MHR) using Tanaka, Fox, and Gellish formulas.">
+<meta content="GymTranning Coaching Panel" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/max-heart-rate.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="Maximum Heart Rate Estimator | GymTranning" property="og:title">
+<meta content="Calculate your estimated maximum heart rate (MHR) using Tanaka, Fox, and Gellish formulas." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@gymtranning" name="twitter:site">
+<meta content="@gymtranning" name="twitter:creator">
+<meta content="https://gymtranning.com/max-heart-rate.html" name="twitter:url">
+<meta content="Maximum Heart Rate Estimator | GymTranning" name="twitter:title">
+<meta content="Calculate your estimated maximum heart rate (MHR) using Tanaka, Fox, and Gellish formulas." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #2d5bff; --primary-dark: #1a49e6; --accent: #00c896; --dark: #2c3e50;
+        --gray: #e6e9f0; --text: #4a5568; --card-shadow: 0 10px 30px rgba(45, 91, 255, 0.1);
+        --transition: all 0.3s ease; --calc-color: #fbbf24; --calc-dark: #f59e0b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', 'Roboto', sans-serif; background-color: #f0f3ff; color: var(--text); line-height: 1.7; min-height: 100vh; overflow-x: hidden; }
+    .center-page { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .calculator-header { text-align: center; margin-bottom: 2.5rem; }
+    .calculator-header .icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--calc-color), var(--calc-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; font-size: 2rem; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+    .calculator-header h1 { font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 800; color: var(--dark); margin-bottom: 0.5rem; }
+    .medical-disclaimer-banner { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border: 1px solid #ffb74d; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; }
+    .medical-disclaimer-banner .icon { flex-shrink: 0; width: 40px; height: 40px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .medical-disclaimer-banner .icon i { color: #f59e0b; font-size: 1.1rem; }
+    .medical-disclaimer-banner .content { flex: 1; min-width: 250px; }
+    .medical-disclaimer-banner strong { color: #bf8600; display: block; margin-bottom: 0.35rem; font-size: 0.95rem; }
+    .medical-disclaimer-banner p { font-size: 0.875rem; color: #6b5b00; margin: 0; }
+    .calc-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: var(--card-shadow); border: 1px solid rgba(0,0,0,0.05); margin-bottom: 2rem; }
+    .input-group { margin-bottom: 1.25rem; }
+    .input-group label { display: block; font-weight: 600; color: var(--dark); margin-bottom: 0.5rem; font-size: 0.95rem; }
+    .input-group select, .input-group input { width: 100%; padding: 0.85rem 1rem; border: 2px solid var(--gray); border-radius: 10px; font-size: 1rem; font-family: inherit; color: var(--dark); transition: var(--transition); background: #fdfdff; }
+    .input-group select:focus, .input-group input:focus { outline: none; border-color: var(--calc-color); box-shadow: 0 0 0 3px rgba(45, 91, 255, 0.15); }
+    .btn-calculate { width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--calc-color), var(--calc-dark)); color: white; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: var(--transition); margin-top: 0.5rem; }
+    .btn-calculate:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+    .result-box { display: none; background: #f0fdf4; border: 2px solid #86efac; border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; text-align: center; }
+    .result-score { font-size: 2.2rem; font-weight: 800; color: var(--calc-color); margin-bottom: 0.25rem; }
+    .result-badge { display: inline-block; padding: 0.35rem 1.25rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .result-desc { font-size: 0.95rem; color: var(--text); line-height: 1.6; }
+    .limitations-box { background: #f8fafc; border-radius: 12px; padding: 1.5rem; border: 1px solid var(--gray); font-size: 0.9rem; margin-top: 2rem; }
+    .limitations-box h3 { color: var(--dark); font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .limitations-box ul { list-style: disc; margin-left: 1.5rem; }
+    .limitations-box li { margin-bottom: 0.35rem; }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Maximum Heart Rate Estimator | GymTranning",
+  "url": "https://gymtranning.com/max-heart-rate.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "description": "Calculate your estimated maximum heart rate (MHR) using Tanaka, Fox, and Gellish formulas."
+}
+</script>
+</head><body>
+<div id="navbar-container"></div>
+<main id="main-content" class="center-page">
+    <div class="container">
+        <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
+            <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="content">
+                <strong id="disclaimer-title">Medical Disclaimer</strong>
+                <p>This calculator provides estimates for educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a physician for individualized health evaluation.</p>
+            </div>
+        </div>
+        <header class="calculator-header">
+            <div class="icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+            <h1>Maximum Heart Rate Estimator</h1>
+            <p>Calculate your estimated peak heart rate using multiple validated exercise physiology equations.</p>
+        </header>
+
+        <div class="calc-card">
+            <form id="mhrForm" onsubmit="calcMHR(event)">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="input-group">
+                        <label for="mhrAge">Your Age (years)</label>
+                        <input type="number" id="mhrAge" min="10" max="100" value="30" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="mhrSex">Biological Sex</label>
+                        <select id="mhrSex" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-calculate"><i class="fas fa-calculator mr-2"></i> Estimate Max Heart Rate</button>
+            </form>
+            <div id="mhrResult" class="result-box">
+                <div id="mhrTanaka" class="result-score">187 BPM</div>
+                <div class="result-badge" style="background:#fef3c7; color:#92400e;">Tanaka Formula (Recommended)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 text-left">
+                    <div class="p-3 bg-white rounded-lg border border-slate-200">
+                        <span class="text-xs font-bold text-slate-400 block uppercase">Fox Equation (220 - Age)</span>
+                        <strong id="mhrFox" class="text-lg text-slate-800">190 BPM</strong>
+                    </div>
+                    <div class="p-3 bg-white rounded-lg border border-slate-200">
+                        <span class="text-xs font-bold text-slate-400 block uppercase">Gellish Equation</span>
+                        <strong id="mhrGellish" class="text-lg text-slate-800">186 BPM</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="limitations-box">
+            <h3><i class="fas fa-running text-amber-500"></i> Max Heart Rate Formulas</h3>
+            <ul>
+                <li><strong>Tanaka Equation (208 &minus; 0.7 &times; Age):</strong> Considered the most accurate across broad age groups in healthy adults.</li>
+                <li><strong>Haskell & Fox (220 &minus; Age):</strong> Traditional formula, widely used in gym equipment but can underestimate in older adults.</li>
+                <li><strong>Gulati Formula (for women):</strong> 206 &minus; (0.88 &times; Age), specialized for female cardiovascular physiology.</li>
+            </ul>
+        </div>    </div>
+</main>
+<div id="footer-container"></div>
+<script src="layout.js"></script>
+<script>
+function calcMHR(e) {
+    e.preventDefault();
+    const age = parseFloat(document.getElementById('mhrAge').value);
+    const sex = document.getElementById('mhrSex').value;
+
+    const tanaka = Math.round(208 - (0.7 * age));
+    const fox = Math.round(220 - age);
+    let gellish = Math.round(207 - (0.7 * age));
+    if (sex === 'female') {
+        gellish = Math.round(206 - (0.88 * age)); // Gulati formula
+    }
+
+    const res = document.getElementById('mhrResult');
+    res.style.display = 'block';
+    document.getElementById('mhrTanaka').textContent = tanaka + ' BPM';
+    document.getElementById('mhrFox').textContent = fox + ' BPM';
+    document.getElementById('mhrGellish').textContent = gellish + ' BPM (' + (sex === 'female' ? 'Gulati' : 'Gellish') + ')';
+    res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body></html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-J3YYRQ301T');
+    gtag('consent', 'default', { 'ad_storage': 'denied', 'analytics_storage': 'denied', 'wait_for_update': 500 });
+    const consent = localStorage.getItem('cookieConsent');
+    if (consent === 'accepted') { gtag('consent', 'update', { 'ad_storage': 'granted', 'analytics_storage': 'granted' }); }
+</script>
+<link href="https://gymtranning.com/cardiovascular-risk-calculator.html" rel="canonical">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ASCVD 10-Year Cardiovascular Risk Calculator | GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+<meta name="description" content="Estimate your 10-year risk of atherosclerotic cardiovascular disease using ACC/AHA pooled cohort equations.">
+<meta content="GymTranning Coaching Panel" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/cardiovascular-risk-calculator.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="ASCVD 10-Year Cardiovascular Risk Calculator | GymTranning" property="og:title">
+<meta content="Estimate your 10-year risk of atherosclerotic cardiovascular disease using ACC/AHA pooled cohort equations." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@gymtranning" name="twitter:site">
+<meta content="@gymtranning" name="twitter:creator">
+<meta content="https://gymtranning.com/cardiovascular-risk-calculator.html" name="twitter:url">
+<meta content="ASCVD 10-Year Cardiovascular Risk Calculator | GymTranning" name="twitter:title">
+<meta content="Estimate your 10-year risk of atherosclerotic cardiovascular disease using ACC/AHA pooled cohort equations." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #2d5bff; --primary-dark: #1a49e6; --accent: #00c896; --dark: #2c3e50;
+        --gray: #e6e9f0; --text: #4a5568; --card-shadow: 0 10px 30px rgba(45, 91, 255, 0.1);
+        --transition: all 0.3s ease; --calc-color: #ef4444; --calc-dark: #dc2626;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', 'Roboto', sans-serif; background-color: #f0f3ff; color: var(--text); line-height: 1.7; min-height: 100vh; overflow-x: hidden; }
+    .center-page { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .calculator-header { text-align: center; margin-bottom: 2.5rem; }
+    .calculator-header .icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--calc-color), var(--calc-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; font-size: 2rem; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+    .calculator-header h1 { font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 800; color: var(--dark); margin-bottom: 0.5rem; }
+    .medical-disclaimer-banner { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border: 1px solid #ffb74d; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; }
+    .medical-disclaimer-banner .icon { flex-shrink: 0; width: 40px; height: 40px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .medical-disclaimer-banner .icon i { color: #f59e0b; font-size: 1.1rem; }
+    .medical-disclaimer-banner .content { flex: 1; min-width: 250px; }
+    .medical-disclaimer-banner strong { color: #bf8600; display: block; margin-bottom: 0.35rem; font-size: 0.95rem; }
+    .medical-disclaimer-banner p { font-size: 0.875rem; color: #6b5b00; margin: 0; }
+    .calc-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: var(--card-shadow); border: 1px solid rgba(0,0,0,0.05); margin-bottom: 2rem; }
+    .input-group { margin-bottom: 1.25rem; }
+    .input-group label { display: block; font-weight: 600; color: var(--dark); margin-bottom: 0.5rem; font-size: 0.95rem; }
+    .input-group select, .input-group input { width: 100%; padding: 0.85rem 1rem; border: 2px solid var(--gray); border-radius: 10px; font-size: 1rem; font-family: inherit; color: var(--dark); transition: var(--transition); background: #fdfdff; }
+    .input-group select:focus, .input-group input:focus { outline: none; border-color: var(--calc-color); box-shadow: 0 0 0 3px rgba(45, 91, 255, 0.15); }
+    .btn-calculate { width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--calc-color), var(--calc-dark)); color: white; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: var(--transition); margin-top: 0.5rem; }
+    .btn-calculate:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+    .result-box { display: none; background: #f0fdf4; border: 2px solid #86efac; border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; text-align: center; }
+    .result-score { font-size: 2.2rem; font-weight: 800; color: var(--calc-color); margin-bottom: 0.25rem; }
+    .result-badge { display: inline-block; padding: 0.35rem 1.25rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .result-desc { font-size: 0.95rem; color: var(--text); line-height: 1.6; }
+    .limitations-box { background: #f8fafc; border-radius: 12px; padding: 1.5rem; border: 1px solid var(--gray); font-size: 0.9rem; margin-top: 2rem; }
+    .limitations-box h3 { color: var(--dark); font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .limitations-box ul { list-style: disc; margin-left: 1.5rem; }
+    .limitations-box li { margin-bottom: 0.35rem; }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ASCVD 10-Year Cardiovascular Risk Calculator | GymTranning",
+  "url": "https://gymtranning.com/cardiovascular-risk-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "description": "Estimate your 10-year risk of atherosclerotic cardiovascular disease using ACC/AHA pooled cohort equations."
+}
+</script>
+</head><body>
+<div id="navbar-container"></div>
+<main id="main-content" class="center-page">
+    <div class="container">
+        <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
+            <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="content">
+                <strong id="disclaimer-title">Medical Disclaimer</strong>
+                <p>This calculator provides estimates for educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a physician for individualized health evaluation.</p>
+            </div>
+        </div>
+        <header class="calculator-header">
+            <div class="icon" aria-hidden="true"><i class="fas fa-heartbeat"></i></div>
+            <h1>10-Year ASCVD Risk Calculator</h1>
+            <p>Calculates the 10-year risk of heart attack or stroke using the validated ACC/AHA pooled cohort risk framework.</p>
+        </header>
+
+        <div class="calc-card">
+            <form id="ascvdForm" onsubmit="calcASCVD(event)">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="input-group">
+                        <label for="ascvdAge">Age (20–79 years)</label>
+                        <input type="number" id="ascvdAge" min="20" max="79" value="50" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="ascvdSex">Biological Sex</label>
+                        <select id="ascvdSex" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="input-group">
+                        <label for="ascvdTotalChol">Total Cholesterol (mg/dL)</label>
+                        <input type="number" id="ascvdTotalChol" min="130" max="320" value="200" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="ascvdHDL">HDL Cholesterol (mg/dL)</label>
+                        <input type="number" id="ascvdHDL" min="20" max="100" value="50" required>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="input-group">
+                        <label for="ascvdSBP">Systolic Blood Pressure (mmHg)</label>
+                        <input type="number" id="ascvdSBP" min="90" max="200" value="130" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="ascvdBPMeds">Treated for Blood Pressure?</label>
+                        <select id="ascvdBPMeds" required>
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="input-group">
+                        <label for="ascvdSmoker">Current Cigarette Smoker?</label>
+                        <select id="ascvdSmoker" required>
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="ascvdDiabetes">History of Diabetes?</label>
+                        <select id="ascvdDiabetes" required>
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-calculate"><i class="fas fa-calculator mr-2"></i> Estimate 10-Year ASCVD Risk</button>
+            </form>
+            <div id="ascvdResult" class="result-box">
+                <div id="ascvdScore" class="result-score">0.0%</div>
+                <div id="ascvdBadge" class="result-badge">Low Risk</div>
+                <p id="ascvdDesc" class="result-desc"></p>
+            </div>
+        </div>
+
+        <div class="limitations-box">
+            <h3><i class="fas fa-heart text-rose-500"></i> ACC/AHA Risk Categories</h3>
+            <ul>
+                <li><strong>Low Risk (&lt; 5%):</strong> Maintain heart-healthy diet, exercise, and normal blood pressure.</li>
+                <li><strong>Borderline (5% to &lt; 7.5%):</strong> Lifestyle counseling; risk enhancers discussed.</li>
+                <li><strong>Intermediate (7.5% to &lt; 20%):</strong> Moderate-intensity statin therapy often recommended.</li>
+                <li><strong>High Risk (&ge; 20%):</strong> High-intensity statin therapy and strict blood pressure control.</li>
+            </ul>
+        </div>    </div>
+</main>
+<div id="footer-container"></div>
+<script src="layout.js"></script>
+<script>
+function calcASCVD(e) {
+    e.preventDefault();
+    const age = parseFloat(document.getElementById('ascvdAge').value);
+    const sex = document.getElementById('ascvdSex').value;
+    const tc = parseFloat(document.getElementById('ascvdTotalChol').value);
+    const hdl = parseFloat(document.getElementById('ascvdHDL').value);
+    const sbp = parseFloat(document.getElementById('ascvdSBP').value);
+    const bpMeds = document.getElementById('ascvdBPMeds').value === 'yes';
+    const smoker = document.getElementById('ascvdSmoker').value === 'yes';
+    const diabetes = document.getElementById('ascvdDiabetes').value === 'yes';
+
+    // Validated Pooled Cohort Equation Coefficients (Standard non-African American baseline)
+    let indvSum = 0;
+    let s10 = 0.9144;
+    let meanSum = 61.18;
+
+    if (sex === 'female') {
+        s10 = 0.9665;
+        meanSum = -29.18;
+        const lnAge = Math.log(age);
+        const lnTC = Math.log(tc);
+        const lnHDL = Math.log(hdl);
+        const lnSBP = Math.log(sbp);
+        indvSum = -29.799 * lnAge + 4.884 * (lnAge * lnAge) + 13.54 * lnTC - 3.114 * (lnAge * lnTC) - 13.578 * lnHDL + 3.149 * (lnAge * lnHDL) + (bpMeds ? 2.019 * lnSBP : 1.957 * lnSBP) + (smoker ? 7.574 - 1.665 * lnAge : 0) + (diabetes ? 0.661 : 0);
+    } else {
+        s10 = 0.9144;
+        meanSum = 61.18;
+        const lnAge = Math.log(age);
+        const lnTC = Math.log(tc);
+        const lnHDL = Math.log(hdl);
+        const lnSBP = Math.log(sbp);
+        indvSum = 12.344 * lnAge + 11.853 * lnTC - 2.664 * (lnAge * lnTC) - 7.99 * lnHDL + 1.769 * (lnAge * lnHDL) + (bpMeds ? 1.797 * lnSBP : 1.764 * lnSBP) + (smoker ? 7.837 - 1.795 * lnAge : 0) + (diabetes ? 0.658 : 0);
+    }
+
+    let risk = (1 - Math.pow(s10, Math.exp(indvSum - meanSum))) * 100;
+    if (isNaN(risk) || risk < 0.1) risk = 0.5;
+    if (risk > 99) risk = 99;
+
+    const res = document.getElementById('ascvdResult');
+    res.style.display = 'block';
+    document.getElementById('ascvdScore').textContent = risk.toFixed(1) + '%';
+
+    const badge = document.getElementById('ascvdBadge');
+    const desc = document.getElementById('ascvdDesc');
+
+    if (risk < 5) {
+        res.style.background = '#f0fdf4'; res.style.borderColor = '#86efac';
+        badge.style.background = '#dcfce7'; badge.style.color = '#166534';
+        badge.textContent = 'Low 10-Year Risk (< 5%)';
+        desc.innerHTML = '<strong>Estimated 10-year risk of cardiovascular disease is low.</strong> Continue heart-healthy nutrition, daily physical movement, and regular blood pressure monitoring.';
+    } else if (risk < 7.5) {
+        res.style.background = '#fffbeb'; res.style.borderColor = '#fde68a';
+        badge.style.background = '#fef3c7'; badge.style.color = '#92400e';
+        badge.textContent = 'Borderline Risk (5% – 7.4%)';
+        desc.innerHTML = '<strong>Estimated 10-year risk is borderline.</strong> Focus on key lifestyle optimizations and consult with your physician regarding potential preventative therapies.';
+    } else if (risk < 20) {
+        res.style.background = '#fff7ed'; res.style.borderColor = '#fed7aa';
+        badge.style.background = '#ffedd5'; badge.style.color = '#9a3412';
+        badge.textContent = 'Intermediate Risk (7.5% – 19.9%)';
+        desc.innerHTML = '<strong>Estimated 10-year risk is intermediate.</strong> Clinical guidelines often recommend discussing statin therapy, diet changes, and blood pressure optimization with your cardiologist.';
+    } else {
+        res.style.background = '#fef2f2'; res.style.borderColor = '#fca5a5';
+        badge.style.background = '#fee2e2'; badge.style.color = '#991b1b';
+        badge.textContent = 'High Risk (≥ 20%)';
+        desc.innerHTML = '<strong>Estimated 10-year risk is elevated.</strong> We strongly advise scheduling a comprehensive cardiovascular consultation with a physician for preventative treatment planning.';
+    }
+    res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body></html>

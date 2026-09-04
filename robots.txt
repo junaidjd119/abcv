@@ -5,12 +5,13 @@ Allow: /css/
 Allow: /js/
 Allow: /thumbnails/
 Allow: /downloads/
-Disallow: /navbar.html
-Disallow: /footer.html
 Disallow: /404.html
 Disallow: /node_modules/
 Disallow: /package.json
 Disallow: /package-lock.json
+Disallow: /*report*.html
+Disallow: /*audit*.html
+Disallow: /phase*-backups/
 
 Sitemap: https://gymtranning.com/sitemap.xml
 Sitemap: https://gymtranning.com/video-sitemap.xml

@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-J3YYRQ301T');
+        gtag('consent', 'default', { 'ad_storage': 'denied', 'analytics_storage': 'denied', 'wait_for_update': 500 });
+        const consent = localStorage.getItem('cookieConsent');
+        if (consent === 'accepted') { gtag('consent', 'update', { 'ad_storage': 'granted', 'analytics_storage': 'granted' }); }
+    </script>
+<link href="https://gymtranning.com/skin-cancer-risk.html" rel="canonical">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Skin Cancer Risk/Awareness Tool | GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+<meta name="description" content="Free skin cancer risk factor checklist: skin type (Fitzpatrick), UV exposure history, sunburn history, family history, mole count, immunosuppression. Awareness tool only. Risk estimate is not a diagnosis.">
+<meta name="keywords" content="skin cancer risk calculator, melanoma risk, skin cancer risk factors, Fitzpatrick skin type, mole count">
+<meta content="GymTranning Coaching Panel" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/skin-cancer-risk.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="Skin Cancer Risk/Awareness Tool | GymTranning" property="og:title">
+<meta content="Free skin cancer risk factor checklist: Fitzpatrick skin type, UV exposure, sunburn history, family history, mole count. Awareness tool only." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@gymtranning" name="twitter:site">
+<meta content="@gymtranning" name="twitter:creator">
+<meta content="https://gymtranning.com/skin-cancer-risk.html" name="twitter:url">
+<meta content="Skin Cancer Risk/Awareness Tool | GymTranning" name="twitter:title">
+<meta content="Free skin cancer risk factor checklist: Fitzpatrick skin type, UV exposure, sunburn history, family history, mole count." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MedicalTest","name":"Skin Cancer Risk Tool","description":"Skin cancer risk factor checklist based on Fitzpatrick skin type, UV exposure, and history.","url":"https://gymtranning.com/skin-cancer-risk.html","provider":{"@type":"Organization","name":"GymTranning"}}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+        :root { --primary:#2d5bff;--primary-dark:#1a49e6;--accent:#00c896;--dark:#2c3e50;--gray:#e6e9f0;--text:#4a5568;--card-shadow:0 10px 30px rgba(45,91,255,0.1);--transition:all 0.3s ease;--cancer:#f59e0b;--cancer-dark:#d97706; }
+        *{margin:0;padding:0;box-sizing:border-box} body{font-family:'Poppins','Roboto',sans-serif;background:#f0f3ff;color:var(--text);line-height:1.7;min-height:100vh;overflow-x:hidden}
+        .center-page{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+        .container{max-width:800px;margin:0 auto;padding:2rem 1.5rem}
+        .calculator-header{text-align:center;margin-bottom:3rem}
+        .calculator-header .icon{width:80px;height:80px;background:linear-gradient(135deg,var(--cancer),var(--cancer-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2.5rem;color:white;box-shadow:0 4px 15px rgba(245,158,11,0.4)}
+        .calculator-header h1{font-size:clamp(2rem,3vw,2.5rem);font-weight:800;color:var(--dark);margin-bottom:0.5rem}
+        .input-section{background:white;border-radius:16px;padding:2rem;margin-bottom:2rem;box-shadow:var(--card-shadow)}
+        .input-group{margin-bottom:1rem}
+        .input-group label{display:block;font-weight:600;font-size:0.95rem;color:var(--dark);margin-bottom:0.5rem}
+        .input-group small{color:var(--text);font-size:0.8rem;display:block;margin-top:0.25rem}
+        .checklist-item{display:flex;align-items:center;gap:1rem;padding:0.75rem;background:#f8fafc;border-radius:8px;border:1px solid var(--gray);margin-bottom:0.75rem}
+        .checklist-item input[type="checkbox"]{width:20px;height:20px;accent-color:var(--cancer);cursor:pointer}
+        .checklist-item label{font-weight:500;color:var(--dark);cursor:pointer;flex:1}
+        .checklist-item small{color:var(--text);font-size:0.75rem;margin-left:1rem}
+        .result-section{background:linear-gradient(135deg,#fffbeb 0%,#fef3d0 100%);border:1px solid #f6e05e;border-radius:12px;padding:1.5rem;margin-top:1.5rem;display:none}
+        .result-section.active{display:block}
+        .result-value{font-size:clamp(2rem,6vw,3rem);font-weight:700;color:var(--cancer);margin-bottom:0.5rem;text-align:center}
+        .result-label{color:var(--muted);font-size:1rem;text-align:center}
+        .btn-calculate{width:100%;padding:1rem;background:linear-gradient(135deg,var(--cancer),var(--cancer-dark));color:white;border:none;border-radius:10px;font-size:1.1rem;font-weight:700;font-family:inherit;cursor:pointer;transition:var(--transition);margin-top:1rem}
+        .btn-calculate:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(245,158,11,0.4)}
+        .reset-btn{width:100%;padding:0.75rem;background:transparent;border:2px solid var(--gray);border-radius:10px;color:var(--text);font-size:0.9rem;font-family:inherit;cursor:pointer;margin-top:0.75rem;transition:var(--transition)}
+        .reset-btn:hover{border-color:var(--cancer);color:var(--cancer)}
+        .critical-warning{background:linear-gradient(135deg,#fef2f2 0%,#fee2e2 100%);border:1px solid #fecaca;border-radius:12px;padding:1rem;margin-top:1.5rem;text-align:center}
+        .critical-warning strong{color:#b91c1c;display:block;margin-bottom:0.25rem}
+        .critical-warning p{font-size:0.85rem;color:#991b1b}
+        @media(max-width:480px){.container{padding:1rem}.calculator-header h1{font-size:1.75rem}}
+        @media print{.medical-disclaimer-banner,.critical-warning,.breadcrumb,.input-section .btn{display:none}}
+</style>
+</head><body>
+<a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
+<div id="navbar-container"></div>
+<main id="main-content" class="center-page">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a><span class="sep">/</span><a href="/health-calculators.html">Health Calculators</a><span class="sep">/</span><a href="/cancer-risk-calculators.html">Cancer Risk</a><span class="sep">/</span><span class="current">Skin Cancer Risk</span>
+        </nav>
+        <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
+            <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
+        </div>
+        <div class="critical-warning" role="alert"><strong>Risk estimate is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. Only a healthcare professional can diagnose cancer through appropriate medical tests.</p></div>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-sun"></i></div><h1>Skin Cancer Risk/Awareness Tool</h1><p>Risk factor checklist based on Fitzpatrick skin type, UV exposure, and history.</p></header>
+        <section class="input-section" aria-labelledby="skin-instructions">
+            <div id="skin-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Check all that apply:</strong> Each factor increases skin cancer risk. Not diagnostic — awareness tool only.</div>
+            <form id="skinForm" novalidate>
+                <div class="checklist-item"><input type="checkbox" id="fitz1" value="3"><label for="fitz1">Fitzpatrick Type I: Always burns, never tans, very fair skin</label><small>+3 points</small></div>
+                <div class="checklist-item"><input type="checkbox" id="fitz2" value="2"><label for="fitz2">Fitzpatrick Type II: Usually burns, tans minimally, fair skin</label><small>+2 points</small></div>
+                <div class="checklist-item"><input type="checkbox" id="fitz3" value="1"><label for="fitz3">Fitzpatrick Type III: Sometimes burns, tans gradually, light brown skin</label><small>+1 point</small></div>
+                <div class="checklist-item"><input type="checkbox" id="sunburn" value="2"><label for="sunburn">History of blistering sunburns (especially in childhood)</label><small>+2 points</small></div>
+                <div class="checklist-item"><input type="checkbox" id="uv" value="1"><label for="uv">High UV exposure (outdoor work, tanning beds, sunny climate)</label><small>+1 point</small></div>
+                <div class="checklist-item"><input type="checkbox" id="family" value="2"><label for="family">Family history of melanoma (first-degree relative)</label><small>+2 points</small></div>
+                <div class="checklist-item"><input type="checkbox" id="moles" value="2"><label for="moles">Many atypical/dysplastic nevi (>50 moles or unusual moles)</label><small>+2 points</small></div>
+                <div class="checklist-item"><input type="checkbox" id="immuno" value="2"><label for="immuno">Immunosuppression (transplant, HIV, immunosuppressive drugs)</label><small>+2 points</small></div>
+                <div class="checklist-item"><input type="checkbox" id="age" value="1"><label for="age">Age > 50</label><small>+1 point</small></div>
+                <div class="checklist-item"><input type="checkbox" id="gender" value="1"><label for="gender">Male sex</label><small>+1 point</small></div>
+                <button type="submit" class="btn-calculate">Calculate Risk Score</button>
+                <button type="reset" class="reset-btn">Reset</button>
+            </form>
+        </section>
+        <div class="result-section" role="region" aria-live="polite" id="skinResult">
+            <div class="result-value" id="skinScore">—</div>
+            <div class="result-label">Risk Points</div>
+            <div style="margin-top:1rem;text-align:center;font-size:0.9rem;color:var(--text)"><span id="riskLevel">—</span></div>
+        </div>
+        
+        <div id="medical-disclaimer-container"></div>
+    </div>
+</main>
+<div id="footer-container"></div>
+<script src="layout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+    const form=document.getElementById('skinForm'),result=document.getElementById('skinResult'),score=document.getElementById('skinScore'),level=document.getElementById('riskLevel');
+    form.addEventListener('submit',function(e){e.preventDefault();let total=0;document.querySelectorAll('#skinForm input[type="checkbox"]:checked').forEach(cb=>{total+=parseInt(cb.value)});score.textContent=total;if(total<=3)level.textContent='Low Risk';else if(total<=6)level.textContent='Moderate Risk';else level.textContent='High Risk';result.classList.add('active')});
+    form.querySelector('.reset-btn').addEventListener('click',()=>{form.reset();result.classList.remove('active')});
+});
+</script>
+</body></html>

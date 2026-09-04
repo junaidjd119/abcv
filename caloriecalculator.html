@@ -1737,6 +1737,8 @@
 <li><a href="/nutrition.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-apple-alt" aria-hidden="true" style="margin-right:6px;"></i>Nutrition Guide</a></li>
 <li><a href="/gym-empire-arcade.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-gamepad" aria-hidden="true" style="margin-right:6px;"></i>Gym Arcade Game</a></li>
 <li><a href="/about.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-info-circle" aria-hidden="true" style="margin-right:6px;"></i>About GymTranning</a></li>
+<li><a href="/health-calculators.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-heartbeat" aria-hidden="true" style="margin-right:6px;"></i>Health &amp; Medical Calculators</a></li>
+<li><a href="/resources.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-tools" aria-hidden="true" style="margin-right:6px;"></i>Resources Hub</a></li>
 <li><a href="/faq.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-question-circle" aria-hidden="true" style="margin-right:6px;"></i>Frequently Asked Questions</a></li>
 </ul>
 </section>
@@ -2148,10 +2150,41 @@
             document.getElementById('lbmResults').classList.add('active');
         }
 
-        // Initialize with Calorie calculation since it is the new active tab
+        // Hash navigation support for deep-linking tabs
+        function switchTab(tabId) {
+            if (!tabId) return false;
+            const btn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+            const content = document.getElementById(tabId);
+            if (btn && content) {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+                btn.classList.add('active');
+                content.classList.add('active');
+                btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                return true;
+            }
+            return false;
+        }
+
+        function handleHash() {
+            if (window.location.hash) {
+                const target = window.location.hash.substring(1).toLowerCase();
+                if (!switchTab(target)) {
+                    const sec = document.getElementById(target);
+                    if (sec) {
+                        sec.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            }
+        }
+
+        window.addEventListener('hashchange', handleHash);
+
+        // Initialize with Calorie calculation and handle deep links
         window.onload = function () {
-            calcCalories();
-            calcBMR(); // Pre-calculate BMR silently in background to avoid empty values if switched
+            try { calcCalories(); } catch(e) {}
+            try { calcBMR(); } catch(e) {}
+            handleHash();
         }
     </script>
 <!-- Centralized Layout Loader (Navbar & Footer) -->

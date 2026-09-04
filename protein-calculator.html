@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-J3YYRQ301T');
+        gtag('consent', 'default', { 'ad_storage': 'denied', 'analytics_storage': 'denied', 'wait_for_update': 500 });
+        const consent = localStorage.getItem('cookieConsent');
+        if (consent === 'accepted') { gtag('consent', 'update', { 'ad_storage': 'granted', 'analytics_storage': 'granted' }); }
+    </script>
+<link href="https://gymtranning.com/protein-calculator.html" rel="canonical">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Protein Calculator | GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+<meta name="description" content="Free protein calculator. Calculate daily protein needs based on weight, activity level, and goals (maintenance, muscle gain, weight loss). RDA: 0.8 g/kg; active: 1.2-2.2 g/kg.">
+<meta name="keywords" content="protein calculator, daily protein needs, protein for muscle gain, protein RDA, protein per kg">
+<meta content="GymTranning Coaching Panel" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/protein-calculator.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="Protein Calculator | GymTranning" property="og:title">
+<meta content="Free protein calculator. Calculate daily protein needs based on weight, activity level, and goals." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@gymtranning" name="twitter:site">
+<meta content="@gymtranning" name="twitter:creator">
+<meta content="https://gymtranning.com/protein-calculator.html" name="twitter:url">
+<meta content="Protein Calculator | GymTranning" name="twitter:title">
+<meta content="Free protein calculator. Calculate daily protein needs based on weight, activity level, and goals." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MedicalTest","name":"Protein Calculator","description":"Calculate daily protein needs based on weight, activity level, and goals.","url":"https://gymtranning.com/protein-calculator.html","provider":{"@type":"Organization","name":"GymTranning"}}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+        :root { --primary:#2d5bff;--primary-dark:#1a49e6;--accent:#00c896;--dark:#2c3e50;--gray:#e6e9f0;--text:#4a5568;--card-shadow:0 10px 30px rgba(45,91,255,0.1);--transition:all 0.3s ease;--protein:#8b5cf6;--protein-dark:#7c3aed; }
+        *{margin:0;padding:0;box-sizing:border-box} body{font-family:'Poppins','Roboto',sans-serif;background:#f0f3ff;color:var(--text);line-height:1.7;min-height:100vh;overflow-x:hidden}
+        .center-page{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+        .container{max-width:800px;margin:0 auto;padding:2rem 1.5rem}
+        .calculator-header{text-align:center;margin-bottom:3rem}
+        .calculator-header .icon{width:80px;height:80px;background:linear-gradient(135deg,var(--protein),var(--protein-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2.5rem;color:white;box-shadow:0 4px 15px rgba(139,92,246,0.4)}
+        .calculator-header h1{font-size:clamp(2rem,3vw,2.5rem);font-weight:800;color:var(--dark);margin-bottom:0.5rem}
+        .input-section{background:white;border-radius:16px;padding:2rem;margin-bottom:2rem;box-shadow:var(--card-shadow)}
+        .input-group{margin-bottom:1.5rem}
+        .input-group label{display:block;font-weight:600;font-size:0.95rem;color:var(--dark);margin-bottom:0.5rem}
+        .input-group small{color:var(--text);font-size:0.8rem;display:block;margin-top:0.25rem}
+        .input-field{width:100%;padding:0.75rem 1rem;border:2px solid var(--gray);border-radius:10px;font-size:1rem;transition:border-color 0.2s;font-family:inherit}
+        .input-field:focus{outline:none;border-color:var(--primary)}
+        .result-section{background:linear-gradient(135deg,#f3e8ff 0%,#e9d5ff 100%);border:1px solid #d8b4fe;border-radius:12px;padding:1.5rem;margin-top:1.5rem;display:none}
+        .result-section.active{display:block}
+        .result-value{font-size:clamp(3rem,8vw,4rem);font-weight:700;color:var(--protein);margin-bottom:0.5rem;text-align:center}
+        .result-unit{color:var(--muted);font-size:1rem;text-align:center}
+        .btn-calculate{width:100%;padding:1rem;background:linear-gradient(135deg,var(--protein),var(--protein-dark));color:white;border:none;border-radius:10px;font-size:1.1rem;font-weight:700;font-family:inherit;cursor:pointer;transition:var(--transition);margin-top:1rem}
+        .btn-calculate:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(139,92,246,0.4)}
+        .reset-btn{width:100%;padding:0.75rem;background:transparent;border:2px solid var(--gray);border-radius:10px;color:var(--text);font-size:0.9rem;font-family:inherit;cursor:pointer;margin-top:0.75rem;transition:var(--transition)}
+        .reset-btn:hover{border-color:var(--protein);color:var(--protein)}
+        .protein-ranges{background:#f8fafc;border-radius:12px;padding:1.5rem;margin-top:2rem;border:1px solid var(--gray)}
+        .protein-ranges h3{margin-top:0;margin-bottom:1rem;font-size:1rem;font-weight:600;color:var(--dark)}
+        .protein-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+        .protein-card{padding:1rem;border-radius:10px;text-align:center}
+        .protein-card label{font-size:0.85rem;color:var(--text)}
+        .protein-card value{font-weight:700;color:var(--protein);font-size:1.5rem;display:block;margin:0.25rem 0}
+        @media(max-width:480px){.container{padding:1rem}.calculator-header h1{font-size:1.75rem}}
+        @media print{.medical-disclaimer-banner,.breadcrumb,.input-section .btn{display:none}}
+</style>
+</head><body>
+<a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
+<div id="navbar-container"></div>
+<main id="main-content" class="center-page">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a><span class="sep">/</span><a href="/health-calculators.html">Health Calculators</a><span class="sep">/</span><a href="/anemia-nutrition-calculators.html">Anemia & Nutrition</a><span class="sep">/</span><span class="current">Protein Calculator</span>
+        </nav>
+        <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
+            <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
+        </div>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-drumstick-bite"></i></div><h1>Protein Calculator</h1><p>Calculate daily protein needs based on weight, activity level, and goals.</p></header>
+        <section class="input-section" aria-labelledby="prot-instructions">
+            <div id="prot-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter:</strong> Weight (kg), activity level, and goal.</div>
+            <form id="protForm" novalidate>
+                <div class="input-group"><label for="protWeight">Weight (kg)</label><input type="number" id="protWeight" class="input-field" placeholder="e.g., 70" min="30" max="200" step="0.1" required><small>Required</small></div>
+                <div class="input-group"><label for="protActivity">Activity Level</label><select id="protActivity" class="input-field" required><option value="sedentary">Sedentary (little/no exercise)</option><option value="light">Light (1-3 days/week)</option><option value="moderate">Moderate (3-5 days/week)</option><option value="active">Active (6-7 days/week)</option><option value="very">Very Active (2x/day, intense)</option></select></div>
+                <div class="input-group"><label for="protGoal">Goal</label><select id="protGoal" class="input-field" required><option value="maintain">Maintain Weight</option><option value="gain">Muscle Gain</option><option value="lose">Weight Loss</option></select></div>
+                <button type="submit" class="btn-calculate">Calculate Protein</button>
+                <button type="reset" class="reset-btn">Reset</button>
+            </form>
+        </section>
+        <div class="result-section" role="region" aria-live="polite" id="protResult">
+            <div class="result-value" id="protValue">—</div>
+            <div class="result-unit">g/day</div>
+        </div>
+        <div class="protein-ranges"><h3>Protein Intake Guidelines</h3><div class="protein-grid"><div class="protein-card" style="background:#e8f5e9;border:1px solid #a5d6a7"><label>RDA (Sedentary)</label><value id="rdaValue">—</value></div><div class="protein-card" style="background:#fff3e0;border:1px solid #ffb74d"><label>Active/Endurance</label><value id="activeValue">—</value></div><div class="protein-card" style="background:#f3e8ff;border:1px solid #d8b4fe"><label>Strength/Muscle</label><value id="strengthValue">—</value></div></div></div>
+        
+        <div id="medical-disclaimer-container"></div>
+    </div>
+</main>
+<div id="footer-container"></div>
+<script src="layout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+    const form=document.getElementById('protForm'),result=document.getElementById('protResult'),value=document.getElementById('protValue'),rda=document.getElementById('rdaValue'),active=document.getElementById('activeValue'),strength=document.getElementById('strengthValue');
+    form.addEventListener('submit',function(e){e.preventDefault();const weight=parseFloat(document.getElementById('protWeight').value),activity=document.getElementById('protActivity').value,goal=document.getElementById('protGoal').value;if(isNaN(weight)){result.classList.remove('active');return}let multiplier;if(activity==='sedentary')multiplier=0.8;else if(activity==='light')multiplier=1.0;else if(activity==='moderate')multiplier=1.3;else if(activity==='active')multiplier=1.6;else multiplier=2.0;if(goal==='gain')multiplier+=0.4;else if(goal==='lose')multiplier+=0.2;const protein=weight*multiplier;value.textContent=protein.toFixed(1);rda.textContent=(weight*0.8).toFixed(1)+' g';active.textContent=(weight*1.4).toFixed(1)+' g';strength.textContent=(weight*2.0).toFixed(1)+' g';result.classList.add('active')});
+    form.querySelector('.reset-btn').addEventListener('click',()=>{form.reset();result.classList.remove('active')});
+});
+</script>
+</body></html>

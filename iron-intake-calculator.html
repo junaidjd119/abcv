@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-J3YYRQ301T');
+        gtag('consent', 'default', { 'ad_storage': 'denied', 'analytics_storage': 'denied', 'wait_for_update': 500 });
+        const consent = localStorage.getItem('cookieConsent');
+        if (consent === 'accepted') { gtag('consent', 'update', { 'ad_storage': 'granted', 'analytics_storage': 'granted' }); }
+    </script>
+<link href="https://gymtranning.com/iron-intake-calculator.html" rel="canonical">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Iron Intake Reference Tool | GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+<meta name="description" content="Iron intake reference tool. Daily iron needs by age, sex, and life stage (pregnancy, lactation). Based on NIH ODS and WHO guidelines. Includes heme vs non-heme iron sources.">
+<meta name="keywords" content="iron intake calculator, iron RDA, daily iron needs, iron during pregnancy, heme iron, non-heme iron">
+<meta content="GymTranning Coaching Panel" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/iron-intake-calculator.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="Iron Intake Reference Tool | GymTranning" property="og:title">
+<meta content="Daily iron needs by age, sex, and life stage. Based on NIH ODS and WHO guidelines. Includes heme vs non-heme iron sources." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@gymtranning" name="twitter:site">
+<meta content="@gymtranning" name="twitter:creator">
+<meta content="https://gymtranning.com/iron-intake-calculator.html" name="twitter:url">
+<meta content="Iron Intake Reference Tool | GymTranning" name="twitter:title">
+<meta content="Daily iron needs by age, sex, and life stage. Based on NIH ODS and WHO guidelines." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MedicalTest","name":"Iron Intake Reference Tool","description":"Daily iron intake reference by age, sex, and life stage.","url":"https://gymtranning.com/iron-intake-calculator.html","provider":{"@type":"Organization","name":"GymTranning"}}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+        :root { --primary:#2d5bff;--primary-dark:#1a49e6;--accent:#00c896;--dark:#2c3e50;--gray:#e6e9f0;--text:#4a5568;--card-shadow:0 10px 30px rgba(45,91,255,0.1);--transition:all 0.3s ease;--iron:#f97316;--iron-dark:#ea580c; }
+        *{margin:0;padding:0;box-sizing:border-box} body{font-family:'Poppins','Roboto',sans-serif;background:#f0f3ff;color:var(--text);line-height:1.7;min-height:100vh;overflow-x:hidden}
+        .center-page{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+        .container{max-width:800px;margin:0 auto;padding:2rem 1.5rem}
+        .calculator-header{text-align:center;margin-bottom:3rem}
+        .calculator-header .icon{width:80px;height:80px;background:linear-gradient(135deg,var(--iron),var(--iron-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2.5rem;color:white;box-shadow:0 4px 15px rgba(249,115,22,0.4)}
+        .calculator-header h1{font-size:clamp(2rem,3vw,2.5rem);font-weight:800;color:var(--dark);margin-bottom:0.5rem}
+        .reference-table{background:white;border-radius:16px;padding:2rem;margin-bottom:2rem;box-shadow:var(--card-shadow);overflow-x:auto}
+        .reference-table table{width:100%;border-collapse:collapse;font-size:0.9rem}
+        .reference-table th{background:#fff7ed;color:var(--dark);font-weight:700;padding:1rem;border:1px solid var(--gray);text-align:left}
+        .reference-table td{padding:1rem;border:1px solid var(--gray);color:var(--text)}
+        .reference-table tr:nth-child(even){background:#fefbf8}
+        .iron-sources{margin-top:2rem;padding:2rem;background:#f8fafc;border-radius:16px;border:1px solid var(--gray)}
+        .iron-sources h3{font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:1rem}
+        .iron-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+        .iron-card{background:white;padding:1.5rem;border-radius:12px;border:1px solid var(--gray)}
+        .iron-card h4{font-size:0.95rem;font-weight:700;color:var(--dark);margin-bottom:0.5rem}
+        .iron-card ul{list-style:disc;margin-left:1.5rem}
+        .iron-card li{font-size:0.85rem;color:var(--text);margin-bottom:0.25rem}
+        @media(max-width:480px){.container{padding:1rem}.calculator-header h1{font-size:1.75rem}}
+        @media print{.medical-disclaimer-banner,.breadcrumb{display:none}}
+</style>
+</head><body>
+<a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
+<div id="navbar-container"></div>
+<main id="main-content" class="center-page">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a><span class="sep">/</span><a href="/health-calculators.html">Health Calculators</a><span class="sep">/</span><a href="/anemia-nutrition-calculators.html">Anemia & Nutrition</a><span class="sep">/</span><span class="current">Iron Intake Reference</span>
+        </nav>
+        <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
+            <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
+        </div>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-bolt"></i></div><h1>Iron Intake Reference</h1><p>Daily iron needs by age, sex, and life stage. Based on NIH ODS and WHO guidelines.</p></header>
+        <div class="reference-table"><table><thead><tr><th>Life Stage</th><th>Age</th><th>Iron RDA (mg/day)</th><th>Upper Limit (mg/day)</th></tr></thead><tbody>
+<tr><td>Infants</td><td>0-6 months</td><td>0.27* (AI)</td><td>40</td></tr>
+<tr><td>Infants</td><td>7-12 months</td><td>11</td><td>40</td></tr>
+<tr><td>Children</td><td>1-3 years</td><td>7</td><td>40</td></tr>
+<tr><td>Children</td><td>4-8 years</td><td>10</td><td>40</td></tr>
+<tr><td>Children</td><td>9-13 years</td><td>8</td><td>40</td></tr>
+<tr><td>Males</td><td>14-18 years</td><td>11</td><td>45</td></tr>
+<tr><td>Males</td><td>19-50 years</td><td>8</td><td>45</td></tr>
+<tr><td>Males</td><td>51+ years</td><td>8</td><td>45</td></tr>
+<tr><td>Females</td><td>14-18 years</td><td>15</td><td>45</td></tr>
+<tr><td>Females</td><td>19-50 years</td><td>18</td><td>45</td></tr>
+<tr><td>Females</td><td>51+ years</td><td>8</td><td>45</td></tr>
+<tr><td>Pregnancy</td><td>All ages</td><td>27</td><td>45</td></tr>
+<tr><td>Lactation</td><td>14-18 years</td><td>10</td><td>45</td></tr>
+<tr><td>Lactation</td><td>19-50 years</td><td>9</td><td>45</td></tr>
+</tbody></table><p style="margin-top:1rem;font-size:0.85rem;color:var(--muted)"><em>*AI = Adequate Intake (no RDA established). Source: NIH ODS, 2024. Upper limit applies to supplemental iron only.</em></p></div>
+        <div class="iron-sources"><h3><i class="fas fa-drumstick-bite" aria-hidden="true"></i>Iron Sources</h3><div class="iron-grid"><div class="iron-card"><h4>Heme Iron (High Bioavailability: 15-35%)</h4><ul><li>Red meat (beef, lamb, pork)</li><li>Organ meats (liver, kidney)</li><li>Poultry (chicken, turkey)</li><li>Fish and shellfish (clams, oysters, sardines)</li></ul></div><div class="iron-card"><h4>Non-Heme Iron (Lower Bioavailability: 2-20%)</h4><ul><li>Legumes (lentils, beans, chickpeas)</li><li>Tofu and tempeh</li><li>Dark leafy greens (spinach, kale)</li><li>Fortified cereals and grains</li><li>Nuts and seeds (pumpkin seeds, cashews)</li><li>Dried fruits (raisins, apricots)</li></ul></div><div class="iron-card"><h4>Enhancers of Non-Heme Iron Absorption</h4><ul><li>Vitamin C (citrus, bell peppers, tomatoes)</li><li>Meat, fish, poultry (MPF factor)</li><li>Fermented foods</li></ul></div><div class="iron-card"><h4>Inhibitors of Non-Heme Iron Absorption</h4><ul><li>Phytates (whole grains, legumes)</li><li>Polyphenols (tea, coffee, wine)</li><li>Calcium supplements with meals</li><li>Egg whites</li></ul></div></div></div>
+        
+        <div id="medical-disclaimer-container"></div>
+    </div>
+</main>
+<div id="footer-container"></div>
+<script src="layout.js"></script>
+</body></html>

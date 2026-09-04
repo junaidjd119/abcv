@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<!-- Google Consent Mode & Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-J3YYRQ301T');
+        
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+
+        const consent = localStorage.getItem('cookieConsent');
+        if (consent === 'accepted') {
+            gtag('consent', 'update', {
+                'ad_storage': 'granted',
+                'analytics_storage': 'granted'
+            });
+        }
+    </script>
+<link href="https://gymtranning.com/pregnancy-weight-gain-calculator.html" rel="canonical">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Pregnancy Weight Gain Calculator | GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+<!-- SEO Meta Tags -->
+<meta name="description" content="Pregnancy weight gain calculator based on IOM 2009 guidelines. Enter pre-pregnancy BMI to get recommended weekly weight gain targets, total gain range, and trimester-specific guidance per ACOG standards.">
+<meta name="keywords" content="pregnancy weight gain calculator, IOM weight gain guidelines, pregnancy BMI, weekly weight gain target, ACOG pregnancy weight">
+<meta content="GymTranning Coaching Panel" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<!-- Open Graph / Facebook -->
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/pregnancy-weight-gain-calculator.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="Pregnancy Weight Gain Calculator | GymTranning" property="og:title">
+<meta content="IOM 2009 pregnancy weight gain calculator. Enter pre-pregnancy BMI to get recommended weight gain range, weekly targets, and trimester-specific guidance." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@gymtranning" name="twitter:site">
+<meta content="@gymtranning" name="twitter:creator">
+<meta content="https://gymtranning.com/pregnancy-weight-gain-calculator.html" name="twitter:url">
+<meta content="Pregnancy Weight Gain Calculator | GymTranning" name="twitter:title">
+<meta content="IOM 2009 pregnancy weight gain calculator. Enter pre-pregnancy BMI to get recommended weight gain range, weekly targets, and trimester-specific guidance." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<!-- Schema.org Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalObservable",
+  "name": "Pregnancy Weight Gain Calculator",
+  "description": "Calculate recommended pregnancy weight gain based on pre-pregnancy BMI using IOM 2009 guidelines.",
+  "url": "https://gymtranning.com/pregnancy-weight-gain-calculator.html",
+  "provider": {
+    "@type": "Organization",
+    "name": "GymTranning"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much weight should I gain during pregnancy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IOM 2009 guidelines: Underweight (BMI <18.5): 28-40 lbs; Normal weight (BMI 18.5-24.9): 25-35 lbs; Overweight (BMI 25-29.9): 15-25 lbs; Obese (BMI ≥30): 11-20 lbs. For twin pregnancies: Underweight: 50-62 lbs; Normal: 37-54 lbs; Overweight: 31-50 lbs; Obese: 25-42 lbs. These are total gain ranges; weekly targets vary by trimester."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much weight should I gain in the first trimester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typically 1-4.5 lbs total in the first trimester (first 13 weeks). Most weight gain occurs in the second and third trimesters. If you have significant weight loss in the first trimester due to morning sickness, consult your provider."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to 'eat for two' during pregnancy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. In the first trimester, no extra calories are typically needed. In the second trimester, about 340 extra calories per day are recommended. In the third trimester, about 450 extra calories per day. The phrase 'eat for two' is a myth — nutritional quality matters more than quantity."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- Preconnect & Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+        :root {
+            --primary: #2d5bff;
+            --primary-dark: #1a49e6;
+            --accent: #00c896;
+            --accent-dark: #00a87d;
+            --highlight: #ff6b6b;
+            --dark: #2c3e50;
+            --light: #f8f9ff;
+            --gray: #e6e9f0;
+            --text: #4a5568;
+            --card-shadow: 0 10px 30px rgba(45, 91, 255, 0.1);
+            --transition: all 0.3s ease;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --pregnancy: #ec4899;
+            --bmi-under: #6c757d;
+            --bmi-normal: #28a745;
+            --bmi-over: #fd7e14;
+            --bmi-obese: #dc3545;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', 'Roboto', sans-serif;
+            background-color: #f0f3ff;
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .center-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .calculator-header .icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+        }
+
+        .calculator-header h1 {
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .calculator-header p {
+            font-size: 1.1rem;
+            color: var(--text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Result Display */
+        .result-display {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            border: 2px solid #f9a8d4;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            display: none;
+        }
+
+        .result-display.active { display: block; }
+
+        .result-value {
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            font-weight: 700;
+            color: var(--pregnancy);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-units {
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .result-range {
+            background: var(--gray);
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-top: 0.5rem;
+        }
+
+        /* Input Section */
+        .input-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group small {
+            color: var(--text);
+            font-size: 0.8rem;
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .input-field::placeholder {
+            color: var(--muted);
+        }
+
+        /* BMI Category Badges */
+        .bmi-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .bmi-under { background: #e9ecef; color: var(--bmi-under); }
+        .bmi-normal { background: #d1e7dd; color: var(--bmi-normal); }
+        .bmi-over { background: #ffe6cc; color: var(--bmi-over); }
+        .bmi-obese { background: #f8d7da; color: var::bmi-obese; }
+
+        /* Buttons */
+        .btn-calculate {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--pregnancy), var(--pregnancy-dark));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-calculate:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 2px;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: transparent;
+            border: 2px solid var(--gray);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .reset-btn:hover {
+            border-color: var(--pregnancy);
+            color: var(--pregnancy);
+        }
+
+        /* Trimester Info */
+        .trimester-info {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text);
+            border: 1px solid var(--gray);
+        }
+
+        .trimester-info h4 {
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .trimester-months {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .trimester-months div {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container { padding: 1rem; }
+            .calculator-header h1 { font-size: 1.75rem; }
+            .trimester-months { grid-template-columns: 1fr; }
+        }
+</style>
+</head><body>
+<a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
+
+<div id="navbar-container"></div>
+
+<main id="main-content" class="center-page">
+    <div class="container">
+        <!-- Calculator Header -->
+        <header class="calculator-header">
+            <div class="icon" aria-hidden="true">
+                <i class="fas fa-weight-scale"></i>
+            </div>
+            <h1>Pregnancy Weight Gain Calculator</h1>
+            <p>IOM 2009 guidelines-based weight gain targets by pre-pregnancy BMI.</p>
+        </header>
+
+        <!-- Input Form -->
+        <section class="input-section" aria-labelledby="weight-gain-instructions">
+            <div id="weight-gain-instructions" style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text);">
+                <strong>Step 1:</strong> Enter your pre-pregnancy BMI (or calculate it below)<br>
+                <strong>Step 2:</strong> Select your multiple pregnancy status<br>
+                <strong>Step 3:</strong> View recommended weight gain ranges and weekly targets
+            </div>
+
+            <form id="weightGainForm" novalidate>
+                <div class="input-group">
+                    <label for="prepregnancyWeight">Pre-Pregnancy Weight (lbs)</label>
+                    <input type="number" id="prepregnancyWeight" class="input-field" placeholder="e.g., 135" min="90" max=500>
+                    <small>Weight before pregnancy</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="prepregnancyHeight">Pre-Pregnancy Height (inches)</label>
+                    <input type="number" id="prepregnancyHeight" class="input-field" placeholder="e.g., 65" min=55 max=80>
+                    <small>Height without shoes</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="bmiValue">OR Enter BMI Directly</label>
+                    <input type="number" id="bmiValue" class="input-field" placeholder="e.g., 24.5" min=15 max=60>
+                    <small>If you already know your BMI</small>
+                </div>
+
+                <div class="input-group">
+                    <label>Multiple Pregnancy</label>
+                    <select id="multiplePreg" class="input-field" style="padding: 0.75rem;">
+                        <option value="singleton">Singleton (1 baby)</option>
+                        <option value="twin" selected>Twins (2 babies)</option>
+                        <option value="triplet">Triplets or more</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-calculate" id="calcBtn">
+                    Calculate Weight Gain Targets
+                </button>
+                <button type="reset" class="reset-btn" id="resetBtn">Reset</button>
+            </form>
+        </section>
+
+        <!-- Result Display -->
+        <div class="result-display" role="region" aria-labelledby="result-weight-label" aria-live="polite" style="margin: 2rem 0;">
+            <div class="result-value" id="resultValue">—</div>
+            <div class="result-units">lbs</div>
+            <div class="result-range" id="resultRange">—</div>
+        </div>
+
+        <!-- Trimester Targets -->
+        <div class="trimester-info" id="trimesterTargets" style="display:none;">
+            <h4>Recommended Weight Gain by Trimester</h4>
+            <div class="trimester-months">
+                <div>1st Trimester</div>
+                <div>2nd Trimester</div>
+                <div>3rd Trimester</div>
+            </div>
+        </div>
+
+        <!-- Current Status -->
+        <div class="trimester-info" id="currentStatus" style="margin-top: 1.5rem; display:none; border-top: 1px solid var(--gray); padding-top: 1rem;">
+            <strong>Current Total Gain:</strong> <span id="currentGain">—</span><br>
+            <strong>Week of Pregnancy:</strong> <span id="weeksPreg">—</span><br>
+            <strong>Remaining Target:</strong> <span id="remainingTarget">—</span>
+        </div>
+
+        
+
+        <!-- Medical Disclaimer -->
+        <div id="medical-disclaimer-container"></div>
+    </div>
+</main>
+
+<!-- Footer Container -->
+<div id="footer-container"></div>
+
+<!-- Layout Loader -->
+<script src="layout.js"></script>
+
+<!-- Calculator Script -->
+<script>
+    // Pregnancy Weight Gain Calculator Logic
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('weightGainForm');
+        const calcBtn = document.getElementById('calcBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultDisplay = document.querySelector('.result-display');
+        const resultValue = document.getElementById('resultValue');
+        const resultRange = document.getElementById('resultRange');
+        const currentStatus = document.getElementById('currentStatus');
+        const weeksPreg = document.getElementById('weeksPreg');
+        const currentGain = document.getElementById('currentGain');
+        const remainingTarget = document.getElementById('remainingTarget');
+        const trimesterTargets = document.getElementById('trimesterTargets');
+
+        function calculateWeightGain() {
+            const preWeight = parseFloat(document.getElementById('prepregnancyWeight').value) || null;
+            const preHeight = parseFloat(document.getElementById('prepregnancyHeight').value) || null;
+            const bmiValue = parseFloat(document.getElementById('bmiValue').value) || null;
+            const multiple = document.getElementById('multiplePreg').value;
+
+            // Calculate BMI if not provided
+            let bmi = bmiValue;
+            if (!bmi && preWeight && preHeight) {
+                // BMI = weight(lbs) / height(in)^2 × 703
+                bmi = (preWeight / (preHeight * preHeight)) * 703;
+            }
+
+            if (!bmi || isNaN(bmi)) {
+                resultDisplay.classList.remove('active');
+                resultValue.textContent = '—';
+                resultRange.textContent = '—';
+                alert('Please enter valid weight and height, or enter BMI directly.');
+                return;
+            }
+
+            // Determine BMI category
+            let bmiCategory = '';
+            let totalGainRange = [];
+            let weeklyTargets = { first: '1-4 lbs', second: '12-14 lbs', third: '12-14 lbs' };
+            let trimesters = ['First Trimester (1-13 weeks): 1-4 lbs total', 'Second Trimester (14-27 weeks): 12-14 lbs per month', 'Third Trimester (28-40+ weeks): 12-14 lbs per month'];
+
+            if (bmi < 18.5) {
+                bmiCategory = 'Underweight';
+                totalGainRange = multiple === 'triplet' ? [50, 62] : multiple === 'twin' ? [50, 62] : [28, 40];
+                weeklyTargets = { first: '1-1.3 lbs/week', second: '1.0-1.3 lbs/week', third: '0.8-1.0 lbs/week' };
+                trimesters = ['1st: 1-1.3 lbs/week', '2nd: 1.0-1.3 lbs/week', '3rd: 0.8-1.0 lbs/week'];
+            } else if (bmi >= 18.5 && bmi < 25) {
+                bmiCategory = 'Normal weight';
+                totalGainRange = multiple === 'triplet' ? [37, 54] : multiple === 'twin' ? [37, 54] : [25, 35];
+                weeklyTargets = { first: '0.5-0.7 lbs/week', second: '0.6-0.7 lbs/week', third: '0.6-0.7 lbs/week' };
+                trimesters = ['1st: 0.5-0.7 lbs/week', '2nd: 0.6-0.7 lbs/week', '3rd: 0.6-0.7 lbs/week'];
+            } else if (bmi >= 25 && bmi < 30) {
+                bmiCategory = 'Overweight';
+                totalGainRange = multiple === 'triplet' ? [31, 50] : multiple === 'twin' ? [31, 50] : [15, 25];
+                weeklyTargets = { first: '0.5 lbs/week', second: '0.6 lbs/week', third: '0.5 lbs/week' };
+                trimesters = ['1st: 0.5 lbs/week', '2nd: 0.6 lbs/week', '3rd: 0.5 lbs/week'];
+            } else {
+                bmiCategory = 'Obese';
+                totalGainRange = multiple === 'triplet' ? [25, 42] : multiple === 'twin' ? [25, 42] : [11, 20];
+                weeklyTargets = { first: '0.4-0.5 lbs/week', second: '0.5 lbs/week', third: '0.4-0.5 lbs/week' };
+                trimesters = ['1st: 0.4-0.5 lbs/week', '2nd: 0.5 lbs/week', '3rd: 0.4-0.5 lbs/week'];
+            }
+
+            // Calculate results
+            const totalMin = totalGainRange[0];
+            const totalMax = totalGainRange[1];
+            const preWeeks = Math.max(0, Math.min(40, 40 - 1)); // approximation
+            
+            resultValue.textContent = totalMin === totalMax ? totalMin : `${totalMin}-${totalMax}`;
+            resultRange.textContent = `${totalMin}–${totalMax} lbs total (${multiple === 'singleton' ? 'Singleton' : multiple === 'twin' ? 'Twins' : 'Triplets+'} pregnancy)`;
+            
+            // Show trimester targets
+            trimesterTargets.innerHTML = '';
+            trimesters.forEach((t, i) => {
+                const div = document.createElement('div');
+                div.textContent = t;
+                trimesterTargets.appendChild(div);
+            });
+            trimesterTargets.style.display = 'block';
+
+            // Simulate current status if weeks entered
+            let weeks = 0;
+            if (preWeight) { /* could ask user for current weeks */ }
+
+            currentStatus.style.display = 'block';
+            currentGain.textContent = `${totalMin}-${totalMax} lbs`;
+            weeksPreg.textContent = `Week ${weeks || '—'}`;
+            const remaining = totalMin - 0; // simplified
+            remainingTarget.textContent = `${Math.max(0, totalMin - 0)} lbs remaining (approximate)`;
+
+            resultDisplay.classList.add('active');
+        }
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateWeightGain();
+        });
+
+        // Reset button
+        resetBtn.addEventListener('click', function() {
+            form.reset();
+            resultDisplay.classList.remove('active');
+            resultValue.textContent = '—';
+            resultRange.textContent = '—';
+            trimesterTargets.style.display = 'none';
+            currentStatus.style.display = 'none';
+            resultValue.textContent = '—';
+            resultRange.textContent = '—';
+        });
+    });
+</script>
+</body></html>

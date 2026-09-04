@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-J3YYRQ301T');
+    gtag('consent', 'default', { 'ad_storage': 'denied', 'analytics_storage': 'denied', 'wait_for_update': 500 });
+    const consent = localStorage.getItem('cookieConsent');
+    if (consent === 'accepted') { gtag('consent', 'update', { 'ad_storage': 'granted', 'analytics_storage': 'granted' }); }
+</script>
+<link href="https://gymtranning.com/ideal-weight-calculator.html" rel="canonical">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Ideal Body Weight Calculator | Devine, Robinson & Miller | GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+<meta name="description" content="Compare your ideal body weight across 4 validated clinical formulas: Devine, Robinson, Miller, and Hamwi equations with healthy target BMI ranges.">
+<meta content="GymTranning Coaching Panel" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/ideal-weight-calculator.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="Ideal Body Weight Calculator | Devine, Robinson & Miller | GymTranning" property="og:title">
+<meta content="Compare your ideal body weight across 4 validated clinical formulas: Devine, Robinson, Miller, and Hamwi equations with healthy target BMI ranges." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="@gymtranning" name="twitter:site">
+<meta content="@gymtranning" name="twitter:creator">
+<meta content="https://gymtranning.com/ideal-weight-calculator.html" name="twitter:url">
+<meta content="Ideal Body Weight Calculator | Devine, Robinson & Miller | GymTranning" name="twitter:title">
+<meta content="Compare your ideal body weight across 4 validated clinical formulas: Devine, Robinson, Miller, and Hamwi equations with healthy target BMI ranges." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #2d5bff; --primary-dark: #1a49e6; --accent: #00c896; --dark: #2c3e50;
+        --gray: #e6e9f0; --text: #4a5568; --card-shadow: 0 10px 30px rgba(45, 91, 255, 0.1);
+        --transition: all 0.3s ease; --calc-color: #8b5cf6; --calc-dark: #6d28d9;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', 'Roboto', sans-serif; background-color: #f0f3ff; color: var(--text); line-height: 1.7; min-height: 100vh; overflow-x: hidden; }
+    .center-page { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .calculator-header { text-align: center; margin-bottom: 2.5rem; }
+    .calculator-header .icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--calc-color), var(--calc-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; font-size: 2rem; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+    .calculator-header h1 { font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 800; color: var(--dark); margin-bottom: 0.5rem; }
+    .medical-disclaimer-banner { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border: 1px solid #ffb74d; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; }
+    .medical-disclaimer-banner .icon { flex-shrink: 0; width: 40px; height: 40px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .medical-disclaimer-banner .icon i { color: #f59e0b; font-size: 1.1rem; }
+    .medical-disclaimer-banner .content { flex: 1; min-width: 250px; }
+    .medical-disclaimer-banner strong { color: #bf8600; display: block; margin-bottom: 0.35rem; font-size: 0.95rem; }
+    .medical-disclaimer-banner p { font-size: 0.875rem; color: #6b5b00; margin: 0; }
+    .calc-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: var(--card-shadow); border: 1px solid rgba(0,0,0,0.05); margin-bottom: 2rem; }
+    .input-group { margin-bottom: 1.25rem; }
+    .input-group label { display: block; font-weight: 600; color: var(--dark); margin-bottom: 0.5rem; font-size: 0.95rem; }
+    .input-group select, .input-group input { width: 100%; padding: 0.85rem 1rem; border: 2px solid var(--gray); border-radius: 10px; font-size: 1rem; font-family: inherit; color: var(--dark); transition: var(--transition); background: #fdfdff; }
+    .input-group select:focus, .input-group input:focus { outline: none; border-color: var(--calc-color); box-shadow: 0 0 0 3px rgba(45, 91, 255, 0.15); }
+    .btn-calculate { width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--calc-color), var(--calc-dark)); color: white; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: var(--transition); margin-top: 0.5rem; }
+    .btn-calculate:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+    .btn-secondary { width: 100%; padding: 1rem; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem; font-weight: 600; font-family: inherit; cursor: pointer; transition: var(--transition); margin-top: 0.5rem; }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .result-box { display: none; background: #f0fdf4; border: 2px solid #86efac; border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; text-align: center; }
+    .result-score { font-size: 2.2rem; font-weight: 800; color: var(--calc-color); margin-bottom: 0.25rem; }
+    .result-badge { display: inline-block; padding: 0.35rem 1.25rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .result-desc { font-size: 0.95rem; color: var(--text); line-height: 1.6; }
+    .limitations-box { background: #f8fafc; border-radius: 12px; padding: 1.5rem; border: 1px solid var(--gray); font-size: 0.9rem; margin-top: 2rem; }
+    .limitations-box h3 { color: var(--dark); font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .limitations-box ul { list-style: disc; margin-left: 1.5rem; }
+    .limitations-box li { margin-bottom: 0.35rem; }
+    .cross-links { margin-top: 2rem; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .cross-links a { display: inline-flex; align-items: center; gap: 6px; padding: 0.6rem 1.2rem; background: white; border: 1px solid var(--gray); border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: var(--primary); text-decoration: none; transition: var(--transition); }
+    .cross-links a:hover { background: var(--primary); color: white; border-color: var(--primary); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ideal Body Weight Calculator | Devine, Robinson & Miller | GymTranning",
+  "url": "https://gymtranning.com/ideal-weight-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "description": "Compare your ideal body weight across 4 validated clinical formulas: Devine, Robinson, Miller, and Hamwi equations with healthy target BMI ranges."
+}
+</script>
+</head><body>
+<div id="navbar-container"></div>
+<main id="main-content" class="center-page">
+    <div class="container">
+        <div class="calculator-header">
+            <div class="icon"><i class="fas fa-weight-hanging"></i></div>
+            <h1>Ideal Body Weight (IBW) Calculator</h1>
+            <p>Compare consensus ideal body weight targets across validated medical algorithms based on gender and frame height.</p>
+        </div>
+
+        <div class="medical-disclaimer-banner">
+            <div class="icon"><i class="fas fa-shield-halved"></i></div>
+            <div class="content">
+                <strong>Fitness & Health Advisory</strong>
+                <p>Calculations provide educational estimations based on clinical consensus. They do not replace individualized medical advice or diagnostics from a physician.</p>
+            </div>
+        </div>
+
+        
+            <div class="calc-card">
+                <form id="ibwForm" onsubmit="calculateIBW(event)">
+                    <div class="input-group">
+                        <label>Gender</label>
+                        <select id="ibwGender">
+                            <option value="male" selected>Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Height (Feet & Inches)</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="number" id="ibwFeet" min="4" max="8" value="5" placeholder="Feet" required>
+                            <input type="number" id="ibwInches" min="0" max="11" value="10" placeholder="Inches" required>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn-calculate">Calculate Ideal Weight</button>
+                        <button type="button" class="btn-secondary" onclick="resetIBW()">Reset</button>
+                    </div>
+                </form>
+                <div id="ibwResultBox" class="result-box">
+                    <div class="result-score" id="ibwDevine">-- kg</div>
+                    <div class="result-badge" id="ibwBadge">Devine Consensus Formula</div>
+                    <p class="result-desc" id="ibwDesc"></p>
+                    <div class="metric-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 1rem;">
+                        <div class="metric-card" style="background: white; padding: 0.75rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                            <small style="color: #64748b; display: block;">Robinson (1983)</small>
+                            <strong id="ibwRobinson" style="font-size: 1.1rem; color: #1e293b;">-- kg</strong>
+                        </div>
+                        <div class="metric-card" style="background: white; padding: 0.75rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                            <small style="color: #64748b; display: block;">Miller (1983)</small>
+                            <strong id="ibwMiller" style="font-size: 1.1rem; color: #1e293b;">-- kg</strong>
+                        </div>
+                        <div class="metric-card" style="background: white; padding: 0.75rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                            <small style="color: #64748b; display: block;">Hamwi (1964)</small>
+                            <strong id="ibwHamwi" style="font-size: 1.1rem; color: #1e293b;">-- kg</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="limitations-box">
+                <h3><i class="fas fa-info-circle"></i> Medical Formula Descriptions</h3>
+                <ul>
+                    <li><strong>Devine Formula (1974):</strong> Standard benchmark utilized by clinicians and pharmacologists globally.</li>
+                    <li><strong>Robinson Formula (1983):</strong> Modernized modification with refined base constants.</li>
+                    <li><strong>Miller Formula (1983):</strong> Adjusts slope rate for taller individuals.</li>
+                    <li><strong>Hamwi Formula (1964):</strong> Classic American Diabetes Association reference.</li>
+                </ul>
+            </div>
+        
+
+        <div class="cross-links">
+            <a href="/caloriecalculator.html"><i class="fas fa-calculator"></i> Master Calorie Suite</a>
+            <a href="/health-calculators.html"><i class="fas fa-heartbeat"></i> Health & Clinical Suite</a>
+            <a href="/workoutplanner.html"><i class="fas fa-dumbbell"></i> Workout Programs</a>
+        </div>
+    </div>
+</main>
+<div id="footer-container"></div>
+<script src="layout.js"></script>
+<script>
+
+        function calculateIBW(e) {
+            e.preventDefault();
+            const gender = document.getElementById('ibwGender').value;
+            const ft = parseFloat(document.getElementById('ibwFeet').value) || 0;
+            const inches = parseFloat(document.getElementById('ibwInches').value) || 0;
+            const totalInches = (ft * 12) + inches;
+
+            if (totalInches <= 0) return;
+            const diff = Math.max(0, totalInches - 60);
+
+            let devine = 0, robinson = 0, miller = 0, hamwi = 0;
+            if (gender === 'male') {
+                devine = 50.0 + (2.3 * diff);
+                robinson = 52.0 + (1.9 * diff);
+                miller = 56.2 + (1.41 * diff);
+                hamwi = 48.0 + (2.7 * diff);
+            } else {
+                devine = 45.5 + (2.3 * diff);
+                robinson = 49.0 + (1.7 * diff);
+                miller = 53.1 + (1.36 * diff);
+                hamwi = 45.5 + (2.2 * diff);
+            }
+
+            const resBox = document.getElementById('ibwResultBox');
+            resBox.style.display = 'block';
+            document.getElementById('ibwDevine').textContent = devine.toFixed(1) + ' kg (' + (devine * 2.20462).toFixed(1) + ' lbs)';
+            document.getElementById('ibwRobinson').textContent = robinson.toFixed(1) + ' kg';
+            document.getElementById('ibwMiller').textContent = miller.toFixed(1) + ' kg';
+            document.getElementById('ibwHamwi').textContent = hamwi.toFixed(1) + ' kg';
+            document.getElementById('ibwDesc').textContent = 'Across medical formulas, your target ideal body weight is between ' + Math.min(devine, robinson, miller, hamwi).toFixed(1) + ' kg and ' + Math.max(devine, robinson, miller, hamwi).toFixed(1) + ' kg.';
+            resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        function resetIBW() {
+            document.getElementById('ibwForm').reset();
+            document.getElementById('ibwResultBox').style.display = 'none';
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            calculateIBW(new Event('submit'));
+        });
+        
+</script>
+</body></html>

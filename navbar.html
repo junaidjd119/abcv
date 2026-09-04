@@ -2,14 +2,12 @@
 <div id="gn-mobile-overlay" class="gn-mobile-overlay"></div>
 
 <!-- Responsive Navbar -->
-<nav class="gn-navbar" aria-label="Main navigation">
+<nav class="gn-navbar" aria-label="Main navigation" role="navigation">
     <div class="gn-container">
         <!-- Logo -->
         <a href="/" class="gn-logo" aria-label="GymTranning Home">
             <span class="gn-logo-icon" aria-hidden="true"><i class="fas fa-dumbbell"></i></span><span class="gn-logo-text">GYMTRANNING</span>
         </a>
-        <!-- Empty div to push menu to right -->
-        <div class="gn-flex-grow"></div>
 
         <ul class="gn-menu" id="gn-menu" role="list">
             <li class="gn-item">
@@ -19,7 +17,7 @@
             <li class="gn-item">
                 <a href="/workoutplanner.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-dumbbell" aria-hidden="true" style="margin-right:6px;"></i>Workout Planner</a>
             </li>
-			 <li class="gn-item">
+            <li class="gn-item">
                 <a href="/gym-empire-arcade.html">GYM EMPIRE</a>
             </li>
             <li class="gn-item">
@@ -31,12 +29,12 @@
             <li class="gn-item">
                 <a href="/nutrition.html">Nutrition</a>
             </li>
-            
-            
+            <li class="gn-item">
+                <a href="/health-calculators.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-heartbeat" aria-hidden="true" style="margin-right:6px;"></i>Health Calculators</a>
+            </li>
             <li class="gn-item">
                 <a href="/blog.html">BLOG</a>
             </li>
-
         </ul>
 
         <button class="gn-hamburger" id="gn-mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="gn-menu">
@@ -121,8 +119,6 @@
         font-weight: 800;
         font-family: 'Montserrat', sans-serif;
     }
-
-    
 
     .gn-flex-grow {
         flex-grow: 1;

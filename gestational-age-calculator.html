@@ -95,35 +95,40 @@
 </script>
 
 <style id="seo-enhancements-style">
-    /* SEO Breadcrumbs styling */
-    .breadcrumb {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        align-items: center;
-        font-size: 0.875rem;
-        color: #4b5563;
-        margin-top: 1rem;
-        margin-bottom: 1.5rem;
-        padding: 0.5rem 0;
+    /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
+    .skip-link {
+        position: absolute !important;
+        top: -9999px !important;
+        left: -9999px !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+        z-index: 999999 !important;
     }
-    .breadcrumb a {
-        color: #2563eb;
-        text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s ease;
-    }
-    .breadcrumb a:hover {
-        color: #1d4ed8;
-        text-decoration: underline;
-    }
-    .breadcrumb .sep {
-        color: #9ca3af;
-        user-select: none;
-    }
-    .breadcrumb .current {
-        color: #111827;
-        font-weight: 600;
+    .skip-link:focus, .skip-link:focus-visible {
+        position: fixed !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        width: auto !important;
+        height: auto !important;
+        padding: 0.75rem 1.5rem !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        clip: auto !important;
+        white-space: normal !important;
+        background: #2563eb !important;
+        color: #ffffff !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important;
+        outline: 3px solid #60a5fa !important;
+        text-decoration: none !important;
     }
 
     /* SEO Educational Content styling */
@@ -140,8 +145,8 @@
         font-size: 1.35rem;
         font-weight: 700;
         color: #111827;
-        margin-top: 1.75rem;
-        margin-bottom: 0.75rem;
+        margin-top: 2rem;
+        margin-bottom: 0.85rem;
         display: flex;
         align-items: center;
         gap: 0.6rem;
@@ -189,18 +194,74 @@
         line-height: 1.65;
         margin-bottom: 0;
     }
+    .educational-section .related-calculators-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .related-calc-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.15rem 1.25rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .educational-section .related-calc-card:hover {
+        border-color: #2563eb;
+        background: #eff6ff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+    }
+    .educational-section .related-calc-title {
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 0.95rem;
+        margin-bottom: 0.35rem;
+    }
+    .educational-section .related-calc-desc {
+        font-size: 0.85rem;
+        color: #64748b;
+        line-height: 1.5;
+    }
+    .educational-section .category-back-wrapper {
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .category-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 0.925rem;
+        color: #2563eb;
+        text-decoration: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        background: #eff6ff;
+        transition: all 0.2s ease;
+    }
+    .educational-section .category-back-link:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
     .educational-section .educational-disclaimer {
         background: #fffbeb;
         border-left: 4px solid #f59e0b;
-        padding: 1rem 1.25rem;
+        padding: 1.25rem;
         border-radius: 0 10px 10px 0;
-        margin-top: 1.5rem;
+        margin-top: 1rem;
     }
     .educational-section .educational-disclaimer p {
         font-size: 0.9rem;
         color: #92400e;
         margin-bottom: 0;
-        line-height: 1.55;
+        line-height: 1.6;
     }
 </style>
 
@@ -281,20 +342,13 @@
   "description": "Calculate your exact gestational age in weeks and days from your last menstrual period or estimated due date. Track fetal milestones with GymTranning."
 }
 </script>
-</head><body>
+</head><body> 
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <div id="navbar-container"></div>
 <main id="main-content" class="center-page">
     <div class="container">
 
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/health-calculators.html">Health Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/pregnancy-calculators.html">Pregnancy Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <span class="current" aria-current="page">Gestational Age Calculator</span>
-        </nav>
+        
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
             <div class="content">
@@ -309,11 +363,7 @@
                 <p>Intentional severe calorie restriction or aggressive weight loss during pregnancy is not recommended. Focus on wholesome nutrient density, balanced macronutrients, and prenatal vitamins.</p>
             </div>
         </div>
-        <header class="calculator-header">
-            <div class="icon" aria-hidden="true"><i class="fas fa-calendar-week"></i></div>
-            <h1>Gestational Age Calculator</h1>
-            <p>Calculate your exact weeks and days of pregnancy, current trimester, and estimated due date.</p>
-        </header>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-calendar-week"></i></div><h1>Gestational Age Calculator</h1><p class="calculator-intro">Calculate your current gestational age in elapsed weeks and days to understand your prenatal screening schedule and fetal developmental milestones.</p></header>
 
         <div class="calc-card">
             <form id="gestForm" onsubmit="calcGest(event)">
@@ -343,9 +393,9 @@
             </ul>
         </div>    
 
-        <section class="educational-section" aria-labelledby="edu-heading">
-            <h2 id="edu-heading"><i class="fas fa-info-circle text-primary"></i> How It Works</h2>
-            <p>Gestational age is calculated from the first day of your last normal menstrual period (LMP) to the current date. Even though conception typically occurs approximately two weeks after the LMP in a 28-day cycle, obstetric dating universally counts from the LMP.</p>
+        <section class="educational-section" aria-labelledby="what-is-heading">
+            <h2 id="what-is-heading"><i class="fas fa-info-circle text-primary"></i> What Is a Gestational Age Calculator?</h2>
+            <p>A Gestational Age Calculator is a specialized clinical reference tool designed for expectant mothers and healthcare observers to track gestational progress and maternal nutritional needs. By evaluating key developmental parameters such as the last menstrual period, conception timing, or pre-pregnancy baseline metrics, it provides evidence-based estimates to support healthy prenatal planning. All outputs are educational estimates and do not replace professional obstetrical ultrasound or clinical prenatal care.</p>
 
             <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
@@ -353,6 +403,9 @@
                 <li>Enter the corresponding date into the input field.</li>
                 <li>Click 'Calculate Gestational Age' to view your exact gestational week, day, and current trimester.</li>
             </ol>
+
+            <h2><i class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
+            <p>Gestational age is calculated from the first day of your last normal menstrual period (LMP) to the current date. Even though conception typically occurs approximately two weeks after the LMP in a 28-day cycle, obstetric dating universally counts from the LMP.</p>
 
             <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>Knowing your exact gestational age ensures timely scheduling of routine prenatal tests, such as nuchal translucency scans, anatomy ultrasounds (18-22 weeks), and gestational diabetes screenings (24-28 weeks).</p>
@@ -376,7 +429,34 @@
                 </div>
             </div>
 
-            <h2><i class="fas fa-shield-alt text-amber-500"></i> Medical Disclaimer</h2>
+            <h2><i class="fas fa-calculator text-primary"></i> Related Calculators</h2>
+            <div class="related-calculators-grid">
+                
+                <a href="/pregnancy-due-date-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Pregnancy Due Date Calculator</span>
+                    <span class="related-calc-desc">Calculate delivery date via Naegele rule.</span>
+                </a>
+
+                <a href="/trimester-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Pregnancy Trimester Calculator</span>
+                    <span class="related-calc-desc">View current trimester milestones and countdown.</span>
+                </a>
+
+                <a href="/pregnancy-weight-gain-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Pregnancy Weight Gain Calculator</span>
+                    <span class="related-calc-desc">Assess cumulative weight progression.</span>
+                </a>
+
+                <a href="/pregnancy-calorie-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Pregnancy Calorie Calculator</span>
+                    <span class="related-calc-desc">Calculate maternal daily caloric needs.</span>
+                </a>
+            </div>
+            <div class="category-back-wrapper">
+                <a href="/pregnancy-calculators.html" class="category-back-link"><i class="fas fa-arrow-left"></i> Explore all Pregnancy Calculators</a>
+            </div>
+
+            <h2><i class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
                 <p><strong>Notice:</strong> Gestational age calculations are educational approximations. Official gestational age assignments are made by your obstetric healthcare team based on clinical dates and early ultrasound biometry.</p>
             </div>

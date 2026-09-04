@@ -83,35 +83,40 @@
 </style>
 
 <style id="seo-enhancements-style">
-    /* SEO Breadcrumbs styling */
-    .breadcrumb {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        align-items: center;
-        font-size: 0.875rem;
-        color: #4b5563;
-        margin-top: 1rem;
-        margin-bottom: 1.5rem;
-        padding: 0.5rem 0;
+    /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
+    .skip-link {
+        position: absolute !important;
+        top: -9999px !important;
+        left: -9999px !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+        z-index: 999999 !important;
     }
-    .breadcrumb a {
-        color: #2563eb;
-        text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s ease;
-    }
-    .breadcrumb a:hover {
-        color: #1d4ed8;
-        text-decoration: underline;
-    }
-    .breadcrumb .sep {
-        color: #9ca3af;
-        user-select: none;
-    }
-    .breadcrumb .current {
-        color: #111827;
-        font-weight: 600;
+    .skip-link:focus, .skip-link:focus-visible {
+        position: fixed !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        width: auto !important;
+        height: auto !important;
+        padding: 0.75rem 1.5rem !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        clip: auto !important;
+        white-space: normal !important;
+        background: #2563eb !important;
+        color: #ffffff !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important;
+        outline: 3px solid #60a5fa !important;
+        text-decoration: none !important;
     }
 
     /* SEO Educational Content styling */
@@ -128,8 +133,8 @@
         font-size: 1.35rem;
         font-weight: 700;
         color: #111827;
-        margin-top: 1.75rem;
-        margin-bottom: 0.75rem;
+        margin-top: 2rem;
+        margin-bottom: 0.85rem;
         display: flex;
         align-items: center;
         gap: 0.6rem;
@@ -177,18 +182,74 @@
         line-height: 1.65;
         margin-bottom: 0;
     }
+    .educational-section .related-calculators-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .related-calc-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.15rem 1.25rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .educational-section .related-calc-card:hover {
+        border-color: #2563eb;
+        background: #eff6ff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+    }
+    .educational-section .related-calc-title {
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 0.95rem;
+        margin-bottom: 0.35rem;
+    }
+    .educational-section .related-calc-desc {
+        font-size: 0.85rem;
+        color: #64748b;
+        line-height: 1.5;
+    }
+    .educational-section .category-back-wrapper {
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .category-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 0.925rem;
+        color: #2563eb;
+        text-decoration: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        background: #eff6ff;
+        transition: all 0.2s ease;
+    }
+    .educational-section .category-back-link:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
     .educational-section .educational-disclaimer {
         background: #fffbeb;
         border-left: 4px solid #f59e0b;
-        padding: 1rem 1.25rem;
+        padding: 1.25rem;
         border-radius: 0 10px 10px 0;
-        margin-top: 1.5rem;
+        margin-top: 1rem;
     }
     .educational-section .educational-disclaimer p {
         font-size: 0.9rem;
         color: #92400e;
         margin-bottom: 0;
-        line-height: 1.55;
+        line-height: 1.6;
     }
 </style>
 
@@ -270,24 +331,16 @@
 }
 </script>
 </head><body>
-<a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <div id="navbar-container"></div>
 <main id="main-content" class="center-page">
     <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/health-calculators.html">Health Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/kidney-calculators.html">Kidney Health Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <span class="current" aria-current="page">eGFR Kidney Function Calculator</span>
-        </nav>
+        
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
             <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
         </div>
-        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-kidneys"></i></div><h1>eGFR Kidney Function Calculator</h1><p>Estimate glomerular filtration rate using 2021 CKD-EPI equation without race coefficient.</p></header>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-kidneys"></i></div><h1>eGFR Kidney Function Calculator</h1><p class="calculator-intro">Estimate your glomerular filtration rate (eGFR) using the official 2021 CKD-EPI creatinine equation to screen for and stage chronic kidney disease (CKD).</p></header>
         <section class="input-section" aria-labelledby="egfr-instructions">
             <div id="egfr-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter:</strong> Serum creatinine (mg/dL), age (years), and sex.</div>
             <form id="egfrForm" novalidate>
@@ -305,9 +358,9 @@
         <div class="stage-section"><h3>KDIGO CKD Staging</h3><div class="stage-grid"><div class="stage-card g1"><label>G1 Normal/High</label><value>&ge; 90</value></div><div class="stage-card g2"><label>G2 Mildly Decreased</label><value>60-89</value></div><div class="stage-card g3a"><label>G3a Mild-Moderate</label><value>45-59</value></div><div class="stage-card g3b"><label>G3b Moderate-Severe</label><value>30-44</value></div><div class="stage-card g4"><label>G4 Severely Decreased</label><value>15-29</value></div><div class="stage-card g5"><label>G5 Kidney Failure</label><value>< 15</value></div></div></div>
         
         
-        <section class="educational-section" aria-labelledby="edu-heading">
-            <h2 id="edu-heading"><i class="fas fa-info-circle text-primary"></i> How It Works</h2>
-            <p>The tool applies the 2021 CKD-EPI (Chronic Kidney Disease Epidemiology Collaboration) refitted equation without race coefficients: $\text{eGFR} = 142 \times \min(\text{Scr}/\kappa, 1)^\alpha \times \max(\text{Scr}/\kappa, 1)^{-1.200} \times 0.9938^\text{Age} \times [1.012\text{ if female}]$, where $\kappa = 0.7$ (females) or $0.9$ (males), and $\alpha = -0.241$ (females) or $-0.302$ (males).</p>
+        <section class="educational-section" aria-labelledby="what-is-heading">
+            <h2 id="what-is-heading"><i class="fas fa-info-circle text-primary"></i> What Is a eGFR Kidney Function Calculator?</h2>
+            <p>A eGFR Kidney Function Calculator is a renal health calculation tool developed to estimate kidney filtration efficiency and clearance capacity. It utilizes validated clinical equations, such as the CKD-EPI 2021 formula or the Cockcroft-Gault equation, using parameters like serum creatinine, age, and biological sex. These estimates assist in understanding kidney filtration staging for educational purposes and should always be confirmed through comprehensive nephrology evaluation.</p>
 
             <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
@@ -315,6 +368,9 @@
                 <li>Select your biological sex.</li>
                 <li>Input your current age in years and click 'Calculate eGFR'.</li>
             </ol>
+
+            <h2><i class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
+            <p>The tool applies the 2021 CKD-EPI (Chronic Kidney Disease Epidemiology Collaboration) refitted equation without race coefficients: $\text{eGFR} = 142 \times \min(\text{Scr}/\kappa, 1)^\alpha \times \max(\text{Scr}/\kappa, 1)^{-1.200} \times 0.9938^\text{Age} \times [1.012\text{ if female}]$, where $\kappa = 0.7$ (females) or $0.9$ (males), and $\alpha = -0.241$ (females) or $-0.302$ (males).</p>
 
             <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>An eGFR of 90 or higher reflects normal or high kidney filtration (Stage 1 if structural damage exists). An eGFR of 60-89 represents mildly decreased filtration (Stage 2). An eGFR persistently below 60 mL/min/1.73m² for >3 months indicates Chronic Kidney Disease (Stages 3-5). An eGFR below 15 reflects kidney failure.</p>
@@ -338,7 +394,34 @@
                 </div>
             </div>
 
-            <h2><i class="fas fa-shield-alt text-amber-500"></i> Medical Disclaimer</h2>
+            <h2><i class="fas fa-calculator text-primary"></i> Related Calculators</h2>
+            <div class="related-calculators-grid">
+                
+                <a href="/creatinine-clearance-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Creatinine Clearance Calculator</span>
+                    <span class="related-calc-desc">Estimate CrCl via Cockcroft-Gault formula.</span>
+                </a>
+
+                <a href="/creatinine-unit-converter.html" class="related-calc-card">
+                    <span class="related-calc-title">Creatinine Unit Converter</span>
+                    <span class="related-calc-desc">Convert serum creatinine between mg/dL and µmol/L.</span>
+                </a>
+
+                <a href="/blood-pressure-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Blood Pressure Calculator</span>
+                    <span class="related-calc-desc">Monitor blood pressure for renal protection.</span>
+                </a>
+
+                <a href="/water-intake-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Daily Water Intake Calculator</span>
+                    <span class="related-calc-desc">Calculate baseline daily hydration needs.</span>
+                </a>
+            </div>
+            <div class="category-back-wrapper">
+                <a href="/kidney-calculators.html" class="category-back-link"><i class="fas fa-arrow-left"></i> Explore all Kidney Health Calculators</a>
+            </div>
+
+            <h2><i class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
                 <p><strong>Notice:</strong> eGFR values are mathematical estimates. A formal clinical diagnosis of Chronic Kidney Disease requires comprehensive urine albumin-to-creatinine ratio (uACR) testing, renal ultrasound imaging, and clinical physician evaluation.</p>
             </div>

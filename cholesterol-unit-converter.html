@@ -79,35 +79,40 @@
 </style>
 
 <style id="seo-enhancements-style">
-    /* SEO Breadcrumbs styling */
-    .breadcrumb {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        align-items: center;
-        font-size: 0.875rem;
-        color: #4b5563;
-        margin-top: 1rem;
-        margin-bottom: 1.5rem;
-        padding: 0.5rem 0;
+    /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
+    .skip-link {
+        position: absolute !important;
+        top: -9999px !important;
+        left: -9999px !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+        z-index: 999999 !important;
     }
-    .breadcrumb a {
-        color: #2563eb;
-        text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s ease;
-    }
-    .breadcrumb a:hover {
-        color: #1d4ed8;
-        text-decoration: underline;
-    }
-    .breadcrumb .sep {
-        color: #9ca3af;
-        user-select: none;
-    }
-    .breadcrumb .current {
-        color: #111827;
-        font-weight: 600;
+    .skip-link:focus, .skip-link:focus-visible {
+        position: fixed !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        width: auto !important;
+        height: auto !important;
+        padding: 0.75rem 1.5rem !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        clip: auto !important;
+        white-space: normal !important;
+        background: #2563eb !important;
+        color: #ffffff !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important;
+        outline: 3px solid #60a5fa !important;
+        text-decoration: none !important;
     }
 
     /* SEO Educational Content styling */
@@ -124,8 +129,8 @@
         font-size: 1.35rem;
         font-weight: 700;
         color: #111827;
-        margin-top: 1.75rem;
-        margin-bottom: 0.75rem;
+        margin-top: 2rem;
+        margin-bottom: 0.85rem;
         display: flex;
         align-items: center;
         gap: 0.6rem;
@@ -173,18 +178,74 @@
         line-height: 1.65;
         margin-bottom: 0;
     }
+    .educational-section .related-calculators-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .related-calc-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.15rem 1.25rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .educational-section .related-calc-card:hover {
+        border-color: #2563eb;
+        background: #eff6ff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+    }
+    .educational-section .related-calc-title {
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 0.95rem;
+        margin-bottom: 0.35rem;
+    }
+    .educational-section .related-calc-desc {
+        font-size: 0.85rem;
+        color: #64748b;
+        line-height: 1.5;
+    }
+    .educational-section .category-back-wrapper {
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .category-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 0.925rem;
+        color: #2563eb;
+        text-decoration: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        background: #eff6ff;
+        transition: all 0.2s ease;
+    }
+    .educational-section .category-back-link:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
     .educational-section .educational-disclaimer {
         background: #fffbeb;
         border-left: 4px solid #f59e0b;
-        padding: 1rem 1.25rem;
+        padding: 1.25rem;
         border-radius: 0 10px 10px 0;
-        margin-top: 1.5rem;
+        margin-top: 1rem;
     }
     .educational-section .educational-disclaimer p {
         font-size: 0.9rem;
         color: #92400e;
         margin-bottom: 0;
-        line-height: 1.55;
+        line-height: 1.6;
     }
 </style>
 
@@ -266,24 +327,16 @@
 }
 </script>
 </head><body>
-<a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <div id="navbar-container"></div>
 <main id="main-content" class="center-page">
     <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/health-calculators.html">Health Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/cholesterol-calculators.html">Cholesterol Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <span class="current" aria-current="page">Cholesterol Unit Converter</span>
-        </nav>
+        
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
             <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
         </div>
-        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div><h1>Cholesterol Unit Converter</h1><p>Convert cholesterol values between mg/dL (US) and mmol/L (international).</p></header>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-exchange-alt"></i></div><h1>Cholesterol Unit Converter</h1><p class="calculator-intro">Convert lipid concentrations between milligrams per deciliter (mg/dL) and millimoles per liter (mmol/L) using precise molecular conversion factors for each lipid subfraction.</p></header>
         <section class="input-section" aria-labelledby="conv-instructions">
             <div id="conv-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter value and select component:</strong> Total cholesterol uses 38.67 conversion factor; triglycerides uses 88.57.</div>
             <form id="convForm" novalidate>
@@ -302,9 +355,9 @@
         <div class="reference-ranges"><h3>Reference Ranges</h3><div class="reference-grid"><div class="reference-card"><label>Total Cholesterol</label><value>< 200 mg/dL</value><span>< 5.2 mmol/L</span></div><div class="reference-card"><label>LDL Cholesterol</label><value>< 100 mg/dL</value><span>< 2.6 mmol/L</span></div><div class="reference-card"><label>HDL Cholesterol</label><value>> 60 mg/dL</value><span>> 1.55 mmol/L</span></div><div class="reference-card"><label>Triglycerides</label><value>< 150 mg/dL</value><span>< 1.7 mmol/L</span></div></div></div>
         
         
-        <section class="educational-section" aria-labelledby="edu-heading">
-            <h2 id="edu-heading"><i class="fas fa-info-circle text-primary"></i> How It Works</h2>
-            <p>Because molecular weights differ, cholesterol and triglycerides use distinct conversion factors: For Total Cholesterol, HDL, and LDL (molecular weight ~386.65 g/mol): $\text{mmol/L} = \frac{\text{mg/dL}}{38.67}$ and $\text{mg/dL} = \text{mmol/L} \times 38.67$. For Triglycerides (triolein MW ~885.4 g/mol): $\text{mmol/L} = \frac{\text{mg/dL}}{88.57}$ and $\text{mg/dL} = \text{mmol/L} \times 88.57$.</p>
+        <section class="educational-section" aria-labelledby="what-is-heading">
+            <h2 id="what-is-heading"><i class="fas fa-info-circle text-primary"></i> What Is a Cholesterol Unit Converter?</h2>
+            <p>A Cholesterol Unit Converter is a specialized lipid evaluation tool that helps users interpret standard lipid profile numbers and convert international lipid measurement units. It analyzes total cholesterol, high-density lipoprotein (HDL), low-density lipoprotein (LDL), and serum triglycerides to calculate clinically significant ratios and estimates. These calculations provide educational context on atherogenic particle balance and support informed discussions with your healthcare provider.</p>
 
             <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
@@ -312,6 +365,9 @@
                 <li>Choose your conversion direction (mg/dL to mmol/L or mmol/L to mg/dL).</li>
                 <li>Enter the numerical concentration to view the converted value and reference guidelines.</li>
             </ol>
+
+            <h2><i class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
+            <p>Because molecular weights differ, cholesterol and triglycerides use distinct conversion factors: For Total Cholesterol, HDL, and LDL (molecular weight ~386.65 g/mol): $\text{mmol/L} = \frac{\text{mg/dL}}{38.67}$ and $\text{mg/dL} = \text{mmol/L} \times 38.67$. For Triglycerides (triolein MW ~885.4 g/mol): $\text{mmol/L} = \frac{\text{mg/dL}}{88.57}$ and $\text{mg/dL} = \text{mmol/L} \times 88.57$.</p>
 
             <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>Standardized international reporting uses mmol/L (SI units) across most international medical journals and clinical laboratories in the UK, Canada, and Australia, while US healthcare systems utilize mg/dL.</p>
@@ -335,7 +391,34 @@
                 </div>
             </div>
 
-            <h2><i class="fas fa-shield-alt text-amber-500"></i> Medical Disclaimer</h2>
+            <h2><i class="fas fa-calculator text-primary"></i> Related Calculators</h2>
+            <div class="related-calculators-grid">
+                
+                <a href="/ldl-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Friedewald LDL Calculator</span>
+                    <span class="related-calc-desc">Calculate LDL from total, HDL, and triglycerides.</span>
+                </a>
+
+                <a href="/non-hdl-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Non-HDL Cholesterol Calculator</span>
+                    <span class="related-calc-desc">Measure non-HDL cholesterol.</span>
+                </a>
+
+                <a href="/blood-sugar-converter.html" class="related-calc-card">
+                    <span class="related-calc-title">Blood Sugar Unit Converter</span>
+                    <span class="related-calc-desc">Convert glucose units between mg/dL and mmol/L.</span>
+                </a>
+
+                <a href="/total-hdl-ratio-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Total/HDL Ratio Calculator</span>
+                    <span class="related-calc-desc">Compute total to HDL cholesterol ratio.</span>
+                </a>
+            </div>
+            <div class="category-back-wrapper">
+                <a href="/cholesterol-calculators.html" class="category-back-link"><i class="fas fa-arrow-left"></i> Explore all Cholesterol Calculators</a>
+            </div>
+
+            <h2><i class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
                 <p><strong>Notice:</strong> This converter provides exact mathematical conversions for educational comparison. Laboratory reference intervals vary slightly between testing facilities; always verify against your laboratory report.</p>
             </div>

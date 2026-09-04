@@ -93,35 +93,40 @@
 </script>
 
 <style id="seo-enhancements-style">
-    /* SEO Breadcrumbs styling */
-    .breadcrumb {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        align-items: center;
-        font-size: 0.875rem;
-        color: #4b5563;
-        margin-top: 1rem;
-        margin-bottom: 1.5rem;
-        padding: 0.5rem 0;
+    /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
+    .skip-link {
+        position: absolute !important;
+        top: -9999px !important;
+        left: -9999px !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+        z-index: 999999 !important;
     }
-    .breadcrumb a {
-        color: #2563eb;
-        text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s ease;
-    }
-    .breadcrumb a:hover {
-        color: #1d4ed8;
-        text-decoration: underline;
-    }
-    .breadcrumb .sep {
-        color: #9ca3af;
-        user-select: none;
-    }
-    .breadcrumb .current {
-        color: #111827;
-        font-weight: 600;
+    .skip-link:focus, .skip-link:focus-visible {
+        position: fixed !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        width: auto !important;
+        height: auto !important;
+        padding: 0.75rem 1.5rem !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        clip: auto !important;
+        white-space: normal !important;
+        background: #2563eb !important;
+        color: #ffffff !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important;
+        outline: 3px solid #60a5fa !important;
+        text-decoration: none !important;
     }
 
     /* SEO Educational Content styling */
@@ -138,8 +143,8 @@
         font-size: 1.35rem;
         font-weight: 700;
         color: #111827;
-        margin-top: 1.75rem;
-        margin-bottom: 0.75rem;
+        margin-top: 2rem;
+        margin-bottom: 0.85rem;
         display: flex;
         align-items: center;
         gap: 0.6rem;
@@ -187,18 +192,74 @@
         line-height: 1.65;
         margin-bottom: 0;
     }
+    .educational-section .related-calculators-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .related-calc-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.15rem 1.25rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .educational-section .related-calc-card:hover {
+        border-color: #2563eb;
+        background: #eff6ff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+    }
+    .educational-section .related-calc-title {
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 0.95rem;
+        margin-bottom: 0.35rem;
+    }
+    .educational-section .related-calc-desc {
+        font-size: 0.85rem;
+        color: #64748b;
+        line-height: 1.5;
+    }
+    .educational-section .category-back-wrapper {
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .category-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 0.925rem;
+        color: #2563eb;
+        text-decoration: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        background: #eff6ff;
+        transition: all 0.2s ease;
+    }
+    .educational-section .category-back-link:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
     .educational-section .educational-disclaimer {
         background: #fffbeb;
         border-left: 4px solid #f59e0b;
-        padding: 1rem 1.25rem;
+        padding: 1.25rem;
         border-radius: 0 10px 10px 0;
-        margin-top: 1.5rem;
+        margin-top: 1rem;
     }
     .educational-section .educational-disclaimer p {
         font-size: 0.9rem;
         color: #92400e;
         margin-bottom: 0;
-        line-height: 1.55;
+        line-height: 1.6;
     }
 </style>
 
@@ -279,20 +340,13 @@
   "description": "Calculate your ideal body weight using validated clinical formulas (Devine, Robinson, Miller, Hamwi) and healthy BMI ranges with GymTranning."
 }
 </script>
-</head><body>
+</head><body> 
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <div id="navbar-container"></div>
 <main id="main-content" class="center-page">
     <div class="container">
 
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/health-calculators.html">Health Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/weight-metabolic-calculators.html">Weight & Metabolic Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <span class="current" aria-current="page">Ideal Body Weight (IBW) Calculator</span>
-        </nav>
+        
         <div class="calculator-header">
             <div class="icon"><i class="fas fa-weight-hanging"></i></div>
             <h1>Ideal Body Weight (IBW) Calculator</h1>
@@ -367,9 +421,9 @@
         </div>
     
 
-        <section class="educational-section" aria-labelledby="edu-heading">
-            <h2 id="edu-heading"><i class="fas fa-info-circle text-primary"></i> How It Works</h2>
-            <p>Applies the clinical standard Devine Formula: For men, $\text{IBW (kg)} = 50.0 + 2.3 \times (\text{Height in inches} - 60)$; For women, $\text{IBW (kg)} = 45.5 + 2.3 \times (\text{Height in inches} - 60)$, along with Robinson, Miller, and Hamwi equations.</p>
+        <section class="educational-section" aria-labelledby="what-is-heading">
+            <h2 id="what-is-heading"><i class="fas fa-info-circle text-primary"></i> What Is a Ideal Body Weight (IBW) Calculator?</h2>
+            <p>A Ideal Body Weight (IBW) Calculator is a comprehensive body composition and metabolic calculation tool designed to establish baseline physiological energy expenditure, target macronutrient targets, and healthy weight metrics. By evaluating anthropometric inputs such as age, gender, height, body weight, and physical activity level, it produces scientifically supported benchmarks to optimize personal fitness, athletic conditioning, and healthy body recomposition.</p>
 
             <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
@@ -377,6 +431,9 @@
                 <li>Enter your height in centimeters or feet and inches.</li>
                 <li>Click 'Calculate Ideal Weight' to compare results across all validated clinical formulas.</li>
             </ol>
+
+            <h2><i class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
+            <p>Applies the clinical standard Devine Formula: For men, $\text{IBW (kg)} = 50.0 + 2.3 \times (\text{Height in inches} - 60)$; For women, $\text{IBW (kg)} = 45.5 + 2.3 \times (\text{Height in inches} - 60)$, along with Robinson, Miller, and Hamwi equations.</p>
 
             <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>Review your predicted ideal body weight across each formula alongside a healthy BMI range ($18.5–24.9\text{ kg/m}^2$). Clinical pharmacologists use IBW to calculate therapeutic drug dosages for water-soluble compounds.</p>
@@ -400,7 +457,34 @@
                 </div>
             </div>
 
-            <h2><i class="fas fa-shield-alt text-amber-500"></i> Medical Disclaimer</h2>
+            <h2><i class="fas fa-calculator text-primary"></i> Related Calculators</h2>
+            <div class="related-calculators-grid">
+                
+                <a href="/bmi-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Body Mass Index (BMI) Calculator</span>
+                    <span class="related-calc-desc">Compare ideal body weight to WHO healthy BMI ranges.</span>
+                </a>
+
+                <a href="/bodyfat-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Body Fat Percentage Calculator</span>
+                    <span class="related-calc-desc">Evaluate body composition and lean body mass.</span>
+                </a>
+
+                <a href="/caloriecalculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Calorie & Energy Calculator</span>
+                    <span class="related-calc-desc">Calculate calories required to reach target weight.</span>
+                </a>
+
+                <a href="/tdee-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Total Daily Energy Expenditure</span>
+                    <span class="related-calc-desc">Establish daily maintenance energy expenditure.</span>
+                </a>
+            </div>
+            <div class="category-back-wrapper">
+                <a href="/weight-metabolic-calculators.html" class="category-back-link"><i class="fas fa-arrow-left"></i> Explore all Weight & Metabolic Calculators</a>
+            </div>
+
+            <h2><i class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
                 <p><strong>Notice:</strong> Ideal body weight formulas provide clinical reference baselines. Optimal body weight for an individual depends on body composition, muscle mass, age, and individual cardiometabolic health markers.</p>
             </div>

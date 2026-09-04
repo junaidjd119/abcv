@@ -84,35 +84,40 @@
 </style>
 
 <style id="seo-enhancements-style">
-    /* SEO Breadcrumbs styling */
-    .breadcrumb {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        align-items: center;
-        font-size: 0.875rem;
-        color: #4b5563;
-        margin-top: 1rem;
-        margin-bottom: 1.5rem;
-        padding: 0.5rem 0;
+    /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
+    .skip-link {
+        position: absolute !important;
+        top: -9999px !important;
+        left: -9999px !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+        z-index: 999999 !important;
     }
-    .breadcrumb a {
-        color: #2563eb;
-        text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s ease;
-    }
-    .breadcrumb a:hover {
-        color: #1d4ed8;
-        text-decoration: underline;
-    }
-    .breadcrumb .sep {
-        color: #9ca3af;
-        user-select: none;
-    }
-    .breadcrumb .current {
-        color: #111827;
-        font-weight: 600;
+    .skip-link:focus, .skip-link:focus-visible {
+        position: fixed !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        width: auto !important;
+        height: auto !important;
+        padding: 0.75rem 1.5rem !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        clip: auto !important;
+        white-space: normal !important;
+        background: #2563eb !important;
+        color: #ffffff !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important;
+        outline: 3px solid #60a5fa !important;
+        text-decoration: none !important;
     }
 
     /* SEO Educational Content styling */
@@ -129,8 +134,8 @@
         font-size: 1.35rem;
         font-weight: 700;
         color: #111827;
-        margin-top: 1.75rem;
-        margin-bottom: 0.75rem;
+        margin-top: 2rem;
+        margin-bottom: 0.85rem;
         display: flex;
         align-items: center;
         gap: 0.6rem;
@@ -178,18 +183,74 @@
         line-height: 1.65;
         margin-bottom: 0;
     }
+    .educational-section .related-calculators-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .related-calc-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.15rem 1.25rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .educational-section .related-calc-card:hover {
+        border-color: #2563eb;
+        background: #eff6ff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+    }
+    .educational-section .related-calc-title {
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 0.95rem;
+        margin-bottom: 0.35rem;
+    }
+    .educational-section .related-calc-desc {
+        font-size: 0.85rem;
+        color: #64748b;
+        line-height: 1.5;
+    }
+    .educational-section .category-back-wrapper {
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .category-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 0.925rem;
+        color: #2563eb;
+        text-decoration: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        background: #eff6ff;
+        transition: all 0.2s ease;
+    }
+    .educational-section .category-back-link:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
     .educational-section .educational-disclaimer {
         background: #fffbeb;
         border-left: 4px solid #f59e0b;
-        padding: 1rem 1.25rem;
+        padding: 1.25rem;
         border-radius: 0 10px 10px 0;
-        margin-top: 1.5rem;
+        margin-top: 1rem;
     }
     .educational-section .educational-disclaimer p {
         font-size: 0.9rem;
         color: #92400e;
         margin-bottom: 0;
-        line-height: 1.55;
+        line-height: 1.6;
     }
 </style>
 
@@ -271,24 +332,16 @@
 }
 </script>
 </head><body>
-<a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <div id="navbar-container"></div>
 <main id="main-content" class="center-page">
     <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/health-calculators.html">Health Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/liver-calculators.html">Liver Health Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <span class="current" aria-current="page">FIB-4 Index Calculator</span>
-        </nav>
+        
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
             <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
         </div>
-        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-calculator"></i></div><h1>FIB-4 Index Calculator</h1><p>Non-invasive liver fibrosis assessment: FIB-4 = (Age × AST) ÷ (Platelets × √ALT).</p></header>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-calculator"></i></div><h1>FIB-4 Index Calculator</h1><p class="calculator-intro">Calculate your Fibrosis-4 (FIB-4) index to assess the statistical likelihood of advanced liver fibrosis using standard clinical blood markers and age.</p></header>
         <section class="input-section" aria-labelledby="fib4-instructions">
             <div id="fib4-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter:</strong> Age (years), AST (U/L), ALT (U/L), Platelet count (×10⁹/L).</div>
             <form id="fib4Form" novalidate>
@@ -308,9 +361,9 @@
         <div class="risk-ranges"><h3>FIB-4 Risk Categories</h3><div class="risk-grid"><div class="risk-card low"><label>Low Risk</label><value>< 1.45</value></div><div class="risk-card mid"><label>Indeterminate</label><value>1.45 - 3.25</value></div><div class="risk-card high"><label>High Risk</label><value>> 3.25</value></div></div></div>
         
         
-        <section class="educational-section" aria-labelledby="edu-heading">
-            <h2 id="edu-heading"><i class="fas fa-info-circle text-primary"></i> How It Works</h2>
-            <p>Derived by Sterling et al.: $\text{FIB-4} = \frac{\text{Age (years)} \times \text{AST (U/L)}}{\text{Platelets } (10^9/\text{L}) \times \sqrt{\text{ALT (U/L)}}}$. It combines transaminase inflammation with thrombocytopenia (low platelets caused by portal hypertension and splenic sequestration).</p>
+        <section class="educational-section" aria-labelledby="what-is-heading">
+            <h2 id="what-is-heading"><i class="fas fa-info-circle text-primary"></i> What Is a FIB-4 Index Calculator?</h2>
+            <p>A FIB-4 Index Calculator is a non-invasive hepatic biomarker reference tool designed to evaluate ratios and indices of liver health. By analyzing routine biochemical panel inputs such as AST, ALT, platelets, or bilirubin, it calculates validated clinical scores (such as the De Ritis ratio or FIB-4 index) to provide educational insight into liver health and warrant follow-up consultation with a physician.</p>
 
             <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
@@ -319,6 +372,9 @@
                 <li>Input your Platelet Count (in $10^9/\text{L}$ or $10^3/\mu\text{L}$, e.g., 250).</li>
                 <li>Click 'Calculate FIB-4' to review your fibrosis risk category.</li>
             </ol>
+
+            <h2><i class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
+            <p>Derived by Sterling et al.: $\text{FIB-4} = \frac{\text{Age (years)} \times \text{AST (U/L)}}{\text{Platelets } (10^9/\text{L}) \times \sqrt{\text{ALT (U/L)}}}$. It combines transaminase inflammation with thrombocytopenia (low platelets caused by portal hypertension and splenic sequestration).</p>
 
             <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>In NAFLD: A score <1.30 (<2.0 in adults aged ≥65) has a >90% negative predictive value, ruling out advanced fibrosis. A score >2.67 indicates a high probability of advanced fibrosis (F3-F4), warranting liver elastography (FibroScan) or hepatology referral. Scores between 1.30 and 2.67 represent an indeterminate zone.</p>
@@ -342,7 +398,34 @@
                 </div>
             </div>
 
-            <h2><i class="fas fa-shield-alt text-amber-500"></i> Medical Disclaimer</h2>
+            <h2><i class="fas fa-calculator text-primary"></i> Related Calculators</h2>
+            <div class="related-calculators-grid">
+                
+                <a href="/ast-alt-ratio-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">AST/ALT Ratio Calculator</span>
+                    <span class="related-calc-desc">Calculate the De Ritis ratio for hepatic injury.</span>
+                </a>
+
+                <a href="/liver-unit-converter.html" class="related-calc-card">
+                    <span class="related-calc-title">Liver Unit Converter</span>
+                    <span class="related-calc-desc">Convert liver function lab values across units.</span>
+                </a>
+
+                <a href="/bmi-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Body Mass Index (BMI) Calculator</span>
+                    <span class="related-calc-desc">Evaluate metabolic fatty liver disease risks.</span>
+                </a>
+
+                <a href="/cardiovascular-risk-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Cardiovascular Risk Calculator</span>
+                    <span class="related-calc-desc">Estimate systemic cardiometabolic risk.</span>
+                </a>
+            </div>
+            <div class="category-back-wrapper">
+                <a href="/liver-calculators.html" class="category-back-link"><i class="fas fa-arrow-left"></i> Explore all Liver Health Calculators</a>
+            </div>
+
+            <h2><i class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
                 <p><strong>Notice:</strong> The FIB-4 index provides statistical risk stratification and is NOT a definitive diagnosis of cirrhosis. Clinical decisions require comprehensive hepatology evaluation and vibration-controlled transient elastography (VCTE).</p>
             </div>

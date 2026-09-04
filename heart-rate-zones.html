@@ -89,35 +89,40 @@
 </script>
 
 <style id="seo-enhancements-style">
-    /* SEO Breadcrumbs styling */
-    .breadcrumb {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        align-items: center;
-        font-size: 0.875rem;
-        color: #4b5563;
-        margin-top: 1rem;
-        margin-bottom: 1.5rem;
-        padding: 0.5rem 0;
+    /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
+    .skip-link {
+        position: absolute !important;
+        top: -9999px !important;
+        left: -9999px !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+        z-index: 999999 !important;
     }
-    .breadcrumb a {
-        color: #2563eb;
-        text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s ease;
-    }
-    .breadcrumb a:hover {
-        color: #1d4ed8;
-        text-decoration: underline;
-    }
-    .breadcrumb .sep {
-        color: #9ca3af;
-        user-select: none;
-    }
-    .breadcrumb .current {
-        color: #111827;
-        font-weight: 600;
+    .skip-link:focus, .skip-link:focus-visible {
+        position: fixed !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        width: auto !important;
+        height: auto !important;
+        padding: 0.75rem 1.5rem !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        clip: auto !important;
+        white-space: normal !important;
+        background: #2563eb !important;
+        color: #ffffff !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important;
+        outline: 3px solid #60a5fa !important;
+        text-decoration: none !important;
     }
 
     /* SEO Educational Content styling */
@@ -134,8 +139,8 @@
         font-size: 1.35rem;
         font-weight: 700;
         color: #111827;
-        margin-top: 1.75rem;
-        margin-bottom: 0.75rem;
+        margin-top: 2rem;
+        margin-bottom: 0.85rem;
         display: flex;
         align-items: center;
         gap: 0.6rem;
@@ -183,18 +188,74 @@
         line-height: 1.65;
         margin-bottom: 0;
     }
+    .educational-section .related-calculators-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .related-calc-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.15rem 1.25rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .educational-section .related-calc-card:hover {
+        border-color: #2563eb;
+        background: #eff6ff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+    }
+    .educational-section .related-calc-title {
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 0.95rem;
+        margin-bottom: 0.35rem;
+    }
+    .educational-section .related-calc-desc {
+        font-size: 0.85rem;
+        color: #64748b;
+        line-height: 1.5;
+    }
+    .educational-section .category-back-wrapper {
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .category-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 0.925rem;
+        color: #2563eb;
+        text-decoration: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        background: #eff6ff;
+        transition: all 0.2s ease;
+    }
+    .educational-section .category-back-link:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
     .educational-section .educational-disclaimer {
         background: #fffbeb;
         border-left: 4px solid #f59e0b;
-        padding: 1rem 1.25rem;
+        padding: 1.25rem;
         border-radius: 0 10px 10px 0;
-        margin-top: 1.5rem;
+        margin-top: 1rem;
     }
     .educational-section .educational-disclaimer p {
         font-size: 0.9rem;
         color: #92400e;
         margin-bottom: 0;
-        line-height: 1.55;
+        line-height: 1.6;
     }
 </style>
 
@@ -275,20 +336,13 @@
   "description": "Calculate your personalized 5-zone cardiovascular training heart rate targets using the Karvonen heart rate reserve (HRR) and Tanaka formulas with GymTranning."
 }
 </script>
-</head><body>
+</head><body> 
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <div id="navbar-container"></div>
 <main id="main-content" class="center-page">
     <div class="container">
 
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/health-calculators.html">Health Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/heart-calculators.html">Heart & Cardiovascular Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <span class="current" aria-current="page">Heart Rate Training Zones Calculator</span>
-        </nav>
+        
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
             <div class="content">
@@ -296,11 +350,7 @@
                 <p>This calculator provides estimates for educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a physician for individualized health evaluation.</p>
             </div>
         </div>
-        <header class="calculator-header">
-            <div class="icon" aria-hidden="true"><i class="fas fa-dumbbell"></i></div>
-            <h1>Heart Rate Training Zones Calculator</h1>
-            <p>Determine your 5 personalized heart rate zones to maximize fat loss, aerobic base, and anaerobic threshold.</p>
-        </header>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-dumbbell"></i></div><h1>Heart Rate Training Zones Calculator</h1><p class="calculator-intro">Determine your custom 5-zone heart rate training boundaries using the Karvonen Heart Rate Reserve (HRR) method to maximize aerobic endurance, fat oxidation, and VO2 max.</p></header>
 
         <div class="calc-card">
             <form id="hrzForm" onsubmit="calcZones(event)">
@@ -333,9 +383,9 @@
             </ul>
         </div>    
 
-        <section class="educational-section" aria-labelledby="edu-heading">
-            <h2 id="edu-heading"><i class="fas fa-info-circle text-primary"></i> How It Works</h2>
-            <p>The Karvonen formula accounts for both maximum heart rate and resting heart rate: $\text{Target HR} = [(\text{MHR} - \text{RHR}) \times \%\text{Intensity}] + \text{RHR}$. This personalizes zones 1 through 5: Active Recovery (50-60%), Aerobic Base / Zone 2 (60-70%), Tempo (70-80%), Threshold (80-90%), and Anaerobic / Neuromuscular (90-100%).</p>
+        <section class="educational-section" aria-labelledby="what-is-heading">
+            <h2 id="what-is-heading"><i class="fas fa-info-circle text-primary"></i> What Is a Heart Rate Training Zones Calculator?</h2>
+            <p>A Heart Rate Training Zones Calculator is an evidence-based cardiovascular assessment tool designed to help users evaluate hemodynamic parameters, pulse dynamics, and cardiovascular risk indicators according to American Heart Association (AHA) and American College of Cardiology (ACC) standards. By analyzing user inputs such as systolic and diastolic blood pressure, age, or heart rate, it categorizes cardiovascular benchmarks for educational discussion with a qualified physician.</p>
 
             <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
@@ -343,6 +393,9 @@
                 <li>Enter your morning resting heart rate (bpm).</li>
                 <li>Click 'Calculate Training Zones' to generate your customized beat-per-minute target ranges for all 5 training zones.</li>
             </ol>
+
+            <h2><i class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
+            <p>The Karvonen formula accounts for both maximum heart rate and resting heart rate: $\text{Target HR} = [(\text{MHR} - \text{RHR}) \times \%\text{Intensity}] + \text{RHR}$. This personalizes zones 1 through 5: Active Recovery (50-60%), Aerobic Base / Zone 2 (60-70%), Tempo (70-80%), Threshold (80-90%), and Anaerobic / Neuromuscular (90-100%).</p>
 
             <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>Zone 2 (60-70% HRR) builds mitochondrial density, capillary vascularization, and fat oxidation efficiency. Zone 4 (80-90% HRR) expands lactate threshold, while Zone 5 (90-100% HRR) develops peak neuromuscular power and VO2 max.</p>
@@ -366,7 +419,34 @@
                 </div>
             </div>
 
-            <h2><i class="fas fa-shield-alt text-amber-500"></i> Medical Disclaimer</h2>
+            <h2><i class="fas fa-calculator text-primary"></i> Related Calculators</h2>
+            <div class="related-calculators-grid">
+                
+                <a href="/max-heart-rate.html" class="related-calc-card">
+                    <span class="related-calc-title">Maximum Heart Rate Calculator</span>
+                    <span class="related-calc-desc">Compute Tanaka and Gellish maximum pulse rates.</span>
+                </a>
+
+                <a href="/resting-heart-rate.html" class="related-calc-card">
+                    <span class="related-calc-title">Resting Heart Rate Guide</span>
+                    <span class="related-calc-desc">Evaluate baseline resting heart rate.</span>
+                </a>
+
+                <a href="/blood-pressure-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Blood Pressure Calculator</span>
+                    <span class="related-calc-desc">Classify systolic and diastolic blood pressure.</span>
+                </a>
+
+                <a href="/tdee-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Total Daily Energy Expenditure</span>
+                    <span class="related-calc-desc">Calculate total daily workout calorie expenditure.</span>
+                </a>
+            </div>
+            <div class="category-back-wrapper">
+                <a href="/heart-calculators.html" class="category-back-link"><i class="fas fa-arrow-left"></i> Explore all Heart & Cardiovascular Calculators</a>
+            </div>
+
+            <h2><i class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
                 <p><strong>Notice:</strong> Heart rate zones provide training guidance for healthy individuals. Individuals with cardiovascular conditions, hypertension, or those taking heart-rate-modulating medications should consult their physician for clinical exercise prescription.</p>
             </div>

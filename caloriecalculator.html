@@ -1057,35 +1057,40 @@
 </script>
 
 <style id="seo-enhancements-style">
-    /* SEO Breadcrumbs styling */
-    .breadcrumb {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        align-items: center;
-        font-size: 0.875rem;
-        color: #4b5563;
-        margin-top: 1rem;
-        margin-bottom: 1.5rem;
-        padding: 0.5rem 0;
+    /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
+    .skip-link {
+        position: absolute !important;
+        top: -9999px !important;
+        left: -9999px !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+        z-index: 999999 !important;
     }
-    .breadcrumb a {
-        color: #2563eb;
-        text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s ease;
-    }
-    .breadcrumb a:hover {
-        color: #1d4ed8;
-        text-decoration: underline;
-    }
-    .breadcrumb .sep {
-        color: #9ca3af;
-        user-select: none;
-    }
-    .breadcrumb .current {
-        color: #111827;
-        font-weight: 600;
+    .skip-link:focus, .skip-link:focus-visible {
+        position: fixed !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        width: auto !important;
+        height: auto !important;
+        padding: 0.75rem 1.5rem !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        clip: auto !important;
+        white-space: normal !important;
+        background: #2563eb !important;
+        color: #ffffff !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important;
+        outline: 3px solid #60a5fa !important;
+        text-decoration: none !important;
     }
 
     /* SEO Educational Content styling */
@@ -1102,8 +1107,8 @@
         font-size: 1.35rem;
         font-weight: 700;
         color: #111827;
-        margin-top: 1.75rem;
-        margin-bottom: 0.75rem;
+        margin-top: 2rem;
+        margin-bottom: 0.85rem;
         display: flex;
         align-items: center;
         gap: 0.6rem;
@@ -1151,18 +1156,74 @@
         line-height: 1.65;
         margin-bottom: 0;
     }
+    .educational-section .related-calculators-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .related-calc-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.15rem 1.25rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .educational-section .related-calc-card:hover {
+        border-color: #2563eb;
+        background: #eff6ff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+    }
+    .educational-section .related-calc-title {
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 0.95rem;
+        margin-bottom: 0.35rem;
+    }
+    .educational-section .related-calc-desc {
+        font-size: 0.85rem;
+        color: #64748b;
+        line-height: 1.5;
+    }
+    .educational-section .category-back-wrapper {
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .educational-section .category-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 0.925rem;
+        color: #2563eb;
+        text-decoration: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        background: #eff6ff;
+        transition: all 0.2s ease;
+    }
+    .educational-section .category-back-link:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
     .educational-section .educational-disclaimer {
         background: #fffbeb;
         border-left: 4px solid #f59e0b;
-        padding: 1rem 1.25rem;
+        padding: 1.25rem;
         border-radius: 0 10px 10px 0;
-        margin-top: 1.5rem;
+        margin-top: 1rem;
     }
     .educational-section .educational-disclaimer p {
         font-size: 0.9rem;
         color: #92400e;
         margin-bottom: 0;
-        line-height: 1.55;
+        line-height: 1.6;
     }
 </style>
 
@@ -1245,7 +1306,7 @@
 </script>
 </head>
 <body>
-<a class="skip-link" href="#main-content" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#00C9A7;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <!-- Header Section -->
 <header>
 <div id="navbar-container"></div>
@@ -1260,15 +1321,7 @@
 </section>
 <div class="container">
 
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/health-calculators.html">Health Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <a href="/weight-metabolic-calculators.html">Weight & Metabolic Calculators</a>
-            <span class="sep" aria-hidden="true">/</span>
-            <span class="current" aria-current="page">Calorie & Energy Calculator</span>
-        </nav>
+        
 <!-- Main Content Layout -->
 <div class="main-layout">
 <!-- Sidebar Navigation -->
@@ -1923,9 +1976,9 @@
 </article>
 
 
-        <section class="educational-section" aria-labelledby="edu-heading">
-            <h2 id="edu-heading"><i class="fas fa-info-circle text-primary"></i> How It Works</h2>
-            <p>Employs the Mifflin-St Jeor equation: $\text{BMR} = 10 \times \text{weight (kg)} + 6.25 \times \text{height (cm)} - 5 \times \text{age (y)} + s$ ($s = +5$ for men, $-161$ for women). TDEE is computed by multiplying BMR by physical activity factors (1.2 to 1.9). Calorie deficits or surpluses are applied based on your fitness goals.</p>
+        <section class="educational-section" aria-labelledby="what-is-heading">
+            <h2 id="what-is-heading"><i class="fas fa-info-circle text-primary"></i> What Is a Calorie & Energy Calculator?</h2>
+            <p>A Calorie & Energy Calculator is a comprehensive body composition and metabolic calculation tool designed to establish baseline physiological energy expenditure, target macronutrient targets, and healthy weight metrics. By evaluating anthropometric inputs such as age, gender, height, body weight, and physical activity level, it produces scientifically supported benchmarks to optimize personal fitness, athletic conditioning, and healthy body recomposition.</p>
 
             <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
@@ -1934,6 +1987,9 @@
                 <li>Select your goal: fat loss (healthy deficit), maintenance, or lean muscle gain (caloric surplus).</li>
                 <li>Click 'Calculate Calories' to view your daily caloric ceiling and macronutrient distribution.</li>
             </ol>
+
+            <h2><i class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
+            <p>Employs the Mifflin-St Jeor equation: $\text{BMR} = 10 \times \text{weight (kg)} + 6.25 \times \text{height (cm)} - 5 \times \text{age (y)} + s$ ($s = +5$ for men, $-161$ for women). TDEE is computed by multiplying BMR by physical activity factors (1.2 to 1.9). Calorie deficits or surpluses are applied based on your fitness goals.</p>
 
             <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>Your maintenance calories indicate the daily energy needed to maintain your current weight. A deficit of 500 kcal/day targets approximately 1 lb of fat loss per week, while a 250–500 kcal surplus supports hypertrophic muscle gain without excessive adiposity.</p>
@@ -1957,7 +2013,34 @@
                 </div>
             </div>
 
-            <h2><i class="fas fa-shield-alt text-amber-500"></i> Medical Disclaimer</h2>
+            <h2><i class="fas fa-calculator text-primary"></i> Related Calculators</h2>
+            <div class="related-calculators-grid">
+                
+                <a href="/tdee-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Total Daily Energy Expenditure (TDEE)</span>
+                    <span class="related-calc-desc">Calculate maintenance, cutting, and bulking calories.</span>
+                </a>
+
+                <a href="/macro-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Macronutrient (Macro) Calculator</span>
+                    <span class="related-calc-desc">Determine daily protein, carbohydrate, and fat grams.</span>
+                </a>
+
+                <a href="/bmi-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Body Mass Index (BMI) Calculator</span>
+                    <span class="related-calc-desc">Calculate BMI and healthy weight boundaries.</span>
+                </a>
+
+                <a href="/bodyfat-calculator.html" class="related-calc-card">
+                    <span class="related-calc-title">Body Fat Percentage Calculator</span>
+                    <span class="related-calc-desc">Estimate body fat via the US Navy circumference method.</span>
+                </a>
+            </div>
+            <div class="category-back-wrapper">
+                <a href="/weight-metabolic-calculators.html" class="category-back-link"><i class="fas fa-arrow-left"></i> Explore all Weight & Metabolic Calculators</a>
+            </div>
+
+            <h2><i class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
                 <p><strong>Notice:</strong> Caloric requirements are scientific approximations. Individual metabolic variation and thyroid activity may necessitate minor empirical calorie adjustments based on bi-weekly scale weight trends.</p>
             </div>

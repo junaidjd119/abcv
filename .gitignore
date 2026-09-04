@@ -29,5 +29,12 @@ venv/
 Thumbs.db
 opencode.json
 
-# Backup directories
+# Backup directories & files
 abcv-main/
+*.backup
+*.phase*
+phase*-backups/
+.phase*
+*.csv
+*-report.html
+*-audit.html

@@ -12,9 +12,9 @@
     </script>
 <link href="https://gymtranning.com/non-hdl-calculator.html" rel="canonical">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Non-HDL Cholesterol Calculator | GymTranning</title>
+<title>Non-HDL Cholesterol Calculator – Atherogenic Lipid Burden | GymTranning</title>
 <link href="/favicon.ico" rel="icon" type="image/x-icon">
-<meta name="description" content="Free non-HDL cholesterol calculator. Non-HDL = Total Cholesterol - HDL. Includes all atherogenic lipoproteins. No fasting required. Reference ranges provided.">
+<meta name="description" content="Calculate your non-HDL cholesterol to evaluate the total circulating atherogenic particle burden including LDL, VLDL, and IDL with GymTranning.">
 <meta name="keywords" content="non-HDL calculator, non-HDL cholesterol, atherogenic lipoproteins, cardiovascular risk">
 <meta content="GymTranning Coaching Panel" name="author">
 <meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
@@ -22,8 +22,8 @@
 <meta content="website" property="og:type">
 <meta content="https://gymtranning.com/non-hdl-calculator.html" property="og:url">
 <meta content="GymTranning" property="og:site_name">
-<meta content="Non-HDL Cholesterol Calculator | GymTranning" property="og:title">
-<meta content="Free non-HDL cholesterol calculator. Non-HDL = Total Cholesterol - HDL. Includes all atherogenic lipoproteins. No fasting required." property="og:description">
+<meta property="og:title" content="Non-HDL Cholesterol Calculator – Atherogenic Lipid Burden | GymTranning">
+<meta property="og:description" content="Calculate your non-HDL cholesterol to evaluate the total circulating atherogenic particle burden including LDL, VLDL, and IDL with GymTranning.">
 <meta content="https://gymtranning.com/og-image.jpg" property="og:image">
 <meta content="1200" property="og:image:width">
 <meta content="630" property="og:image:height">
@@ -32,8 +32,8 @@
 <meta content="@gymtranning" name="twitter:site">
 <meta content="@gymtranning" name="twitter:creator">
 <meta content="https://gymtranning.com/non-hdl-calculator.html" name="twitter:url">
-<meta content="Non-HDL Cholesterol Calculator | GymTranning" name="twitter:title">
-<meta content="Free non-HDL cholesterol calculator. Non-HDL = Total Cholesterol - HDL. Includes all atherogenic lipoproteins. No fasting required." name="twitter:description">
+<meta name="twitter:title" content="Non-HDL Cholesterol Calculator – Atherogenic Lipid Burden | GymTranning">
+<meta name="twitter:description" content="Calculate your non-HDL cholesterol to evaluate the total circulating atherogenic particle burden including LDL, VLDL, and IDL with GymTranning.">
 <meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MedicalTest","name":"Non-HDL Calculator","description":"Calculate non-HDL cholesterol from total and HDL cholesterol.","url":"https://gymtranning.com/non-hdl-calculator.html","provider":{"@type":"Organization","name":"GymTranning"}}
@@ -78,19 +78,213 @@
         @media(max-width:480px){.container{padding:1rem}.calculator-header h1{font-size:1.75rem}}
         @media print{.medical-disclaimer-banner,.breadcrumb,.input-section .btn{display:none}}
 </style>
+
+<style id="seo-enhancements-style">
+    /* SEO Breadcrumbs styling */
+    .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        font-size: 0.875rem;
+        color: #4b5563;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+        padding: 0.5rem 0;
+    }
+    .breadcrumb a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+    .breadcrumb a:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
+    .breadcrumb .sep {
+        color: #9ca3af;
+        user-select: none;
+    }
+    .breadcrumb .current {
+        color: #111827;
+        font-weight: 600;
+    }
+
+    /* SEO Educational Content styling */
+    .educational-section {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 2.25rem 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e5e7eb;
+        margin-top: 2.5rem;
+        margin-bottom: 2.5rem;
+    }
+    .educational-section h2 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #111827;
+        margin-top: 1.75rem;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+    .educational-section h2:first-of-type {
+        margin-top: 0;
+    }
+    .educational-section p {
+        color: #4b5563;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 1rem;
+    }
+    .educational-section ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.25rem;
+        color: #4b5563;
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+    .educational-section li {
+        margin-bottom: 0.5rem;
+    }
+    .educational-section .faq-accordion {
+        margin-top: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .educational-section .faq-item {
+        background: #f9fafb;
+        border-radius: 10px;
+        padding: 1.25rem;
+        border: 1px solid #f3f4f6;
+    }
+    .educational-section .faq-question {
+        font-weight: 600;
+        color: #111827;
+        font-size: 1rem;
+        margin-bottom: 0.35rem;
+    }
+    .educational-section .faq-answer {
+        color: #4b5563;
+        font-size: 0.925rem;
+        line-height: 1.65;
+        margin-bottom: 0;
+    }
+    .educational-section .educational-disclaimer {
+        background: #fffbeb;
+        border-left: 4px solid #f59e0b;
+        padding: 1rem 1.25rem;
+        border-radius: 0 10px 10px 0;
+        margin-top: 1.5rem;
+    }
+    .educational-section .educational-disclaimer p {
+        font-size: 0.9rem;
+        color: #92400e;
+        margin-bottom: 0;
+        line-height: 1.55;
+    }
+</style>
+
+<script type="application/ld+json" id="breadcrumb-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gymtranning.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Health Calculators",
+      "item": "https://gymtranning.com/health-calculators.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cholesterol Calculators",
+      "item": "https://gymtranning.com/cholesterol-calculators.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Non-HDL Cholesterol Calculator",
+      "item": "https://gymtranning.com/non-hdl-calculator.html"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json" id="faq-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do cardiologists value non-HDL over LDL alone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In individuals with insulin resistance, high triglycerides, or obesity, significant atherogenic cholesterol is carried in triglyceride-rich remnant particles (VLDL/IDL) that are missed when viewing LDL alone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does non-HDL require fasting blood draws?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Because non-HDL does not divide by triglycerides, non-fasting lipid panels provide highly reliable and clinically valid non-HDL calculations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the relationship between non-HDL and ApoB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non-HDL cholesterol correlates exceptionally well with serum apolipoprotein B (ApoB) particle count, offering a cost-effective surrogate marker for total atherogenic particle burden."
+      }
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json" id="webapp-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Non-HDL Cholesterol Calculator | GymTranning",
+  "url": "https://gymtranning.com/non-hdl-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "description": "Calculate your non-HDL cholesterol to evaluate the total circulating atherogenic particle burden including LDL, VLDL, and IDL with GymTranning."
+}
+</script>
 </head><body>
 <a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
 <div id="navbar-container"></div>
 <main id="main-content" class="center-page">
     <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a><span class="sep">/</span><a href="/health-calculators.html">Health Calculators</a><span class="sep">/</span><a href="/cholesterol-calculators.html">Cholesterol</a><span class="sep">/</span><span class="current">Non-HDL Calculator</span>
+            <a href="/">Home</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="/health-calculators.html">Health Calculators</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="/cholesterol-calculators.html">Cholesterol Calculators</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <span class="current" aria-current="page">Non-HDL Cholesterol Calculator</span>
         </nav>
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
             <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
         </div>
-        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-minus"></i></div><h1>Non-HDL Calculator</h1><p>Calculate non-HDL cholesterol: Total Cholesterol minus HDL cholesterol.</p></header>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-minus"></i></div><h1>Non-HDL Cholesterol Calculator</h1><p>Calculate non-HDL cholesterol: Total Cholesterol minus HDL cholesterol.</p></header>
         <section class="input-section" aria-labelledby="nonhdl-instructions">
             <div id="nonhdl-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter:</strong> Total Cholesterol and HDL from your lipid panel. No fasting required.</div>
             <form id="nonhdlForm" novalidate>
@@ -108,6 +302,45 @@
         </div>
         <div class="reference-ranges"><h3>Non-HDL Reference Ranges</h3><div class="reference-grid"><div class="reference-card optimal"><label>Optimal</label><value>< 130 mg/dL</value></div><div class="reference-card borderline"><label>Borderline</label><value>130-159 mg/dL</value></div><div class="reference-card high"><label>High</label><value>&ge; 160 mg/dL</value></div></div></div>
         
+        
+        <section class="educational-section" aria-labelledby="edu-heading">
+            <h2 id="edu-heading"><i class="fas fa-info-circle text-primary"></i> How It Works</h2>
+            <p>Non-HDL cholesterol encompasses all cholesterol contained within apolipoprotein B (ApoB)-carrying particles: $\text{Non-HDL} = \text{Total Cholesterol} - \text{HDL}$. It includes LDL, VLDL, intermediate-density lipoprotein (IDL), and lipoprotein(a).</p>
+
+            <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
+            <ol>
+                <li>Enter your Total Cholesterol concentration.</li>
+                <li>Enter your HDL ('good') Cholesterol measurement.</li>
+                <li>Click 'Calculate Non-HDL' to evaluate your total atherogenic cholesterol load.</li>
+            </ol>
+
+            <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
+            <p>Optimal non-HDL cholesterol is under 130 mg/dL (3.4 mmol/L) for average-risk individuals and under 100 mg/dL (2.6 mmol/L) for individuals with diabetes or established cardiovascular risk. Non-HDL targets are typically set 30 mg/dL higher than LDL targets.</p>
+
+            <h2><i class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                
+                <div class="faq-item">
+                    <h3 class="faq-question">Why do cardiologists value non-HDL over LDL alone?</h3>
+                    <p class="faq-answer">In individuals with insulin resistance, high triglycerides, or obesity, significant atherogenic cholesterol is carried in triglyceride-rich remnant particles (VLDL/IDL) that are missed when viewing LDL alone.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Does non-HDL require fasting blood draws?</h3>
+                    <p class="faq-answer">No. Because non-HDL does not divide by triglycerides, non-fasting lipid panels provide highly reliable and clinically valid non-HDL calculations.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">What is the relationship between non-HDL and ApoB?</h3>
+                    <p class="faq-answer">Non-HDL cholesterol correlates exceptionally well with serum apolipoprotein B (ApoB) particle count, offering a cost-effective surrogate marker for total atherogenic particle burden.</p>
+                </div>
+            </div>
+
+            <h2><i class="fas fa-shield-alt text-amber-500"></i> Medical Disclaimer</h2>
+            <div class="educational-disclaimer">
+                <p><strong>Notice:</strong> Non-HDL calculations provide educational risk estimation. Treatment decisions involving lipid-lowering therapy should be guided by your clinical care team.</p>
+            </div>
+        </section>
         <div id="medical-disclaimer-container"></div>
     </div>
 </main>

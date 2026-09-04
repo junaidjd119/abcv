@@ -12,9 +12,9 @@
     </script>
 <link href="https://gymtranning.com/egfr-calculator.html" rel="canonical">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>eGFR Calculator (CKD-EPI 2021) | GymTranning</title>
+<title>eGFR Calculator – Estimated Kidney Function | GymTranning</title>
 <link href="/favicon.ico" rel="icon" type="image/x-ion">
-<meta name="description" content="Free eGFR calculator using 2021 CKD-EPI equation without race coefficient. Enter serum creatinine, age, sex. Results staged per KDIGO guidelines.">
+<meta name="description" content="Calculate estimated glomerular filtration rate (eGFR) using the race-free CKD-EPI 2021 clinical equation from serum creatinine, age, and gender with GymTranning.">
 <meta name="keywords" content="eGFR calculator, CKD-EPI 2021, kidney function, glomerular filtration rate, CKD staging">
 <meta content="GymTranning Coaching Panel" name="author">
 <meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
@@ -22,8 +22,8 @@
 <meta content="website" property="og:type">
 <meta content="https://gymtranning.com/egfr-calculator.html" property="og:url">
 <meta content="GymTranning" property="og:site_name">
-<meta content="eGFR Calculator (CKD-EPI 2021) | GymTranning" property="og:title">
-<meta content="Free eGFR calculator using 2021 CKD-EPI equation without race coefficient. Enter serum creatinine, age, sex." property="og:description">
+<meta property="og:title" content="eGFR Calculator – Estimated Kidney Function | GymTranning">
+<meta property="og:description" content="Calculate estimated glomerular filtration rate (eGFR) using the race-free CKD-EPI 2021 clinical equation from serum creatinine, age, and gender with GymTranning.">
 <meta content="https://gymtranning.com/og-image.jpg" property="og:image">
 <meta content="1200" property="og:image:width">
 <meta content="630" property="og:image:height">
@@ -32,8 +32,8 @@
 <meta content="@gymtranning" name="twitter:site">
 <meta content="@gymtranning" name="twitter:creator">
 <meta content="https://gymtranning.com/egfr-calculator.html" name="twitter:url">
-<meta content="eGFR Calculator (CKD-EPI 2021) | GymTranning" name="twitter:title">
-<meta content="Free eGFR calculator using 2021 CKD-EPI equation without race coefficient. Enter serum creatinine, age, sex." name="twitter:description">
+<meta name="twitter:title" content="eGFR Calculator – Estimated Kidney Function | GymTranning">
+<meta name="twitter:description" content="Calculate estimated glomerular filtration rate (eGFR) using the race-free CKD-EPI 2021 clinical equation from serum creatinine, age, and gender with GymTranning.">
 <meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MedicalTest","name":"eGFR Calculator","description":"Estimate glomerular filtration rate using 2021 CKD-EPI equation without race coefficient.","url":"https://gymtranning.com/egfr-calculator.html","provider":{"@type":"Organization","name":"GymTranning"}}
@@ -81,19 +81,213 @@
         @media(max-width:480px){.container{padding:1rem}.calculator-header h1{font-size:1.75rem}}
         @media print{.medical-disclaimer-banner,.breadcrumb,.input-section .btn{display:none}}
 </style>
+
+<style id="seo-enhancements-style">
+    /* SEO Breadcrumbs styling */
+    .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        font-size: 0.875rem;
+        color: #4b5563;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+        padding: 0.5rem 0;
+    }
+    .breadcrumb a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+    .breadcrumb a:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
+    .breadcrumb .sep {
+        color: #9ca3af;
+        user-select: none;
+    }
+    .breadcrumb .current {
+        color: #111827;
+        font-weight: 600;
+    }
+
+    /* SEO Educational Content styling */
+    .educational-section {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 2.25rem 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e5e7eb;
+        margin-top: 2.5rem;
+        margin-bottom: 2.5rem;
+    }
+    .educational-section h2 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #111827;
+        margin-top: 1.75rem;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+    .educational-section h2:first-of-type {
+        margin-top: 0;
+    }
+    .educational-section p {
+        color: #4b5563;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 1rem;
+    }
+    .educational-section ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.25rem;
+        color: #4b5563;
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+    .educational-section li {
+        margin-bottom: 0.5rem;
+    }
+    .educational-section .faq-accordion {
+        margin-top: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .educational-section .faq-item {
+        background: #f9fafb;
+        border-radius: 10px;
+        padding: 1.25rem;
+        border: 1px solid #f3f4f6;
+    }
+    .educational-section .faq-question {
+        font-weight: 600;
+        color: #111827;
+        font-size: 1rem;
+        margin-bottom: 0.35rem;
+    }
+    .educational-section .faq-answer {
+        color: #4b5563;
+        font-size: 0.925rem;
+        line-height: 1.65;
+        margin-bottom: 0;
+    }
+    .educational-section .educational-disclaimer {
+        background: #fffbeb;
+        border-left: 4px solid #f59e0b;
+        padding: 1rem 1.25rem;
+        border-radius: 0 10px 10px 0;
+        margin-top: 1.5rem;
+    }
+    .educational-section .educational-disclaimer p {
+        font-size: 0.9rem;
+        color: #92400e;
+        margin-bottom: 0;
+        line-height: 1.55;
+    }
+</style>
+
+<script type="application/ld+json" id="breadcrumb-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gymtranning.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Health Calculators",
+      "item": "https://gymtranning.com/health-calculators.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Kidney Health Calculators",
+      "item": "https://gymtranning.com/kidney-calculators.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "eGFR Kidney Function Calculator",
+      "item": "https://gymtranning.com/egfr-calculator.html"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json" id="faq-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is eGFR labeled an 'estimate'?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Directly measuring GFR requires infusing exogenous filtration markers (such as inulin or iohexol). eGFR estimates this filtration rate using endogenous serum creatinine, which is influenced by muscle mass and dietary protein."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can bodybuilders have a falsely low eGFR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Individuals with substantial muscular hypertrophy or those who supplement with creatine monohydrate generate higher baseline creatinine, which can artificially lower creatinine-based eGFR. In such cases, measuring serum Cystatin C provides an unbiased, accurate GFR estimate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What symptoms signal declining kidney function?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Early CKD is typically asymptomatic ('silent'). Advanced stages can manifest with fluid retention (edema in ankles/legs), fatigue, foamy urine, decreased appetite, and uncontrolled hypertension."
+      }
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json" id="webapp-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "eGFR Kidney Function Calculator | GymTranning",
+  "url": "https://gymtranning.com/egfr-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "description": "Calculate estimated glomerular filtration rate (eGFR) using the race-free CKD-EPI 2021 clinical equation from serum creatinine, age, and gender with GymTranning."
+}
+</script>
 </head><body>
 <a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
 <div id="navbar-container"></div>
 <main id="main-content" class="center-page">
     <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a><span class="sep">/</span><a href="/health-calculators.html">Health Calculators</a><span class="sep">/</span><a href="/kidney-calculators.html">Kidney Health</a><span class="sep">/</span><span class="current">eGFR Calculator</span>
+            <a href="/">Home</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="/health-calculators.html">Health Calculators</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="/kidney-calculators.html">Kidney Health Calculators</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <span class="current" aria-current="page">eGFR Kidney Function Calculator</span>
         </nav>
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
             <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
         </div>
-        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-kidneys"></i></div><h1>eGFR Calculator (CKD-EPI 2021)</h1><p>Estimate glomerular filtration rate using 2021 CKD-EPI equation without race coefficient.</p></header>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-kidneys"></i></div><h1>eGFR Kidney Function Calculator</h1><p>Estimate glomerular filtration rate using 2021 CKD-EPI equation without race coefficient.</p></header>
         <section class="input-section" aria-labelledby="egfr-instructions">
             <div id="egfr-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter:</strong> Serum creatinine (mg/dL), age (years), and sex.</div>
             <form id="egfrForm" novalidate>
@@ -110,6 +304,45 @@
         </div>
         <div class="stage-section"><h3>KDIGO CKD Staging</h3><div class="stage-grid"><div class="stage-card g1"><label>G1 Normal/High</label><value>&ge; 90</value></div><div class="stage-card g2"><label>G2 Mildly Decreased</label><value>60-89</value></div><div class="stage-card g3a"><label>G3a Mild-Moderate</label><value>45-59</value></div><div class="stage-card g3b"><label>G3b Moderate-Severe</label><value>30-44</value></div><div class="stage-card g4"><label>G4 Severely Decreased</label><value>15-29</value></div><div class="stage-card g5"><label>G5 Kidney Failure</label><value>< 15</value></div></div></div>
         
+        
+        <section class="educational-section" aria-labelledby="edu-heading">
+            <h2 id="edu-heading"><i class="fas fa-info-circle text-primary"></i> How It Works</h2>
+            <p>The tool applies the 2021 CKD-EPI (Chronic Kidney Disease Epidemiology Collaboration) refitted equation without race coefficients: $\text{eGFR} = 142 \times \min(\text{Scr}/\kappa, 1)^\alpha \times \max(\text{Scr}/\kappa, 1)^{-1.200} \times 0.9938^\text{Age} \times [1.012\text{ if female}]$, where $\kappa = 0.7$ (females) or $0.9$ (males), and $\alpha = -0.241$ (females) or $-0.302$ (males).</p>
+
+            <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
+            <ol>
+                <li>Enter your serum creatinine level in mg/dL (or $\mu\text{mol/L}$).</li>
+                <li>Select your biological sex.</li>
+                <li>Input your current age in years and click 'Calculate eGFR'.</li>
+            </ol>
+
+            <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
+            <p>An eGFR of 90 or higher reflects normal or high kidney filtration (Stage 1 if structural damage exists). An eGFR of 60-89 represents mildly decreased filtration (Stage 2). An eGFR persistently below 60 mL/min/1.73m² for >3 months indicates Chronic Kidney Disease (Stages 3-5). An eGFR below 15 reflects kidney failure.</p>
+
+            <h2><i class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                
+                <div class="faq-item">
+                    <h3 class="faq-question">Why is eGFR labeled an 'estimate'?</h3>
+                    <p class="faq-answer">Directly measuring GFR requires infusing exogenous filtration markers (such as inulin or iohexol). eGFR estimates this filtration rate using endogenous serum creatinine, which is influenced by muscle mass and dietary protein.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Can bodybuilders have a falsely low eGFR?</h3>
+                    <p class="faq-answer">Yes. Individuals with substantial muscular hypertrophy or those who supplement with creatine monohydrate generate higher baseline creatinine, which can artificially lower creatinine-based eGFR. In such cases, measuring serum Cystatin C provides an unbiased, accurate GFR estimate.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">What symptoms signal declining kidney function?</h3>
+                    <p class="faq-answer">Early CKD is typically asymptomatic ('silent'). Advanced stages can manifest with fluid retention (edema in ankles/legs), fatigue, foamy urine, decreased appetite, and uncontrolled hypertension.</p>
+                </div>
+            </div>
+
+            <h2><i class="fas fa-shield-alt text-amber-500"></i> Medical Disclaimer</h2>
+            <div class="educational-disclaimer">
+                <p><strong>Notice:</strong> eGFR values are mathematical estimates. A formal clinical diagnosis of Chronic Kidney Disease requires comprehensive urine albumin-to-creatinine ratio (uACR) testing, renal ultrasound imaging, and clinical physician evaluation.</p>
+            </div>
+        </section>
         <div id="medical-disclaimer-container"></div>
     </div>
 </main>

@@ -12,9 +12,9 @@
     </script>
 <link href="https://gymtranning.com/iron-intake-calculator.html" rel="canonical">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Iron Intake Reference Tool | GymTranning</title>
+<title>Daily Iron Intake Calculator – RDA & Dietary Iron Needs | GymTranning</title>
 <link href="/favicon.ico" rel="icon" type="image/x-icon">
-<meta name="description" content="Iron intake reference tool. Daily iron needs by age, sex, and life stage (pregnancy, lactation). Based on NIH ODS and WHO guidelines. Includes heme vs non-heme iron sources.">
+<meta name="description" content="Calculate your recommended daily dietary iron allowance (RDA) based on age, gender, pregnancy status, and diet type (omnivore vs. vegetarian) with GymTranning.">
 <meta name="keywords" content="iron intake calculator, iron RDA, daily iron needs, iron during pregnancy, heme iron, non-heme iron">
 <meta content="GymTranning Coaching Panel" name="author">
 <meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
@@ -22,8 +22,8 @@
 <meta content="website" property="og:type">
 <meta content="https://gymtranning.com/iron-intake-calculator.html" property="og:url">
 <meta content="GymTranning" property="og:site_name">
-<meta content="Iron Intake Reference Tool | GymTranning" property="og:title">
-<meta content="Daily iron needs by age, sex, and life stage. Based on NIH ODS and WHO guidelines. Includes heme vs non-heme iron sources." property="og:description">
+<meta property="og:title" content="Daily Iron Intake Calculator – RDA & Dietary Iron Needs | GymTranning">
+<meta property="og:description" content="Calculate your recommended daily dietary iron allowance (RDA) based on age, gender, pregnancy status, and diet type (omnivore vs. vegetarian) with GymTranning.">
 <meta content="https://gymtranning.com/og-image.jpg" property="og:image">
 <meta content="1200" property="og:image:width">
 <meta content="630" property="og:image:height">
@@ -32,8 +32,8 @@
 <meta content="@gymtranning" name="twitter:site">
 <meta content="@gymtranning" name="twitter:creator">
 <meta content="https://gymtranning.com/iron-intake-calculator.html" name="twitter:url">
-<meta content="Iron Intake Reference Tool | GymTranning" name="twitter:title">
-<meta content="Daily iron needs by age, sex, and life stage. Based on NIH ODS and WHO guidelines." name="twitter:description">
+<meta name="twitter:title" content="Daily Iron Intake Calculator – RDA & Dietary Iron Needs | GymTranning">
+<meta name="twitter:description" content="Calculate your recommended daily dietary iron allowance (RDA) based on age, gender, pregnancy status, and diet type (omnivore vs. vegetarian) with GymTranning.">
 <meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MedicalTest","name":"Iron Intake Reference Tool","description":"Daily iron intake reference by age, sex, and life stage.","url":"https://gymtranning.com/iron-intake-calculator.html","provider":{"@type":"Organization","name":"GymTranning"}}
@@ -67,19 +67,213 @@
         @media(max-width:480px){.container{padding:1rem}.calculator-header h1{font-size:1.75rem}}
         @media print{.medical-disclaimer-banner,.breadcrumb{display:none}}
 </style>
+
+<style id="seo-enhancements-style">
+    /* SEO Breadcrumbs styling */
+    .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        font-size: 0.875rem;
+        color: #4b5563;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+        padding: 0.5rem 0;
+    }
+    .breadcrumb a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+    .breadcrumb a:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
+    .breadcrumb .sep {
+        color: #9ca3af;
+        user-select: none;
+    }
+    .breadcrumb .current {
+        color: #111827;
+        font-weight: 600;
+    }
+
+    /* SEO Educational Content styling */
+    .educational-section {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 2.25rem 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e5e7eb;
+        margin-top: 2.5rem;
+        margin-bottom: 2.5rem;
+    }
+    .educational-section h2 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #111827;
+        margin-top: 1.75rem;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+    .educational-section h2:first-of-type {
+        margin-top: 0;
+    }
+    .educational-section p {
+        color: #4b5563;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 1rem;
+    }
+    .educational-section ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.25rem;
+        color: #4b5563;
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+    .educational-section li {
+        margin-bottom: 0.5rem;
+    }
+    .educational-section .faq-accordion {
+        margin-top: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .educational-section .faq-item {
+        background: #f9fafb;
+        border-radius: 10px;
+        padding: 1.25rem;
+        border: 1px solid #f3f4f6;
+    }
+    .educational-section .faq-question {
+        font-weight: 600;
+        color: #111827;
+        font-size: 1rem;
+        margin-bottom: 0.35rem;
+    }
+    .educational-section .faq-answer {
+        color: #4b5563;
+        font-size: 0.925rem;
+        line-height: 1.65;
+        margin-bottom: 0;
+    }
+    .educational-section .educational-disclaimer {
+        background: #fffbeb;
+        border-left: 4px solid #f59e0b;
+        padding: 1rem 1.25rem;
+        border-radius: 0 10px 10px 0;
+        margin-top: 1.5rem;
+    }
+    .educational-section .educational-disclaimer p {
+        font-size: 0.9rem;
+        color: #92400e;
+        margin-bottom: 0;
+        line-height: 1.55;
+    }
+</style>
+
+<script type="application/ld+json" id="breadcrumb-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gymtranning.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Health Calculators",
+      "item": "https://gymtranning.com/health-calculators.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Anemia & Nutrition Calculators",
+      "item": "https://gymtranning.com/anemia-nutrition-calculators.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Daily Iron Intake Calculator",
+      "item": "https://gymtranning.com/iron-intake-calculator.html"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json" id="faq-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between heme and non-heme iron?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Heme iron comes from animal hemoglobin and myoglobin (meat, poultry, seafood) and has an absorption rate of 15–35%. Non-heme iron is found in plant foods and fortified products, with an absorption rate of 2–20%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I enhance non-heme iron absorption?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Consume non-heme iron sources alongside foods rich in Vitamin C (ascorbic acid), like bell peppers, citrus fruits, or tomatoes. Avoid drinking coffee, tea, or consuming high-calcium supplements simultaneously, as they inhibit iron uptake."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Tolerable Upper Intake Level (UL) for iron?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For adults aged 19 and older, the Tolerable Upper Intake Level (UL) for elemental iron from all sources is 45 mg per day, above which gastrointestinal distress and toxicity risks increase unless medically supervised."
+      }
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json" id="webapp-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Daily Iron Intake Calculator | GymTranning",
+  "url": "https://gymtranning.com/iron-intake-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "description": "Calculate your recommended daily dietary iron allowance (RDA) based on age, gender, pregnancy status, and diet type (omnivore vs. vegetarian) with GymTranning."
+}
+</script>
 </head><body>
 <a href="#main-content" class="skip-link" onblur="this.style.top='-100px'" onfocus="this.style.top='0'">Skip to main content</a>
 <div id="navbar-container"></div>
 <main id="main-content" class="center-page">
     <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a><span class="sep">/</span><a href="/health-calculators.html">Health Calculators</a><span class="sep">/</span><a href="/anemia-nutrition-calculators.html">Anemia & Nutrition</a><span class="sep">/</span><span class="current">Iron Intake Reference</span>
+            <a href="/">Home</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="/health-calculators.html">Health Calculators</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="/anemia-nutrition-calculators.html">Anemia & Nutrition Calculators</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <span class="current" aria-current="page">Daily Iron Intake Calculator</span>
         </nav>
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
             <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
         </div>
-        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-bolt"></i></div><h1>Iron Intake Reference</h1><p>Daily iron needs by age, sex, and life stage. Based on NIH ODS and WHO guidelines.</p></header>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-bolt"></i></div><h1>Daily Iron Intake Calculator</h1><p>Daily iron needs by age, sex, and life stage. Based on NIH ODS and WHO guidelines.</p></header>
         <div class="reference-table"><table><thead><tr><th>Life Stage</th><th>Age</th><th>Iron RDA (mg/day)</th><th>Upper Limit (mg/day)</th></tr></thead><tbody>
 <tr><td>Infants</td><td>0-6 months</td><td>0.27* (AI)</td><td>40</td></tr>
 <tr><td>Infants</td><td>7-12 months</td><td>11</td><td>40</td></tr>
@@ -98,6 +292,45 @@
 </tbody></table><p style="margin-top:1rem;font-size:0.85rem;color:var(--muted)"><em>*AI = Adequate Intake (no RDA established). Source: NIH ODS, 2024. Upper limit applies to supplemental iron only.</em></p></div>
         <div class="iron-sources"><h3><i class="fas fa-drumstick-bite" aria-hidden="true"></i>Iron Sources</h3><div class="iron-grid"><div class="iron-card"><h4>Heme Iron (High Bioavailability: 15-35%)</h4><ul><li>Red meat (beef, lamb, pork)</li><li>Organ meats (liver, kidney)</li><li>Poultry (chicken, turkey)</li><li>Fish and shellfish (clams, oysters, sardines)</li></ul></div><div class="iron-card"><h4>Non-Heme Iron (Lower Bioavailability: 2-20%)</h4><ul><li>Legumes (lentils, beans, chickpeas)</li><li>Tofu and tempeh</li><li>Dark leafy greens (spinach, kale)</li><li>Fortified cereals and grains</li><li>Nuts and seeds (pumpkin seeds, cashews)</li><li>Dried fruits (raisins, apricots)</li></ul></div><div class="iron-card"><h4>Enhancers of Non-Heme Iron Absorption</h4><ul><li>Vitamin C (citrus, bell peppers, tomatoes)</li><li>Meat, fish, poultry (MPF factor)</li><li>Fermented foods</li></ul></div><div class="iron-card"><h4>Inhibitors of Non-Heme Iron Absorption</h4><ul><li>Phytates (whole grains, legumes)</li><li>Polyphenols (tea, coffee, wine)</li><li>Calcium supplements with meals</li><li>Egg whites</li></ul></div></div></div>
         
+        
+        <section class="educational-section" aria-labelledby="edu-heading">
+            <h2 id="edu-heading"><i class="fas fa-info-circle text-primary"></i> How It Works</h2>
+            <p>Calculates dietary iron needs based on National Institutes of Health (NIH) Office of Dietary Supplements guidelines. Non-pregnant women aged 19–50 require 18 mg/day, men require 8 mg/day, and pregnant women require 27 mg/day. For strict vegetarians and vegans, the RDA is increased by 1.8x due to lower bioavailability of non-heme iron.</p>
+
+            <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
+            <ol>
+                <li>Select your biological sex, age group, and pregnancy status.</li>
+                <li>Indicate your primary diet style (omnivore or strict vegetarian/vegan).</li>
+                <li>Click 'Calculate Iron Intake' to receive your personalized daily elemental iron target in milligrams.</li>
+            </ol>
+
+            <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
+            <p>Meeting your target helps sustain optimal erythropoiesis, cellular energy metabolism, and oxygen delivery. High-iron whole foods include lean beef, poultry, lentils, spinach, fortified cereals, and pumpkin seeds.</p>
+
+            <h2><i class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                
+                <div class="faq-item">
+                    <h3 class="faq-question">What is the difference between heme and non-heme iron?</h3>
+                    <p class="faq-answer">Heme iron comes from animal hemoglobin and myoglobin (meat, poultry, seafood) and has an absorption rate of 15–35%. Non-heme iron is found in plant foods and fortified products, with an absorption rate of 2–20%.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">How can I enhance non-heme iron absorption?</h3>
+                    <p class="faq-answer">Consume non-heme iron sources alongside foods rich in Vitamin C (ascorbic acid), like bell peppers, citrus fruits, or tomatoes. Avoid drinking coffee, tea, or consuming high-calcium supplements simultaneously, as they inhibit iron uptake.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">What is the Tolerable Upper Intake Level (UL) for iron?</h3>
+                    <p class="faq-answer">For adults aged 19 and older, the Tolerable Upper Intake Level (UL) for elemental iron from all sources is 45 mg per day, above which gastrointestinal distress and toxicity risks increase unless medically supervised.</p>
+                </div>
+            </div>
+
+            <h2><i class="fas fa-shield-alt text-amber-500"></i> Medical Disclaimer</h2>
+            <div class="educational-disclaimer">
+                <p><strong>Notice:</strong> Dietary recommendations are general nutritional benchmarks. Individuals with diagnosed iron deficiency anemia or hemochromatosis require specific physician guidance and targeted blood monitoring.</p>
+            </div>
+        </section>
         <div id="medical-disclaimer-container"></div>
     </div>
 </main>

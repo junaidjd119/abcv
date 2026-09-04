@@ -12,17 +12,17 @@
 </script>
 <link href="https://gymtranning.com/heart-rate-zones.html" rel="canonical">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Heart Rate Training Zones Calculator | GymTranning</title>
+<title>Heart Rate Zones Calculator – 5-Zone Training Model | GymTranning</title>
 <link href="/favicon.ico" rel="icon" type="image/x-icon">
-<meta name="description" content="Calculate your 5 cardiovascular training zones based on max heart rate or Karvonen heart rate reserve.">
+<meta name="description" content="Calculate your personalized 5-zone cardiovascular training heart rate targets using the Karvonen heart rate reserve (HRR) and Tanaka formulas with GymTranning.">
 <meta content="GymTranning Coaching Panel" name="author">
 <meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
 <link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
 <meta content="website" property="og:type">
 <meta content="https://gymtranning.com/heart-rate-zones.html" property="og:url">
 <meta content="GymTranning" property="og:site_name">
-<meta content="Heart Rate Training Zones Calculator | GymTranning" property="og:title">
-<meta content="Calculate your 5 cardiovascular training zones based on max heart rate or Karvonen heart rate reserve." property="og:description">
+<meta property="og:title" content="Heart Rate Zones Calculator – 5-Zone Training Model | GymTranning">
+<meta property="og:description" content="Calculate your personalized 5-zone cardiovascular training heart rate targets using the Karvonen heart rate reserve (HRR) and Tanaka formulas with GymTranning.">
 <meta content="https://gymtranning.com/og-image.jpg" property="og:image">
 <meta content="1200" property="og:image:width">
 <meta content="630" property="og:image:height">
@@ -31,8 +31,8 @@
 <meta content="@gymtranning" name="twitter:site">
 <meta content="@gymtranning" name="twitter:creator">
 <meta content="https://gymtranning.com/heart-rate-zones.html" name="twitter:url">
-<meta content="Heart Rate Training Zones Calculator | GymTranning" name="twitter:title">
-<meta content="Calculate your 5 cardiovascular training zones based on max heart rate or Karvonen heart rate reserve." name="twitter:description">
+<meta name="twitter:title" content="Heart Rate Zones Calculator – 5-Zone Training Model | GymTranning">
+<meta name="twitter:description" content="Calculate your personalized 5-zone cardiovascular training heart rate targets using the Karvonen heart rate reserve (HRR) and Tanaka formulas with GymTranning.">
 <meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
@@ -87,10 +87,208 @@
   "description": "Calculate your 5 cardiovascular training zones based on max heart rate or Karvonen heart rate reserve."
 }
 </script>
+
+<style id="seo-enhancements-style">
+    /* SEO Breadcrumbs styling */
+    .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        font-size: 0.875rem;
+        color: #4b5563;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+        padding: 0.5rem 0;
+    }
+    .breadcrumb a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+    .breadcrumb a:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
+    .breadcrumb .sep {
+        color: #9ca3af;
+        user-select: none;
+    }
+    .breadcrumb .current {
+        color: #111827;
+        font-weight: 600;
+    }
+
+    /* SEO Educational Content styling */
+    .educational-section {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 2.25rem 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e5e7eb;
+        margin-top: 2.5rem;
+        margin-bottom: 2.5rem;
+    }
+    .educational-section h2 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #111827;
+        margin-top: 1.75rem;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+    .educational-section h2:first-of-type {
+        margin-top: 0;
+    }
+    .educational-section p {
+        color: #4b5563;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 1rem;
+    }
+    .educational-section ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.25rem;
+        color: #4b5563;
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+    .educational-section li {
+        margin-bottom: 0.5rem;
+    }
+    .educational-section .faq-accordion {
+        margin-top: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .educational-section .faq-item {
+        background: #f9fafb;
+        border-radius: 10px;
+        padding: 1.25rem;
+        border: 1px solid #f3f4f6;
+    }
+    .educational-section .faq-question {
+        font-weight: 600;
+        color: #111827;
+        font-size: 1rem;
+        margin-bottom: 0.35rem;
+    }
+    .educational-section .faq-answer {
+        color: #4b5563;
+        font-size: 0.925rem;
+        line-height: 1.65;
+        margin-bottom: 0;
+    }
+    .educational-section .educational-disclaimer {
+        background: #fffbeb;
+        border-left: 4px solid #f59e0b;
+        padding: 1rem 1.25rem;
+        border-radius: 0 10px 10px 0;
+        margin-top: 1.5rem;
+    }
+    .educational-section .educational-disclaimer p {
+        font-size: 0.9rem;
+        color: #92400e;
+        margin-bottom: 0;
+        line-height: 1.55;
+    }
+</style>
+
+<script type="application/ld+json" id="breadcrumb-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gymtranning.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Health Calculators",
+      "item": "https://gymtranning.com/health-calculators.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Heart & Cardiovascular Calculators",
+      "item": "https://gymtranning.com/heart-calculators.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Heart Rate Training Zones Calculator",
+      "item": "https://gymtranning.com/heart-rate-zones.html"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json" id="faq-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Zone 2 training and why is it popular?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zone 2 training refers to sustained, steady-state aerobic conditioning where energy is derived predominantly from fat oxidation with minimal blood lactate accumulation, building superior cellular mitochondrial capacity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I tell if I am in Zone 2 without a heart rate monitor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Zone 2, you can pass the 'talk test'—you can speak in full, continuous sentences without gasping for breath, though someone listening would know you are exercising."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I structure my weekly training across zones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most elite endurance athletes follow an 80/20 polarized distribution: approximately 80% of total weekly volume in low-intensity zones (Zones 1-2) and 20% in high-intensity zones (Zones 4-5)."
+      }
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json" id="webapp-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Heart Rate Training Zones Calculator | GymTranning",
+  "url": "https://gymtranning.com/heart-rate-zones.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "description": "Calculate your personalized 5-zone cardiovascular training heart rate targets using the Karvonen heart rate reserve (HRR) and Tanaka formulas with GymTranning."
+}
+</script>
 </head><body>
 <div id="navbar-container"></div>
 <main id="main-content" class="center-page">
     <div class="container">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="/health-calculators.html">Health Calculators</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="/heart-calculators.html">Heart & Cardiovascular Calculators</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <span class="current" aria-current="page">Heart Rate Training Zones Calculator</span>
+        </nav>
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
             <div class="content">
@@ -100,7 +298,7 @@
         </div>
         <header class="calculator-header">
             <div class="icon" aria-hidden="true"><i class="fas fa-dumbbell"></i></div>
-            <h1>Heart Rate Training Zones</h1>
+            <h1>Heart Rate Training Zones Calculator</h1>
             <p>Determine your 5 personalized heart rate zones to maximize fat loss, aerobic base, and anaerobic threshold.</p>
         </header>
 
@@ -133,7 +331,47 @@
                 <li><strong>Zone 4 (80–90%):</strong> Lactate threshold. High endurance intensity for speed and race pace.</li>
                 <li><strong>Zone 5 (90–100%):</strong> Neuromuscular & VO2 Max. Short sprint intervals (HIIT).</li>
             </ul>
-        </div>    </div>
+        </div>    
+
+        <section class="educational-section" aria-labelledby="edu-heading">
+            <h2 id="edu-heading"><i class="fas fa-info-circle text-primary"></i> How It Works</h2>
+            <p>The Karvonen formula accounts for both maximum heart rate and resting heart rate: $\text{Target HR} = [(\text{MHR} - \text{RHR}) \times \%\text{Intensity}] + \text{RHR}$. This personalizes zones 1 through 5: Active Recovery (50-60%), Aerobic Base / Zone 2 (60-70%), Tempo (70-80%), Threshold (80-90%), and Anaerobic / Neuromuscular (90-100%).</p>
+
+            <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
+            <ol>
+                <li>Enter your age in years.</li>
+                <li>Enter your morning resting heart rate (bpm).</li>
+                <li>Click 'Calculate Training Zones' to generate your customized beat-per-minute target ranges for all 5 training zones.</li>
+            </ol>
+
+            <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
+            <p>Zone 2 (60-70% HRR) builds mitochondrial density, capillary vascularization, and fat oxidation efficiency. Zone 4 (80-90% HRR) expands lactate threshold, while Zone 5 (90-100% HRR) develops peak neuromuscular power and VO2 max.</p>
+
+            <h2><i class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                
+                <div class="faq-item">
+                    <h3 class="faq-question">What is Zone 2 training and why is it popular?</h3>
+                    <p class="faq-answer">Zone 2 training refers to sustained, steady-state aerobic conditioning where energy is derived predominantly from fat oxidation with minimal blood lactate accumulation, building superior cellular mitochondrial capacity.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">How can I tell if I am in Zone 2 without a heart rate monitor?</h3>
+                    <p class="faq-answer">In Zone 2, you can pass the 'talk test'—you can speak in full, continuous sentences without gasping for breath, though someone listening would know you are exercising.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">How should I structure my weekly training across zones?</h3>
+                    <p class="faq-answer">Most elite endurance athletes follow an 80/20 polarized distribution: approximately 80% of total weekly volume in low-intensity zones (Zones 1-2) and 20% in high-intensity zones (Zones 4-5).</p>
+                </div>
+            </div>
+
+            <h2><i class="fas fa-shield-alt text-amber-500"></i> Medical Disclaimer</h2>
+            <div class="educational-disclaimer">
+                <p><strong>Notice:</strong> Heart rate zones provide training guidance for healthy individuals. Individuals with cardiovascular conditions, hypertension, or those taking heart-rate-modulating medications should consult their physician for clinical exercise prescription.</p>
+            </div>
+        </section>
+    </div>
 </main>
 <div id="footer-container"></div>
 <script src="layout.js"></script>

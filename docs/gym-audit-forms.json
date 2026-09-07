@@ -1,0 +1,957 @@
+[
+  {
+    "page": "ast-alt-ratio-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "blog/ultimate-back-training-beginners.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 1,
+    "inputs": [
+      {
+        "name": "",
+        "type": "email",
+        "required": false
+      }
+    ]
+  },
+  {
+    "page": "blood-pressure-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "bmi-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 4,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "bodyfat-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 5,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": false
+      }
+    ]
+  },
+  {
+    "page": "breast-cancer-risk.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 1,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "cancer-risk-factors.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 16,
+    "inputs": [
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      }
+    ]
+  },
+  {
+    "page": "cardiovascular-risk-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 4,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "cholesterol-unit-converter.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 1,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "colorectal-cancer-risk.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 1,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "contact.html",
+    "action": "https://formspree.io/f/your_form_id",
+    "method": "POST",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "email",
+        "type": "email",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "creatinine-clearance-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 3,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "creatinine-unit-converter.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 1,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "diabetes-nutrition.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 3,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "diabetes-risk-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "egfr-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "fib4-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 4,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "gestational-age-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "date",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "heart-rate-zones.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": false
+      }
+    ]
+  },
+  {
+    "page": "hematocrit-converter.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 1,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "hemoglobin-converter.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 1,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "ideal-weight-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "ldl-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 3,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "ldl-hdl-ratio-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "liver-unit-converter.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 1,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "lung-cancer-risk.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "macro-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 1,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "max-heart-rate.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 1,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "mean-arterial-pressure-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "non-hdl-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "nutrition-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 3,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "pre-pregnancy-bmi-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "pregnancy-calorie-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 3,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "pregnancy-calorie-needs-trimester.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "pregnancy-due-date-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 4,
+    "inputs": [
+      {
+        "name": "",
+        "type": "date",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "date",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "date",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": false
+      }
+    ]
+  },
+  {
+    "page": "pregnancy-weight-gain-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 3,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": false
+      }
+    ]
+  },
+  {
+    "page": "protein-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 1,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "pulse-pressure-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "resting-heart-rate.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "skin-cancer-risk.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 10,
+    "inputs": [
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      },
+      {
+        "name": "",
+        "type": "checkbox",
+        "required": false
+      }
+    ]
+  },
+  {
+    "page": "tdee-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 3,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "total-hdl-ratio-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "trimester-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 1,
+    "inputs": [
+      {
+        "name": "",
+        "type": "date",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "water-intake-calculator.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 2,
+    "inputs": [
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "",
+        "type": "number",
+        "required": true
+      }
+    ]
+  },
+  {
+    "page": "workoutplanner.html",
+    "action": "",
+    "method": "GET",
+    "inputsCount": 3,
+    "inputs": [
+      {
+        "name": "gender",
+        "type": "radio",
+        "required": false
+      },
+      {
+        "name": "gender",
+        "type": "radio",
+        "required": false
+      },
+      {
+        "name": "days",
+        "type": "range",
+        "required": false
+      }
+    ]
+  }
+]

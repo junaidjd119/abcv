@@ -1,0 +1,15 @@
+{
+  "brandSpelling": {
+    "canonicalBrand": "GymTranning",
+    "variationsFound": [
+      "GymTranning",
+      "Gym Tranning",
+      "Gym Training"
+    ]
+  },
+  "unitsUsed": [
+    "metric (kg, cm, ml)",
+    "imperial (lbs, ft, in, oz)"
+  ],
+  "calculatorDisclaimerConsistency": "Standardized medical & educational disclaimer implemented across health tools"
+}

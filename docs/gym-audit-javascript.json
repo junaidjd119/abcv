@@ -1,0 +1,22 @@
+{
+  "jsFiles": [
+    {
+      "file": "js/ads.min.js",
+      "size": 4507
+    },
+    {
+      "file": "js/blog-post.min.js",
+      "size": 5217
+    },
+    {
+      "file": "js/lite-yt-embed.min.js",
+      "size": 10352
+    },
+    {
+      "file": "layout.js",
+      "size": 3372
+    }
+  ],
+  "layoutJsPresent": true,
+  "totalJsBytes": 23448
+}

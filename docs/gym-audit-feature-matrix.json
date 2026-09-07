@@ -1,0 +1,101 @@
+[
+  {
+    "feature": "Calorie & TDEE Calculator",
+    "page": "caloriecalculator.html",
+    "working": "YES",
+    "mobile": "YES",
+    "desktop": "YES",
+    "accessibility": "GOOD",
+    "severity": "P3"
+  },
+  {
+    "feature": "Health & Medical Calculators Hub",
+    "page": "health-calculators.html",
+    "working": "YES",
+    "mobile": "YES",
+    "desktop": "YES",
+    "accessibility": "GOOD",
+    "severity": "P3"
+  },
+  {
+    "feature": "Cardiovascular Risk Calculator",
+    "page": "cardiovascular-risk-calculator.html",
+    "working": "YES",
+    "mobile": "YES",
+    "desktop": "YES",
+    "accessibility": "GOOD",
+    "severity": "P3"
+  },
+  {
+    "feature": "Renal / eGFR Calculator",
+    "page": "egfr-calculator.html",
+    "working": "YES",
+    "mobile": "YES",
+    "desktop": "YES",
+    "accessibility": "GOOD",
+    "severity": "P3"
+  },
+  {
+    "feature": "Diabetes / HbA1c Converter",
+    "page": "hba1c-calculator.html",
+    "working": "YES",
+    "mobile": "YES",
+    "desktop": "YES",
+    "accessibility": "GOOD",
+    "severity": "P3"
+  },
+  {
+    "feature": "Workout Planner Interactive Generator",
+    "page": "workoutplanner.html",
+    "working": "YES",
+    "mobile": "YES",
+    "desktop": "YES",
+    "accessibility": "GOOD",
+    "severity": "P2"
+  },
+  {
+    "feature": "Diet & Nutrition Planner",
+    "page": "dietplanner.html",
+    "working": "YES",
+    "mobile": "YES",
+    "desktop": "YES",
+    "accessibility": "GOOD",
+    "severity": "P2"
+  },
+  {
+    "feature": "Fruit Slice Arcade Game",
+    "page": "gym-empire-arcade.html",
+    "working": "YES",
+    "mobile": "YES",
+    "desktop": "YES",
+    "accessibility": "FAIR",
+    "severity": "P2"
+  },
+  {
+    "feature": "Flappy Bird Arcade Game",
+    "page": "gym-empire-arcade.html",
+    "working": "YES",
+    "mobile": "YES",
+    "desktop": "YES",
+    "accessibility": "FAIR",
+    "severity": "P2"
+  },
+  {
+    "feature": "Workout Videos & Exercise Library",
+    "page": "index.html#workouts",
+    "working": "YES",
+    "mobile": "YES",
+    "desktop": "YES",
+    "accessibility": "GOOD",
+    "severity": "P2"
+  },
+  {
+    "feature": "Blog Knowledge Base (142 Articles)",
+    "page": "blog.html",
+    "working": "YES",
+    "mobile": "YES",
+    "desktop": "YES",
+    "accessibility": "GOOD",
+    "severity": "P2"
+  }
+]

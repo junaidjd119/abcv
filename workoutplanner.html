@@ -28,9 +28,11 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Free Workout Planner: Build Custom Exercise Routines | GymTranning</title>
 <link href="/favicon.ico" rel="icon" type="image/x-icon">
+<link href="/manifest.json" rel="manifest">
 <meta name="description" content="Generate a free custom workout routine tailored to your goals. Choose gym or home, muscle building or fat loss — instant plan with video demos.">
 <meta name="keywords" content="free workout planner, build custom exercise routines, personalized workout plan, workout routine generator, gymtranning">
 <meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 <meta content="GymTranning Coaching Panel" name="author">
 <meta content="https://gymtranning.com/og-image.jpg" property="og:image">
 <meta content="en_US" property="og:locale">
@@ -908,9 +910,9 @@
 <span class="text-2xl font-black text-gray-800 font-heading leading-none" id="timer-display">00:00</span>
 </div>
 <div class="flex gap-2">
-<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold py-2 px-3 rounded" onclick="startTimer(30)">+30s</button>
-<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold py-2 px-3 rounded" onclick="startTimer(60)">+60s</button>
-<button class="text-red-500 hover:text-red-700 text-xs font-bold px-2" onclick="resetTimer()"><i aria-hidden="true" class="fas fa-stop"></i></button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold py-2 px-3 rounded" onclick="startTimer(30)" aria-label="Add 30 seconds to timer">+30s</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold py-2 px-3 rounded" onclick="startTimer(60)" aria-label="Add 60 seconds to timer">+60s</button>
+<button class="text-red-500 hover:text-red-700 text-xs font-bold px-2" onclick="resetTimer()" aria-label="Reset timer"><i aria-hidden="true" class="fas fa-stop"></i></button>
 </div>
 </div>
 <div class="hidden md:flex flex-1 mx-8 flex-col justify-center">
@@ -928,7 +930,7 @@
 <!-- Modal for Muscle Details -->
 <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4" id="exercise-modal">
 <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
-<button class="absolute top-4 right-4 text-gray-400 hover:text-gray-600" onclick="closeModal()"><i aria-hidden="true" class="fas fa-times text-xl"></i></button>
+<button class="absolute top-4 right-4 text-gray-400 hover:text-gray-600" onclick="closeModal()" aria-label="Close modal"><i aria-hidden="true" class="fas fa-times text-xl"></i></button>
 <h2 id="modal-title">Exercise Details</h2>
 <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-bold uppercase mb-4 inline-block" id="modal-muscle">Muscle
                 Group</span>
@@ -2573,7 +2575,7 @@
                                             onclick="openModal('${ex.name.replace(/'/g, "\\'")}', '${ex.tip.replace(/'/g, "\\'")}', 'Multiple')"
                                             data-label="Exercise">
                                             <div class="flex items-center gap-2">
-                                                ${isEditMode ? `<button onclick="event.stopPropagation(); deleteExercise(${i}, ${idx})" class="text-red-500 hover:text-red-700 mr-2"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>` : ''}
+                                                ${isEditMode ? `<button onclick="event.stopPropagation(); deleteExercise(${i}, ${idx})" class="text-red-500 hover:text-red-700 mr-2" aria-label="Delete exercise"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>` : ''}
                                                 <span><span class="mobile-label md:hidden">Exercise:</span> ${ex.name} <i class="fas fa-info-circle text-xs text-blue-300 ml-1" aria-hidden="true"></i></span>
                                             </div>
                                             ${note ? `<div class="text-[11px] text-gray-400 mt-1 italic"><i class="fas fa-sticky-note mr-1" aria-hidden="true"></i>${note}</div>` : ''}
@@ -3008,5 +3010,14 @@
             updateGamificationUI();
         };
     </script>
-
+<!-- Service Worker Registration -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('[SW] Registered:', reg.scope))
+      .catch(err => console.log('[SW] Registration failed:', err));
+  });
+}
+</script>
 </body></html>

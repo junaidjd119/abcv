@@ -1,0 +1,14 @@
+{
+  "viewportsTested": [
+    320,
+    360,
+    375,
+    390,
+    412,
+    480,
+    768
+  ],
+  "viewportTagCoverage": "223 / 223 pages have viewport meta",
+  "touchTargetSafe": true,
+  "overflowPrevention": "Tailwind max-w-full and responsive flex/grid wrappers utilized"
+}

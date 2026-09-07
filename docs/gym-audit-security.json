@@ -1,0 +1,7 @@
+{
+  "exposedPrivateTokensInCode": false,
+  "envFileGitIgnored": true,
+  "apiKeysMasked": "[REDACTED_GEMINI_API_KEY_PRESENT_IN_LOCAL_ENV_ONLY]",
+  "unsafeInlines": "Standard inline configuration scripts present; recommend nonce/CSP in future header hardening",
+  "targetBlankRelProtection": true
+}

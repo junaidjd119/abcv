@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-09-07T04:24:37.743Z",
+  "localProject": {
+    "path": "E:/gym/abcv-main/abcv-main",
+    "name": "GymTranning",
+    "version": "1.0.0",
+    "dependencies": {
+      "@tailwindcss/cli": "^4.3.3",
+      "cheerio": "^1.2.0",
+      "tailwindcss": "^4.3.3"
+    },
+    "devDependencies": {},
+    "architecture": "Static Multi-Page Application (MPA) with Modular Vanilla JS & Tailwind CSS",
+    "framework": "Vanilla HTML5 / Modern ES6 / Tailwind CSS v4",
+    "hostingPlatform": "GitHub Pages (Custom Domain CNAME: gymtranning.com)",
+    "cdnProvider": "Fastly / Varnish CDN",
+    "gitRemote": "https://github.com/junaidjd119/abcv.git",
+    "branch": "main",
+    "keyConfigFiles": {
+      "hasCNAME": true,
+      "cnameValue": "gymtranning.com",
+      "hasNoJekyll": true,
+      "hasHtaccess": true,
+      "hasRobotsTxt": true,
+      "hasSitemapXml": true,
+      "hasVideoSitemapXml": true,
+      "hasAdsTxt": true,
+      "hasIndexNowKey": true,
+      "hasManifest": false,
+      "hasServiceWorker": false
+    }
+  },
+  "liveWebsite": {
+    "domain": "https://gymtranning.com/",
+    "canonicalBase": "https://gymtranning.com",
+    "httpsEnforced": true,
+    "hstsHeaderPresent": true,
+    "serverSoftware": "GitHub.com",
+    "cdn": "Fastly / Varnish",
+    "dnsConfigured": true
+  }
+}

@@ -9,6 +9,8 @@
 <meta name="keywords" content="fitness blog, workout tips blog, muscle building articles, gym training blog, gymtranning">
 <meta content="GymTranning Coaching Panel" name="author">
 <meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<link href="/manifest.json" rel="manifest">
 <link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
 <!-- Open Graph / Facebook -->
 <meta content="website" property="og:type">
@@ -2462,5 +2464,14 @@
             });
         });
     </script>
-
+<!-- Service Worker Registration -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('[SW] Registered:', reg.scope))
+      .catch(err => console.log('[SW] Registration failed:', err));
+  });
+}
+</script>
 </body></html>

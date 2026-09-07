@@ -10,6 +10,8 @@
 <meta name="keywords" content="recovery, fitness guides, workout articles, gymtranning">
 <meta name="author" content="GymTranning Coaching Panel">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<link href="../manifest.json" rel="manifest">
 <link rel="preload" href="../og-image.jpg" as="image" fetchpriority="high">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -303,5 +305,18 @@
 </main>
 
 <div id="footer-container"></div>
+
+<!-- Service Worker Registration -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('[SW] Registered:', reg.scope))
+      .catch(err => console.log('[SW] Registration failed:', err));
+  });
+}
+</script>
+<!-- Layout Loader -->
+<script defer="" src="../layout.js"></script>
 </body>
 </html>

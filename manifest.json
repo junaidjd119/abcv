@@ -1,0 +1,54 @@
+{
+  "name": "GymTranning - Workout Plans, Nutrition Tools & Fitness Guides",
+  "short_name": "GymTranning",
+  "description": "Free science-based workout plans, calorie calculator, and diet planner. Build custom routines, track macros, and achieve your fitness goals.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0f3ff",
+  "theme_color": "#2d5bff",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/og-image.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "fitness", "lifestyle"],
+  "shortcuts": [
+    {
+      "name": "Calorie Calculator",
+      "short_name": "Calories",
+      "description": "Calculate your daily calorie needs",
+      "url": "/caloriecalculator.html",
+      "icons": [{ "src": "/favicon.ico", "sizes": "48x48" }]
+    },
+    {
+      "name": "Workout Planner",
+      "short_name": "Workout",
+      "description": "Build custom workout routines",
+      "url": "/workoutplanner.html",
+      "icons": [{ "src": "/favicon.ico", "sizes": "48x48" }]
+    },
+    {
+      "name": "Health Calculators",
+      "short_name": "Health",
+      "description": "Medical and health assessment tools",
+      "url": "/health-calculators.html",
+      "icons": [{ "src": "/favicon.ico", "sizes": "48x48" }]
+    }
+  ]
+}

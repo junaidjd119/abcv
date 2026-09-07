@@ -1,0 +1,11 @@
+{
+  "externalCdns": [
+    "cdn.tailwindcss.com",
+    "cdnjs.cloudflare.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "pagead2.googlesyndication.com"
+  ],
+  "mixedContentDetected": false,
+  "httpsStrict": true
+}

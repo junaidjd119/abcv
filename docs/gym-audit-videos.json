@@ -1,0 +1,4231 @@
+[
+  {
+    "page": "blog/advanced-back-isolation.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Advanced%20back%20isolation%20exercises.mp4",
+    "poster": "./thumbnails/video-advanced-back-isolation-exercises.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/advanced-back-isolation.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Back%20workout%20for%20muscle%20growth.mp4",
+    "poster": "./thumbnails/video-back-workout-for-muscle-growth.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/advanced-back-isolation.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Build%20a%20stronger%20back%20with%20rows.mp4",
+    "poster": "./thumbnails/building-mid-back-thickness-with-rows.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/building-mid-back-thickness-with-rows.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Build%20a%20stronger%20back%20with%20rows.mp4",
+    "poster": "./thumbnails/building-mid-back-thickness-with-rows.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/building-mid-back-thickness-with-rows.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Back%20strength%20training%20essentials.mp4",
+    "poster": "./thumbnails/video-back-strength-training-essentials.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/building-mid-back-thickness-with-rows.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Advanced%20back%20workout%20techniques.mp4",
+    "poster": "./thumbnails/video-advanced-back-workout-techniques.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/complete-chest-development.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Complete%20Chest%20Workout.mp4",
+    "poster": "./thumbnails/video-complete-chest-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/complete-chest-development.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Chest%20Fly%20Variations.mp4",
+    "poster": "./thumbnails/video-chest-fly-variations.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/complete-chest-development.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Decline%20Bench%20Techniques.mp4",
+    "poster": "./thumbnails/video-decline-bench-techniques.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/correcting-posture-exercises.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Improve%20your%20posture%20with%20these%20exercises.mp4",
+    "poster": "./thumbnails/video-improve-your-posture-with-these-exercises.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/correcting-posture-exercises.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Improve%20your%20posture%20with%20these%20exercises.mp4",
+    "poster": "./thumbnails/video-improve-your-posture-with-these-exercises.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/correcting-posture-exercises.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4",
+    "poster": "./thumbnails/video-core-mobility-and-stretch.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/deadlift-masterclass-strength-safety.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Legs/Barbell%20Deadlift%20Mastery.mp4",
+    "poster": "./thumbnails/video-barbell-deadlift-mastery.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/deadlift-masterclass-strength-safety.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Learn%20proper%20deadlift%20form.mp4",
+    "poster": "./thumbnails/video-barbell-deadlift-mastery.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/deadlift-masterclass-strength-safety.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/How%20to%20avoid%20back%20injuries.mp4",
+    "poster": "./thumbnails/video-how-to-avoid-back-injuries.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/gut-health-fitness.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Post-Workout%20Cool%20Down.mp4",
+    "poster": "./thumbnails/video-post-workout-cool-down.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/gut-health-fitness.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4",
+    "poster": "./thumbnails/video-core-mobility-and-stretch.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/gut-health-fitness.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Beginner%20ABS%20Routine.mp4",
+    "poster": "./thumbnails/video-beginner-abs-routine.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/hiit-vs-liss.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Advanced%20Abs%20Training.mp4",
+    "poster": "./thumbnails/video-high-intensity-abs.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/hiit-vs-liss.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Advanced%20Abs%20Training.mp4",
+    "poster": "./thumbnails/video-high-intensity-abs.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/hiit-vs-liss.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0348.mp4",
+    "poster": "./thumbnails/video-mvi-0348.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/home-gym-budget.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0341.mp4",
+    "poster": "./thumbnails/video-mvi-0341.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/home-gym-budget.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Back/10-Minute%20Back%20Workout.mp4",
+    "poster": "./thumbnails/video-home-back-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/home-gym-budget.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/No%20Equipment%20ABS.mp4",
+    "poster": "./thumbnails/video-no-equipment-abs.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/home-workout-essentials.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0341.mp4",
+    "poster": "./thumbnails/video-mvi-0341.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/home-workout-essentials.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/20-Minute%20No-Equipment%20Leg%20Day.mp4",
+    "poster": "./thumbnails/video-bodyweight-lower-body-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/home-workout-essentials.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0341.mp4",
+    "poster": "./thumbnails/video-mvi-0341.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/hydration-strategies.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0348.mp4",
+    "poster": "./thumbnails/video-mvi-0348.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/hydration-strategies.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0345.mp4",
+    "poster": "./thumbnails/video-mvi-0345.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/hydration-strategies.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Morning%20Flex%20Routine.mp4",
+    "poster": "./thumbnails/video-daily-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/intermittent-fasting-guide.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/No%20Equipment%20ABS.mp4",
+    "poster": "./thumbnails/video-no-equipment-abs.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/intermittent-fasting-guide.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/7%20Min%20Abs%20Workout.mp4",
+    "poster": "./thumbnails/video-7-min-abs-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/intermittent-fasting-guide.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Full%20Core%20Circuit.mp4",
+    "poster": "./thumbnails/video-full-core-circuit.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/kettlebell-training-strength.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/kettlebell-training-strength.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-resistance-band-warmup.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/kettlebell-training-strength.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Back%20workout%20for%20endurance.mp4",
+    "poster": "./thumbnails/video-back-workout-for-endurance.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/leg-day-masterclass.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Legs/Barbell%20Deadlift%20Mastery.mp4",
+    "poster": "./thumbnails/video-squat-tutorial.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/leg-day-masterclass.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Legs/Leg%20Press%20Technique.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/leg-day-masterclass.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Legs/Lying%20Leg%20Curls%20for%20Hamstrings.mp4",
+    "poster": "./thumbnails/video-lying-leg-curls-for-hamstrings.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/macro-counting-101.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Standing%20ABS%20Workout.mp4",
+    "poster": "./thumbnails/video-standing-abs-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/macro-counting-101.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Core%20Stability%20Workout.mp4",
+    "poster": "./thumbnails/video-core-stability-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/macro-counting-101.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Dance%20ABS%20Workout.mp4",
+    "poster": "./thumbnails/video-obliques-focus.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/mastering-the-bench-press.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Advanced%20Chest%20Supersets.mp4",
+    "poster": "./thumbnails/video-advanced-chest-supersets.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/mastering-the-bench-press.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Dumbbell%20Chest%20Press%20Variations.mp4",
+    "poster": "./thumbnails/video-dumbbell-chest-press-variations.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/mastering-the-bench-press.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Chest%20Workout%20for%20Beginners.mp4",
+    "poster": "./thumbnails/video-chest-workout-for-beginners.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/mastering-the-lat-pulldown.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Master%20the%20lat%20pulldown.mp4",
+    "poster": "./thumbnails/video-master-the-lat-pulldown.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/mastering-the-lat-pulldown.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Power%20up%20with%20back%20pull-ups.mp4",
+    "poster": "./thumbnails/video-power-up-with-back-pull-ups.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/mastering-the-lat-pulldown.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Back%20workout%20for%20endurance.mp4",
+    "poster": "./thumbnails/video-back-workout-for-endurance.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/mindset-motivation-psychology.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-resistance-band-warmup.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/mindset-motivation-psychology.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/mindset-motivation-psychology.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Core%20Flexibility%20Path.mp4",
+    "poster": "./thumbnails/video-core-and-glute-activation.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/mobility-drills-squats.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Hip%20and%20Ankle%20Mobility.mp4",
+    "poster": "./thumbnails/video-hip-and-ankle-mobility.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/mobility-drills-squats.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Hip%20and%20Ankle%20Mobility.mp4",
+    "poster": "./thumbnails/video-hip-and-ankle-mobility.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/mobility-drills-squats.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-15-minute-legs-glutes-burn-no-equipment.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/overcoming-training-plateau.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-core-and-glute-activation.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/overcoming-training-plateau.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Shoulders/Heavy%20Overhead%20Press.mp4",
+    "poster": "./thumbnails/video-heavy-overhead-press.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/overcoming-training-plateau.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Advanced%20Chest%20Techniques.mp4",
+    "poster": "./thumbnails/video-advanced-chest-techniques.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/pre-post-workout-nutrition.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0343.mp4",
+    "poster": "./thumbnails/video-mvi-0343.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/pre-post-workout-nutrition.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/pre-post-workout-nutrition.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/20-Minute%20No-Equipment%20Leg%20Day.mp4",
+    "poster": "./thumbnails/video-leg-day-power-session.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/progressive-overload-guide.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-core-and-glute-activation.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/progressive-overload-guide.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Back%20strength%20training%20essentials.mp4",
+    "poster": "./thumbnails/video-back-strength-training-essentials.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/progressive-overload-guide.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Shoulders/Dumbbell%20Lateral%20Raises%20Mastery.mp4",
+    "poster": "./thumbnails/video-dumbbell-lateral-raises-mastery.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/recovery-rest-days.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Post-Workout%20Cool%20Down.mp4",
+    "poster": "./thumbnails/video-post-workout-cool-down.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/recovery-rest-days.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Dyanmic%20Flow%20Stretching.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/recovery-rest-days.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Daily%20Stretching.mp4",
+    "poster": "./thumbnails/video-daily-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/science-based-bicep-growth.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Biceps/Biceps%20Blast%20for%20Bigger%20Arms.mp4",
+    "poster": "./thumbnails/video-biceps-blast-for-bigger-arms.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/science-based-bicep-growth.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Biceps/Barbell%20Biceps%20Power%20Set.mp4",
+    "poster": "./thumbnails/video-barbell-biceps-power-set.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/science-based-bicep-growth.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Biceps/Cable%20Biceps%20Routine%20for%20Peak%20Contraction.mp4",
+    "poster": "./thumbnails/video-cable-biceps-routine-for-peak-contraction.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/science-of-muscle-recovery.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4",
+    "poster": "./thumbnails/video-core-mobility-and-stretch.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/science-of-muscle-recovery.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Hip%20and%20Ankle%20Mobility.mp4",
+    "poster": "./thumbnails/video-hip-and-ankle-mobility.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/science-of-muscle-recovery.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/sleep-muscle-connection.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Daily%20Stretching.mp4",
+    "poster": "./thumbnails/video-daily-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/sleep-muscle-connection.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Office%20Worker%20Stretch%20Break.mp4",
+    "poster": "./thumbnails/video-office-worker-stretch-break.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/sleep-muscle-connection.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Morning%20Flex%20Routine.mp4",
+    "poster": "./thumbnails/video-daily-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/targeting-three-deltoid-heads.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Shoulders/Dumbbell%20Lateral%20Raises%20Mastery.mp4",
+    "poster": "./thumbnails/video-dumbbell-lateral-raises-mastery.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/targeting-three-deltoid-heads.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Shoulders/Arnold%20Press%20for%20Shoulder%20Mass.mp4",
+    "poster": "./thumbnails/video-arnold-press-for-shoulder-mass.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/targeting-three-deltoid-heads.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Shoulders/Shoulder%20Health%20and%20Stability.mp4",
+    "poster": "./thumbnails/video-face-pulls-for-posture.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/top-10-supplements.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Full%20Core%20Circuit.mp4",
+    "poster": "./thumbnails/video-full-core-circuit.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/top-10-supplements.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/7%20Min%20Abs%20Workout.mp4",
+    "poster": "./thumbnails/video-10-min-abs-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/top-10-supplements.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Post-Workout%20Cool%20Down.mp4",
+    "poster": "./thumbnails/video-post-workout-cool-down.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-back-training-beginners.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Back/10-Minute%20Back%20Workout.mp4",
+    "poster": "./thumbnails/video-home-back-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-back-training-beginners.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Back/10-Minute%20Back%20Workout.mp4",
+    "poster": "./thumbnails/video-home-back-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-back-training-beginners.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Back/10-Minute%20Back%20Workout.mp4",
+    "poster": "./thumbnails/video-10-minute-back-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-11.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0361.mp4",
+    "poster": "./thumbnails/video-mvi-0361.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-11.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0351.mp4",
+    "poster": "./thumbnails/video-mvi-0351.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-11.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Standing%20ABS%20Workout.mp4",
+    "poster": "./thumbnails/video-lower-abs-challenge.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-42.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-resistance-band-warmup.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-42.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0368.mp4",
+    "poster": "./thumbnails/video-mvi-0368.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-42.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Post-Workout%20Cool%20Down.mp4",
+    "poster": "./thumbnails/video-post-workout-cool-down.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-74.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0362.mp4",
+    "poster": "./thumbnails/video-mvi-0362.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-74.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Full%20Core%20Circuit.mp4",
+    "poster": "./thumbnails/video-full-core-circuit.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-74.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0348.mp4",
+    "poster": "./thumbnails/video-mvi-0348.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-75.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Post-Workout%20Cool%20Down.mp4",
+    "poster": "./thumbnails/video-post-workout-cool-down.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-75.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0359.mp4",
+    "poster": "./thumbnails/video-mvi-0359.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-75.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0357.mp4",
+    "poster": "./thumbnails/video-mvi-0357.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-76.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/7%20Min%20Abs%20Workout.mp4",
+    "poster": "./thumbnails/video-7-min-abs-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-76.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Core%20Flexibility%20Path.mp4",
+    "poster": "./thumbnails/video-core-and-glute-activation.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-76.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0346.mp4",
+    "poster": "./thumbnails/video-mvi-0346.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-98.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/7%20Min%20Abs%20Workout.mp4",
+    "poster": "./thumbnails/video-7-min-abs-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-98.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-resistance-band-warmup.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-98.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0365.mp4",
+    "poster": "./thumbnails/video-mvi-0365.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-13.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/No%20Equipment%20ABS.mp4",
+    "poster": "./thumbnails/video-no-equipment-abs.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-13.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/ABS%20for%20Runners.mp4",
+    "poster": "./thumbnails/video-abs-for-runners.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-13.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-core-and-glute-activation.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-20.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Core%20Stability%20Workout.mp4",
+    "poster": "./thumbnails/video-core-stability-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-20.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/Glutes%20Hamstrings%20Activation.mp4",
+    "poster": "./thumbnails/video-quick-lower-body-burnout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-20.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-resistance-band-warmup.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-28.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0344.mp4",
+    "poster": "./thumbnails/video-mvi-0344.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-28.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/10-Minute%20Lean%20Legs%20Workout.mp4",
+    "poster": "./thumbnails/video-no-equipment-leg-tone-up.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-28.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/ABS%20for%20Runners.mp4",
+    "poster": "./thumbnails/video-abs-for-runners.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-37.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/Glutes%20Hamstrings%20Activation.mp4",
+    "poster": "./thumbnails/video-inner-thigh-calf-sculpt-routine.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-37.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0341.mp4",
+    "poster": "./thumbnails/video-mvi-0341.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-37.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/7%20Min%20Abs%20Workout.mp4",
+    "poster": "./thumbnails/video-7-min-abs-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-40.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-core-and-glute-activation.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-40.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/10-Minute%20Lean%20Legs%20Workout.mp4",
+    "poster": "./thumbnails/video-15-minute-legs-glutes-burn-no-equipment.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-40.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0348.mp4",
+    "poster": "./thumbnails/video-mvi-0348.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-47.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/20-Minute%20No-Equipment%20Leg%20Day.mp4",
+    "poster": "./thumbnails/video-leg-day-power-session.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-47.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0348.mp4",
+    "poster": "./thumbnails/video-mvi-0348.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-47.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Full%20Core%20Circuit.mp4",
+    "poster": "./thumbnails/video-full-core-circuit.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-49.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/Glutes%20Hamstrings%20Activation.mp4",
+    "poster": "./thumbnails/video-quick-lower-body-burnout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-49.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/20-Minute%20No-Equipment%20Leg%20Day.mp4",
+    "poster": "./thumbnails/video-bodyweight-lower-body-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-49.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-resistance-band-warmup.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-56.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/20-Minute%20No-Equipment%20Leg%20Day.mp4",
+    "poster": "./thumbnails/video-leg-day-power-session.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-56.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-resistance-band-warmup.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-56.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-core-and-glute-activation.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-57.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/20-Minute%20No-Equipment%20Leg%20Day.mp4",
+    "poster": "./thumbnails/video-leg-strength-builder-no-equipment-.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-57.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/20-Minute%20No-Equipment%20Leg%20Day.mp4",
+    "poster": "./thumbnails/video-bodyweight-lower-body-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-57.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0341.mp4",
+    "poster": "./thumbnails/video-mvi-0341.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-67.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/Glutes%20Hamstrings%20Activation.mp4",
+    "poster": "./thumbnails/video-quick-lower-body-burnout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-67.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/20-Minute%20No-Equipment%20Leg%20Day.mp4",
+    "poster": "./thumbnails/video-leg-strength-builder-no-equipment-.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-67.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0343.mp4",
+    "poster": "./thumbnails/video-mvi-0343.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-69.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/10-Minute%20Lean%20Legs%20Workout.mp4",
+    "poster": "./thumbnails/video-leg-control-balance-challenge.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-69.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Dance%20ABS%20Workout.mp4",
+    "poster": "./thumbnails/video-obliques-focus.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-69.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/20-Minute%20No-Equipment%20Leg%20Day.mp4",
+    "poster": "./thumbnails/video-bodyweight-lower-body-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-71.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/10-Minute%20Lean%20Legs%20Workout.mp4",
+    "poster": "./thumbnails/video-no-equipment-leg-tone-up.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-71.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0348.mp4",
+    "poster": "./thumbnails/video-mvi-0348.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-71.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0341.mp4",
+    "poster": "./thumbnails/video-mvi-0341.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-97.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0348.mp4",
+    "poster": "./thumbnails/video-mvi-0348.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-97.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/10-Minute%20Lean%20Legs%20Workout.mp4",
+    "poster": "./thumbnails/video-leg-control-balance-challenge.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-97.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0341.mp4",
+    "poster": "./thumbnails/video-mvi-0341.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-10.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0363.mp4",
+    "poster": "./thumbnails/video-mvi-0363.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-10.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0347.mp4",
+    "poster": "./thumbnails/video-mvi-0347.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-10.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0364.mp4",
+    "poster": "./thumbnails/video-mvi-0364.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-24.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0361.mp4",
+    "poster": "./thumbnails/video-mvi-0361.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-24.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Daily%20Stretching.mp4",
+    "poster": "./thumbnails/video-daily-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-24.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0365.mp4",
+    "poster": "./thumbnails/video-mvi-0365.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-27.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0356.mp4",
+    "poster": "./thumbnails/video-mvi-0356.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-27.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-27.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0365.mp4",
+    "poster": "./thumbnails/video-mvi-0365.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-29.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0353.mp4",
+    "poster": "./thumbnails/video-mvi-0353.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-29.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Dyanmic%20Flow%20Stretching.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-29.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0365.mp4",
+    "poster": "./thumbnails/video-mvi-0365.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-38.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0357.mp4",
+    "poster": "./thumbnails/video-mvi-0357.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-38.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-38.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0365.mp4",
+    "poster": "./thumbnails/video-mvi-0365.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-41.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Morning%20Flex%20Routine.mp4",
+    "poster": "./thumbnails/video-daily-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-41.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0345.mp4",
+    "poster": "./thumbnails/video-mvi-0345.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-41.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0363.mp4",
+    "poster": "./thumbnails/video-mvi-0363.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-50.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0347.mp4",
+    "poster": "./thumbnails/video-mvi-0347.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-50.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0341.mp4",
+    "poster": "./thumbnails/video-mvi-0341.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-50.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0368.mp4",
+    "poster": "./thumbnails/video-mvi-0368.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-73.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0348.mp4",
+    "poster": "./thumbnails/video-mvi-0348.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-73.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0343.mp4",
+    "poster": "./thumbnails/video-mvi-0343.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-73.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0368.mp4",
+    "poster": "./thumbnails/video-mvi-0368.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-80.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-80.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Morning%20Flex%20Routine.mp4",
+    "poster": "./thumbnails/video-daily-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-80.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Post-Workout%20Cool%20Down.mp4",
+    "poster": "./thumbnails/video-post-workout-cool-down.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-87.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0346.mp4",
+    "poster": "./thumbnails/video-mvi-0346.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-87.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0347.mp4",
+    "poster": "./thumbnails/video-mvi-0347.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-87.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0368.mp4",
+    "poster": "./thumbnails/video-mvi-0368.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-9.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Dyanmic%20Flow%20Stretching.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-9.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0343.mp4",
+    "poster": "./thumbnails/video-mvi-0343.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-9.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0359.mp4",
+    "poster": "./thumbnails/video-mvi-0359.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-12.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/triceps/MVI_0315.mp4",
+    "poster": "./thumbnails/video-mvi-0315.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-12.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Calve/At-Home%20Calf%20Burner%20-%20No%20Equipment.mp4",
+    "poster": "./thumbnails/video-at-home-calf-burner-no-equipment.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-12.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/triceps/MVI_0317.mp4",
+    "poster": "./thumbnails/video-mvi-0317.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-34.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Calve/Home%20Calves%20Routine%20for%20Bigger%20Lower%20Legs.mp4",
+    "poster": "./thumbnails/video-home-calves-routine-for-bigger-lower-legs.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-34.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Back/10-Minute%20Back%20Workout.mp4",
+    "poster": "./thumbnails/video-home-back-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-34.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Back/Home%20Scapular%20Strength.mp4",
+    "poster": "./thumbnails/video-home-scapular-strength.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-45.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Arm/Massive%20Arms%20Dumbbell%20Workout.mp4",
+    "poster": "./thumbnails/video-massive-arms-dumbbell-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-45.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/ABS%20for%20Runners.mp4",
+    "poster": "./thumbnails/video-abs-for-runners.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-45.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/triceps/MVI_0315.mp4",
+    "poster": "./thumbnails/video-mvi-0315.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-53.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Arm/Arm%20Blaster%20Routine.mp4",
+    "poster": "./thumbnails/video-arm-blaster-routine.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-53.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/triceps/MVI_0313.mp4",
+    "poster": "./thumbnails/video-mvi-0313.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-53.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Beginner%20ABS%20Routine.mp4",
+    "poster": "./thumbnails/video-beginner-abs-routine.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-6.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/10-Minute%20Lean%20Legs%20Workout.mp4",
+    "poster": "./thumbnails/video-10-minute-lean-legs-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-6.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Arm/Massive%20Arms%20Dumbbell%20Workout.mp4",
+    "poster": "./thumbnails/video-massive-arms-dumbbell-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-6.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Full%20Core%20Circuit.mp4",
+    "poster": "./thumbnails/video-full-core-circuit.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-63.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Arm/Massive%20Arms%20Dumbbell%20Workout.mp4",
+    "poster": "./thumbnails/video-massive-arms-dumbbell-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-63.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Butt/Glute%20Pump%20in%2015%20No%20Gear%20Needed.mp4",
+    "poster": "./thumbnails/video-sculpt-tone-booty-finisher.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-63.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Calve/Calf%20Raises%20at%20Home%20-%20Sculpt%20and%20Strengthen.mp4",
+    "poster": "./thumbnails/video-calf-raises-at-home-sculpt-and-strengthen.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-66.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Butt/10-Min%20Booty%20Activation%20Warm-Up.mp4",
+    "poster": "./thumbnails/video-booty-activation-shape-routine.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-66.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Legs/Glutes%20Hamstrings%20Activation.mp4",
+    "poster": "./thumbnails/video-quick-lower-body-burnout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-66.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Butt/Glute%20Pump%20in%2015%20No%20Gear%20Needed.mp4",
+    "poster": "./thumbnails/video-sculpt-tone-booty-finisher.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-93.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Back/Home%20Scapular%20Strength.mp4",
+    "poster": "./thumbnails/video-home-scapular-strength.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-93.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Butt/Booty%20Burner%20Bodyweight%20Glutes%20Challenge.mp4",
+    "poster": "./thumbnails/video-full-booty-burnout-glute-challenge.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-93.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Arm/Isolation%20Exercises%20for%20Arms.mp4",
+    "poster": "./thumbnails/video-best-triceps-workout-for-size.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-18.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0364.mp4",
+    "poster": "./thumbnails/video-mvi-0364.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-18.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0362.mp4",
+    "poster": "./thumbnails/video-mvi-0362.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-18.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0366.mp4",
+    "poster": "./thumbnails/video-mvi-0366.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-30.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0349.mp4",
+    "poster": "./thumbnails/video-mvi-0349.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-30.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-30.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0353.mp4",
+    "poster": "./thumbnails/video-mvi-0353.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-4.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0365.mp4",
+    "poster": "./thumbnails/video-mvi-0365.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-4.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0350.mp4",
+    "poster": "./thumbnails/video-mvi-0350.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-4.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-resistance-band-warmup.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-44.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Office%20Worker%20Stretch%20Break.mp4",
+    "poster": "./thumbnails/video-office-worker-stretch-break.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-44.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0361.mp4",
+    "poster": "./thumbnails/video-mvi-0361.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-44.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-46.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0363.mp4",
+    "poster": "./thumbnails/video-mvi-0363.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-46.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-46.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0362.mp4",
+    "poster": "./thumbnails/video-mvi-0362.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-52.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0341.mp4",
+    "poster": "./thumbnails/video-mvi-0341.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-52.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0345.mp4",
+    "poster": "./thumbnails/video-mvi-0345.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-52.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0346.mp4",
+    "poster": "./thumbnails/video-mvi-0346.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-54.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-54.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0359.mp4",
+    "poster": "./thumbnails/video-mvi-0359.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-54.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4",
+    "poster": "./thumbnails/video-core-mobility-and-stretch.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-55.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0347.mp4",
+    "poster": "./thumbnails/video-mvi-0347.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-55.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0351.mp4",
+    "poster": "./thumbnails/video-mvi-0351.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-55.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0355.mp4",
+    "poster": "./thumbnails/video-mvi-0355.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-7.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0359.mp4",
+    "poster": "./thumbnails/video-mvi-0359.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-7.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0344.mp4",
+    "poster": "./thumbnails/video-mvi-0344.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-7.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0355.mp4",
+    "poster": "./thumbnails/video-mvi-0355.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-72.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0366.mp4",
+    "poster": "./thumbnails/video-mvi-0366.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-72.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0362.mp4",
+    "poster": "./thumbnails/video-mvi-0362.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-72.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0341.mp4",
+    "poster": "./thumbnails/video-mvi-0341.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-88.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-88.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0363.mp4",
+    "poster": "./thumbnails/video-mvi-0363.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-88.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-quick-joint-warmup.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-94.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Lower%20Body%20Deep%20Stretch.mp4",
+    "poster": "./thumbnails/video-lower-body-deep-stretch.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-94.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4",
+    "poster": "./thumbnails/video-core-mobility-and-stretch.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-94.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Dyanmic%20Flow%20Stretching.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-95.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0345.mp4",
+    "poster": "./thumbnails/video-mvi-0345.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-95.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-15-minute-legs-glutes-burn-no-equipment.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-95.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0355.mp4",
+    "poster": "./thumbnails/video-mvi-0355.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-99.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0368.mp4",
+    "poster": "./thumbnails/video-mvi-0368.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-99.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0352.mp4",
+    "poster": "./thumbnails/video-mvi-0352.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-99.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Office%20Worker%20Stretch%20Break.mp4",
+    "poster": "./thumbnails/video-office-worker-stretch-break.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-19.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/tri%20scps/MVI_0188.mp4",
+    "poster": "./thumbnails/video-mvi-0188.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-19.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Master%20the%20lat%20pulldown.mp4",
+    "poster": "./thumbnails/video-master-the-lat-pulldown.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-19.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/tri%20scps/MVI_0187.mp4",
+    "poster": "./thumbnails/video-mvi-0187.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-23.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/leg/MVI_0255.mp4",
+    "poster": "./thumbnails/video-mvi-0255.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-23.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Pec%20Deck%20Mastery.mp4",
+    "poster": "./thumbnails/video-pec-deck-mastery.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-23.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/tri%20scps/MVI_0195.mp4",
+    "poster": "./thumbnails/video-mvi-0195.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-39.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/tri%20scps/MVI_0184.mp4",
+    "poster": "./thumbnails/video-mvi-0184.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-39.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0253.mp4",
+    "poster": "./thumbnails/video-mvi-0253.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-39.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/tri%20scps/MVI_0190.mp4",
+    "poster": "./thumbnails/video-mvi-0190.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-51.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0244.mp4",
+    "poster": "./thumbnails/video-mvi-0244.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-51.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0228.mp4",
+    "poster": "./thumbnails/video-mvi-0228.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-51.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Decline%20Bench%20Techniques.mp4",
+    "poster": "./thumbnails/video-decline-bench-techniques.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-60.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Chest%20Fly%20Variations.mp4",
+    "poster": "./thumbnails/video-cable-chest-exercises.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-60.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/tri%20scps/MVI_0186.mp4",
+    "poster": "./thumbnails/video-mvi-0186.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-60.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0239.mp4",
+    "poster": "./thumbnails/video-mvi-0239.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-62.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Decline%20Bench%20Techniques.mp4",
+    "poster": "./thumbnails/video-decline-bench-techniques.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-62.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Biceps/Dumbbell%20Curl%20Drop%20Set%20Challenge.mp4",
+    "poster": "./thumbnails/video-dumbbell-curl-drop-set-challenge.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-62.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0237.mp4",
+    "poster": "./thumbnails/video-mvi-0237.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-64.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Chest%20Workout%20for%20Beginners.mp4",
+    "poster": "./thumbnails/video-chest-workout-for-beginners.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-64.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Biceps/Biceps%20Curl%20Strength%20Variations.mp4",
+    "poster": "./thumbnails/video-biceps-curl-strength-variations.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-64.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0233.mp4",
+    "poster": "./thumbnails/video-mvi-0233.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-65.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Chest%20Fly%20Variations.mp4",
+    "poster": "./thumbnails/video-chest-fly-variations.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-65.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/leg/MVI_0254.mp4",
+    "poster": "./thumbnails/video-mvi-0254.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-65.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Dumbbell%20Chest%20Press%20Variations.mp4",
+    "poster": "./thumbnails/video-dumbbell-chest-press-variations.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-81.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/tri%20scps/MVI_0195.mp4",
+    "poster": "./thumbnails/video-mvi-0195.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-81.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/tri%20scps/MVI_0188.mp4",
+    "poster": "./thumbnails/video-mvi-0188.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-81.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Chest%20Fly%20Variations.mp4",
+    "poster": "./thumbnails/video-chest-fly-variations.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-83.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Dumbbell%20Chest%20Press%20Variations.mp4",
+    "poster": "./thumbnails/video-dumbbell-chest-press-variations.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-83.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/tri%20scps/MVI_0186.mp4",
+    "poster": "./thumbnails/video-mvi-0186.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-83.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Chest%20Workout%20for%20Beginners.mp4",
+    "poster": "./thumbnails/video-chest-workout-for-beginners.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-96.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0233.mp4",
+    "poster": "./thumbnails/video-mvi-0233.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-96.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Decline%20Bench%20Techniques.mp4",
+    "poster": "./thumbnails/video-decline-bench-techniques.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-96.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0237.mp4",
+    "poster": "./thumbnails/video-mvi-0237.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-21.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0344.mp4",
+    "poster": "./thumbnails/video-mvi-0344.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-21.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-21.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0351.mp4",
+    "poster": "./thumbnails/video-mvi-0351.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-26.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0352.mp4",
+    "poster": "./thumbnails/video-mvi-0352.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-26.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0351.mp4",
+    "poster": "./thumbnails/video-mvi-0351.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-26.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Hip%20and%20Ankle%20Mobility.mp4",
+    "poster": "./thumbnails/video-hip-and-ankle-mobility.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-31.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0345.mp4",
+    "poster": "./thumbnails/video-mvi-0345.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-31.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Office%20Worker%20Stretch%20Break.mp4",
+    "poster": "./thumbnails/video-office-worker-stretch-break.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-31.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0352.mp4",
+    "poster": "./thumbnails/video-mvi-0352.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-33.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Hip%20and%20Ankle%20Mobility.mp4",
+    "poster": "./thumbnails/video-hip-and-ankle-mobility.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-33.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0344.mp4",
+    "poster": "./thumbnails/video-mvi-0344.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-33.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Post-Workout%20Cool%20Down.mp4",
+    "poster": "./thumbnails/video-post-workout-cool-down.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-36.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0353.mp4",
+    "poster": "./thumbnails/video-mvi-0353.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-36.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0350.mp4",
+    "poster": "./thumbnails/video-mvi-0350.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-36.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0349.mp4",
+    "poster": "./thumbnails/video-mvi-0349.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-43.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0349.mp4",
+    "poster": "./thumbnails/video-mvi-0349.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-43.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0343.mp4",
+    "poster": "./thumbnails/video-mvi-0343.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-43.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0341.mp4",
+    "poster": "./thumbnails/video-mvi-0341.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-5.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Dyanmic%20Flow%20Stretching.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-5.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0353.mp4",
+    "poster": "./thumbnails/video-mvi-0353.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-5.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0359.mp4",
+    "poster": "./thumbnails/video-mvi-0359.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-68.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Post-Workout%20Cool%20Down.mp4",
+    "poster": "./thumbnails/video-post-workout-cool-down.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-68.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Morning%20Flex%20Routine.mp4",
+    "poster": "./thumbnails/video-daily-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-68.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0365.mp4",
+    "poster": "./thumbnails/video-mvi-0365.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-77.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-15-minute-legs-glutes-burn-no-equipment.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-77.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0346.mp4",
+    "poster": "./thumbnails/video-mvi-0346.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-77.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0361.mp4",
+    "poster": "./thumbnails/video-mvi-0361.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-82.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0361.mp4",
+    "poster": "./thumbnails/video-mvi-0361.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-82.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0366.mp4",
+    "poster": "./thumbnails/video-mvi-0366.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-82.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0362.mp4",
+    "poster": "./thumbnails/video-mvi-0362.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-15.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-core-and-glute-activation.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-15.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-15-minute-legs-glutes-burn-no-equipment.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-15.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Morning%20Flex%20Routine.mp4",
+    "poster": "./thumbnails/video-daily-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-16.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0350.mp4",
+    "poster": "./thumbnails/video-mvi-0350.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-16.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4",
+    "poster": "./thumbnails/video-core-mobility-and-stretch.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-16.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0363.mp4",
+    "poster": "./thumbnails/video-mvi-0363.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-17.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0364.mp4",
+    "poster": "./thumbnails/video-mvi-0364.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-17.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0352.mp4",
+    "poster": "./thumbnails/video-mvi-0352.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-17.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0351.mp4",
+    "poster": "./thumbnails/video-mvi-0351.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-22.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Lower%20Body%20Deep%20Stretch.mp4",
+    "poster": "./thumbnails/video-lower-body-deep-stretch.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-22.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0364.mp4",
+    "poster": "./thumbnails/video-mvi-0364.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-22.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0350.mp4",
+    "poster": "./thumbnails/video-mvi-0350.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-3.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0365.mp4",
+    "poster": "./thumbnails/video-mvi-0365.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-3.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0368.mp4",
+    "poster": "./thumbnails/video-mvi-0368.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-3.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-58.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0343.mp4",
+    "poster": "./thumbnails/video-mvi-0343.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-58.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0365.mp4",
+    "poster": "./thumbnails/video-mvi-0365.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-58.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-15-minute-legs-glutes-burn-no-equipment.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-59.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Core%20Flexibility%20Path.mp4",
+    "poster": "./thumbnails/video-core-and-glute-activation.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-59.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0344.mp4",
+    "poster": "./thumbnails/video-mvi-0344.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-59.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0346.mp4",
+    "poster": "./thumbnails/video-mvi-0346.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-79.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-79.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-15-minute-legs-glutes-burn-no-equipment.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-79.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0347.mp4",
+    "poster": "./thumbnails/video-mvi-0347.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-86.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0349.mp4",
+    "poster": "./thumbnails/video-mvi-0349.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-86.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0364.mp4",
+    "poster": "./thumbnails/video-mvi-0364.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-86.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0357.mp4",
+    "poster": "./thumbnails/video-mvi-0357.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-89.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Office%20Worker%20Stretch%20Break.mp4",
+    "poster": "./thumbnails/video-office-worker-stretch-break.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-89.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Core%20Flexibility%20Path.mp4",
+    "poster": "./thumbnails/video-core-and-glute-activation.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-89.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0347.mp4",
+    "poster": "./thumbnails/video-mvi-0347.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-90.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0361.mp4",
+    "poster": "./thumbnails/video-mvi-0361.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-90.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0366.mp4",
+    "poster": "./thumbnails/video-mvi-0366.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-90.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0364.mp4",
+    "poster": "./thumbnails/video-mvi-0364.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-100.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0252.mp4",
+    "poster": "./thumbnails/video-mvi-0252.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-100.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0225.mp4",
+    "poster": "./thumbnails/video-mvi-0225.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-100.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Chest%20Fly%20Variations.mp4",
+    "poster": "./thumbnails/video-cable-chest-exercises.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-14.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/leg/MVI_0254.mp4",
+    "poster": "./thumbnails/video-mvi-0254.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-14.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0231.mp4",
+    "poster": "./thumbnails/video-mvi-0231.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-14.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0226.mp4",
+    "poster": "./thumbnails/video-mvi-0226.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-2.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0226.mp4",
+    "poster": "./thumbnails/video-mvi-0226.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-2.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0229.mp4",
+    "poster": "./thumbnails/video-mvi-0229.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-2.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0241.mp4",
+    "poster": "./thumbnails/video-mvi-0241.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-25.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0229.mp4",
+    "poster": "./thumbnails/video-mvi-0229.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-25.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0238.mp4",
+    "poster": "./thumbnails/video-mvi-0238.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-25.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/leg/MVI_0262.mp4",
+    "poster": "./thumbnails/video-mvi-0262.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-32.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0225.mp4",
+    "poster": "./thumbnails/video-mvi-0225.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-32.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/leg/MVI_0255.mp4",
+    "poster": "./thumbnails/video-mvi-0255.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-32.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0234.mp4",
+    "poster": "./thumbnails/video-mvi-0234.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-35.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0228.mp4",
+    "poster": "./thumbnails/video-mvi-0228.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-35.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0234.mp4",
+    "poster": "./thumbnails/video-mvi-0234.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-35.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Build%20a%20stronger%20back%20with%20rows.mp4",
+    "poster": "./thumbnails/building-mid-back-thickness-with-rows.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-48.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Back%20workout%20for%20muscle%20growth.mp4",
+    "poster": "./thumbnails/video-back-workout-for-muscle-growth.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-48.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0246.mp4",
+    "poster": "./thumbnails/video-mvi-0246.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-48.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0227.mp4",
+    "poster": "./thumbnails/video-mvi-0227.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-70.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Chest%20Workout%20for%20Beginners.mp4",
+    "poster": "./thumbnails/video-chest-workout-for-beginners.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-70.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0240.mp4",
+    "poster": "./thumbnails/video-mvi-0240.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-70.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0224.mp4",
+    "poster": "./thumbnails/video-mvi-0224.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-78.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0252.mp4",
+    "poster": "./thumbnails/video-mvi-0252.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-78.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0240.mp4",
+    "poster": "./thumbnails/video-mvi-0240.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-78.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0234.mp4",
+    "poster": "./thumbnails/video-mvi-0234.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-84.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0222.mp4",
+    "poster": "./thumbnails/video-mvi-0222.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-84.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Back/Advanced%20back%20isolation%20exercises.mp4",
+    "poster": "./thumbnails/video-advanced-back-isolation-exercises.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-84.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0245.mp4",
+    "poster": "./thumbnails/video-mvi-0245.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-91.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0224.mp4",
+    "poster": "./thumbnails/video-mvi-0224.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-91.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Chest/Chest%20Workout%20for%20Beginners.mp4",
+    "poster": "./thumbnails/video-chest-workout-for-beginners.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-91.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/shoulder/MVI_0241.mp4",
+    "poster": "./thumbnails/video-mvi-0241.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-1.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0351.mp4",
+    "poster": "./thumbnails/video-mvi-0351.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-1.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0345.mp4",
+    "poster": "./thumbnails/video-mvi-0345.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-1.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0350.mp4",
+    "poster": "./thumbnails/video-mvi-0350.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-61.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0349.mp4",
+    "poster": "./thumbnails/video-mvi-0349.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-61.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0345.mp4",
+    "poster": "./thumbnails/video-mvi-0345.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-61.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0364.mp4",
+    "poster": "./thumbnails/video-mvi-0364.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-8.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Office%20Worker%20Stretch%20Break.mp4",
+    "poster": "./thumbnails/video-office-worker-stretch-break.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-8.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0362.mp4",
+    "poster": "./thumbnails/video-mvi-0362.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-8.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0363.mp4",
+    "poster": "./thumbnails/video-mvi-0363.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-85.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Lower%20Body%20Deep%20Stretch.mp4",
+    "poster": "./thumbnails/video-lower-body-deep-stretch.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-85.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-quick-joint-warmup.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-85.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/warm%20up/MVI_0341.mp4",
+    "poster": "./thumbnails/video-mvi-0341.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-92.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Warmup/Dynamic%20Warm%20Up.mp4",
+    "poster": "./thumbnails/video-core-and-glute-activation.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-92.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/MVI_0356.mp4",
+    "poster": "./thumbnails/video-mvi-0356.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-92.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4",
+    "poster": "./thumbnails/video-core-mobility-and-stretch.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/understanding-doms.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/understanding-doms.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Post-Workout%20Cool%20Down.mp4",
+    "poster": "./thumbnails/video-post-workout-cool-down.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/understanding-doms.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Lower%20Body%20Deep%20Stretch.mp4",
+    "poster": "./thumbnails/video-lower-body-deep-stretch.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/vegetarian-athlete-protein.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/ABS%20for%20Runners.mp4",
+    "poster": "./thumbnails/video-abs-back-balance.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/vegetarian-athlete-protein.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Standing%20ABS%20Workout.mp4",
+    "poster": "./thumbnails/video-standing-abs-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/vegetarian-athlete-protein.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Abs/Core%20Stability%20Workout.mp4",
+    "poster": "./thumbnails/video-15-min-core-workout.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/yoga-for-weightlifters.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Lower%20Body%20Deep%20Stretch.mp4",
+    "poster": "./thumbnails/video-lower-body-deep-stretch.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/yoga-for-weightlifters.html",
+    "type": "html5_video",
+    "src": "../downloads/Home%20Workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "blog/yoga-for-weightlifters.html",
+    "type": "html5_video",
+    "src": "../downloads/Gym%20Workouts/Stretching/Dyanmic%20Flow%20Stretching.mp4",
+    "poster": "./thumbnails/video-dyanmic-flow-stretching.jpg",
+    "preload": "metadata"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/Core Mobility and Stretch.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/Dyanmic Flow Stretching.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/Hip and Ankle Mobility.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0349.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0350.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0351.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0352.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0353.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0355.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0356.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0357.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0359.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0361.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0362.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0363.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0364.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0365.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0366.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/MVI_0368.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/Morning Flex Routine.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/Stretching/Post-Workout Cool Down.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/kalai/MVI_0202.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/kalai/MVI_0203.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/kalai/MVI_0204.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/leg/MVI_0254.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/leg/MVI_0255.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/leg/MVI_0256.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/leg/MVI_0258.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/leg/MVI_0259.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/leg/MVI_0260.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/leg/MVI_0262.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0220.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0221.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0222.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0223.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0224.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0225.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0226.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0227.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0228.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0229.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0230.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0231.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0233.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0234.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0237.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0238.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0239.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0240.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0241.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0244.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0245.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0246.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0251.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0252.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/shoulder/MVI_0253.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/tri scps/MVI_0184.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/tri scps/MVI_0185.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/tri scps/MVI_0186.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/tri scps/MVI_0187.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/tri scps/MVI_0188.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/tri scps/MVI_0189.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/tri scps/MVI_0190.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/tri scps/MVI_0191.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/tri scps/MVI_0192.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/tri scps/MVI_0193.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/tri scps/MVI_0194.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Gym Workouts/tri scps/MVI_0195.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/shoulders/MVI_0298.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/shoulders/MVI_0299.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/shoulders/MVI_0300.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/shoulders/MVI_0301.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/shoulders/MVI_0303.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/shoulders/MVI_0304.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/shoulders/MVI_0305.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/shoulders/MVI_0306.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/Stretching/Core Flexibility Path.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/Stretching/Daily Stretching.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/Stretching/Lower Body Deep Stretch.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/Stretching/Office Worker Stretch Break.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/Stretching/Total Body Mobility Flow.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/warm up/MVI_0341.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/warm up/MVI_0343.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/warm up/MVI_0344.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/warm up/MVI_0345.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/warm up/MVI_0346.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/warm up/MVI_0347.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/warm up/MVI_0348.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/triceps/MVI_0312.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/triceps/MVI_0313.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/triceps/MVI_0315.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "html5_video",
+    "src": "downloads/Home Workouts/triceps/MVI_0317.mp4",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "DDFI8HKDhQk"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "EhZdRkTqYEI"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "3O7nsvMW3DI"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "5Pk_CXSYyYY"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "5KmmIirYk0M"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "yDt7tFpqgXk"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "gk-9pJBkNrU"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "ZqHQSy0ZZbQ"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "hFftiKF8y5M"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "UcBR4wCgOQQ"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "w5-nKz7__9A"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "nbaX0hc6UYY"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "7W3wUzde2s8"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "iCwHLYfZz-0"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "0vuZicj0PxQ"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "-5T8JZsbf38"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "j2SxT0H5aM4"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "-Xwe6WlSOE0"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "ij8-6yQa8ZU"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "RwBdezKKcgs"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "C4ZPaUUue1I"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "_EKPamv9G7w"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "sHUDsn78-js"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "vx_2nqvE0V0"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "7JReHRXr0QA"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "ExHyXKGziRE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "kEGxtl72FXI"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "-gza0akkXRY"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "-W13N_oFo3c"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "aa4fHiTvkQY"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "zjy1xAtvIEI"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "2aVxkzFlcVg"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "_ZdLAh0hL1g"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "Nb9ltr0K6IE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "IvkhaHHn740"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "o5vDHeqmiVg"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "cjUWrs5njP4"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "rf3AdIB-pB4"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "P1ikU6r8kLM"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "IDiM9dZ1GbY"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "9DkSZLTXJF0"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "lVYTQRENdbk"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "Btvx1VFgh-0"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "2B-MzTJSVLE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "PhEvlXB6h50"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "AbKfiQawLN8"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "SHWSxqnfZ_A"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "4Dlls6EHlbI"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "Wsykfnn3SRE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "q6d376J6LQE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "Fftsjn4d91s"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "DG0I4XoypGE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "81kfguLwhyo"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "612DEK7iVoA"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "Xg3_hkdPnFQ"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "azSmCHQs3W8"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "XSPg5xz643Q"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "zskB7RcgpBs"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "DkPioTtz1rc"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "7JReHRXr0QA"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "ij8-6yQa8ZU"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "3O7nsvMW3DI"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "yFyhhB5gaTE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "LX8UItInqUc"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "kmvTbrd8WEY"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "gAyTBB4mu3g"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "IoVuIB9yJzA"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "pA6zQgRpLqQ"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "yFyhhB5gaTE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "kmvTbrd8WEY"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "7UK46TnEa5I"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "ew7n00XzctE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "EhZdRkTqYEI"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "5I8dpWoN77w"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "LpOlLSzNvc4"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "GWRW3DT-0g8"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "bWZ52e_0_yw"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "qdlddaN9Z1A"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "8n0oUraIt6c"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "LMF8GK1D9Mk"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "pZ4J0SPEZxs"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "N5jfCzN1vEk"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "02BHAliQQ5I"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "ui5BVng3nvk"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "1EGqVCe0CLQ"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "1f1jU-ffbOM"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "1gFblXbizQ0"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "cUHqH4d9o5A"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "7rB5-TgpAeA"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "9HHa7UJhE30"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "wsFzJ6H2oEA"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "RgebY9wap6M"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "ZtM16idRBj8"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "lajrNLZEhcc"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "XSPg5xz643Q"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "DkPioTtz1rc"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "1WFUnrdPRw0"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "azSmCHQs3W8"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "zskB7RcgpBs"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "lK1CDluBJXE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "nTqB25H7JaI"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "lWSIgkuOLK0"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "dM5j_i9KEZU"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "jNZcfDqW6gs"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "qMzOyK2jr2s"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "TwqBn6FSqm8"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "vHRmbXzHk5o"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "LX8UItInqUc"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "8-EgYv2Q0g0"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "U3gRC4ngrTs"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "apNNwlqE4PA"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "-MBf0RCWWI0"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "I1IyCZamMgA"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "_WoWp9AmNkk"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "BN-WAh_GYRQ"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "a51VgGmYfZE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "0NFhthjIAOo"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "7AZI9xju3cM"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "zGMsoEGw4bY"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "IoVuIB9yJzA"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "5DKBLilqVlg"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "_PSW9m2NuWU"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "fBBENjUJ4qQ"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "K_OFzSmOt68"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "fI9K9ksqsGc"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "0YEyVAgb8gE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "aobGvtJfRfs"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "BVBw6NbveDE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "TKZPnb1L5fE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "LBhrRl12VVI"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "JClOPZtjc5s"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "wpyeW5sBCX0"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "QHsOvFWoteY"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "zbEq8Ppk7TE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "N9aMBpl7YwU"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "VX8-vgwRoCE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "Xk1g6peAvI0"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "r35_NgK4mkw"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "vmk1OChRqOg"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "5KmmIirYk0M"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "IoVuIB9yJzA"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "LX8UItInqUc"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "3O7nsvMW3DI"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "kmvTbrd8WEY"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "yFyhhB5gaTE"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "gAyTBB4mu3g"
+  },
+  {
+    "page": "index.html",
+    "type": "lite_youtube",
+    "videoid": "IoVuIB9yJzA"
+  },
+  {
+    "page": "top-5-bicep-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "ij8-6yQa8ZU"
+  },
+  {
+    "page": "top-5-bicep-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "RwBdezKKcgs"
+  },
+  {
+    "page": "top-5-bicep-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "C4ZPaUUue1I"
+  },
+  {
+    "page": "top-5-bicep-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "_EKPamv9G7w"
+  },
+  {
+    "page": "top-5-bicep-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "sHUDsn78-js"
+  },
+  {
+    "page": "top-5-chest-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "IDiM9dZ1GbY"
+  },
+  {
+    "page": "top-5-chest-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "9DkSZLTXJF0"
+  },
+  {
+    "page": "top-5-chest-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "lVYTQRENdbk"
+  },
+  {
+    "page": "top-5-chest-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "Btvx1VFgh-0"
+  },
+  {
+    "page": "top-5-chest-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "2B-MzTJSVLE"
+  },
+  {
+    "page": "top-7-back-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "DDFI8HKDhQk"
+  },
+  {
+    "page": "top-7-back-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "EhZdRkTqYEI"
+  },
+  {
+    "page": "top-7-back-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "3O7nsvMW3DI"
+  },
+  {
+    "page": "top-7-back-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "5Pk_CXSYyYY"
+  },
+  {
+    "page": "top-7-back-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "5KmmIirYk0M"
+  },
+  {
+    "page": "top-7-back-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "yDt7tFpqgXk"
+  },
+  {
+    "page": "top-7-back-exercises-for-muscle-growth.html",
+    "type": "lite_youtube",
+    "videoid": "gk-9pJBkNrU"
+  },
+  {
+    "page": "workoutplanner.html",
+    "type": "html5_video",
+    "src": "${ex.localPath.split(",
+    "poster": null,
+    "preload": "none"
+  },
+  {
+    "page": "workoutplanner.html",
+    "type": "html5_video",
+    "src": "${ex.localPath.split(",
+    "poster": null,
+    "preload": "none"
+  }
+]

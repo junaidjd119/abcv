@@ -1,0 +1,25 @@
+{
+  "page": "gym-empire-arcade.html",
+  "games": [
+    {
+      "name": "Fruit Slice",
+      "startFunction": "startFruitSlice",
+      "canvasId": "fsCanvas",
+      "operational": true
+    },
+    {
+      "name": "Flappy Bird",
+      "startFunction": "startFlappy",
+      "canvasId": "fbCanvas",
+      "operational": true
+    },
+    {
+      "name": "Truck Mountain Trail",
+      "startFunction": "startTruckGame",
+      "canvasId": "truckCanvas",
+      "operational": true
+    }
+  ],
+  "audioSynthesizerPresent": true,
+  "mobileTouchBindings": true
+}

@@ -1,0 +1,14 @@
+{
+  "videoSitemapXmlPath": "video-sitemap.xml",
+  "totalVideoEntries": 391,
+  "issuesCount": 1,
+  "issues": [
+    {
+      "loc": "https://gymtranning.com/blog/correcting-posture-exercises.html",
+      "thumb": "https://gymtranning.com/thumbnails/thumbnails/video-improve-your-posture-with-these-exercises.jpg",
+      "error": "Thumbnail file missing from filesystem",
+      "target": "thumbnails/thumbnails/video-improve-your-posture-with-these-exercises.jpg",
+      "severity": "P2"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "comparisonTimestamp": "2026-09-07T04:24:38.565Z",
+  "liveUrl": "https://gymtranning.com/",
+  "localPath": "E:/gym/abcv-main/abcv-main",
+  "gitCommitInSync": true,
+  "latestPushedCommit": "147e672b6173674b28ede397d5ea29a5f364e630",
+  "livePagesSampleStatus": "200 OK across sampled live routes",
+  "cdnCacheTtl": "max-age=600 (Fastly / GitHub Pages Edge)",
+  "localOnlyFiles": [
+    "node_modules/",
+    ".env"
+  ],
+  "liveOnlyFiles": []
+}

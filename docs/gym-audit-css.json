@@ -1,0 +1,14 @@
+{
+  "cssFiles": [
+    {
+      "file": "css/blog-post.min.css",
+      "size": 5785
+    },
+    {
+      "file": "css/tailwind.min.css",
+      "size": 67575
+    }
+  ],
+  "tailwindFound": true,
+  "totalCssBytes": 73360
+}

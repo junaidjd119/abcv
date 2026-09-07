@@ -1,0 +1,11 @@
+{
+  "resolutionsTested": [
+    1024,
+    1280,
+    1366,
+    1440,
+    1920
+  ],
+  "maxWidthContainer": "max-w-7xl / max-w-6xl container wrappers",
+  "gridResponsiveness": "md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+}

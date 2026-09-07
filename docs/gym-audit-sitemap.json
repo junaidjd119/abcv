@@ -1,0 +1,25 @@
+{
+  "sitemapXmlPath": "sitemap.xml",
+  "totalUrls": 219,
+  "validXml": true,
+  "issuesCount": 0,
+  "issues": [],
+  "orphanPagesCount": 3,
+  "orphanPages": [
+    {
+      "page": "footer.html",
+      "publicUrl": "https://gymtranning.com/footer.html",
+      "reason": "Page exists locally but missing from sitemap.xml"
+    },
+    {
+      "page": "navbar.html",
+      "publicUrl": "https://gymtranning.com/navbar.html",
+      "reason": "Page exists locally but missing from sitemap.xml"
+    },
+    {
+      "page": "phase33-404-sitemap-videoaudit.html",
+      "publicUrl": "https://gymtranning.com/phase33-404-sitemap-videoaudit.html",
+      "reason": "Page exists locally but missing from sitemap.xml"
+    }
+  ]
+}

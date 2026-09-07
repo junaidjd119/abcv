@@ -1,0 +1,7 @@
+{
+  "hasManifest": false,
+  "hasServiceWorker": false,
+  "hasAppleTouchIcon": true,
+  "hasFavicon": true,
+  "pwaStatus": "BASIC_WEB_APP"
+}

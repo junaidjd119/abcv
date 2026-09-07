@@ -1,0 +1,10 @@
+{
+  "page": "workoutplanner.html",
+  "title": "Free Workout Planner: Build Custom Exercise Routines | GymTranning",
+  "hasExerciseDatabase": true,
+  "hasPrintFunction": true,
+  "hasCustomizeModal": true,
+  "hasSoundEngine": true,
+  "hasLocalStorage": true,
+  "status": "OPERATIONAL"
+}

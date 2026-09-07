@@ -1,0 +1,2144 @@
+[
+  {
+    "page": "404.html",
+    "text": "Menu",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "gn-mobile-menu-toggle"
+  },
+  {
+    "page": "404.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "acceptCookies()",
+    "id": null
+  },
+  {
+    "page": "404.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "rejectCookies()",
+    "id": null
+  },
+  {
+    "page": "accessibility.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "window.print()",
+    "id": null
+  },
+  {
+    "page": "affiliate-disclosure.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "window.print()",
+    "id": null
+  },
+  {
+    "page": "ast-alt-ratio-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "ast-alt-ratio-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/advanced-back-isolation.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/building-mid-back-thickness-with-rows.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/complete-chest-development.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/correcting-posture-exercises.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/deadlift-masterclass-strength-safety.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/gut-health-fitness.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/hiit-vs-liss.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/home-gym-budget.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/home-workout-essentials.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/hydration-strategies.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/intermittent-fasting-guide.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/kettlebell-training-strength.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/leg-day-masterclass.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/macro-counting-101.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/mastering-the-bench-press.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/mastering-the-lat-pulldown.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/mindset-motivation-psychology.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/mobility-drills-squats.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/overcoming-training-plateau.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/pre-post-workout-nutrition.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/progressive-overload-guide.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/recovery-rest-days.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/science-based-bicep-growth.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/science-of-muscle-recovery.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/sleep-muscle-connection.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/targeting-three-deltoid-heads.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/top-10-supplements.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-back-training-beginners.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-back-training-beginners.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-11.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-42.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-74.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-75.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-76.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-98.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-13.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-20.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-28.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-37.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-40.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-47.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-49.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-56.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-57.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-67.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-69.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-71.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-97.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-10.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-24.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-27.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-29.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-38.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-41.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-50.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-73.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-80.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-87.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-9.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-12.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-34.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-45.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-53.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-6.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-63.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-66.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-93.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-18.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-30.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-4.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-44.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-46.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-52.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-54.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-55.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-7.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-72.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-88.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-94.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-95.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-99.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-19.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-23.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-39.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-51.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-60.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-62.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-64.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-65.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-81.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-83.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-96.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-21.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-26.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-31.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-33.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-36.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-43.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-5.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-68.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-77.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-82.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-15.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-16.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-17.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-22.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-3.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-58.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-59.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-79.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-86.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-89.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-90.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-100.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-14.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-2.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-25.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-32.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-35.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-48.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-70.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-78.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-84.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-91.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-1.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-61.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-8.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-85.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-92.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/understanding-doms.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/vegetarian-athlete-protein.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog/yoga-for-weightlifters.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blog.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "blood-pressure-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "bmi-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "bmi-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "resetBMI()",
+    "id": null
+  },
+  {
+    "page": "bodyfat-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "bodyfat-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "resetBF()",
+    "id": null
+  },
+  {
+    "page": "breast-cancer-risk.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "breast-cancer-risk.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "Calculate Calorie Needs",
+    "hasTextOrAria": true,
+    "onclick": "calcCalories()",
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "Calculate BMR",
+    "hasTextOrAria": true,
+    "onclick": "calcBMR()",
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "calcBMI()",
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "calcBodyFat()",
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "calcIdealWeight()",
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "calcMacros()",
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "calcWater()",
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "calcWHR()",
+    "id": null
+  },
+  {
+    "page": "caloriecalculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "calcLBM()",
+    "id": null
+  },
+  {
+    "page": "cardiovascular-risk-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "cholesterol-unit-converter.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "cholesterol-unit-converter.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "colorectal-cancer-risk.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "colorectal-cancer-risk.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "contact.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "cookie_policy.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "window.print()",
+    "id": null
+  },
+  {
+    "page": "creatinine-clearance-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "creatinine-clearance-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "creatinine-unit-converter.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "creatinine-unit-converter.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "diabetes-nutrition.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "diabetes-risk-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "dietplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "runGenerate()",
+    "id": "btn-generate"
+  },
+  {
+    "page": "dietplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "clearPlan()",
+    "id": null
+  },
+  {
+    "page": "dietplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "switchView(",
+    "id": "tb-plan"
+  },
+  {
+    "page": "dietplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "switchView(",
+    "id": "tb-grocery"
+  },
+  {
+    "page": "dietplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "acceptCookies()",
+    "id": null
+  },
+  {
+    "page": "dietplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "rejectCookies()",
+    "id": null
+  },
+  {
+    "page": "dietplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "setDay(${i})",
+    "id": null
+  },
+  {
+    "page": "dietplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "toggleSwap(this)",
+    "id": null
+  },
+  {
+    "page": "dietplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "window.print()",
+    "id": null
+  },
+  {
+    "page": "editorial-policy.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "window.print()",
+    "id": null
+  },
+  {
+    "page": "egfr-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "egfr-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "fib4-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "fib4-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "footer.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "acceptCookies()",
+    "id": null
+  },
+  {
+    "page": "footer.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "rejectCookies()",
+    "id": null
+  },
+  {
+    "page": "gestational-age-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "gym-empire-arcade.html",
+    "text": "Rotate to landscape",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "rotate-btn"
+  },
+  {
+    "page": "gym-empire-arcade.html",
+    "text": "Toggle fullscreen",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "fullscreen-btn"
+  },
+  {
+    "page": "gym-empire-arcade.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "switchTab(",
+    "id": "tab-btn-truck"
+  },
+  {
+    "page": "gym-empire-arcade.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "switchTab(",
+    "id": "tab-btn-fruitslice"
+  },
+  {
+    "page": "gym-empire-arcade.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "switchTab(",
+    "id": "tab-btn-flappybird"
+  },
+  {
+    "page": "gym-empire-arcade.html",
+    "text": "Exit landscape mode",
+    "hasTextOrAria": true,
+    "onclick": "_applyForcedLandscape(false)",
+    "id": null
+  },
+  {
+    "page": "gym-empire-arcade.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "startTruckGame()",
+    "id": "truck-start-btn"
+  },
+  {
+    "page": "gym-empire-arcade.html",
+    "text": "Exit landscape mode",
+    "hasTextOrAria": true,
+    "onclick": "_applyForcedLandscape(false)",
+    "id": null
+  },
+  {
+    "page": "gym-empire-arcade.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "startFruitSlice()",
+    "id": "fs-start-btn"
+  },
+  {
+    "page": "gym-empire-arcade.html",
+    "text": "Exit landscape mode",
+    "hasTextOrAria": true,
+    "onclick": "_applyForcedLandscape(false)",
+    "id": null
+  },
+  {
+    "page": "gym-empire-arcade.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "startFlappy()",
+    "id": "fb-start-btn"
+  },
+  {
+    "page": "heart-rate-zones.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "hematocrit-converter.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "hematocrit-converter.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "hemoglobin-converter.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "hemoglobin-converter.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "ideal-weight-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "ideal-weight-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "resetIBW()",
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "search-btn"
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "clear-search"
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "index.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "ldl-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "calcBtn"
+  },
+  {
+    "page": "ldl-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "resetBtn"
+  },
+  {
+    "page": "ldl-hdl-ratio-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "ldl-hdl-ratio-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "liver-unit-converter.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "liver-unit-converter.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "lung-cancer-risk.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "lung-cancer-risk.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "macro-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "macro-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "resetMacros()",
+    "id": null
+  },
+  {
+    "page": "max-heart-rate.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "mean-arterial-pressure-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "medical_disclaimer.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "window.print()",
+    "id": null
+  },
+  {
+    "page": "navbar.html",
+    "text": "Toggle navigation menu",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "gn-mobile-menu-toggle"
+  },
+  {
+    "page": "non-hdl-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "non-hdl-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "nutrition-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "nutrition-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "clearCalculator()",
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "exportToPDF()",
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "Decrease quantity",
+    "hasTextOrAria": true,
+    "onclick": "changeQuantity(${index}, -10)",
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "Increase quantity",
+    "hasTextOrAria": true,
+    "onclick": "changeQuantity(${index}, 10)",
+    "id": null
+  },
+  {
+    "page": "nutrition.html",
+    "text": "Remove ${food.name}",
+    "hasTextOrAria": true,
+    "onclick": "removeSelectedFood(${index})",
+    "id": null
+  },
+  {
+    "page": "pre-pregnancy-bmi-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "pregnancy-calorie-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "pregnancy-calorie-needs-trimester.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "pregnancy-due-date-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "calcBtn"
+  },
+  {
+    "page": "pregnancy-due-date-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "resetBtn"
+  },
+  {
+    "page": "pregnancy-weight-gain-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "calcBtn"
+  },
+  {
+    "page": "pregnancy-weight-gain-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "resetBtn"
+  },
+  {
+    "page": "privacy.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "window.print()",
+    "id": null
+  },
+  {
+    "page": "protein-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "protein-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "pulse-pressure-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "resting-heart-rate.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "skin-cancer-risk.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "skin-cancer-risk.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "tdee-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "tdee-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "resetTDEE()",
+    "id": null
+  },
+  {
+    "page": "terms_of_service.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "window.print()",
+    "id": null
+  },
+  {
+    "page": "total-hdl-ratio-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "total-hdl-ratio-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "trimester-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "water-intake-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": null
+  },
+  {
+    "page": "water-intake-calculator.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "resetWater()",
+    "id": null
+  },
+  {
+    "page": "workoutplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": null,
+    "id": "generate-btn"
+  },
+  {
+    "page": "workoutplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "copyRoutine()",
+    "id": null
+  },
+  {
+    "page": "workoutplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "window.print()",
+    "id": null
+  },
+  {
+    "page": "workoutplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "showHub()",
+    "id": null
+  },
+  {
+    "page": "workoutplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "startTimer(30)",
+    "id": null
+  },
+  {
+    "page": "workoutplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "startTimer(60)",
+    "id": null
+  },
+  {
+    "page": "workoutplanner.html",
+    "text": "",
+    "hasTextOrAria": false,
+    "onclick": "resetTimer()",
+    "id": null
+  },
+  {
+    "page": "workoutplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "endSession()",
+    "id": null
+  },
+  {
+    "page": "workoutplanner.html",
+    "text": "",
+    "hasTextOrAria": false,
+    "onclick": "closeModal()",
+    "id": null
+  },
+  {
+    "page": "workoutplanner.html",
+    "text": "",
+    "hasTextOrAria": false,
+    "onclick": "event.stopPropagation(); deleteExercise(${i}, ${idx})",
+    "id": null
+  },
+  {
+    "page": "workoutplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "loadCustomRoutine()",
+    "id": null
+  },
+  {
+    "page": "workoutplanner.html",
+    "text": "",
+    "hasTextOrAria": true,
+    "onclick": "adaptCustomRoutine()",
+    "id": null
+  }
+]

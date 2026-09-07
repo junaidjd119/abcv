@@ -1,0 +1,2009 @@
+[
+  {
+    "page": "404.html",
+    "url": "http://127.0.0.1:8080/404.html",
+    "statusCode": 200,
+    "responseTimeMs": 15,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26810,
+    "status": "OK"
+  },
+  {
+    "page": "about.html",
+    "url": "http://127.0.0.1:8080/about.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 17144,
+    "status": "OK"
+  },
+  {
+    "page": "accessibility.html",
+    "url": "http://127.0.0.1:8080/accessibility.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 22906,
+    "status": "OK"
+  },
+  {
+    "page": "affiliate-disclosure.html",
+    "url": "http://127.0.0.1:8080/affiliate-disclosure.html",
+    "statusCode": 200,
+    "responseTimeMs": 2,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 14853,
+    "status": "OK"
+  },
+  {
+    "page": "anemia-nutrition-calculators.html",
+    "url": "http://127.0.0.1:8080/anemia-nutrition-calculators.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 20252,
+    "status": "OK"
+  },
+  {
+    "page": "ast-alt-ratio-calculator.html",
+    "url": "http://127.0.0.1:8080/ast-alt-ratio-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 24232,
+    "status": "OK"
+  },
+  {
+    "page": "blog/advanced-back-isolation.html",
+    "url": "http://127.0.0.1:8080/blog/advanced-back-isolation.html",
+    "statusCode": 200,
+    "responseTimeMs": 2,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 38197,
+    "status": "OK"
+  },
+  {
+    "page": "blog/building-mid-back-thickness-with-rows.html",
+    "url": "http://127.0.0.1:8080/blog/building-mid-back-thickness-with-rows.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 39402,
+    "status": "OK"
+  },
+  {
+    "page": "blog/category-cardio.html",
+    "url": "http://127.0.0.1:8080/blog/category-cardio.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 18147,
+    "status": "OK"
+  },
+  {
+    "page": "blog/category-fat-loss.html",
+    "url": "http://127.0.0.1:8080/blog/category-fat-loss.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 24949,
+    "status": "OK"
+  },
+  {
+    "page": "blog/category-flexibility.html",
+    "url": "http://127.0.0.1:8080/blog/category-flexibility.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 22341,
+    "status": "OK"
+  },
+  {
+    "page": "blog/category-home-workouts.html",
+    "url": "http://127.0.0.1:8080/blog/category-home-workouts.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 20077,
+    "status": "OK"
+  },
+  {
+    "page": "blog/category-mindset.html",
+    "url": "http://127.0.0.1:8080/blog/category-mindset.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25405,
+    "status": "OK"
+  },
+  {
+    "page": "blog/category-muscle-gain.html",
+    "url": "http://127.0.0.1:8080/blog/category-muscle-gain.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 22820,
+    "status": "OK"
+  },
+  {
+    "page": "blog/category-nutrition.html",
+    "url": "http://127.0.0.1:8080/blog/category-nutrition.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 21937,
+    "status": "OK"
+  },
+  {
+    "page": "blog/category-recovery.html",
+    "url": "http://127.0.0.1:8080/blog/category-recovery.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 22469,
+    "status": "OK"
+  },
+  {
+    "page": "blog/category-strength-training.html",
+    "url": "http://127.0.0.1:8080/blog/category-strength-training.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 22867,
+    "status": "OK"
+  },
+  {
+    "page": "blog/category-supplements.html",
+    "url": "http://127.0.0.1:8080/blog/category-supplements.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 17493,
+    "status": "OK"
+  },
+  {
+    "page": "blog/complete-chest-development.html",
+    "url": "http://127.0.0.1:8080/blog/complete-chest-development.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 33485,
+    "status": "OK"
+  },
+  {
+    "page": "blog/correcting-posture-exercises.html",
+    "url": "http://127.0.0.1:8080/blog/correcting-posture-exercises.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 38775,
+    "status": "OK"
+  },
+  {
+    "page": "blog/deadlift-masterclass-strength-safety.html",
+    "url": "http://127.0.0.1:8080/blog/deadlift-masterclass-strength-safety.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 36442,
+    "status": "OK"
+  },
+  {
+    "page": "blog/gut-health-fitness.html",
+    "url": "http://127.0.0.1:8080/blog/gut-health-fitness.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 32525,
+    "status": "OK"
+  },
+  {
+    "page": "blog/hiit-vs-liss.html",
+    "url": "http://127.0.0.1:8080/blog/hiit-vs-liss.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 31082,
+    "status": "OK"
+  },
+  {
+    "page": "blog/home-gym-budget.html",
+    "url": "http://127.0.0.1:8080/blog/home-gym-budget.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 32040,
+    "status": "OK"
+  },
+  {
+    "page": "blog/home-workout-essentials.html",
+    "url": "http://127.0.0.1:8080/blog/home-workout-essentials.html",
+    "statusCode": 200,
+    "responseTimeMs": 2,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30928,
+    "status": "OK"
+  },
+  {
+    "page": "blog/hydration-strategies.html",
+    "url": "http://127.0.0.1:8080/blog/hydration-strategies.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 34728,
+    "status": "OK"
+  },
+  {
+    "page": "blog/intermittent-fasting-guide.html",
+    "url": "http://127.0.0.1:8080/blog/intermittent-fasting-guide.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30006,
+    "status": "OK"
+  },
+  {
+    "page": "blog/kettlebell-training-strength.html",
+    "url": "http://127.0.0.1:8080/blog/kettlebell-training-strength.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30154,
+    "status": "OK"
+  },
+  {
+    "page": "blog/leg-day-masterclass.html",
+    "url": "http://127.0.0.1:8080/blog/leg-day-masterclass.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30309,
+    "status": "OK"
+  },
+  {
+    "page": "blog/macro-counting-101.html",
+    "url": "http://127.0.0.1:8080/blog/macro-counting-101.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30405,
+    "status": "OK"
+  },
+  {
+    "page": "blog/mastering-the-bench-press.html",
+    "url": "http://127.0.0.1:8080/blog/mastering-the-bench-press.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 33432,
+    "status": "OK"
+  },
+  {
+    "page": "blog/mastering-the-lat-pulldown.html",
+    "url": "http://127.0.0.1:8080/blog/mastering-the-lat-pulldown.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28733,
+    "status": "OK"
+  },
+  {
+    "page": "blog/mindset-motivation-psychology.html",
+    "url": "http://127.0.0.1:8080/blog/mindset-motivation-psychology.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28137,
+    "status": "OK"
+  },
+  {
+    "page": "blog/mobility-drills-squats.html",
+    "url": "http://127.0.0.1:8080/blog/mobility-drills-squats.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28145,
+    "status": "OK"
+  },
+  {
+    "page": "blog/overcoming-training-plateau.html",
+    "url": "http://127.0.0.1:8080/blog/overcoming-training-plateau.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28433,
+    "status": "OK"
+  },
+  {
+    "page": "blog/pre-post-workout-nutrition.html",
+    "url": "http://127.0.0.1:8080/blog/pre-post-workout-nutrition.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28477,
+    "status": "OK"
+  },
+  {
+    "page": "blog/progressive-overload-guide.html",
+    "url": "http://127.0.0.1:8080/blog/progressive-overload-guide.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 27607,
+    "status": "OK"
+  },
+  {
+    "page": "blog/recovery-rest-days.html",
+    "url": "http://127.0.0.1:8080/blog/recovery-rest-days.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 33731,
+    "status": "OK"
+  },
+  {
+    "page": "blog/science-based-bicep-growth.html",
+    "url": "http://127.0.0.1:8080/blog/science-based-bicep-growth.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 31845,
+    "status": "OK"
+  },
+  {
+    "page": "blog/science-of-muscle-recovery.html",
+    "url": "http://127.0.0.1:8080/blog/science-of-muscle-recovery.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28367,
+    "status": "OK"
+  },
+  {
+    "page": "blog/sleep-muscle-connection.html",
+    "url": "http://127.0.0.1:8080/blog/sleep-muscle-connection.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 27689,
+    "status": "OK"
+  },
+  {
+    "page": "blog/targeting-three-deltoid-heads.html",
+    "url": "http://127.0.0.1:8080/blog/targeting-three-deltoid-heads.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28409,
+    "status": "OK"
+  },
+  {
+    "page": "blog/top-10-supplements.html",
+    "url": "http://127.0.0.1:8080/blog/top-10-supplements.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28776,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-back-training-beginners.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-back-training-beginners.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29417,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-11.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-cardio-part-11.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29145,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-42.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-cardio-part-42.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26577,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-74.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-cardio-part-74.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28893,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-75.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-cardio-part-75.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28613,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-76.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-cardio-part-76.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28798,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-cardio-part-98.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-cardio-part-98.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26631,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-13.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-13.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28441,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-20.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-20.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28545,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-28.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-28.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28645,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-37.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-37.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28699,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-40.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-40.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28653,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-47.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-47.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28348,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-49.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-49.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28325,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-56.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-56.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28396,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-57.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-57.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29274,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-67.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-67.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29289,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-69.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-69.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29036,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-71.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-71.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29150,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-fat-loss-part-97.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-fat-loss-part-97.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29174,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-10.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-flexibility-part-10.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28950,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-24.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-flexibility-part-24.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29430,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-27.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-flexibility-part-27.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29489,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-29.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-flexibility-part-29.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29352,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-38.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-flexibility-part-38.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29528,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-41.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-flexibility-part-41.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29415,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-50.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-flexibility-part-50.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29438,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-73.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-flexibility-part-73.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29364,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-80.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-flexibility-part-80.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29653,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-87.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-flexibility-part-87.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29085,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-flexibility-part-9.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-flexibility-part-9.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28820,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-12.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-home-workouts-part-12.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26997,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-34.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-home-workouts-part-34.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26712,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-45.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-home-workouts-part-45.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29388,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-53.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-home-workouts-part-53.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29237,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-6.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-home-workouts-part-6.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29491,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-63.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-home-workouts-part-63.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26761,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-66.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-home-workouts-part-66.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30085,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-home-workouts-part-93.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-home-workouts-part-93.html",
+    "statusCode": 200,
+    "responseTimeMs": 2,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26854,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-18.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-18.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29383,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-30.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-30.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29268,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-4.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-4.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26960,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-44.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-44.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29811,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-46.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-46.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29200,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-52.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-52.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29368,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-54.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-54.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29314,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-55.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-55.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29478,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-7.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-7.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29305,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-72.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-72.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29437,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-88.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-88.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26807,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-94.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-94.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29533,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-95.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-95.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26954,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-mindset-part-99.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-mindset-part-99.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29396,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-19.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-muscle-gain-part-19.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30654,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-23.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-muscle-gain-part-23.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30736,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-39.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-muscle-gain-part-39.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30942,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-51.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-muscle-gain-part-51.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 31213,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-60.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-muscle-gain-part-60.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26553,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-62.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-muscle-gain-part-62.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29337,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-64.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-muscle-gain-part-64.html",
+    "statusCode": 200,
+    "responseTimeMs": 2,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29432,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-65.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-muscle-gain-part-65.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29046,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-81.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-muscle-gain-part-81.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28693,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-83.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-muscle-gain-part-83.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29270,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-muscle-gain-part-96.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-muscle-gain-part-96.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29063,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-21.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-nutrition-part-21.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29778,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-26.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-nutrition-part-26.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29484,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-31.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-nutrition-part-31.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29362,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-33.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-nutrition-part-33.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29252,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-36.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-nutrition-part-36.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29224,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-43.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-nutrition-part-43.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29347,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-5.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-nutrition-part-5.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29212,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-68.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-nutrition-part-68.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29025,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-77.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-nutrition-part-77.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26604,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-nutrition-part-82.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-nutrition-part-82.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29466,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-15.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-recovery-part-15.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26578,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-16.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-recovery-part-16.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28969,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-17.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-recovery-part-17.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28836,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-22.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-recovery-part-22.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28858,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-3.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-recovery-part-3.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28851,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-58.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-recovery-part-58.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26935,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-59.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-recovery-part-59.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29347,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-79.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-recovery-part-79.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26761,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-86.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-recovery-part-86.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28957,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-89.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-recovery-part-89.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28989,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-recovery-part-90.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-recovery-part-90.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28646,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-100.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-strength-training-part-100.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26657,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-14.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-strength-training-part-14.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28808,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-2.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-strength-training-part-2.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29284,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-25.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-strength-training-part-25.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28872,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-32.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-strength-training-part-32.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29092,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-35.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-strength-training-part-35.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29549,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-48.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-strength-training-part-48.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29246,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-70.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-strength-training-part-70.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29273,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-78.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-strength-training-part-78.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30322,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-84.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-strength-training-part-84.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30097,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-strength-training-part-91.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-strength-training-part-91.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29857,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-1.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-supplements-part-1.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29990,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-61.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-supplements-part-61.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29780,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-8.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-supplements-part-8.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30543,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-85.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-supplements-part-85.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 27894,
+    "status": "OK"
+  },
+  {
+    "page": "blog/ultimate-guide-supplements-part-92.html",
+    "url": "http://127.0.0.1:8080/blog/ultimate-guide-supplements-part-92.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 27370,
+    "status": "OK"
+  },
+  {
+    "page": "blog/understanding-doms.html",
+    "url": "http://127.0.0.1:8080/blog/understanding-doms.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29065,
+    "status": "OK"
+  },
+  {
+    "page": "blog/vegetarian-athlete-protein.html",
+    "url": "http://127.0.0.1:8080/blog/vegetarian-athlete-protein.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 32261,
+    "status": "OK"
+  },
+  {
+    "page": "blog/yoga-for-weightlifters.html",
+    "url": "http://127.0.0.1:8080/blog/yoga-for-weightlifters.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30125,
+    "status": "OK"
+  },
+  {
+    "page": "blog.html",
+    "url": "http://127.0.0.1:8080/blog.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 204307,
+    "status": "OK"
+  },
+  {
+    "page": "blood-pressure-calculator.html",
+    "url": "http://127.0.0.1:8080/blood-pressure-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 27134,
+    "status": "OK"
+  },
+  {
+    "page": "blood-sugar-converter.html",
+    "url": "http://127.0.0.1:8080/blood-sugar-converter.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28231,
+    "status": "OK"
+  },
+  {
+    "page": "bmi-calculator.html",
+    "url": "http://127.0.0.1:8080/bmi-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 33293,
+    "status": "OK"
+  },
+  {
+    "page": "bodyfat-calculator.html",
+    "url": "http://127.0.0.1:8080/bodyfat-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30720,
+    "status": "OK"
+  },
+  {
+    "page": "breast-cancer-risk.html",
+    "url": "http://127.0.0.1:8080/breast-cancer-risk.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26435,
+    "status": "OK"
+  },
+  {
+    "page": "caloriecalculator.html",
+    "url": "http://127.0.0.1:8080/caloriecalculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 101044,
+    "status": "OK"
+  },
+  {
+    "page": "cancer-risk-calculators.html",
+    "url": "http://127.0.0.1:8080/cancer-risk-calculators.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 21826,
+    "status": "OK"
+  },
+  {
+    "page": "cancer-risk-factors.html",
+    "url": "http://127.0.0.1:8080/cancer-risk-factors.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28688,
+    "status": "OK"
+  },
+  {
+    "page": "cardiovascular-risk-calculator.html",
+    "url": "http://127.0.0.1:8080/cardiovascular-risk-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30022,
+    "status": "OK"
+  },
+  {
+    "page": "cholesterol-calculators.html",
+    "url": "http://127.0.0.1:8080/cholesterol-calculators.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25629,
+    "status": "OK"
+  },
+  {
+    "page": "cholesterol-unit-converter.html",
+    "url": "http://127.0.0.1:8080/cholesterol-unit-converter.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25387,
+    "status": "OK"
+  },
+  {
+    "page": "colorectal-cancer-risk.html",
+    "url": "http://127.0.0.1:8080/colorectal-cancer-risk.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26136,
+    "status": "OK"
+  },
+  {
+    "page": "components/medical-disclaimer.html",
+    "url": "http://127.0.0.1:8080/components/medical-disclaimer.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 2078,
+    "status": "OK"
+  },
+  {
+    "page": "contact.html",
+    "url": "http://127.0.0.1:8080/contact.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 24911,
+    "status": "OK"
+  },
+  {
+    "page": "cookie_policy.html",
+    "url": "http://127.0.0.1:8080/cookie_policy.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 22271,
+    "status": "OK"
+  },
+  {
+    "page": "creatinine-clearance-calculator.html",
+    "url": "http://127.0.0.1:8080/creatinine-clearance-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 23506,
+    "status": "OK"
+  },
+  {
+    "page": "creatinine-unit-converter.html",
+    "url": "http://127.0.0.1:8080/creatinine-unit-converter.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 24299,
+    "status": "OK"
+  },
+  {
+    "page": "diabetes-calculators.html",
+    "url": "http://127.0.0.1:8080/diabetes-calculators.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25310,
+    "status": "OK"
+  },
+  {
+    "page": "diabetes-nutrition.html",
+    "url": "http://127.0.0.1:8080/diabetes-nutrition.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30360,
+    "status": "OK"
+  },
+  {
+    "page": "diabetes-risk-calculator.html",
+    "url": "http://127.0.0.1:8080/diabetes-risk-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28309,
+    "status": "OK"
+  },
+  {
+    "page": "dietplanner.html",
+    "url": "http://127.0.0.1:8080/dietplanner.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 87927,
+    "status": "OK"
+  },
+  {
+    "page": "editorial-policy.html",
+    "url": "http://127.0.0.1:8080/editorial-policy.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 18170,
+    "status": "OK"
+  },
+  {
+    "page": "egfr-calculator.html",
+    "url": "http://127.0.0.1:8080/egfr-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25222,
+    "status": "OK"
+  },
+  {
+    "page": "faq.html",
+    "url": "http://127.0.0.1:8080/faq.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25622,
+    "status": "OK"
+  },
+  {
+    "page": "fib4-calculator.html",
+    "url": "http://127.0.0.1:8080/fib4-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25216,
+    "status": "OK"
+  },
+  {
+    "page": "footer.html",
+    "url": "http://127.0.0.1:8080/footer.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 11754,
+    "status": "OK"
+  },
+  {
+    "page": "general-health-calculators.html",
+    "url": "http://127.0.0.1:8080/general-health-calculators.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 20379,
+    "status": "OK"
+  },
+  {
+    "page": "gestational-age-calculator.html",
+    "url": "http://127.0.0.1:8080/gestational-age-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26096,
+    "status": "OK"
+  },
+  {
+    "page": "gym-empire-arcade.html",
+    "url": "http://127.0.0.1:8080/gym-empire-arcade.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 209796,
+    "status": "OK"
+  },
+  {
+    "page": "hba1c-calculator.html",
+    "url": "http://127.0.0.1:8080/hba1c-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 27910,
+    "status": "OK"
+  },
+  {
+    "page": "health-calculators.html",
+    "url": "http://127.0.0.1:8080/health-calculators.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 36497,
+    "status": "OK"
+  },
+  {
+    "page": "heart-calculators.html",
+    "url": "http://127.0.0.1:8080/heart-calculators.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28043,
+    "status": "OK"
+  },
+  {
+    "page": "heart-rate-zones.html",
+    "url": "http://127.0.0.1:8080/heart-rate-zones.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26000,
+    "status": "OK"
+  },
+  {
+    "page": "hematocrit-converter.html",
+    "url": "http://127.0.0.1:8080/hematocrit-converter.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 24588,
+    "status": "OK"
+  },
+  {
+    "page": "hemoglobin-converter.html",
+    "url": "http://127.0.0.1:8080/hemoglobin-converter.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 24848,
+    "status": "OK"
+  },
+  {
+    "page": "ideal-weight-calculator.html",
+    "url": "http://127.0.0.1:8080/ideal-weight-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28681,
+    "status": "OK"
+  },
+  {
+    "page": "index.html",
+    "url": "http://127.0.0.1:8080/index.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 344139,
+    "status": "OK"
+  },
+  {
+    "page": "iron-intake-calculator.html",
+    "url": "http://127.0.0.1:8080/iron-intake-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 22959,
+    "status": "OK"
+  },
+  {
+    "page": "kidney-calculators.html",
+    "url": "http://127.0.0.1:8080/kidney-calculators.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 18804,
+    "status": "OK"
+  },
+  {
+    "page": "ldl-calculator.html",
+    "url": "http://127.0.0.1:8080/ldl-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 34143,
+    "status": "OK"
+  },
+  {
+    "page": "ldl-hdl-ratio-calculator.html",
+    "url": "http://127.0.0.1:8080/ldl-hdl-ratio-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 24034,
+    "status": "OK"
+  },
+  {
+    "page": "liver-calculators.html",
+    "url": "http://127.0.0.1:8080/liver-calculators.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 18656,
+    "status": "OK"
+  },
+  {
+    "page": "liver-unit-converter.html",
+    "url": "http://127.0.0.1:8080/liver-unit-converter.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25347,
+    "status": "OK"
+  },
+  {
+    "page": "lung-cancer-risk.html",
+    "url": "http://127.0.0.1:8080/lung-cancer-risk.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25366,
+    "status": "OK"
+  },
+  {
+    "page": "macro-calculator.html",
+    "url": "http://127.0.0.1:8080/macro-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29600,
+    "status": "OK"
+  },
+  {
+    "page": "max-heart-rate.html",
+    "url": "http://127.0.0.1:8080/max-heart-rate.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25246,
+    "status": "OK"
+  },
+  {
+    "page": "mean-arterial-pressure-calculator.html",
+    "url": "http://127.0.0.1:8080/mean-arterial-pressure-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25592,
+    "status": "OK"
+  },
+  {
+    "page": "medical_disclaimer.html",
+    "url": "http://127.0.0.1:8080/medical_disclaimer.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 18604,
+    "status": "OK"
+  },
+  {
+    "page": "navbar.html",
+    "url": "http://127.0.0.1:8080/navbar.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 8787,
+    "status": "OK"
+  },
+  {
+    "page": "non-hdl-calculator.html",
+    "url": "http://127.0.0.1:8080/non-hdl-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 24227,
+    "status": "OK"
+  },
+  {
+    "page": "nutrition-calculator.html",
+    "url": "http://127.0.0.1:8080/nutrition-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25393,
+    "status": "OK"
+  },
+  {
+    "page": "nutrition.html",
+    "url": "http://127.0.0.1:8080/nutrition.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 75461,
+    "status": "OK"
+  },
+  {
+    "page": "phase33-404-sitemap-videoaudit.html",
+    "url": "http://127.0.0.1:8080/phase33-404-sitemap-videoaudit.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25042,
+    "status": "OK"
+  },
+  {
+    "page": "pre-pregnancy-bmi-calculator.html",
+    "url": "http://127.0.0.1:8080/pre-pregnancy-bmi-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26792,
+    "status": "OK"
+  },
+  {
+    "page": "pregnancy-calculators.html",
+    "url": "http://127.0.0.1:8080/pregnancy-calculators.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 30844,
+    "status": "OK"
+  },
+  {
+    "page": "pregnancy-calorie-calculator.html",
+    "url": "http://127.0.0.1:8080/pregnancy-calorie-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28403,
+    "status": "OK"
+  },
+  {
+    "page": "pregnancy-calorie-needs-trimester.html",
+    "url": "http://127.0.0.1:8080/pregnancy-calorie-needs-trimester.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28135,
+    "status": "OK"
+  },
+  {
+    "page": "pregnancy-due-date-calculator.html",
+    "url": "http://127.0.0.1:8080/pregnancy-due-date-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 34705,
+    "status": "OK"
+  },
+  {
+    "page": "pregnancy-weight-gain-calculator.html",
+    "url": "http://127.0.0.1:8080/pregnancy-weight-gain-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 36136,
+    "status": "OK"
+  },
+  {
+    "page": "privacy.html",
+    "url": "http://127.0.0.1:8080/privacy.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 19415,
+    "status": "OK"
+  },
+  {
+    "page": "protein-calculator.html",
+    "url": "http://127.0.0.1:8080/protein-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25269,
+    "status": "OK"
+  },
+  {
+    "page": "pulse-pressure-calculator.html",
+    "url": "http://127.0.0.1:8080/pulse-pressure-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25520,
+    "status": "OK"
+  },
+  {
+    "page": "resources.html",
+    "url": "http://127.0.0.1:8080/resources.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 12175,
+    "status": "OK"
+  },
+  {
+    "page": "resting-heart-rate.html",
+    "url": "http://127.0.0.1:8080/resting-heart-rate.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26731,
+    "status": "OK"
+  },
+  {
+    "page": "skin-cancer-risk.html",
+    "url": "http://127.0.0.1:8080/skin-cancer-risk.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 25828,
+    "status": "OK"
+  },
+  {
+    "page": "tdee-calculator.html",
+    "url": "http://127.0.0.1:8080/tdee-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 29800,
+    "status": "OK"
+  },
+  {
+    "page": "terms_of_service.html",
+    "url": "http://127.0.0.1:8080/terms_of_service.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 21594,
+    "status": "OK"
+  },
+  {
+    "page": "top-5-bicep-exercises-for-muscle-growth.html",
+    "url": "http://127.0.0.1:8080/top-5-bicep-exercises-for-muscle-growth.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 41872,
+    "status": "OK"
+  },
+  {
+    "page": "top-5-chest-exercises-for-muscle-growth.html",
+    "url": "http://127.0.0.1:8080/top-5-chest-exercises-for-muscle-growth.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 42148,
+    "status": "OK"
+  },
+  {
+    "page": "top-7-back-exercises-for-muscle-growth.html",
+    "url": "http://127.0.0.1:8080/top-7-back-exercises-for-muscle-growth.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 53895,
+    "status": "OK"
+  },
+  {
+    "page": "total-hdl-ratio-calculator.html",
+    "url": "http://127.0.0.1:8080/total-hdl-ratio-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 23915,
+    "status": "OK"
+  },
+  {
+    "page": "trimester-calculator.html",
+    "url": "http://127.0.0.1:8080/trimester-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 26360,
+    "status": "OK"
+  },
+  {
+    "page": "water-intake-calculator.html",
+    "url": "http://127.0.0.1:8080/water-intake-calculator.html",
+    "statusCode": 200,
+    "responseTimeMs": 0,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 28122,
+    "status": "OK"
+  },
+  {
+    "page": "weight-metabolic-calculators.html",
+    "url": "http://127.0.0.1:8080/weight-metabolic-calculators.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 20636,
+    "status": "OK"
+  },
+  {
+    "page": "workoutplanner.html",
+    "url": "http://127.0.0.1:8080/workoutplanner.html",
+    "statusCode": 200,
+    "responseTimeMs": 1,
+    "contentType": "text/html; charset=utf-8",
+    "contentLength": 139972,
+    "status": "OK"
+  }
+]

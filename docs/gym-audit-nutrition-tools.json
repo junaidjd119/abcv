@@ -1,0 +1,159 @@
+{
+  "totalTools": 22,
+  "tools": [
+    {
+      "page": "blog/hydration-strategies.html",
+      "title": "Optimal Hydration Strategies for Athletes & Gym Performance",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "blood-sugar-converter.html",
+      "title": "Blood Sugar Converter – mg/dL to mmol/L | GymTranning",
+      "category": "Diabetes/Metabolic",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "bmi-calculator.html",
+      "title": "BMI Calculator – Accurate Body Mass Index & Healthy Weight Range | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "bodyfat-calculator.html",
+      "title": "Body Fat Calculator – US Navy Circumference Method | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "caloriecalculator.html",
+      "title": "Calorie Calculator – Calculate Daily Calories, TDEE & BMR | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "cardiovascular-risk-calculator.html",
+      "title": "Cardiovascular Risk Calculator – 10-Year ASCVD Score | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "diabetes-calculators.html",
+      "title": "Diabetes Calculators – Blood Sugar, HbA1c & Diabetes Risk | GymTranning",
+      "category": "Diabetes/Metabolic",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "diabetes-risk-calculator.html",
+      "title": "Diabetes Risk Calculator – Type 2 Risk Assessment | GymTranning",
+      "category": "Diabetes/Metabolic",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "general-health-calculators.html",
+      "title": "General Health Calculators & Reference Converters | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "gestational-age-calculator.html",
+      "title": "Gestational Age Calculator – Calculate Weeks & Days | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "hba1c-calculator.html",
+      "title": "HbA1c Calculator – A1C to eAG Conversion | GymTranning",
+      "category": "Diabetes/Metabolic",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "health-calculators.html",
+      "title": "Free Health & Medical Calculators | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "hematocrit-converter.html",
+      "title": "Hematocrit Unit Converter – Percentage & Fraction | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "ideal-weight-calculator.html",
+      "title": "Ideal Body Weight Calculator – Devine, Robinson & Miller Formulas | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "macro-calculator.html",
+      "title": "Macro Calculator – Daily Protein, Carbs & Fat Targets | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "mean-arterial-pressure-calculator.html",
+      "title": "Mean Arterial Pressure Calculator – MAP Hemodynamics | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": true,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "nutrition-calculator.html",
+      "title": "Nutrition Calculator – Daily Calories & Macronutrient Breakdown | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "protein-calculator.html",
+      "title": "Daily Protein Calculator – Optimal Protein for Muscle & Health | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "tdee-calculator.html",
+      "title": "TDEE Calculator – Total Daily Energy Expenditure & BMR | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "trimester-calculator.html",
+      "title": "Pregnancy Trimester Calculator – Milestones & Timeline | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "water-intake-calculator.html",
+      "title": "Daily Water Intake Calculator – Optimal Hydration by Body Weight | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    },
+    {
+      "page": "weight-metabolic-calculators.html",
+      "title": "Weight & Metabolic Health Calculators – BMI, Body Fat & TDEE | GymTranning",
+      "category": "General Fitness & Health",
+      "hasEducationalSections": false,
+      "hasDisclaimer": true
+    }
+  ]
+}

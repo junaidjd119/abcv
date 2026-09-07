@@ -1,0 +1,9 @@
+{
+  "claimedPage": "accessibility.html",
+  "imagesWithoutAlt": 0,
+  "buttonsWithoutText": 3,
+  "formInputsTotal": 119,
+  "keyboardNavSupport": true,
+  "skipLinksPresent": 2,
+  "wcagComplianceEstimate": "Targeting WCAG 2.1 AA (informal estimate, not certified)"
+}

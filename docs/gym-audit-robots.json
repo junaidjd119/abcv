@@ -1,0 +1,34 @@
+{
+  "directives": {
+    "userAgents": [
+      "*"
+    ],
+    "allows": [
+      "/",
+      "/blog/",
+      "/css/",
+      "/js/",
+      "/thumbnails/",
+      "/downloads/"
+    ],
+    "disallows": [
+      "/404.html",
+      "/node_modules/",
+      "/package.json",
+      "/package-lock.json",
+      "/*report*.html",
+      "/*audit*.html",
+      "/phase*-backups/"
+    ],
+    "sitemaps": [
+      "https://gymtranning.com/sitemap.xml",
+      "https://gymtranning.com/video-sitemap.xml"
+    ]
+  },
+  "blockingCssJs": false,
+  "blockingImages": false,
+  "blockingVideos": false,
+  "sitemapDeclared": true,
+  "videoSitemapDeclared": true,
+  "safe": true
+}

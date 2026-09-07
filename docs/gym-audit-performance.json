@@ -1,0 +1,8 @@
+{
+  "cdnProvider": "Fastly / Varnish CDN on GitHub Pages",
+  "gzipCompression": "Enabled via GitHub Pages CDN",
+  "modernImageFormats": "JPEG / PNG / WebP assets present",
+  "lazyLoadingUsed": 1017,
+  "preconnectPreloads": true,
+  "averageHtmlSize": "31 KB"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "page": "components/medical-disclaimer.html",
+    "issue": "Missing H1 heading",
+    "severity": "P1"
+  },
+  {
+    "page": "footer.html",
+    "issue": "Missing H1 heading",
+    "severity": "P1"
+  },
+  {
+    "page": "navbar.html",
+    "issue": "Missing H1 heading",
+    "severity": "P1"
+  }
+]

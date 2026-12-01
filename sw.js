@@ -1,5 +1,5 @@
 // Service Worker for GymTranning - Offline Caching
-const CACHE_NAME = 'gymtranning-v1';
+const CACHE_NAME = 'gymtranning-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -18,6 +18,8 @@ const STATIC_ASSETS = [
   '/favicon.ico',
   '/apple-touch-icon.png',
   '/og-image.jpg',
+  '/favicon.svg',
+  '/sitemap.html',
   '/logo.png',
   '/logo_cropped.png',
   'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap',

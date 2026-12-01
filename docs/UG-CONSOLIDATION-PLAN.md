@@ -62,3 +62,8 @@ This file is internal planning (blocked from crawling by `Disallow: /docs/` in
   weeks, check whether the new guide ranks — then repeat for the other nine.
 - Estimated effort: 1 category guide rewrite ≈ 1–2 days of writing;
   10 categories ≈ 2–3 weeks. Do not attempt all 100 pages at once.
+
+## Supplements test — DONE (1 December 2026, PR #2)
+- Consolidated guide created: `blog/ultimate-guide-supplements.html` (protein, creatine, caffeine, omega-3, hierarchy — with links to the 5 part pages).
+- 5 part pages (part-1, part-61, part-8, part-85, part-92) now canonical + meta-refresh to the guide; removed from sitemap.
+- Wait 3-4 weeks, check Search Console for the new guide, then repeat for the next category (Fat Loss, 13 pages).

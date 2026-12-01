@@ -1,8 +1,5 @@
 # ads.txt file for Gymtranning.com
-# Google AdSense Publisher
-# IMPORTANT: Replace YOUR_ADSENSE_ID_HERE with your real Google AdSense Publisher ID
-# TODO: The real AdSense Publisher ID must be added before monetization.
-google.com, pub-YOUR_ADSENSE_ID_HERE, DIRECT, f08c47fec0942fa0
-
-# Note: The ID above must be updated before ads will display correctly.
-# More info: https://support.google.com/admanager/answer/7674157
+# Google AdSense is not configured yet. No AdSense publisher ID has been assigned.
+# Add your real publisher ID on the line below once AdSense approves this site:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Do not use a placeholder ID — an invalid ads.txt entry can block ad serving.

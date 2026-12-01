@@ -10,21 +10,16 @@
   "scope": "/",
   "icons": [
     {
-      "src": "/favicon.ico",
-      "sizes": "48x48",
-      "type": "image/x-icon"
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     },
     {
-      "src": "/apple-touch-icon.png",
-      "sizes": "180x180",
+      "src": "/logo.png",
+      "sizes": "384x256",
       "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/og-image.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "categories": ["health", "fitness", "lifestyle"],
@@ -34,21 +29,21 @@
       "short_name": "Calories",
       "description": "Calculate your daily calorie needs",
       "url": "/caloriecalculator.html",
-      "icons": [{ "src": "/favicon.ico", "sizes": "48x48" }]
+      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
     },
     {
       "name": "Workout Planner",
       "short_name": "Workout",
       "description": "Build custom workout routines",
       "url": "/workoutplanner.html",
-      "icons": [{ "src": "/favicon.ico", "sizes": "48x48" }]
+      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
     },
     {
       "name": "Health Calculators",
       "short_name": "Health",
       "description": "Medical and health assessment tools",
       "url": "/health-calculators.html",
-      "icons": [{ "src": "/favicon.ico", "sizes": "48x48" }]
+      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
     }
   ]
 }

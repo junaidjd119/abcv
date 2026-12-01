@@ -1,5 +1,32 @@
 ﻿// Centralized Layout Loader - Navbar & Footer
 (function () {
+    // Google Analytics (GA4) — shared install for every page that loads layout.js.
+    // Pages with an inline gtag snippet (calculators, homepage) already define
+    // window.gtag, so skip those to avoid double-counting pageviews. Blog pages
+    // have no inline snippet (134 of 141 were unmeasured), so this covers them.
+    if (!window.gtag) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-J3YYRQ301T');
+        window.gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+        var consent = null;
+        try { consent = localStorage.getItem('cookieConsent'); } catch (e) { /* private mode */ }
+        if (consent === 'accepted') {
+            window.gtag('consent', 'update', {
+                'ad_storage': 'granted',
+                'analytics_storage': 'granted'
+            });
+        }
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T';
+        document.head.appendChild(gaScript);
+    }
     function loadComponent(containerId, filePath, callback) {
         const container = document.getElementById(containerId);
         if (!container) return;

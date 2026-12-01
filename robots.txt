@@ -12,6 +12,7 @@ Disallow: /package-lock.json
 Disallow: /*report*.html
 Disallow: /*audit*.html
 Disallow: /phase*-backups/
+Disallow: /docs/
 
 Sitemap: https://gymtranning.com/sitemap.xml
 Sitemap: https://gymtranning.com/video-sitemap.xml

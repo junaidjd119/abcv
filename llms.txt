@@ -1,0 +1,59 @@
+# GymTranning.com
+
+> GymTranning is a free fitness website with science-based workout plans,
+> nutrition guides, diet plans for Pakistan, and interactive health and
+> fitness calculators. Content is in English, with a focus on practical
+> guidance for Pakistani gym-goers (local foods, PKR prices).
+
+## Key pages
+
+- [Home](https://gymtranning.com/): workout plans, nutrition tools, calculators and blog
+- [Workout Planner](https://gymtranning.com/workoutplanner.html): build custom workout routines
+- [Diet Planner](https://gymtranning.com/dietplanner.html): personalised meal plans with macros and grocery lists
+- [Calorie Calculator](https://gymtranning.com/caloriecalculator.html): TDEE and BMR
+- [Blog](https://gymtranning.com/blog.html): training, nutrition, recovery and mindset guides
+- [About](https://gymtranning.com/about.html): what GymTranning is and its editorial approach
+- [Editorial Policy](https://gymtranning.com/editorial-policy.html): writing standards, review process and fact-checking
+- [Author: GymTranning Editorial Team](https://gymtranning.com/blog/author-gymtranning-editorial-team.html)
+- [Contact](https://gymtranning.com/contact.html): gymtranning@gmail.com
+
+## Calculators
+
+- [Calorie Calculator (TDEE & BMR)](https://gymtranning.com/caloriecalculator.html)
+- [BMI Calculator](https://gymtranning.com/bmi-calculator.html)
+- [Macro Calculator](https://gymtranning.com/macro-calculator.html)
+- [Protein Calculator](https://gymtranning.com/protein-calculator.html)
+- [Body Fat Calculator](https://gymtranning.com/bodyfat-calculator.html)
+- [TDEE Calculator](https://gymtranning.com/tdee-calculator.html)
+- [Water Intake Calculator](https://gymtranning.com/water-intake-calculator.html)
+- [Heart Rate Zones](https://gymtranning.com/heart-rate-zones.html)
+- [Blood Pressure Calculator](https://gymtranning.com/blood-pressure-calculator.html)
+- [Blood Sugar Converter](https://gymtranning.com/blood-sugar-converter.html)
+- [Nutrition Calculator](https://gymtranning.com/nutrition-calculator.html)
+- Full list: [Health Calculators](https://gymtranning.com/health-calculators.html) and [General Health Calculators](https://gymtranning.com/general-health-calculators.html)
+
+## Diet plans for Pakistan
+
+- [1500 Calorie Diet Plan Pakistan](https://gymtranning.com/blog/1500-calorie-diet-plan-pakistan.html)
+- [2000 Calorie Diet Plan Pakistan](https://gymtranning.com/blog/2000-calorie-diet-plan-pakistan.html)
+- [Weight Gain Diet Plan Pakistan (2700 kcal)](https://gymtranning.com/blog/weight-gain-diet-plan-pakistan.html)
+- [Best Cheap Protein Foods in Pakistan](https://gymtranning.com/blog/best-cheap-protein-foods-pakistan.html)
+- [Beginner Gym Workout Plan Pakistan](https://gymtranning.com/blog/beginner-gym-workout-plan-pakistan.html)
+
+## Blog categories
+
+- [Cardio](https://gymtranning.com/blog/category-cardio.html)
+- [Fat Loss](https://gymtranning.com/blog/category-fat-loss.html)
+- [Muscle Gain](https://gymtranning.com/blog/category-muscle-gain.html)
+- [Strength Training](https://gymtranning.com/blog/category-strength-training.html)
+- [Nutrition](https://gymtranning.com/blog/category-nutrition.html)
+- [Recovery](https://gymtranning.com/blog/category-recovery.html)
+- [Flexibility](https://gymtranning.com/blog/category-flexibility.html)
+- [Home Workouts](https://gymtranning.com/blog/category-home-workouts.html)
+- [Mindset](https://gymtranning.com/blog/category-mindset.html)
+- [Supplements](https://gymtranning.com/blog/category-supplements.html)
+
+## Optional
+
+- [Sitemap](https://gymtranning.com/sitemap.xml) (222 URLs)
+- [Video sitemap](https://gymtranning.com/video-sitemap.xml) (391 exercise videos)

@@ -27,6 +27,7 @@
 <title>Pregnancy Due Date Calculator – Estimate Your Due Date</title>
 <link href="/favicon.ico" rel="icon" type="image/x-icon">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
 <!-- SEO Meta Tags -->
 <meta name="description" content="Estimate your baby&#x27;s due date using Naegele&#x27;s rule based on your last menstrual period (LMP). Get key trimester milestones and clinical insights with">
@@ -63,29 +64,6 @@
     "@type": "Organization",
     "name": "GymTranning"
   }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How is the due date calculated?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Naegele's rule adds one year, subtracts three months, and adds seven days to the first day of the last menstrual period (LMP). For cycle length adjustment: due date = LMP + 9 months + 7 days - (cycle length - 28). Range: ±2 weeks normal (±3 weeks for irregular cycles)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How accurate is the due date?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ultrasound in the first trimester is the most accurate method (±5-7 days). LMP-based due dates are accurate within ±2 weeks for about 80% of pregnancies. Only about 5% of babies are born exactly on their due date."}
-    }
-  ]
 }
 </script>
 
@@ -571,8 +549,37 @@
         <header class="calculator-header"><div class="icon" aria-hidden="true">
                 <i class="fas fa-calendar-alt"></i>
             </div><h1>Pregnancy Due Date Calculator</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Pregnancy Due Date Calculator" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center"><p class="calculator-intro">Estimate your expected delivery date (EDD) based on the first day of your last menstrual period (LMP) using standard clinical obstetric algorithms.</p></header>
+<img src="https://gymtranning.com/og-image.jpg" alt="Pregnancy Due Date Calculator" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center"><p class="calculator-intro">Estimate your expected delivery date (EDD) based on the first day of your last menstrual period (LMP) using standard clinical obstetric algorithms.</p></header>
 
+<div class="medical-disclaimer" role="region" aria-labelledby="medical-disclaimer-title" style="
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    border: 1px solid #ffb74d;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+">
+    <div class="icon" aria-hidden="true" style="
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        background: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    ">
+        <i class="fas fa-exclamation-triangle" style="color: #f39c12; font-size: 1.1rem;"></i>
+    </div>
+    <div class="content" style="flex: 1; min-width: 250px;">
+        <strong id="medical-disclaimer-title" style="color: #bf8600; display: block; margin-bottom: 0.35rem; font-size: 0.95rem;">Medical Disclaimer</strong>
+        <p style="font-size: 0.875rem; color: #6b5b00; margin: 0;">These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p>
+    </div>
+</div>
         <!-- Input Form -->
         <section class="input-section" aria-labelledby="calculator-instructions">
             <div id="calculator-instructions" style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text);">

@@ -827,8 +827,9 @@
 
     /* MOBILE */
     @media(max-width:600px) {
-      .hero { padding: 36px 16px }
-      .hero h1 { font-size: 1.5rem }
+      .hero-section { padding: 24px 16px !important }
+      .hero-section h1 { font-size: 1.5rem }
+      .hero-section img.gt-hero-img { max-height: 240px !important }
       .sum-bar { grid-template-columns: repeat(2, 1fr); padding: 12px; gap: 8px; }
       .sum-stat { padding: 5px; }
       .meal-hdr { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -1012,7 +1013,7 @@
 <a class="skip-link" href="#main-content" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#10B981;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
 <div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/index.html">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/sitemap.html">All Pages</a></nav></noscript></div>
 <main id="main-content">
-<div class="hero-section" style="background: linear-gradient(135deg, #2563EB 0%, #10B981 100%); color: #fff; width: 100%; padding: 40px 20px; text-align: center; margin-bottom: 20px">
+<div class="hero-section" style="background: linear-gradient(180deg, #2563EB 0%, #10B981 100%); color: #fff; width: 100%; padding: 40px 20px; text-align: center; margin-bottom: 20px">
 <div class="hero-content" style="max-width: 800px; margin: 0 auto">
 <h1>Free Diet Planner</h1>
 <img src="images/heroes/hero-diet-planner.svg" alt="Free Diet Planner" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Nutrition apple with leaf">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#16A34A"/><stop offset="1" stop-color="#14532D"/>
+</linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#4ADE80"/><stop offset="1" stop-color="#15803D"/>
+</linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.45" r="0.55">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#glow)"/>
+<circle cx="1050" cy="90" r="180" fill="#ffffff" fill-opacity="0.06"/>
+<circle cx="1050" cy="90" r="120" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+<circle cx="120" cy="560" r="150" fill="#ffffff" fill-opacity="0.05"/>
+<circle cx="120" cy="560" r="95" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+<path d="M0 520 L1200 140 L1200 630 L0 630 Z" fill="#000000" fill-opacity="0.08"/>
+<circle cx="980" cy="480" r="10" fill="#4ADE80" fill-opacity="0.7"/>
+<circle cx="180" cy="140" r="8" fill="#4ADE80" fill-opacity="0.7"/>
+<circle cx="880" cy="120" r="6" fill="#ffffff" fill-opacity="0.5"/>
+<circle cx="240" cy="480" r="6" fill="#ffffff" fill-opacity="0.4"/>
+<g>
+<circle cx="600" cy="330" r="150" fill="#ffffff" fill-opacity="0.95"/>
+<circle cx="600" cy="330" r="150" fill="none" stroke="url(#ac)" stroke-width="8"/>
+<path d="M600 218 q-6 -44 26 -66 q10 40 -26 66 Z" fill="url(#ac)"/>
+<path d="M600 220 q-58 -30 -96 6 q44 34 96 -6 Z" fill="url(#ac)" fill-opacity="0.8"/>
+<circle cx="560" cy="310" r="14" fill="url(#ac)" fill-opacity="0.5"/>
+<circle cx="640" cy="360" r="10" fill="url(#ac)" fill-opacity="0.4"/>
+</g>
+</svg>

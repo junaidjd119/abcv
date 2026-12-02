@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Home workouts house">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#134E4A"/>
+</linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#0F766E"/>
+</linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.45" r="0.55">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#glow)"/>
+<circle cx="1050" cy="90" r="180" fill="#ffffff" fill-opacity="0.06"/>
+<circle cx="1050" cy="90" r="120" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+<circle cx="120" cy="560" r="150" fill="#ffffff" fill-opacity="0.05"/>
+<circle cx="120" cy="560" r="95" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+<path d="M0 520 L1200 140 L1200 630 L0 630 Z" fill="#000000" fill-opacity="0.08"/>
+<circle cx="980" cy="480" r="10" fill="#2DD4BF" fill-opacity="0.7"/>
+<circle cx="180" cy="140" r="8" fill="#2DD4BF" fill-opacity="0.7"/>
+<circle cx="880" cy="120" r="6" fill="#ffffff" fill-opacity="0.5"/>
+<circle cx="240" cy="480" r="6" fill="#ffffff" fill-opacity="0.4"/>
+<g>
+<path d="M600 150 L830 330 L790 330 L790 480 L410 480 L410 330 L370 330 Z" fill="#ffffff" fill-opacity="0.95"/>
+<path d="M600 150 L830 330 L790 330 L790 480 L410 480 L410 330 L370 330 Z" fill="none" stroke="url(#ac)" stroke-width="8" stroke-linejoin="round"/>
+<rect x="560" y="380" width="80" height="100" rx="10" fill="url(#ac)"/>
+<rect x="450" y="360" width="60" height="60" rx="8" fill="url(#ac)" fill-opacity="0.7"/>
+<rect x="690" y="360" width="60" height="60" rx="8" fill="url(#ac)" fill-opacity="0.7"/>
+<circle cx="600" cy="315" r="215" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="3" stroke-dasharray="4 14"/>
+</g>
+</svg>

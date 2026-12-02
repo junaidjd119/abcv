@@ -2548,7 +2548,7 @@
             searchInput.addEventListener('input', (e) => {
                 const term = e.target.value.toLowerCase();
                 blogCards.forEach(card => {
-                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const title = card.querySelector('h2').textContent.toLowerCase();
                     const desc = card.querySelector('p').textContent.toLowerCase();
                     if (title.includes(term) || desc.includes(term)) {
                         card.style.display = 'flex';

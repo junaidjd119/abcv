@@ -15,6 +15,7 @@
 <title>Max Heart Rate Calculator – Tanaka & Fox Equations</title>
 <link href="/favicon.ico" rel="icon" type="image/x-icon">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
 <meta name="description" content="Calculate your age-predicted maximum heart rate using the contemporary Tanaka equation (208 - 0.7 × Age) and traditional Fox formula with GymTranning.">
 <meta content="GymTranning Editorial Team" name="author">
@@ -77,17 +78,6 @@
     .limitations-box li { margin-bottom: 0.35rem; }
 </style>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Maximum Heart Rate Estimator | GymTranning",
-  "url": "https://gymtranning.com/max-heart-rate.html",
-  "applicationCategory": "HealthApplication",
-  "operatingSystem": "All",
-  "description": "Calculate your estimated maximum heart rate (MHR) using Tanaka, Fox, and Gellish formulas."
-}
-</script>
 
 <style id="seo-enhancements-style">
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
@@ -352,7 +342,7 @@
             </div>
         </div>
         <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div><h1>Maximum Heart Rate (MHR) Calculator</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Maximum Heart Rate (MHR) Calculator" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center"><p class="calculator-intro">Calculate your age-predicted maximum heart rate (MHR) in beats per minute to optimize cardiovascular conditioning and establish safe training boundaries.</p></header>
+<img src="https://gymtranning.com/og-image.jpg" alt="Maximum Heart Rate (MHR) Calculator" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center"><p class="calculator-intro">Calculate your age-predicted maximum heart rate (MHR) in beats per minute to optimize cardiovascular conditioning and establish safe training boundaries.</p></header>
 
         <div class="calc-card">
             <form id="mhrForm" onsubmit="calcMHR(event)">
@@ -412,6 +402,12 @@
 
             <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>Max heart rate represents the highest heart rate an individual can achieve during maximal, all-out physical exertion. It naturally declines with age as intrinsic pacemaker sensitivity decreases.</p>
+
+            <h2><i class="fas fa-running text-primary"></i> Using Maximum Heart Rate in Your Training</h2>
+            <p>Maximum heart rate, or MHR, is the highest heart rate you can reach during all-out effort. It is mostly set by age and genetics, and it falls gradually as you get older — roughly by less than one beat per year. The Tanaka formula used by this calculator, 208 minus 0.7 times age, fits most adults better than the older 220 minus age rule, which tends to overestimate MHR in older people and underestimate it in younger ones. Either way, any formula gives an estimate: individual MHR can sit 10 to 12 beats above or below the predicted value.</p>
+            <p>MHR becomes useful when you turn it into training zones. A common five-zone model uses percentages of MHR: zone 2, around 60 to 70 percent, is the easy conversational pace where most endurance base is built; 70 to 80 percent is a steady tempo effort; 80 to 90 percent is threshold work; and above 90 percent is short, hard intervals. Most of a week’s training should sit in the easier zones, with only a small share at high intensity — a pattern that holds whether you run, cycle, swim, or play a sport.</p>
+            <p>A high maximum heart rate is not a sign of fitness, and a low one is not a sign of poor fitness. Training lowers your resting heart rate and lets you hold a higher share of your maximum for longer, but it barely changes the maximum itself. Two equally fit people of the same age can have maximums 20 beats apart and both be perfectly normal.</p>
+            <p>Use the number with common sense. Wrist sensors often lag or misread at very high intensities, so a chest strap is more reliable for zone training. Medicines such as beta-blockers blunt heart rate and make zone targets misleading. And if heart rate, effort, and the talk test disagree — you can still speak in full sentences at what should be a hard zone — trust your body over the watch and check with a doctor if anything feels wrong.</p>
 
             <h2><i class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
             <div class="faq-accordion">

@@ -15,6 +15,7 @@
 <title>Diabetic Nutrition & Carbohydrate Guide | GymTranning</title>
 <link href="/favicon.ico" rel="icon" type="image/x-icon">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
 <meta name="description" content="Calculate balanced mealtime carbohydrate allowances, fiber targets, and macronutrient distributions for stable postprandial glucose control.">
 <meta content="GymTranning Editorial Team" name="author">
@@ -45,7 +46,7 @@
     :root {
         --primary: #2d5bff; --primary-dark: #1a49e6; --accent: #00c896; --dark: #2c3e50;
         --gray: #e6e9f0; --text: #4a5568; --card-shadow: 0 10px 30px rgba(45, 91, 255, 0.1);
-        --transition: all 0.3s ease; --calc-color: #14b8a6; --calc-dark: #0d9488;
+        --transition: all 0.3s ease; --calc-color: #0f766e; --calc-dark: #115e59;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Poppins', 'Roboto', sans-serif; background-color: #f0f3ff; color: var(--text); line-height: 1.7; min-height: 100vh; overflow-x: hidden; }
@@ -89,17 +90,6 @@
     @media (max-width: 768px) { .category-grid { grid-template-columns: 1fr; } .calc-card { padding: 1.5rem; } }
 </style>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Diabetes Nutrition & Carbohydrate Budget Calculator | GymTranning",
-  "url": "https://gymtranning.com/diabetes-nutrition.html",
-  "applicationCategory": "HealthApplication",
-  "operatingSystem": "All",
-  "description": "Calculate daily carbohydrate budgets and meal-by-meal carb distribution per ADA guidelines."
-}
-</script>
 
 <style id="seo-enhancements-style">
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
@@ -365,7 +355,7 @@
         </div>
         <div style="max-width: 800px; margin: 0 auto;">
             <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-utensils"></i></div><h1>Diabetic Carbohydrate & Nutrition Guide</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Diabetic Carbohydrate &amp; Nutrition Guide" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center"><p class="calculator-intro">Estimate balanced mealtime carbohydrate allocations, fiber targets, and protein-fat distributions to promote steady blood glucose management.</p></header>
+<img src="https://gymtranning.com/og-image.jpg" alt="Diabetic Carbohydrate &amp; Nutrition Guide" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center"><p class="calculator-intro">Estimate balanced mealtime carbohydrate allocations, fiber targets, and protein-fat distributions to promote steady blood glucose management.</p></header>
 
             <div class="calc-card">
                 <form id="dNutForm" onsubmit="calcDiabetesNut(event)">
@@ -408,17 +398,17 @@
                     </div>
                     <div class="grid grid-cols-3 gap-3 text-center mb-4">
                         <div class="p-3 bg-white rounded-lg border border-slate-200">
-                            <span class="text-xs text-slate-400 block uppercase font-bold">Carbs (40%)</span>
+                            <span class="text-xs text-slate-500 block uppercase font-bold">Carbs (40%)</span>
                             <strong id="dnCarbTotal" class="text-lg text-teal-600">180g</strong>
                             <span class="text-xs text-slate-500 block">720 kcal</span>
                         </div>
                         <div class="p-3 bg-white rounded-lg border border-slate-200">
-                            <span class="text-xs text-slate-400 block uppercase font-bold">Protein (25%)</span>
+                            <span class="text-xs text-slate-500 block uppercase font-bold">Protein (25%)</span>
                             <strong id="dnProteinTotal" class="text-lg text-sky-600">112g</strong>
                             <span class="text-xs text-slate-500 block">450 kcal</span>
                         </div>
                         <div class="p-3 bg-white rounded-lg border border-slate-200">
-                            <span class="text-xs text-slate-400 block uppercase font-bold">Fats (35%)</span>
+                            <span class="text-xs text-slate-500 block uppercase font-bold">Fats (35%)</span>
                             <strong id="dnFatTotal" class="text-lg text-amber-600">70g</strong>
                             <span class="text-xs text-slate-500 block">630 kcal</span>
                         </div>

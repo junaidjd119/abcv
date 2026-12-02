@@ -1,3 +1,22 @@
+# GymTranning.com robots.txt
+#
+# AI-crawler policy (decided 2026-12-02, Phase 9 — Trust & AI readiness):
+# - AI SEARCH crawlers are ALLOWED. OAI-SearchBot (ChatGPT search),
+#   Claude-SearchBot (Claude search) and PerplexityBot (Perplexity) bring
+#   this site's pages into AI answers; that is the site's main new
+#   discovery channel while it has almost no search traffic.
+# - Google-Extended is ALLOWED. It controls use of this site's content in
+#   Google AI features (AI Overviews, Gemini). Blocking it would only reduce
+#   visibility in Google search features.
+# - AI TRAINING crawlers are NOT blocked either. The User-agent: * group
+#   below allows all crawlers, including training crawlers, by default.
+#   This is a deliberate ALLOW decision, not an oversight: the site's
+#   content is generic public fitness information with no licensing value,
+#   and maximum distribution is the site's goal. It can be reversed at any
+#   time by adding Disallow rules for specific agents below.
+# - Note: robots.txt is a voluntary request, not access control; it does
+#   not stop a crawler that ignores it.
+
 User-agent: *
 Allow: /
 Allow: /blog/
@@ -13,6 +32,18 @@ Disallow: /*report*.html
 Disallow: /*audit*.html
 Disallow: /phase*-backups/
 Disallow: /docs/
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://gymtranning.com/sitemap.xml
 Sitemap: https://gymtranning.com/video-sitemap.xml

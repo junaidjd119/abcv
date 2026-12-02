@@ -18,3 +18,9 @@
 .focus\:ring-primary:focus{--tw-ring-color:#00C9A7}
 .focus\:ring-primary\/10:focus{--tw-ring-color:#00C9A71A}
 .from-primary\/20{--tw-gradient-from:#00C9A733;--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}
+
+/* Banner/design fix: hero images must never render square/full-height.
+   Square og-image.jpg (640x640) + `aspect-ratio:auto` from its 1200x630
+   attrs made the intrinsic square ratio win. Explicit 16/9 + max-height
+   cap forces a wide banner on every page. */
+img.gt-hero-img{display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center}

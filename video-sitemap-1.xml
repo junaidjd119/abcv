@@ -259,21 +259,6 @@
   <url>
     <loc>https://gymtranning.com/blog/hiit-vs-liss.html</loc>
     <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-high-intensity-abs.jpg</video:thumbnail_loc>
-      <video:title>HIIT vs. LISS: Which Cardio is Best for Fat Loss? - Part 2</video:title>
-      <video:description>GymTranning Fitness Guide. Exercise demonstrations: HIIT vs. LISS: Which Cardio is Best for Fat Loss? - Part 1, HIIT vs. LISS: Which Cardio is Best for Fat Loss? - Part 2, 5-Minute Quick Warm-Up.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Abs/Advanced%20Abs%20Training.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://gymtranning.com/blog/hiit-vs-liss.html</loc>
-    <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0348.jpg</video:thumbnail_loc>
       <video:title>5-Minute Quick Warm-Up</video:title>
       <video:description>GymTranning Fitness Guide. Exercise demonstrations: HIIT vs. LISS: Which Cardio is Best for Fat Loss? - Part 1, HIIT vs. LISS: Which Cardio is Best for Fat Loss? - Part 2, 5-Minute Quick Warm-Up.</video:description>
@@ -354,21 +339,6 @@
       <video:description>Home Workout Essentials: Building a Physique Without a Gym. Exercise demonstrations: Full Body Dynamic Warm-Up, Bodyweight Squats, Full Body Dynamic Warm-Up.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/Legs/20-Minute%20No-Equipment%20Leg%20Day.mp4</video:content_loc>
       <video:duration>13</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://gymtranning.com/blog/home-workout-essentials.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0341.jpg</video:thumbnail_loc>
-      <video:title>Full Body Dynamic Warm-Up</video:title>
-      <video:description>Home Workout Essentials: Building a Physique Without a Gym. Exercise demonstrations: Full Body Dynamic Warm-Up, Bodyweight Squats, Full Body Dynamic Warm-Up.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0341.mp4</video:content_loc>
-      <video:duration>10</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
@@ -471,21 +441,6 @@
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dyanmic-flow-stretching.jpg</video:thumbnail_loc>
       <video:title>Dynamic Stretching</video:title>
-      <video:description>Kettlebell Training: Build Functional Strength &amp; Power. Exercise demonstrations: Dynamic Stretching, Resistance Band Warmup, Functional Strength - Complete Guide - Part 3.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Warmup/Dynamic%20Warm%20Up.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://gymtranning.com/blog/kettlebell-training-strength.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-resistance-band-warmup.jpg</video:thumbnail_loc>
-      <video:title>Resistance Band Warmup</video:title>
       <video:description>Kettlebell Training: Build Functional Strength &amp; Power. Exercise demonstrations: Dynamic Stretching, Resistance Band Warmup, Functional Strength - Complete Guide - Part 3.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Warmup/Dynamic%20Warm%20Up.mp4</video:content_loc>
       <video:duration>16</video:duration>
@@ -709,41 +664,11 @@
   <url>
     <loc>https://gymtranning.com/blog/mindset-motivation-psychology.html</loc>
     <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dyanmic-flow-stretching.jpg</video:thumbnail_loc>
-      <video:title>Dynamic Stretching</video:title>
-      <video:description>Mindset and Motivation: The Psychology of Success. Exercise demonstrations: Resistance Band Warmup, Dynamic Stretching, Core Flexibility Path.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Warmup/Dynamic%20Warm%20Up.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://gymtranning.com/blog/mindset-motivation-psychology.html</loc>
-    <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-and-glute-activation.jpg</video:thumbnail_loc>
       <video:title>Core Flexibility Path</video:title>
       <video:description>Mindset and Motivation: The Psychology of Success. Exercise demonstrations: Resistance Band Warmup, Dynamic Stretching, Core Flexibility Path.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Core%20Flexibility%20Path.mp4</video:content_loc>
       <video:duration>10</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://gymtranning.com/blog/mobility-drills-squats.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-hip-and-ankle-mobility.jpg</video:thumbnail_loc>
-      <video:title>Hip &amp; Ankle Mobility</video:title>
-      <video:description>Mobility Drills for Better Squats: Unlock Your Depth. Exercise demonstrations: Hip &amp; Ankle Mobility, Hip &amp; Ankle Mobility, Squat Prep Warmup.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Hip%20and%20Ankle%20Mobility.mp4</video:content_loc>
-      <video:duration>11</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>

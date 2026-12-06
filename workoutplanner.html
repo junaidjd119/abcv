@@ -673,7 +673,7 @@
 <span class="text-sm font-bold text-blue-600" id="days-display">4 Days</span>
 </div>
 <input aria-label="Days per week" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600" id="days-slider" max="6" min="1" name="days" oninput="document.getElementById('days-display').innerText = this.value == 1 ? '1 Day' : this.value + ' Days'" type="range" value="4">
-<div class="flex justify-between text-xs text-gray-400 mt-1">
+<div class="flex justify-between text-xs text-gray-600 mt-1">
 <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
 </div>
 </div>
@@ -800,7 +800,7 @@
 <!-- Search Bar -->
 <div class="max-w-6xl mx-auto pt-8 px-4 no-print">
 <div class="relative">
-<i aria-hidden="true" class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+<i aria-hidden="true" class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-600"></i>
 <input aria-label="Search exercises across all days" class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-medium text-gray-700 bg-white shadow-sm transition-all" id="exercise-search" oninput="filterExercises(this.value)" placeholder="Search exercises across all days..." type="text">
 </div>
 </div>
@@ -908,7 +908,7 @@
 <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
 <div class="flex items-center gap-4">
 <div class="text-center">
-<span class="block text-[10px] text-gray-400 uppercase font-bold tracking-wider">Rest Timer</span>
+<span class="block text-[10px] text-gray-600 uppercase font-bold tracking-wider">Rest Timer</span>
 <span class="text-2xl font-black text-gray-800 font-heading leading-none" id="timer-display">00:00</span>
 </div>
 <div class="flex gap-2">
@@ -932,7 +932,7 @@
 <!-- Modal for Muscle Details -->
 <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4" id="exercise-modal">
 <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
-<button class="absolute top-4 right-4 text-gray-400 hover:text-gray-600" onclick="closeModal()" aria-label="Close modal"><i aria-hidden="true" class="fas fa-times text-xl"></i></button>
+<button class="absolute top-4 right-4 text-gray-600 hover:text-gray-600" onclick="closeModal()" aria-label="Close modal"><i aria-hidden="true" class="fas fa-times text-xl"></i></button>
 <h2 id="modal-title">Exercise Details</h2>
 <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-bold uppercase mb-4 inline-block" id="modal-muscle">Muscle
                 Group</span>
@@ -2559,7 +2559,7 @@
                         <div class="flex items-center gap-3">
                             <h3>${day.title}</h3>
                             ${badge}
-                            <span class="text-xs text-gray-400 font-bold"><i class="fas fa-clock mr-1" aria-hidden="true"></i>~${estMin} min</span>
+                            <span class="text-xs text-gray-600 font-bold"><i class="fas fa-clock mr-1" aria-hidden="true"></i>~${estMin} min</span>
                         </div>
                     </div>
                     <div class="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
@@ -2586,7 +2586,7 @@
                                                 ${isEditMode ? `<button onclick="event.stopPropagation(); deleteExercise(${i}, ${idx})" class="text-red-500 hover:text-red-700 mr-2" aria-label="Delete exercise"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>` : ''}
                                                 <span><span class="mobile-label md:hidden">Exercise:</span> ${ex.name} <i class="fas fa-info-circle text-xs text-blue-300 ml-1" aria-hidden="true"></i></span>
                                             </div>
-                                            ${note ? `<div class="text-[11px] text-gray-400 mt-1 italic"><i class="fas fa-sticky-note mr-1" aria-hidden="true"></i>${note}</div>` : ''}
+                                            ${note ? `<div class="text-[11px] text-gray-600 mt-1 italic"><i class="fas fa-sticky-note mr-1" aria-hidden="true"></i>${note}</div>` : ''}
                                         </td>
                                         <td class="p-4 text-center font-bold text-gray-600" data-label="Sets">
                                             <span class="mobile-label md:hidden">Sets:</span> 
@@ -2628,7 +2628,7 @@
                     ${Array.from({ length: 30 }, (_, i) => `
                         <div class="challenge-day p-4 bg-white border border-gray-200 rounded-lg text-center cursor-pointer hover:border-blue-500 transition shadow-sm relative group overflow-hidden" onclick="startChallengeDay(${i + 1})">
                             <div class="absolute top-0 left-0 w-full h-1 bg-gray-100 group-hover:bg-blue-600"></div>
-                            <span class="block text-xs font-bold text-gray-400 uppercase mb-1">Day</span>
+                            <span class="block text-xs font-bold text-gray-600 uppercase mb-1">Day</span>
                             <span class="text-3xl font-black text-gray-800">${i + 1}</span>
                             <div class="mt-2 text-[10px] font-bold text-blue-600 uppercase">Start <i class="fas fa-play text-[8px]" aria-hidden="true"></i></div>
                         </div>
@@ -2720,7 +2720,7 @@
                 if (lastCell && !lastCell.querySelector('.done-label')) {
                     const doneHTML = `
                         <label class="flex items-center justify-end gap-2 cursor-pointer group mt-2 done-label border-t pt-2 border-gray-100">
-                            <span class="text-[10px] font-bold text-gray-400 group-hover:text-blue-600 uppercase">Mark Done</span>
+                            <span class="text-[10px] font-bold text-gray-600 group-hover:text-blue-600 uppercase">Mark Done</span>
                             <input aria-label="checkbox input" type="checkbox" onchange="toggleSet(this)" class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 shadow-sm">
                         </label>
                     `;
@@ -2860,13 +2860,13 @@
                         </button>
                     </div>
                     <div class="col-span-full border-b border-gray-100 mb-6 pb-2">
-                        <h3 class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Recent Activity</h3>
+                        <h3 class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Recent Activity</h3>
                     </div>
                 `;
             }
 
             if (history.length === 0 && !custom) {
-                grid.innerHTML = '<p class="text-gray-400 col-span-3 text-center py-4 italic">No recent workouts found. Create one now!</p>';
+                grid.innerHTML = '<p class="text-gray-600 col-span-3 text-center py-4 italic">No recent workouts found. Create one now!</p>';
                 return;
             }
 

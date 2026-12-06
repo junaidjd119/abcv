@@ -306,7 +306,7 @@
 
         .item-total {
             font-weight: 700;
-            color: var(--accent-color);
+            color: #00796B;
             font-size: 16px;
             text-align: right;
             min-width: 80px;
@@ -319,9 +319,13 @@
             text-align: center;
             margin: 20px 0;
             padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #5A67D8 0%, #764ba2 100%);
             color: white;
             border-radius: 10px;
+        }
+
+        .total-calories .calories-label {
+            color: white;
         }
 
         .btn-primary {
@@ -383,7 +387,7 @@
             position: fixed;
             top: 20px;
             right: 20px;
-            background: linear-gradient(135deg, var(--accent-color) 0%, #00a843 100%);
+            background: linear-gradient(135deg, #00802F 0%, #007A33 100%);
             color: white;
             padding: 16px 24px;
             border-radius: 12px;
@@ -415,7 +419,7 @@
 
         /* Badge Custom */
         .badge-custom {
-            background: linear-gradient(135deg, var(--primary-color), #ff8c00);
+            background: linear-gradient(135deg, #C24E00, #B25E00);
             color: white;
             padding: 5px 10px;
             border-radius: 20px;
@@ -1355,10 +1359,10 @@
                 <i class="fas ${icon}" aria-hidden="true"></i>
                 <div>${message}</div>
             `;
-            toast.style.background = type === 'success' ? 'linear-gradient(135deg, var(--accent-color) 0%, #00a843 100%)' :
-                type === 'info' ? 'linear-gradient(135deg, #4A90E2 0%, #357ABD 100%)' :
-                    type === 'warning' ? 'linear-gradient(135deg, #ff9800 0%, #e68900 100%)' :
-                        'linear-gradient(135deg, var(--accent-color) 0%, #00a843 100%)';
+            toast.style.background = type === 'success' ? 'linear-gradient(135deg, #00802F 0%, #007A33 100%)' :
+                type === 'info' ? 'linear-gradient(135deg, #2B6CB0 0%, #2F6BAC 100%)' :
+                    type === 'warning' ? 'linear-gradient(135deg, #A35F00 0%, #9C6500 100%)' :
+                        'linear-gradient(135deg, #00802F 0%, #007A33 100%)';
 
             toast.classList.remove('hide');
             toast.classList.add('show');

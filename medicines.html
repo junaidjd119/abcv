@@ -482,6 +482,13 @@
             var detailBack = document.getElementById('detail-back');
             var activeType = 'all';
             var currentMatches = [];
+            // On-demand NDC enrichment (WS-PAGE): per-chunk enrich files are
+            // fetched only when an NDC detail view opens, at most once per
+            // chunk per session (see fetchEnrich). detailToken guards the
+            // async re-render so a stale fetch never overwrites a newer
+            // detail view (or a view the user already closed with Back).
+            var enrichCache = {};
+            var detailToken = 0;
 
             function escapeHtml(value) {
                 return String(value == null ? '' : value)
@@ -575,7 +582,37 @@
                 return 'Source: ' + escapeHtml(med.src);
             }
 
-            function showDetail(med) {
+            function fetchEnrich(chunkFile) {
+                // Enrich file for chunk <stem>.json is
+                // data/medicines/<stem>-enrich.json, a JSON object mapping
+                // the record's 0-based index within its chunk (as a string)
+                // to {"usage": "...", "advantages": "...",
+                // "disadvantages": "..."} (only enriched records have
+                // entries). Returns a Promise of the parsed object, or null
+                // on 404 / network / parse error. The result (including
+                // null) is cached, so each chunk's file is fetched at most
+                // once per session.
+                if (Object.prototype.hasOwnProperty.call(enrichCache, chunkFile)) {
+                    return Promise.resolve(enrichCache[chunkFile]);
+                }
+                var stem = chunkFile.replace(/\.json$/, '');
+                return fetch(DATA_BASE + stem + '-enrich.json')
+                    .then(function (r) {
+                        if (!r.ok) return null;
+                        return r.json();
+                    })
+                    .then(function (data) {
+                        enrichCache[chunkFile] = (data && typeof data === 'object') ? data : null;
+                        return enrichCache[chunkFile];
+                    })
+                    .catch(function (err) {
+                        if (window.console) console.warn('Medicines enrich file failed:', chunkFile, err);
+                        enrichCache[chunkFile] = null;
+                        return null;
+                    });
+            }
+
+            function renderDetail(med, doScroll) {
                 var html = '<h2>' + escapeHtml(med.n) + '</h2>' +
                     '<p class="text-slate-500">' + escapeHtml(med.g || '') +
                     (med.c ? ' &middot; ' + escapeHtml(med.c) : '') + '</p>' +
@@ -616,9 +653,38 @@
                 html += '<p class="text-sm" style="color:#6b5b00;">This information is for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Do not start, stop, or change any medicine based on this database.</p>';
                 detailContainer.innerHTML = html;
                 detailSection.classList.remove('hidden');
-                if (detailSection.scrollIntoView) {
+                if (doScroll && detailSection.scrollIntoView) {
                     detailSection.scrollIntoView({ behavior: 'smooth' });
                 }
+            }
+
+            function showDetail(med) {
+                // Render-now, enhance-on-arrival: the base detail renders
+                // immediately exactly as before; if this is an NDC record
+                // with an enrich entry, the detail is re-rendered (same
+                // positions/labels) once the enrich data arrives — but only
+                // if this detail view is still the one showing (token
+                // guard). Curated records never trigger an enrich fetch.
+                var token = ++detailToken;
+                renderDetail(med, true);
+                if (med.src !== 'openFDA-NDC') return;
+                if (!med._chunk || med._chunk.indexOf('ndc-') !== 0) return;
+                fetchEnrich(med._chunk).then(function (enrich) {
+                    if (token !== detailToken) return;
+                    if (!enrich) return;
+                    var entry = enrich[String(med._i)];
+                    if (!entry || typeof entry !== 'object') return;
+                    var changed = false;
+                    ['usage', 'advantages', 'disadvantages'].forEach(function (field) {
+                        if (entry[field] != null && entry[field] !== '') {
+                            med[field] = entry[field];
+                            changed = true;
+                        }
+                    });
+                    if (!changed) return;
+                    if (token !== detailToken) return;
+                    renderDetail(med, false);
+                });
             }
 
             function loadChunksSequentially(files, onDone) {
@@ -636,6 +702,10 @@
                         })
                         .then(function (arr) {
                             if (Array.isArray(arr)) {
+                                arr.forEach(function (rec, i) {
+                                    rec._chunk = file;
+                                    rec._i = i;
+                                });
                                 allMedicines = allMedicines.concat(arr);
                                 loadedCount += arr.length;
                                 updateCount();
@@ -687,8 +757,12 @@
                                 return r.json();
                             });
                         })).then(function (chunkArrays) {
-                            chunkArrays.forEach(function (arr) {
+                            chunkArrays.forEach(function (arr, idx) {
                                 if (Array.isArray(arr)) {
+                                    arr.forEach(function (rec, i) {
+                                        rec._chunk = priority[idx];
+                                        rec._i = i;
+                                    });
                                     allMedicines = allMedicines.concat(arr);
                                     loadedCount += arr.length;
                                 }
@@ -734,6 +808,7 @@
                 if (med) showDetail(med);
             });
             detailBack.addEventListener('click', function () {
+                detailToken++;
                 detailSection.classList.add('hidden');
                 detailContainer.innerHTML = '';
             });

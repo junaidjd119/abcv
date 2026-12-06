@@ -452,6 +452,29 @@
             justify-content: center;
             padding: 10px 0;
         }
+
+        /* WS-HOME: deterministic hero crop. The hero image is a 640x640 square whose
+           bottom band carries the "WWW.GYMTRANNING.COM" text; without a fixed height
+           the image renders tall (and the URL band shows as a second strip) whenever
+           aspect-ratio is ignored. Height is capped here and in the inline style. */
+        .gt-hero-img { height: 360px; max-height: 360px; }
+        @media (max-width: 600px) {
+            .gt-hero-img { height: 200px !important; max-height: 200px !important; }
+        }
+
+        /* WS-HOME: heading hierarchy. Local Tailwind preflight resets h1-h6 to
+           font-size:inherit, so every class-less h2 rendered at 16px body size.
+           Plain h2s (incl. JS-injected category titles) get a real size again;
+           h2s that already carry text-* classes are untouched (classes win). */
+        h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+        @media (max-width: 600px) {
+            h2 { font-size: 1.25rem; }
+        }
+        /* WS-HOME: .text-primary (#00C9A7) on white is 2.12:1 — fails WCAG AA for
+           text. Darker teal #0F766E (already used on this page) is 5.47:1 and
+           passes AA. All 28 uses on this page sit on white/gray-50, so the
+           override is safe. Defined in tailwind.min.css; page <style> wins. */
+        .text-primary { color: #0F766E; }
     </style>
 <script defer="" src="js/ads.min.js"></script>
 <link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect">
@@ -544,7 +567,7 @@
 <!-- Hero Section -->
 <div class="hero-section py-4 md:py-6 px-4">
 <div class="max-w-7xl mx-auto text-center">
-<h1>Science-Based Training & Nutrition for Real Results</h1>
+<h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Science-Based Training &amp; Nutrition for Real Results</h1>
 <p class="text-xl md:text-2xl text-white mb-4 max-w-3xl mx-auto">Expert workouts, nutrition guides, and
                 training plans to help you achieve your fitness goals</p>
 <!-- Global Search Bar -->
@@ -554,24 +577,10 @@
 </div>
 </div>
 </div>
-<!-- Hero image + popular tools & guides (P0 audit fix: homepage had 0 images and only ~7 content links) -->
+<!-- Hero image (P0 audit fix: homepage had 0 images and only ~7 content links) -->
 <div class="max-w-7xl mx-auto px-4 pt-4">
-<img src="/og-image.jpg" alt="GymTranning — free workout plans, calorie calculator and diet planner" width="640" height="640" loading="eager" fetchpriority="high" class="w-full object-cover rounded-lg shadow gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
-<nav aria-label="Popular tools and guides" class="mt-6">
-<h2>Popular Tools &amp; Guides</h2>
-<ul>
-<li><a class="text-primary hover:underline" href="/caloriecalculator.html">Free Calorie Calculator — TDEE &amp; BMR</a></li>
-<li><a class="text-primary hover:underline" href="/dietplanner.html">Free Diet Planner — Meal Plans &amp; Macros</a></li>
-<li><a class="text-primary hover:underline" href="/workoutplanner.html">Free Workout Planner — Custom Routines</a></li>
-<li><a class="text-primary hover:underline" href="/blog.html">Fitness Blog — Training &amp; Nutrition Guides</a></li>
-<li><a class="text-primary hover:underline" href="/blog/progressive-overload-guide.html">Progressive Overload — The Complete Guide</a></li>
-<li><a class="text-primary hover:underline" href="/blog/leg-day-masterclass.html">Leg Day Masterclass</a></li>
-<li><a class="text-primary hover:underline" href="/blog/mastering-the-bench-press.html">Mastering the Bench Press</a></li>
-<li><a class="text-primary hover:underline" href="/blog/science-based-bicep-growth.html">Science-Based Bicep Growth</a></li>
-<li><a class="text-primary hover:underline" href="/blog/complete-chest-development.html">Complete Chest Development</a></li>
-<li><a class="text-primary hover:underline" href="/blog/macro-counting-101.html">Macro Counting 101</a></li>
-</ul>
-</nav>
+<img src="/og-image.jpg" alt="GymTranning — free workout plans, calorie calculator and diet planner" width="640" height="640" loading="eager" fetchpriority="high" class="w-full object-cover rounded-lg shadow gt-hero-img" style="display:block;width:100%;height:360px;max-height:360px;aspect-ratio:16/9;object-fit:cover;object-position:center">
+
 </div>
 <!-- Main Navigation Tabs -->
 <div class="nav-container">
@@ -602,7 +611,7 @@
 <button class="tab-btn" data-target="gym-kalai">Kalai</button>
 <button class="tab-btn" data-target="gym-leg">Leg</button>
 <button class="tab-btn" data-target="gym-shoulder">Shoulder</button>
-<button class="tab-btn" data-target="gym-tri-scps">Tri Scps</button>
+<button class="tab-btn" data-target="gym-tri-scps">Triceps &amp; Scapular</button>
 </div>
 <!-- Containers for each Gym category -->
 <div class="hidden p-3 md:p-4 card" id="gym-back">
@@ -1389,7 +1398,7 @@
 <button class="tab-btn" data-target="home-arm">ARM</button>
 <button class="tab-btn" data-target="home-butt">BUTT</button>
 <button class="tab-btn" data-target="home-legs">Legs</button>
-<button class="tab-btn" data-target="home-calve">Calve</button>
+<button class="tab-btn" data-target="home-calve">Calves</button>
 <button class="tab-btn" data-target="home-shoulder">Shoulder</button>
 <button class="tab-btn" data-target="home-stretching">Stretching</button>
 <button class="tab-btn" data-target="home-warmup">Warmup</button>
@@ -2070,17 +2079,35 @@
 <p class="text-gray-600 leading-relaxed mb-4">We believe that top-tier fitness guidance shouldn't be locked behind a paywall. That's why we've developed a suite of highly accurate, easy-to-use tools. Our<a href="/workoutplanner.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-dumbbell" aria-hidden="true" style="margin-right:6px;"></i>Workout Planner</a>generates personalized routines based on your specific goals (muscle building. Fat loss, or strength). Meanwhile, our<a class="text-blue-600 font-semibold hover:underline" href="/dietplanner.html">Diet &amp; Macro Generator</a>helps you pinpoint exactly what to eat to fuel your workouts. Recover optimally.</p>
 </div>
 <div>
-<h3>Key Concepts for Online Gym Training Hub</h3>
+<h3>The Science Behind the Training</h3>
 <p class="text-gray-600 leading-relaxed mb-4">Every exercise, routine. Nutritional tip on GymTranning is rooted in sports science and proven bodybuilding principles. From understanding the<a class="text-blue-600 font-semibold hover:underline" href="/caloriecalculator.html">importance of TDEE (Total Daily Energy Expenditure)</a>to mastering progressive overload, we cut through the noise. Deliver actionable advice. Explore our<a class="text-blue-600 font-semibold hover:underline" href="/blog.html">fitness blog</a>for deep dives into anatomy, form correction, and recovery strategies.</p>
 </div>
 </div>
 <div class="mt-10 bg-gray-50 p-6 rounded-xl border border-gray-200">
-<h3>Key Concepts for Online Gym Training Hub</h3>
+<h3>Your Dream Physique Starts Here</h3>
 <p class="text-gray-600">Your dream physique is built through <a class="text-blue-600 hover:underline" href="blog/ultimate-guide-mindset-part-88.html">routine</a>, the right training plan. Proper nutrition. Browse our extensive library of<a class="text-blue-600 hover:underline" href="/top-7-back-exercises-for-muscle-growth.html">muscle-specific exercises</a>, generate your custom plan. Take the first step towards a better you. Browse 200+ free guides and calculators on GymTranning.</p>
 </div>
 </div>
 </section>
 </section></main>
+<!-- Popular Tools & Guides (WS-HOME: moved to end of page per 2026-12-06 user request; was directly under the hero image) -->
+<div class="max-w-7xl mx-auto px-4 py-6">
+<nav aria-label="Popular tools and guides" class="mt-6">
+<h2>Popular Tools &amp; Guides</h2>
+<ul>
+<li><a class="text-primary hover:underline" href="/caloriecalculator.html">Free Calorie Calculator — TDEE &amp; BMR</a></li>
+<li><a class="text-primary hover:underline" href="/dietplanner.html">Free Diet Planner — Meal Plans &amp; Macros</a></li>
+<li><a class="text-primary hover:underline" href="/workoutplanner.html">Free Workout Planner — Custom Routines</a></li>
+<li><a class="text-primary hover:underline" href="/blog.html">Fitness Blog — Training &amp; Nutrition Guides</a></li>
+<li><a class="text-primary hover:underline" href="/blog/progressive-overload-guide.html">Progressive Overload — The Complete Guide</a></li>
+<li><a class="text-primary hover:underline" href="/blog/leg-day-masterclass.html">Leg Day Masterclass</a></li>
+<li><a class="text-primary hover:underline" href="/blog/mastering-the-bench-press.html">Mastering the Bench Press</a></li>
+<li><a class="text-primary hover:underline" href="/blog/science-based-bicep-growth.html">Science-Based Bicep Growth</a></li>
+<li><a class="text-primary hover:underline" href="/blog/complete-chest-development.html">Complete Chest Development</a></li>
+<li><a class="text-primary hover:underline" href="/blog/macro-counting-101.html">Macro Counting 101</a></li>
+</ul>
+</nav>
+</div>
 <div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a></nav></noscript></div>
 <!-- JavaScript -->
 <script>

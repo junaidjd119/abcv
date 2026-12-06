@@ -45,10 +45,10 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
-    :root { --bg: #f7f8fb; --card: #ffffff; --muted: #6b7280; --accent: #0ea5a4; --maxw: 900px; }
+    :root { --bg: #f7f8fb; --card: #ffffff; --muted: #6b7280; --accent: #0F766E; --maxw: 900px; }
     .container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
     .card { background: var(--card); padding: 28px; border-radius: 12px; box-shadow: 0 6px 22px rgba(12,16,31,0.06); }
-    h1 { font-size: clamp(20px, 3vw, 28px); margin: 0 0 8px; color: #1e293b; font-weight: 700; }
+    h1 { font-size: clamp(20px, 3vw, 28px); margin: 0 0 8px; color: #ffffff; font-weight: 700; }
     p.lead { color: var(--muted); margin-top: 0; font-size: 1.1rem; }
     h2 { margin-top: 25px; margin-bottom: 12px; color: #1e293b; font-size: 1.4rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
     p { margin-bottom: 15px; }
@@ -56,7 +56,7 @@
     li { margin-bottom: 8px; }
     .meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
     .contact { background: #f1f5f9; padding: 12px; border-radius: 10px; margin-top: 18px; }
-    footer.policy-footer { margin-top: 22px; font-size: 13px; color: var(--muted); }
+    footer.policy-footer { margin-top: 22px; font-size: 13px; color: #4b5563; }
     a { color: var(--accent); text-decoration: none; }
     dl { display: grid; grid-template-columns: 160px 1fr; gap: 6px 12px; }
     .print-btn { display: inline-block; padding: 8px 16px; background: var(--accent); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; margin-top: 20px; }
@@ -152,7 +152,7 @@
 <div class="hero-section">
 <div class="hero-content">
 <h1>Affiliate Disclosure</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Affiliate Disclosure" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
+<img src="https://gymtranning.com/og-image.jpg" alt="Affiliate Disclosure" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:clamp(200px,40vw,430px);object-fit:cover;object-position:center">
 <p class="hero-subtitle">Transparency about affiliate links</p>
 </div>
 </div>

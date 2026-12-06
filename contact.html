@@ -52,7 +52,7 @@
       --card: #ffffff;
       --text: #0f172a;
       --text-light: #6b7280;
-      --accent: #0ea5a4;
+      --accent: #0F766E;
       /* teal – primary accent */
       --secondary: #00C9A7;
       /* mint green – for hours card */
@@ -344,6 +344,11 @@
       font-size: 0.9rem;
     }
 
+    /* Design audit 2026-12-06: readable teal for text-primary links and
+       hover backgrounds (was #00C9A7, 2.12:1 white-on-mint; now 5.47:1). */
+    .text-primary { color: #0F766E; }
+    .hover\:bg-primary:hover { background-color: #0F766E; }
+
     /* ===== Responsive Tweaks ===== */
     @media (max-width: 768px) {
       .hero-section {
@@ -510,22 +515,22 @@
 <!-- Hero Section (exact same as biceps page) -->
 <div class="hero-section">
 <div class="hero-content">
-<h1>Contact Us</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Contact Us" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
+<h1 class="hero-title">Contact Us</h1>
+<img src="https://gymtranning.com/og-image.jpg" alt="Contact Us" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:clamp(200px,40vw,430px);object-fit:cover;object-position:center">
 <p class="hero-subtitle">We're here to help — reach out anytime</p>
 </div>
 </div>
 <!-- Main Content -->
 <main class="main-content" id="main-content">
-<p class="text-sm text-gray-400 mb-4"><strong>Last Updated:</strong> December 5, 2026</p>
+<p class="text-sm text-gray-600 mb-4"><strong>Last Updated:</strong> December 5, 2026</p>
 <!-- Card 1: Get in Touch -->
 <div class="video-card">
 <div class="video-header">
 <span class="video-number"><i aria-hidden="true" class="fas fa-envelope"></i></span>
-<h2>Send Us a Message</h2>
+<h2 class="video-title">Send Us a Message</h2>
 </div>
 <div class="video-body">
-<div class="workout-details" style="border-left-color: var(--secondary-color);">
+<div class="workout-details" style="border-left-color: var(--secondary);">
 <h3 class="detail-title"><i aria-hidden="true" class="fas fa-paper-plane"></i> Contact Information</h3>
 <div class="contact-info-grid">
 <div class="contact-row">
@@ -547,7 +552,7 @@
 <div class="video-card">
 <div class="video-header">
 <span class="video-number"><i aria-hidden="true" class="fas fa-clock"></i></span>
-<h2>Before You Contact Us (FAQ)</h2>
+<h2 class="video-title">Before You Contact Us (FAQ)</h2>
 </div>
 <div class="video-body">
 <div class="workout-details" style="border-left-color: #00C9A7;">

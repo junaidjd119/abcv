@@ -48,7 +48,7 @@
             --light-color: #f8f9fa;
             --dark-color: #2c3e50;
             --text-color: #333;
-            --text-light: #777;
+            --text-light: #6b7280;
             --border-radius: 10px;
             --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
             --transition: all 0.3s ease;
@@ -111,6 +111,9 @@
             font-weight: 700;
             color: var(--primary-color);
         }
+
+        /* Design audit 2026-12-06: bare section h2 rendered at 16px. */
+        h2 { font-size: 1.6rem; }
 
         .main-content {
             max-width: 1200px;
@@ -259,7 +262,7 @@
 
         .pro-tips-title {
             font-weight: 600;
-            color: #ff9800;
+            color: #9C5700;
             margin-bottom: 1rem;
             display: flex;
             align-items: center;
@@ -396,6 +399,9 @@
             font-size: 2.5rem;
             margin-bottom: 15px;
             font-weight: 700;
+            /* Design audit 2026-12-06: white on the dark hero gradient
+               (was #2c3e50 via the h1-h6 rule, 1.64-2.01:1, unreadable). */
+            color: #ffffff;
         }
 
         .hero-subtitle {
@@ -631,8 +637,8 @@
 <!-- Hero Section specific to chest progressive overload -->
 <div class="hero-section">
 <div class="hero-content">
-<h1>Top 5 Chest Exercises for Maximum Muscle Growth</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Top 5 Chest Exercises for Maximum Muscle Growth" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
+<h1 class="hero-title">Top 5 Chest Exercises for Maximum Muscle Growth</h1>
+<img src="https://gymtranning.com/og-image.jpg" alt="Top 5 Chest Exercises for Maximum Muscle Growth" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:clamp(200px,40vw,430px);object-fit:cover;object-position:center">
 <p class="hero-subtitle">How to apply progressive overload principles to maximize pectoral growth · 5
                 essential workouts with expert specifications</p>
 </div>
@@ -959,13 +965,13 @@
 <h3 style="margin-top:0; color:#2D3748;">Related Fitness Tools &amp; Popular Guides</h3>
 <p style="color:#4A5568; margin-bottom:15px;">Explore our suite of science-backed tools and popular training resources:</p>
 <ul style="display:flex; flex-wrap:wrap; gap:15px; list-style:none; padding:0;">
-<li><a href="/workoutplanner.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-dumbbell" aria-hidden="true" style="margin-right:6px;"></i>Workout Planner</a></li>
-<li><a href="/dietplanner.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-utensils" aria-hidden="true" style="margin-right:6px;"></i>Diet Generator</a></li>
-<li><a href="/caloriecalculator.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-calculator" aria-hidden="true" style="margin-right:6px;"></i>Calorie Calculator</a></li>
-<li><a href="/nutrition.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-apple-alt" aria-hidden="true" style="margin-right:6px;"></i>Nutrition Guide</a></li>
-<li><a href="/gym-empire-arcade.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-gamepad" aria-hidden="true" style="margin-right:6px;"></i>Gym Arcade Game</a></li>
-<li><a href="/about.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-info-circle" aria-hidden="true" style="margin-right:6px;"></i>About GymTranning</a></li>
-<li><a href="/faq.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-question-circle" aria-hidden="true" style="margin-right:6px;"></i>Frequently Asked Questions</a></li>
+<li><a href="/workoutplanner.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-dumbbell" aria-hidden="true" style="margin-right:6px;"></i>Workout Planner</a></li>
+<li><a href="/dietplanner.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-utensils" aria-hidden="true" style="margin-right:6px;"></i>Diet Generator</a></li>
+<li><a href="/caloriecalculator.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-calculator" aria-hidden="true" style="margin-right:6px;"></i>Calorie Calculator</a></li>
+<li><a href="/nutrition.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-apple-alt" aria-hidden="true" style="margin-right:6px;"></i>Nutrition Guide</a></li>
+<li><a href="/gym-empire-arcade.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-gamepad" aria-hidden="true" style="margin-right:6px;"></i>Gym Arcade Game</a></li>
+<li><a href="/about.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-info-circle" aria-hidden="true" style="margin-right:6px;"></i>About GymTranning</a></li>
+<li><a href="/faq.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-question-circle" aria-hidden="true" style="margin-right:6px;"></i>Frequently Asked Questions</a></li>
 </ul>
 </section>
 <div id="footer-container">

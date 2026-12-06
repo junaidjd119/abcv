@@ -48,7 +48,7 @@
 <link href="css/tailwind.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
 <style>
-        :root { --primary:#2d5bff;--primary-dark:#1a49e6;--accent:#00c896;--dark:#2c3e50;--gray:#e6e9f0;--text:#4a5568;--card-shadow:0 10px 30px rgba(45,91,255,0.1);--transition:all 0.3s ease;--kidney:#6d28d9;--kidney-dark:#7c3aed; }
+        :root { --primary:#2d5bff;--primary-dark:#1a49e6;--accent:#00796B;--dark:#2c3e50;--gray:#e6e9f0;--text:#4a5568;--card-shadow:0 10px 30px rgba(45,91,255,0.1);--transition:all 0.3s ease;--kidney:#6d28d9;--kidney-dark:#7c3aed; }
         *{margin:0;padding:0;box-sizing:border-box} body{font-family:'Poppins','Roboto',sans-serif;background:#f0f3ff;color:var(--text);line-height:1.7;min-height:100vh;overflow-x:hidden}
         .center-page{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
         .container{max-width:1100px;margin:0 auto;padding:0 1.5rem}
@@ -86,6 +86,9 @@
 </style>
 
 <style id="seo-enhancements-style">
+    /* Deterministic hero crop (design audit 2026-12-06): explicit height instead of aspect-ratio + max-height */
+    .gt-hero-img{height:430px}
+    @media(max-width:640px){.gt-hero-img{height:200px}}
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
     .skip-link {
         position: absolute !important;
@@ -299,7 +302,7 @@
             <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
         </div>
         <header class="section-header"><span class="badge">3 Kidney Tools</span><h1>Kidney Function Calculator</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Kidney Health Calculators" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center"><p>Kidney function calculator using current CKD-EPI 2021 equations without race coefficient and Cockcroft-Gault formula.</p></header>
+<img src="https://gymtranning.com/og-image.jpg" alt="Kidney Health Calculators" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center"><p>Kidney function calculator using current CKD-EPI 2021 equations without race coefficient and Cockcroft-Gault formula.</p></header>
 <section class="hub-intro max-w-7xl mx-auto px-4 pt-6">
 <h2>Kidney Health Calculators</h2>
 <p>Kidney function is usually checked with a few simple lab values, and these calculators turn them into a clear result. The <a href="egfr-calculator.html">eGFR calculator</a> estimates how well your kidneys filter blood from creatinine, age and sex, and the <a href="creatinine-clearance-calculator.html">creatinine clearance calculator</a> uses the Cockcroft-Gault formula for a second view. If your report uses different units, the <a href="creatinine-unit-converter.html">creatinine unit converter</a> converts them for you. Results are educational only and never replace a doctor's assessment. A single low reading can have many causes, so trends over time and a clinician's judgement matter far more than one number. Enter values exactly as printed on your lab report and discuss anything unusual with your healthcare provider.</p>
@@ -307,7 +310,7 @@
         <div class="category-grid" role="list" aria-label="Kidney calculators">
             <a href="/egfr-calculator.html" class="calc-card" role="listitem"><div class="calc-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);" aria-hidden="true"><i aria-hidden="true" class="fas fa-kidneys"></i></div><h2>eGFR Calculator (CKD-EPI 2021)</h2><p>Estimate glomerular filtration rate using the 2021 CKD-EPI equation without race coefficient. Input: serum creatinine, age, sex. Results staged per KDIGO guidelines.</p><span class="btn btn-primary">Calculate eGFR <i aria-hidden="true" class="fas fa-arrow-right"></i></span><span class="calc-badge"><i aria-hidden="true" class="fas fa-calculator"></i> No Race Coefficient</span></a>
             <a href="/creatinine-clearance-calculator.html" class="calc-card" role="listitem"><div class="calc-icon" style="background:linear-gradient(135deg,#a855f7,#9333ea);" aria-hidden="true"><i aria-hidden="true" class="fas fa-flask"></i></div><h3>Creatinine Clearance Calculator</h3><p>Calculate creatinine clearance (CrCl) using the Cockcroft-Gault formula. Inputs: age, weight, sex, serum creatinine. Used for drug dosing adjustments.</p><span class="btn btn-primary">Calculate CrCl <i aria-hidden="true" class="fas fa-arrow-right"></i></span><span class="calc-badge"><i aria-hidden="true" class="fas fa-calculator"></i> Cockcroft-Gault</span></a>
-            <a href="/creatinine-unit-converter.html" class="calc-card" role="listitem"><div class="calc-icon" style="background:linear-gradient(135deg,#c084fc,#a855f7);" aria-hidden="true"><i aria-hidden="true" class="fas fa-exchange-alt"></i></div><h3>Creatinine Unit Converter</h3><p>Convert creatinine between mg/dL (US) and µmol/L (international). Conversion factor: 1 mg/dL = 88.4 µmol/L.</p><span class="btn btn-primary">Convert <i aria-hidden="true" class="fas fa-arrow-right"></i></span><span class="calc-badge"><i aria-hidden="true" class="fas fa-exchange-alt"></i> Unit Conversion</span></a>
+            <a href="/creatinine-unit-converter.html" class="calc-card" role="listitem"><div class="calc-icon" style="background:linear-gradient(135deg,#a855f7,#a855f7);" aria-hidden="true"><i aria-hidden="true" class="fas fa-exchange-alt"></i></div><h3>Creatinine Unit Converter</h3><p>Convert creatinine between mg/dL (US) and µmol/L (international). Conversion factor: 1 mg/dL = 88.4 µmol/L.</p><span class="btn btn-primary">Convert <i aria-hidden="true" class="fas fa-arrow-right"></i></span><span class="calc-badge"><i aria-hidden="true" class="fas fa-exchange-alt"></i> Unit Conversion</span></a>
         </div>
         
         <h2><i aria-hidden="true" class="fas fa-kidney text-primary"></i> How Kidney Function Is Measured</h2>

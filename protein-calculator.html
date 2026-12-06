@@ -45,7 +45,7 @@
 <link href="css/tailwind.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
 <style>
-        :root { --primary:#2d5bff;--primary-dark:#1a49e6;--accent:#00c896;--dark:#2c3e50;--gray:#e6e9f0;--text:#4a5568;--card-shadow:0 10px 30px rgba(45,91,255,0.1);--transition:all 0.3s ease;--protein:#8b5cf6;--protein-dark:#7c3aed; }
+        :root { --primary:#2d5bff;--primary-dark:#1a49e6;--accent:#00c896;--dark:#2c3e50;--gray:#e6e9f0;--text:#4a5568;--card-shadow:0 10px 30px rgba(45,91,255,0.1);--transition:all 0.3s ease;--protein:#6d28d9;--protein-dark:#7c3aed; }
         *{margin:0;padding:0;box-sizing:border-box} body{font-family:'Poppins','Roboto',sans-serif;background:#f0f3ff;color:var(--text);line-height:1.7;min-height:100vh;overflow-x:hidden}
         .center-page{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
         .container{max-width:800px;margin:0 auto;padding:2rem 1.5rem}
@@ -77,6 +77,9 @@
 </style>
 
 <style id="seo-enhancements-style">
+    /* Deterministic hero crop (design audit 2026-12-06): explicit height instead of aspect-ratio + max-height */
+    .gt-hero-img{height:430px}
+    @media(max-width:640px){.gt-hero-img{height:200px}}
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
     .skip-link {
         position: absolute !important;
@@ -335,7 +338,7 @@
             <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
         </div>
         <header class="calculator-header"><div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-drumstick-bite"></i></div><h1>Daily Protein Intake Calculator</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Protein Calculator - Optimal Daily Protein" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center"><p class="calculator-intro">Calculate your optimal daily protein requirement in grams and per-meal distribution based on body weight, fitness objectives, and physical activity level.</p></header>
+<img src="https://gymtranning.com/og-image.jpg" alt="Protein Calculator - Optimal Daily Protein" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center"><p class="calculator-intro">Calculate your optimal daily protein requirement in grams and per-meal distribution based on body weight, fitness objectives, and physical activity level.</p></header>
         <section class="input-section" aria-labelledby="prot-instructions">
             <div id="prot-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter:</strong> Weight (kg), activity level, and goal.</div>
             <form id="protForm" novalidate>

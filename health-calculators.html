@@ -333,7 +333,7 @@
         }
 
         .medical-disclaimer-banner .icon i {
-            color: var(--warning);
+            color: #b45309;
             font-size: 1.1rem;
         }
 
@@ -343,7 +343,7 @@
         }
 
         .medical-disclaimer-banner strong {
-            color: #bf8600;
+            color: #92400e;
             display: block;
             margin-bottom: 0.35rem;
             font-size: 0.95rem;
@@ -403,6 +403,9 @@
         @media print {
             .medical-disclaimer-banner, .breadcrumb, .category-card .btn { display: none; }
         }
+    /* Deterministic hero crop: explicit height instead of aspect-ratio + max-height */
+    .gt-hero-img { height: 430px; }
+    @media (max-width: 640px) { .gt-hero-img { height: 200px; } }
 </style>
 
 <style id="seo-enhancements-style">
@@ -621,7 +624,7 @@
         <header class="section-header">
             <span class="badge">40+ Evidence-Based Tools</span>
             <h1>Free Health & Medical Calculators</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Free Health &amp; Medical Calculators" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
+<img src="https://gymtranning.com/og-image.jpg" alt="Free Health &amp; Medical Calculators" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center">
             <p>Free, evidence-based health calculators organized by medical category. Each tool includes validated clinical formulas, limitations, and a clear medical disclaimer. No personal data is stored.</p>
         </header>
 
@@ -641,7 +644,7 @@
 
             <!-- 2. Diabetes & Blood Sugar -->
             <article class="category-card" role="listitem">
-                <div class="category-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);" aria-hidden="true">
+                <div class="category-icon" style="background: linear-gradient(135deg, #0284c7, #0369a1);" aria-hidden="true">
                     <i aria-hidden="true" class="fas fa-tint"></i>
                 </div>
                 <h3>Diabetes & Blood Sugar</h3>
@@ -663,7 +666,7 @@
 
             <!-- 4. Cholesterol -->
             <article class="category-card" role="listitem">
-                <div class="category-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);" aria-hidden="true">
+                <div class="category-icon" style="background: linear-gradient(135deg, #d97706, #b45309);" aria-hidden="true">
                     <i aria-hidden="true" class="fas fa-chart-line"></i>
                 </div>
                 <h3>Cholesterol</h3>
@@ -696,7 +699,7 @@
 
             <!-- 7. Anemia & Nutrition -->
             <article class="category-card" role="listitem">
-                <div class="category-icon" style="background: linear-gradient(135deg, #14b8a6, #0d9488);" aria-hidden="true">
+                <div class="category-icon" style="background: linear-gradient(135deg, #0d9488, #0f766e);" aria-hidden="true">
                     <i aria-hidden="true" class="fas fa-leaf"></i>
                 </div>
                 <h3>Anemia & Nutrition</h3>
@@ -729,7 +732,7 @@
 
             <!-- 10. General Health -->
             <article class="category-card" role="listitem">
-                <div class="category-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);" aria-hidden="true">
+                <div class="category-icon" style="background: linear-gradient(135deg, #0891b2, #0e7490);" aria-hidden="true">
                     <i aria-hidden="true" class="fas fa-notes-medical"></i>
                 </div>
                 <h3>General Health</h3>
@@ -776,7 +779,7 @@
                     <p>Estimate glomerular filtration rate using the 2021 CKD-EPI equation without race coefficient.</p>
                 </a>
                 <a href="/hba1c-calculator.html" class="category-card" style="text-decoration: none; display: block;">
-                    <div class="category-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);"><i aria-hidden="true" class="fas fa-tint"></i></div>
+                    <div class="category-icon" style="background: linear-gradient(135deg, #0284c7, #0369a1);"><i aria-hidden="true" class="fas fa-tint"></i></div>
                     <h3>HbA1c to eAG Converter</h3>
                     <p>Convert HbA1c percentage to estimated average glucose (mg/dL or mmol/L) per ADA formula.</p>
                 </a>
@@ -786,7 +789,7 @@
                     <p>10-year atherosclerotic cardiovascular disease risk using pooled cohort equations.</p>
                 </a>
                 <a href="/ldl-calculator.html" class="category-card" style="text-decoration: none; display: block;">
-                    <div class="category-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);"><i aria-hidden="true" class="fas fa-chart-line"></i></div>
+                    <div class="category-icon" style="background: linear-gradient(135deg, #d97706, #b45309);"><i aria-hidden="true" class="fas fa-chart-line"></i></div>
                     <h3>LDL Calculator (Martin-Hopkins)</h3>
                     <p>Calculate LDL cholesterol using the more accurate Martin-Hopkins equation vs Friedewald.</p>
                 </a>
@@ -809,7 +812,7 @@
                     <p>Assess cardiovascular efficiency and resting pulse rate against clinical adult reference ranges and athletic benchmarks.</p>
                 </a>
                 <a href="/blood-pressure-calculator.html" class="category-card" style="text-decoration: none; display: block;">
-                    <div class="category-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);"><i aria-hidden="true" class="fas fa-stethoscope"></i></div>
+                    <div class="category-icon" style="background: linear-gradient(135deg, #0284c7, #0369a1);"><i aria-hidden="true" class="fas fa-stethoscope"></i></div>
                     <h3>Blood Pressure Category Checker</h3>
                     <p>Check your systolic and diastolic blood pressure readings against official American Heart Association guidelines.</p>
                 </a>

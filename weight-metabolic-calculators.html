@@ -69,7 +69,7 @@
     .medical-disclaimer-banner .icon { flex-shrink: 0; width: 40px; height: 40px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
     .medical-disclaimer-banner .icon i { color: #f59e0b; font-size: 1.1rem; }
     .medical-disclaimer-banner .content { flex: 1; min-width: 250px; }
-    .medical-disclaimer-banner strong { color: #bf8600; display: block; margin-bottom: 0.35rem; font-size: 0.95rem; }
+    .medical-disclaimer-banner strong { color: #7a5c00; display: block; margin-bottom: 0.35rem; font-size: 0.95rem; }
     .medical-disclaimer-banner p { font-size: 0.875rem; color: #6b5b00; margin: 0; }
     .input-group { margin-bottom: 1.25rem; }
     .input-group label { display: block; font-weight: 600; color: var(--dark); margin-bottom: 0.5rem; font-size: 0.95rem; }
@@ -101,6 +101,9 @@
 </script>
 
 <style id="seo-enhancements-style">
+    /* Deterministic hero crop (design audit 2026-12-06): explicit height instead of aspect-ratio + max-height */
+    .gt-hero-img{height:430px}
+    @media(max-width:640px){.gt-hero-img{height:200px}}
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
     .skip-link {
         position: absolute !important;
@@ -320,7 +323,7 @@
         <header class="section-header">
             <span class="badge">9 Metabolic Tools</span>
             <h1>Weight & Metabolic Health Calculators</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Weight &amp; Metabolic Health Calculators" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
+<img src="https://gymtranning.com/og-image.jpg" alt="Weight &amp; Metabolic Health Calculators" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center">
             <p>Advanced metabolic calculators using validated clinical formulas (Mifflin-St Jeor, Harris-Benedict, U.S. Navy Body Fat, and Devine Ideal Weight).</p>
         </header>
 <section class="hub-intro max-w-7xl mx-auto px-4 pt-6">

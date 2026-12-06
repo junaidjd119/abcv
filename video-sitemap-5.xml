@@ -2,6 +2,111 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
+    <loc>https://gymtranning.com/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-mobility-and-stretch.jpg</video:thumbnail_loc>
+      <video:title>Core Mobility &amp; Stretch</video:title>
+      <video:description>Target your spine. Core with deep mobility movements that improve posture and reduce lower back tension.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dyanmic-flow-stretching.jpg</video:thumbnail_loc>
+      <video:title>Dynamic Flow Stretching</video:title>
+      <video:description>A flowing full-body stretch sequence that warms up joints. Increases range of motion before heavy lifting.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Dyanmic%20Flow%20Stretching.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-hip-and-ankle-mobility.jpg</video:thumbnail_loc>
+      <video:title>Hip &amp; Ankle Mobility</video:title>
+      <video:description>Open up tight hips. Improve ankle flexibility — key for squats, deadlifts and athletic performance.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Hip%20and%20Ankle%20Mobility.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-post-workout-cool-down.jpg</video:thumbnail_loc>
+      <video:title>Post-Workout Cool Down</video:title>
+      <video:description>Reduce muscle soreness. Improve recovery with this complete cool down stretch after your workout.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Post-Workout%20Cool%20Down.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-daily-stretching.jpg</video:thumbnail_loc>
+      <video:title>Daily Full Body Stretching</video:title>
+      <video:description>A complete daily stretching routine for every major muscle group — perfect for morning or evening flexibility normal levels.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Daily%20Stretching.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-lower-body-deep-stretch.jpg</video:thumbnail_loc>
+      <video:title>Lower Body Deep Stretch</video:title>
+      <video:description>Deeply stretch hamstrings, glutes, hip flexors. Calves to relieve tightness and improve leg mobility.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Lower%20Body%20Deep%20Stretch.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-office-worker-stretch-break.jpg</video:thumbnail_loc>
+      <video:title>Office Worker Stretch Break</video:title>
+      <video:description>Counter the effects of prolonged sitting with targeted stretches for the neck, back, hips. Shoulders.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Office%20Worker%20Stretch%20Break.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-58.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0365.jpg</video:thumbnail_loc>
@@ -669,6 +774,231 @@
       <video:description>Understanding DOMS: Causes, Myths, and Recovery Protocols. Exercise demonstrations: Total Body Mobility Flow, Post-Workout Cool Down, Lower Body Deep Stretch.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Lower%20Body%20Deep%20Stretch.mp4</video:content_loc>
       <video:duration>11</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-1.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0351.jpg</video:thumbnail_loc>
+      <video:title>Quad &amp; Hip Flexor Stretch</video:title>
+      <video:description>The Supplement Hierarchy: What Actually Works for Fitness. Exercise demonstrations: Quad &amp; Hip Flexor Stretch, Hip &amp; Leg Activation, Chest &amp; Shoulder Opener.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0351.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-1.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0345.jpg</video:thumbnail_loc>
+      <video:title>Hip &amp; Leg Activation</video:title>
+      <video:description>The Supplement Hierarchy: What Actually Works for Fitness. Exercise demonstrations: Quad &amp; Hip Flexor Stretch, Hip &amp; Leg Activation, Chest &amp; Shoulder Opener.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0345.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-1.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0350.jpg</video:thumbnail_loc>
+      <video:title>Chest &amp; Shoulder Opener</video:title>
+      <video:description>The Supplement Hierarchy: What Actually Works for Fitness. Exercise demonstrations: Quad &amp; Hip Flexor Stretch, Hip &amp; Leg Activation, Chest &amp; Shoulder Opener.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0350.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-8.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-office-worker-stretch-break.jpg</video:thumbnail_loc>
+      <video:title>Office Worker Stretch Break</video:title>
+      <video:description>Creatine Dosage and Saturation Protocol: Complete Guide. Exercise demonstrations: Office Worker Stretch Break, Spinal Decompression Stretch, Wrist &amp; Forearm Flexibility.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Office%20Worker%20Stretch%20Break.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-8.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0362.jpg</video:thumbnail_loc>
+      <video:title>Spinal Decompression Stretch</video:title>
+      <video:description>Creatine Dosage and Saturation Protocol: Complete Guide. Exercise demonstrations: Office Worker Stretch Break, Spinal Decompression Stretch, Wrist &amp; Forearm Flexibility.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0362.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-8.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0363.jpg</video:thumbnail_loc>
+      <video:title>Wrist &amp; Forearm Flexibility</video:title>
+      <video:description>Creatine Dosage and Saturation Protocol: Complete Guide. Exercise demonstrations: Office Worker Stretch Break, Spinal Decompression Stretch, Wrist &amp; Forearm Flexibility.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0363.mp4</video:content_loc>
+      <video:duration>14</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-61.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0349.jpg</video:thumbnail_loc>
+      <video:title>Hamstring &amp; Lower Back Stretch</video:title>
+      <video:description>Whey vs Casein vs Plant Protein: Which Is Best?. Exercise demonstrations: Hamstring &amp; Lower Back Stretch, Hip &amp; Leg Activation, Shoulder Capsule Stretch.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0349.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-61.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0345.jpg</video:thumbnail_loc>
+      <video:title>Hip &amp; Leg Activation</video:title>
+      <video:description>Whey vs Casein vs Plant Protein: Which Is Best?. Exercise demonstrations: Hamstring &amp; Lower Back Stretch, Hip &amp; Leg Activation, Shoulder Capsule Stretch.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0345.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-61.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0364.jpg</video:thumbnail_loc>
+      <video:title>Shoulder Capsule Stretch</video:title>
+      <video:description>Whey vs Casein vs Plant Protein: Which Is Best?. Exercise demonstrations: Hamstring &amp; Lower Back Stretch, Hip &amp; Leg Activation, Shoulder Capsule Stretch.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0364.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-85.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-lower-body-deep-stretch.jpg</video:thumbnail_loc>
+      <video:title>Lower Body Deep Stretch</video:title>
+      <video:description>Caffeine Performance Timing: Optimize Your Pre-Workout. Exercise demonstrations: Lower Body Deep Stretch, Joint Mobility Routine, Full Body Dynamic Warm-Up.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Lower%20Body%20Deep%20Stretch.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-85.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-quick-joint-warmup.jpg</video:thumbnail_loc>
+      <video:title>Joint Mobility Routine</video:title>
+      <video:description>Caffeine Performance Timing: Optimize Your Pre-Workout. Exercise demonstrations: Lower Body Deep Stretch, Joint Mobility Routine, Full Body Dynamic Warm-Up.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Warmup/Dynamic%20Warm%20Up.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-85.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0341.jpg</video:thumbnail_loc>
+      <video:title>Full Body Dynamic Warm-Up</video:title>
+      <video:description>Caffeine Performance Timing: Optimize Your Pre-Workout. Exercise demonstrations: Lower Body Deep Stretch, Joint Mobility Routine, Full Body Dynamic Warm-Up.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0341.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-92.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-and-glute-activation.jpg</video:thumbnail_loc>
+      <video:title>Core &amp; Glute Activation</video:title>
+      <video:description>Omega-3 for Joint Health and Inflammation: Complete Guide. Exercise demonstrations: Core &amp; Glute Activation, Neck &amp; Trap Release, Core Mobility &amp; Stretch.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Warmup/Dynamic%20Warm%20Up.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-92.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0356.jpg</video:thumbnail_loc>
+      <video:title>Neck &amp; Trap Release</video:title>
+      <video:description>Omega-3 for Joint Health and Inflammation: Complete Guide. Exercise demonstrations: Core &amp; Glute Activation, Neck &amp; Trap Release, Core Mobility &amp; Stretch.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0356.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-92.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-mobility-and-stretch.jpg</video:thumbnail_loc>
+      <video:title>Core Mobility &amp; Stretch</video:title>
+      <video:description>Omega-3 for Joint Health and Inflammation: Complete Guide. Exercise demonstrations: Core &amp; Glute Activation, Neck &amp; Trap Release, Core Mobility &amp; Stretch.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4</video:content_loc>
+      <video:duration>10</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>

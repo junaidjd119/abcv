@@ -947,7 +947,26 @@
       .seo-article h3 { font-size: 1.3rem; }
     }
   </style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+  /* GA4 deferred: the inline gtag() stub below still queues
+     page_view + consent into window.dataLayer at parse time; this loader
+     fetches gtag.js only after the page has loaded (or 3 s after parse,
+     whichever is first) so the 183 KB download no longer competes with
+     render-critical resources. Analytics ID unchanged. */
+  (function () {
+    var done = false;
+    function loadGtag() {
+      if (done) return;
+      done = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T';
+      document.head.appendChild(s);
+    }
+    window.addEventListener('load', loadGtag);
+    setTimeout(loadGtag, 3000);
+  })();
+</script>
 <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
@@ -1012,9 +1031,12 @@
         "priceCurrency": "USD"
     },
     "author": {
-        "@type": "Organization",
-        "name": "GymTranning",
-        "url": "https://gymtranning.com/"
+        "@type": "Person",
+        "name": "Ashraf Junaid",
+        "jobTitle": "Founder and Editor",
+        "url": "https://gymtranning.com/blog/author-gymtranning-editorial-team.html",
+        "worksFor": {"@id": "https://gymtranning.com/#organization"},
+        "homeLocation": {"@type": "Place", "name": "Lahore, Pakistan"}
     }
 }
 </script>
@@ -1026,6 +1048,7 @@
 <div class="hero-section" style="background: linear-gradient(180deg, #2563EB 0%, #0F766E 100%); color: #fff; width: 100%; padding: 40px 20px; text-align: center; margin-bottom: 20px">
 <div class="hero-content" style="max-width: 800px; margin: 0 auto">
 <h1>Free Diet Planner</h1>
+<p class="gt-byline" style="font-size:0.875rem;color:#64748b;margin:0.5rem 0 1rem;">By <a href="https://gymtranning.com/blog/author-gymtranning-editorial-team.html" style="color:#2563eb;font-weight:600;">Ashraf Junaid</a>, founder and editor of GymTranning, based in Lahore, Pakistan &middot; <a href="https://www.facebook.com/people/gymtranning/61591330648204/" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:600;">Follow us on Facebook</a></p>
 <img src="images/heroes/hero-diet-planner.svg" alt="Free Diet Planner" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:360px;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
 <p class="hero-subtitle" style="font-size: 1.1rem; margin-bottom: 0; opacity: .9">Generate smart, personalized meal plans for muscle gain, weight loss, normal levels. Contest prep—complete with macro tracking and grocery lists.</p>
 </div>

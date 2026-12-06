@@ -325,7 +325,26 @@
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect">
 <link crossorigin="" href="https://www.googletagmanager.com" rel="preconnect">
 <!-- Google Consent Mode & Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+  /* GA4 deferred: the inline gtag() stub below still queues
+     page_view + consent into window.dataLayer at parse time; this loader
+     fetches gtag.js only after the page has loaded (or 3 s after parse,
+     whichever is first) so the 183 KB download no longer competes with
+     render-critical resources. Analytics ID unchanged. */
+  (function () {
+    var done = false;
+    function loadGtag() {
+      if (done) return;
+      done = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T';
+      document.head.appendChild(s);
+    }
+    window.addEventListener('load', loadGtag);
+    setTimeout(loadGtag, 3000);
+  })();
+</script>
 <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }

@@ -1,6 +1,25 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+  /* GA4 deferred: the inline gtag() stub below still queues
+     page_view + consent into window.dataLayer at parse time; this loader
+     fetches gtag.js only after the page has loaded (or 3 s after parse,
+     whichever is first) so the 183 KB download no longer competes with
+     render-critical resources. Analytics ID unchanged. */
+  (function () {
+    var done = false;
+    function loadGtag() {
+      if (done) return;
+      done = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T';
+      document.head.appendChild(s);
+    }
+    window.addEventListener('load', loadGtag);
+    setTimeout(loadGtag, 3000);
+  })();
+</script>
 <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
@@ -36,7 +55,13 @@
 <meta name="twitter:description" content="Convert serum creatinine laboratory values between mg/dL and umol/L with two-way instant calculation and clinical reference ranges on GymTranning.">
 <meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MedicalTest","name":"Creatinine Unit Converter","description":"Convert creatinine between mg/dL and µmol/L.","url":"https://gymtranning.com/creatinine-unit-converter.html","provider":{"@type":"Organization","name":"GymTranning"}}
+{"@context":"https://schema.org","@type":"MedicalTest","name":"Creatinine Unit Converter","description":"Convert creatinine between mg/dL and µmol/L.","url":"https://gymtranning.com/creatinine-unit-converter.html","provider": {
+    "@type": "Organization",
+    "name": "GymTranning",
+    "sameAs": [
+      "https://www.facebook.com/people/gymtranning/61591330648204/"
+    ]
+  }}
 </script>
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">

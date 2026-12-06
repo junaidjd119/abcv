@@ -1233,6 +1233,7 @@
 </div>
 <div id="view-plan">
 <div class="day-nav" id="day-nav"></div>
+<div id="filter-notice" role="status" style="display:none;background:#FFFBEB;border-left:4px solid #F59E0B;padding:12px 16px;margin:0 0 12px;border-radius:8px;font-size:.9rem;color:#1f2937"></div>
 <div class="meals-container" id="meals-container"></div>
 </div>
 <div class="grocery-container" id="view-grocery"></div>
@@ -1388,7 +1389,7 @@
   </script>
 <script>
     // ============================================================
-    // MEAL DATABASE (50+ meals)
+    // MEAL DATABASE (40 meals)
     // ============================================================
     const MEALS = [
       {
@@ -1531,7 +1532,7 @@
       {
         id: 'L08', type: 'lunch', comp: 'simple', name: 'Egg Fried Rice',
         cuisines: ['Asian'], restrictions: ['halal', 'no-dairy', 'no-nuts'],
-        medicalTips: ['acidity-safe'],
+        medicalTags: ['fried'],
         base_kcal: 450, base_p: 18, base_c: 60, base_f: 14,
         ingredients: ['Cooked Rice (150g)', 'Eggs (2)', 'Frozen Peas & Corn (80g)', 'Soy Sauce (1 tbsp)', 'Sesame Oil (1 tsp)'],
         prep: 'Scramble eggs, push aside. Stir-fry rice with vegetables and soy sauce on high heat.'
@@ -1564,7 +1565,7 @@
       {
         id: 'D02', type: 'dinner', comp: 'advanced', name: 'Palak Paneer & Roti',
         cuisines: ['Indian', 'Pakistani'], restrictions: ['halal', 'vegetarian', 'no-nuts'],
-        medicalTags: ['heavy-dairy', 'spicy'],
+        medicalTags: ['heavy-dairy', 'spicy', 'high-sat-fat'],
         base_kcal: 550, base_p: 25, base_c: 45, base_f: 30,
         ingredients: ['Paneer (100g)', 'Spinach (200g pureed)', 'Whole Wheat Roti (2)', 'Onion/Tomato Paste', 'Cream (1 tbsp)'],
         prep: 'Cook onion-tomato base, add spinach puree, cream, spices. Simmer with paneer.'
@@ -1841,7 +1842,8 @@
             return isType && hasCuisine && passR && passM;
           });
           const pools = { breakfast: filterDB('breakfast'), lunch: filterDB('lunch'), dinner: filterDB('dinner'), snack: filterDB('snack') };
-          Object.keys(pools).forEach(k => { if (!pools[k].length) pools[k] = MEALS.filter(m => m.type === (k === 'snack' ? 'snack' : k)); });
+          const fallbackTypes = [];
+          Object.keys(pools).forEach(k => { if (!pools[k].length) { fallbackTypes.push(k); pools[k] = MEALS.filter(m => m.type === (k === 'snack' ? 'snack' : k)); } });
           const getRand = (arr, num) => [...arr].sort(() => 0.5 - Math.random()).slice(0, Math.min(arr.length, Math.max(1, num)));
           const scaleIng = (s, m) => s.replace(/(\d+(\.\d+)?)(g|ml| tsp| tbsp| scoop| pkt| slice| cup| large| small| medium)/g, (match, n, d, u) => { const v = Math.round(parseFloat(n) * m); return (v === 0 ? 1 : v) + u; });
           const scaleMeal = (m, tKcal) => {
@@ -1871,13 +1873,21 @@
           }
           const pItems = (profile.pantry || '').split(',').map(s => s.trim().toLowerCase()).filter(s => s);
           const grocery = buildGrocery(allIng, pItems);
-          activeJsonPlan = { summary: { duration: profile.duration, tdee, dailyKcal: kcal, water: waterL, macros }, days, grocery };
+          activeJsonPlan = { summary: { duration: profile.duration, tdee, dailyKcal: kcal, water: waterL, macros, filterFallback: fallbackTypes }, days, grocery };
           currentDay = 1;
           totalGlasses = Math.round(parseFloat(waterL) * 4) || 8;
           waterFilled = 0;
           renderDashboard();
           renderDayNav(profile.duration);
           renderDay();
+          const notice = document.getElementById('filter-notice');
+          if (notice) {
+            if (fallbackTypes.length) {
+              const labels = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snacks' };
+              notice.textContent = 'No meals match your filters for: ' + fallbackTypes.map(k => labels[k] || k).join(', ') + ' \u2014 showing all meals for this slot.';
+              notice.style.display = 'block';
+            } else { notice.textContent = ''; notice.style.display = 'none'; }
+          }
           renderGrocery();
           renderWaterTracker();
           document.getElementById('empty-dash').style.display = 'none';
@@ -1977,6 +1987,10 @@
       </div>
     </div>`;
       });
+      const totals = dayData.meals.reduce((t, mObj) => { t.kcal += mObj.selected.macros.kcal; t.p += mObj.selected.macros.p; t.c += mObj.selected.macros.c; t.f += mObj.selected.macros.f; return t; }, { kcal: 0, p: 0, c: 0, f: 0 });
+      const targets = activeJsonPlan.summary.macros;
+      const targetKcal = activeJsonPlan.summary.dailyKcal;
+      html += `<div class="meal-card"><div class="meal-body"><div class="meal-info"><div class="meal-name">Day ${currentDay} Totals \u2014 Actual vs Target</div><div class="macros-row"><div class="m-pill">${totals.kcal} <span>kcal (target ${targetKcal})</span></div><div class="m-pill">${totals.p}g <span>Protein (target ${targets.p}g)</span></div><div class="m-pill">${totals.c}g <span>Carbs (target ${targets.c}g)</span></div><div class="m-pill">${totals.f}g <span>Fat (target ${targets.f}g)</span></div></div></div></div></div>`;
       document.getElementById('meals-container').innerHTML = html;
     }
 
@@ -2046,6 +2060,8 @@
       document.getElementById('water-tracker').classList.remove('show');
       document.getElementById('main-tabs').classList.remove('show');
       document.getElementById('day-nav').classList.remove('show');
+      const notice = document.getElementById('filter-notice');
+      if (notice) { notice.textContent = ''; notice.style.display = 'none'; }
     }
 
     document.getElementById('view-plan').style.display = 'block';

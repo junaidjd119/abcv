@@ -697,6 +697,12 @@
                     </select>
                 </div>
 
+                <div class="input-group">
+                    <label for="currentWeek">Current Week of Pregnancy (weeks 0–40, optional)</label>
+                    <input type="number" id="currentWeek" class="input-field" placeholder="e.g., 20" min="0" max="40">
+                    <small>Enter your current week to see your expected gain so far and what remains of your target range. Leave blank if you do not know it.</small>
+                </div>
+
                 <button type="submit" class="btn-calculate" id="calcBtn">
                     Calculate Weight Gain Targets
                 </button>
@@ -723,7 +729,7 @@
 
         <!-- Current Status -->
         <div class="trimester-info" id="currentStatus" style="margin-top: 1.5rem; display:none; border-top: 1px solid var(--gray); padding-top: 1rem;">
-            <strong>Current Total Gain:</strong> <span id="currentGain">—</span><br>
+            <strong>Expected Gain So Far:</strong> <span id="currentGain">—</span><br>
             <strong>Week of Pregnancy:</strong> <span id="weeksPreg">—</span><br>
             <strong>Remaining Target:</strong> <span id="remainingTarget">—</span>
         </div>
@@ -898,15 +904,41 @@
             });
             trimesterTargets.style.display = 'block';
 
-            // Simulate current status if weeks entered
-            let weeks = 0;
-            if (preWeight) { /* could ask user for current weeks */ }
+            // Current status from the entered week, using this page's own
+            // per-trimester weekly rates (weeklyTargets). The expected gain
+            // is a range: weeks in each trimester times that trimester's
+            // weekly rate range. Remaining = total target range minus the
+            // expected gain so far. No week entered means no value is shown.
+            const weeksRaw = document.getElementById('currentWeek').value;
+            const weeks = weeksRaw === '' ? null : Math.max(0, Math.min(40, parseInt(weeksRaw, 10)));
 
             currentStatus.style.display = 'block';
-            currentGain.textContent = `${totalMin}-${totalMax} lbs`;
-            weeksPreg.textContent = `Week ${weeks || '—'}`;
-            const remaining = totalMin - 0; // simplified
-            remainingTarget.textContent = `${Math.max(0, totalMin - 0)} lbs remaining (approximate)`;
+            if (weeks === null || isNaN(weeks)) {
+                weeksPreg.textContent = 'Week — (enter your current week above)';
+                currentGain.textContent = '—';
+                remainingTarget.textContent = '— (enter your current week above)';
+            } else {
+                const parseRate = function (str) {
+                    const m = String(str).match(/([\d.]+)(?:\s*-\s*([\d.]+))?/);
+                    if (!m) return [0, 0];
+                    const lo = parseFloat(m[1]);
+                    const hi = m[2] ? parseFloat(m[2]) : lo;
+                    return [lo, hi];
+                };
+                const w1 = Math.min(weeks, 13);
+                const w2 = Math.max(0, Math.min(weeks, 27) - 13);
+                const w3 = Math.max(0, weeks - 27);
+                const r1 = parseRate(weeklyTargets.first);
+                const r2 = parseRate(weeklyTargets.second);
+                const r3 = parseRate(weeklyTargets.third);
+                const expMin = w1 * r1[0] + w2 * r2[0] + w3 * r3[0];
+                const expMax = w1 * r1[1] + w2 * r2[1] + w3 * r3[1];
+                const remMin = Math.max(0, totalMin - expMax);
+                const remMax = Math.max(0, totalMax - expMin);
+                weeksPreg.textContent = `Week ${weeks}`;
+                currentGain.textContent = `${expMin.toFixed(1)}–${expMax.toFixed(1)} lbs expected so far (approximate)`;
+                remainingTarget.textContent = `${remMin.toFixed(1)}–${remMax.toFixed(1)} lbs remaining (approximate)`;
+            }
 
             resultDisplay.classList.add('active');
         }

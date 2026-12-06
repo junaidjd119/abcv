@@ -1,0 +1,11 @@
+# ai.txt — GymTranning.com
+# AI crawler policy. The authoritative policy is in robots.txt:
+# https://gymtranning.com/robots.txt
+#
+# AI search crawlers are allowed to access this site's public content,
+# including OAI-SearchBot, Claude-SearchBot, PerplexityBot and
+# Google-Extended. AI training crawlers are not blocked either.
+# A machine-readable index of this site's content is available at:
+# https://gymtranning.com/llms.txt
+#
+# Questions: gymtranning@gmail.com

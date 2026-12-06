@@ -432,7 +432,7 @@
                 <button type="submit" class="btn-calculate"><i aria-hidden="true" class="fas fa-calculator mr-2"></i> Calculate Diabetes Risk Score</button>
             </form>
             <div id="diabetesResult" class="result-box">
-                <div id="diabetesScore" class="result-score">0 / 10</div>
+                <div id="diabetesScore" class="result-score">0 / 11</div>
                 <div id="diabetesBadge" class="result-badge">Low Risk</div>
                 <p id="diabetesDesc" class="result-desc"></p>
             </div>
@@ -540,7 +540,7 @@ function calcDiabetesRisk(e) {
     const score = age + gender + gestational + family + bp + activity + bmiScore;
     const res = document.getElementById('diabetesResult');
     res.style.display = 'block';
-    document.getElementById('diabetesScore').textContent = score + ' / 10 Points';
+    document.getElementById('diabetesScore').textContent = score + ' / 11 Points';
     if (score >= 5) {
         res.style.background = '#fef2f2'; res.style.borderColor = '#fca5a5';
         document.getElementById('diabetesBadge').style.background = '#fee2e2';

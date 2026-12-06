@@ -721,8 +721,9 @@
                 </div>
             </div>
             <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text);">
-                <strong>Formula:</strong> LDL = (Total Cholesterol - HDL + 0.2 × Triglycerides) ÷ 1.18<br>
-                <strong>Advantage:</strong> Works for non-fasting samples and triglycerides up to 800 mg/dL
+                <strong>Formula:</strong> LDL = Non-HDL &minus; (Triglycerides &divide; adjustable factor), where Non-HDL = Total Cholesterol &minus; HDL<br>
+                <span id="mhFactorLine">Adjustable factor from the Martin-Hopkins table (Martin et al., JAMA 2013), by triglyceride and non-HDL level.</span><br>
+                <strong>Valid for:</strong> Triglycerides below 400 mg/dL
             </div>
         </div>
 
@@ -731,7 +732,7 @@
             <h2 id="limitations-title"><i class="fas fa-exclamation-triangle" aria-hidden="true" style="margin-right: 0.5rem;"></i>Limitations & Important Notes</h2>
             <ul>
                 <li>Friedewald equation requires a 9-12 hour fast and triglyceride levels < 400 mg/dL</li>
-                <li>Martin-Hopkins is more accurate for non-fasting samples and triglycerides up to 800 mg/dL</li>
+                <li>Martin-Hopkins is more accurate for non-fasting samples and low LDL; it is validated for triglycerides below 400 mg/dL</li>
                 <li>Both are estimates; direct LDL measurement (beta-quantification) is the gold standard</li>
                 <li>Results may be less accurate with very high triglycerides or very low HDL</li>
                 <li>These calculators do not replace a lipid panel interpreted by a healthcare professional</li>
@@ -754,7 +755,7 @@
             </ol>
 
             <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
-            <p>The Friedewald formula calculates: $\text{LDL} = \text{Total Cholesterol} - \text{HDL} - \frac{\text{Triglycerides}}{5}$ (in mg/dL) or $\text{LDL} = \text{TC} - \text{HDL} - \frac{\text{TG}}{2.2}$ (in mmol/L). Clinical limitation: The Friedewald equation is unreliable if fasting triglycerides exceed 400 mg/dL (4.52 mmol/L), in which case direct LDL measurement is required.</p>
+            <p>The Friedewald formula calculates: $\text{LDL} = \text{Total Cholesterol} - \text{HDL} - \frac{\text{Triglycerides}}{5}$ (in mg/dL) or $\text{LDL} = \text{TC} - \text{HDL} - \frac{\text{TG}}{2.2}$ (in mmol/L). Clinical limitation: The Friedewald equation is unreliable if fasting triglycerides exceed 400 mg/dL (4.52 mmol/L), in which case direct LDL measurement is required. The Martin-Hopkins equation uses the same idea but replaces the fixed divisor 5 with an adjustable factor (3.1&ndash;9.5) read from a published table by your triglyceride and non-HDL levels (Martin et al., JAMA 2013); it is validated for triglycerides below 400 mg/dL.</p>
 
             <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>Optimal LDL is <100 mg/dL (<2.6 mmol/L). Levels from 100-129 mg/dL are near optimal, 130-159 mg/dL are borderline high, 160-189 mg/dL are high, and ≥190 mg/dL are very high. For high-risk individuals with coronary disease or diabetes, clinical guidelines often recommend maintaining LDL below 70 or 55 mg/dL.</p>
@@ -836,6 +837,65 @@
         const friedewaldLDLmmol = document.getElementById('friedewaldLDLmmol');
         const martinHopkinsLDL = document.getElementById('martinHopkinsLDL');
         const martinHopkinsLDLmmol = document.getElementById('martinHopkinsLDLmmol');
+        const mhFactorLine = document.getElementById('mhFactorLine');
+        const MH_FACTOR_DEFAULT = 'Adjustable factor from the Martin-Hopkins table (Martin et al., JAMA 2013), by triglyceride and non-HDL level.';
+
+        // Martin-Hopkins adjustable-factor table (Martin et al., JAMA 2013,
+        // supplementary eTable): median TG:VLDL-C ratio by triglyceride
+        // stratum (rows) and non-HDL cholesterol stratum (columns).
+        // Each row: [TG low, TG high, factor for non-HDL <100, 100-129,
+        // 130-159, 160-189, 190-219, >=220]. Only the 29 rows with TG < 400
+        // are listed: the 2013 table is validated for TG < 400 mg/dL.
+        // (The extended table for TG 400-799 mg/dL is not implemented here.)
+        const MH_TABLE = [
+            [7, 49, 3.5, 3.4, 3.3, 3.3, 3.2, 3.1],
+            [50, 56, 4.0, 3.9, 3.7, 3.6, 3.6, 3.4],
+            [57, 61, 4.3, 4.1, 4.0, 3.9, 3.8, 3.6],
+            [62, 66, 4.5, 4.3, 4.1, 4.0, 3.9, 3.9],
+            [67, 71, 4.7, 4.4, 4.3, 4.2, 4.1, 3.9],
+            [72, 75, 4.8, 4.6, 4.4, 4.2, 4.2, 4.1],
+            [76, 79, 4.9, 4.6, 4.5, 4.3, 4.3, 4.2],
+            [80, 83, 5.0, 4.8, 4.6, 4.4, 4.3, 4.2],
+            [84, 87, 5.1, 4.8, 4.6, 4.5, 4.4, 4.3],
+            [88, 92, 5.2, 4.9, 4.7, 4.6, 4.4, 4.3],
+            [93, 96, 5.3, 5.0, 4.8, 4.7, 4.5, 4.4],
+            [97, 100, 5.4, 5.1, 4.8, 4.7, 4.5, 4.3],
+            [101, 105, 5.5, 5.2, 5.0, 4.7, 4.6, 4.5],
+            [106, 110, 5.6, 5.3, 5.0, 4.8, 4.6, 4.5],
+            [111, 115, 5.7, 5.4, 5.1, 4.9, 4.7, 4.5],
+            [116, 120, 5.8, 5.5, 5.2, 5.0, 4.8, 4.6],
+            [121, 126, 6.0, 5.5, 5.3, 5.0, 4.8, 4.6],
+            [127, 132, 6.1, 5.7, 5.3, 5.1, 4.9, 4.7],
+            [133, 138, 6.2, 5.8, 5.4, 5.2, 5.0, 4.7],
+            [139, 146, 6.3, 5.9, 5.6, 5.3, 5.0, 4.8],
+            [147, 154, 6.5, 6.0, 5.7, 5.4, 5.1, 4.8],
+            [155, 163, 6.7, 6.2, 5.8, 5.4, 5.2, 4.9],
+            [164, 173, 6.8, 6.3, 5.9, 5.5, 5.3, 5.0],
+            [174, 185, 7.0, 6.5, 6.0, 5.7, 5.4, 5.1],
+            [186, 201, 7.3, 6.7, 6.2, 5.8, 5.5, 5.2],
+            [202, 220, 7.6, 6.9, 6.4, 6.0, 5.6, 5.3],
+            [221, 247, 8.0, 7.2, 6.6, 6.2, 5.9, 5.4],
+            [248, 292, 8.5, 7.6, 7.0, 6.5, 6.1, 5.6],
+            [293, 399, 9.5, 8.3, 7.5, 7.0, 6.5, 5.9]
+        ];
+        const MH_NONHDL_LABELS = ['<100', '100-129', '130-159', '160-189', '190-219', '>=220'];
+
+        // Look up the Martin-Hopkins factor for whole-number TG and non-HDL
+        // values (the published strata are whole mg/dL, so fractional inputs
+        // are floored to the lower stratum). Returns null if TG is outside
+        // the table (below 7 or at/above 400 mg/dL).
+        function martinHopkinsLookup(tg, nonHDL) {
+            if (tg < 7 || tg >= 400) return null;
+            const tgWhole = Math.floor(tg);
+            const nonHdlWhole = Math.floor(nonHDL);
+            const col = nonHdlWhole < 100 ? 0 : nonHdlWhole < 130 ? 1 : nonHdlWhole < 160 ? 2 : nonHdlWhole < 190 ? 3 : nonHdlWhole < 220 ? 4 : 5;
+            for (let i = 0; i < MH_TABLE.length; i++) {
+                if (tgWhole >= MH_TABLE[i][0] && tgWhole <= MH_TABLE[i][1]) {
+                    return { factor: MH_TABLE[i][2 + col], tgRange: MH_TABLE[i][0] + '-' + MH_TABLE[i][1], nonHdlRange: MH_NONHDL_LABELS[col] };
+                }
+            }
+            return null;
+        }
 
         function calculateLDL() {
             const totalChol = parseFloat(document.getElementById('totalChol').value);
@@ -860,11 +920,27 @@
                 friedewaldResult.classList.add('active');
             }
 
-            // Martin-Hopkins equation
-            const martinHopkins = (totalChol - hdlChol + 0.2 * triglycerides) / 1.18;
-            martinHopkinsLDL.textContent = martinHopkins.toFixed(1);
-            martinHopkinsLDLmmol.textContent = (martinHopkins / 38.67).toFixed(2);
-            martinHopkinsResult.classList.add('active');
+            // Martin-Hopkins equation (Martin et al., JAMA 2013):
+            // LDL = non-HDL - TG / adjustable factor. Validated for TG < 400.
+            const nonHDL = totalChol - hdlChol;
+            const mh = martinHopkinsLookup(triglycerides, nonHDL);
+            if (triglycerides >= 400) {
+                martinHopkinsLDL.textContent = 'N/A (TG ≥ 400)';
+                martinHopkinsLDLmmol.textContent = 'N/A';
+                mhFactorLine.textContent = 'Not calculable at TG ≥ 400 mg/dL — the Martin-Hopkins table is validated for triglycerides below 400 mg/dL. Ask your lab for a direct LDL measurement.';
+                martinHopkinsResult.classList.add('active');
+            } else if (mh === null) {
+                martinHopkinsLDL.textContent = 'N/A (TG < 7)';
+                martinHopkinsLDLmmol.textContent = 'N/A';
+                mhFactorLine.textContent = 'Not calculable — triglycerides below 7 mg/dL are outside the published Martin-Hopkins table.';
+                martinHopkinsResult.classList.add('active');
+            } else {
+                const martinHopkins = nonHDL - (triglycerides / mh.factor);
+                martinHopkinsLDL.textContent = martinHopkins.toFixed(1);
+                martinHopkinsLDLmmol.textContent = (martinHopkins / 38.67).toFixed(2);
+                mhFactorLine.textContent = 'Adjustable factor ' + mh.factor.toFixed(1) + ' (triglycerides ' + mh.tgRange + ' mg/dL, non-HDL ' + mh.nonHdlRange + ' mg/dL).';
+                martinHopkinsResult.classList.add('active');
+            }
         }
 
         form.addEventListener('submit', function(e) {
@@ -876,6 +952,7 @@
             form.reset();
             friedewaldResult.classList.remove('active');
             martinHopkinsResult.classList.remove('active');
+            mhFactorLine.textContent = MH_FACTOR_DEFAULT;
         });
     });
 </script>

@@ -152,6 +152,21 @@
     </video:video>
   </url>
   <url>
+    <loc>https://gymtranning.com/blog/correcting-posture-exercises.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-mobility-and-stretch.jpg</video:thumbnail_loc>
+      <video:title>Core Mobility &amp; Stretch</video:title>
+      <video:description>Watch exercise demonstration for Core Mobility &amp; Stretch at GymTranning.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+  <url>
     <loc>https://gymtranning.com/blog/deadlift-masterclass-strength-safety.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-barbell-deadlift-mastery.jpg</video:thumbnail_loc>

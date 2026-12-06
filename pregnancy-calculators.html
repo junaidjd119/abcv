@@ -1,7 +1,26 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8">
 <!-- Google Consent Mode & Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>
+  /* GA4 deferred: the inline gtag() stub below still queues
+     page_view + consent into window.dataLayer at parse time; this loader
+     fetches gtag.js only after the page has loaded (or 3 s after parse,
+     whichever is first) so the 183 KB download no longer competes with
+     render-critical resources. Analytics ID unchanged. */
+  (function () {
+    var done = false;
+    function loadGtag() {
+      if (done) return;
+      done = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T';
+      document.head.appendChild(s);
+    }
+    window.addEventListener('load', loadGtag);
+    setTimeout(loadGtag, 3000);
+  })();
+</script>
 <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
@@ -55,6 +74,14 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
+  "author": {
+    "@type": "Person",
+    "name": "Ashraf Junaid",
+    "jobTitle": "Founder and Editor",
+    "url": "https://gymtranning.com/blog/author-gymtranning-editorial-team.html",
+    "worksFor": {"@id": "https://gymtranning.com/#organization"},
+    "homeLocation": {"@type": "Place", "name": "Lahore, Pakistan"}
+  },
   "name": "Pregnancy Calculators",
   "description": "Evidence-based pregnancy calculators for due date, weight gain, calorie needs, gestational age, trimester tracking, and pre-pregnancy planning.",
   "url": "https://gymtranning.com/pregnancy-calculators.html",
@@ -723,6 +750,7 @@
         <header class="section-header">
             <span class="badge">7 Evidence-Based Tools</span>
             <h1>Pregnancy Calculators</h1>
+<p class="gt-byline" style="font-size:0.875rem;color:#64748b;margin:0.5rem 0 1rem;">By <a href="https://gymtranning.com/blog/author-gymtranning-editorial-team.html" style="color:#2563eb;font-weight:600;">Ashraf Junaid</a>, founder and editor of GymTranning, based in Lahore, Pakistan &middot; <a href="https://www.facebook.com/people/gymtranning/61591330648204/" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:600;">Follow us on Facebook</a></p>
 <img src="https://gymtranning.com/og-image.jpg" alt="Pregnancy Calculators" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center">
             <p>Specialized calculators for pregnancy planning and tracking. All tools reference ACOG (American College of Obstetricians and Gynecologists) and IOM (Institute of Medicine) guidelines. No personal data is stored.</p>
         </header>

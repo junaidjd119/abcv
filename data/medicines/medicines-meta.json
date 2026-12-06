@@ -1,0 +1,591 @@
+{
+  "title": "GymTranning Medicine Database",
+  "updated": "2026-12-06",
+  "total_records": 74516,
+  "by_type": {
+    "allopathic": 61131,
+    "homeopathic": 13385
+  },
+  "by_origin": {
+    "?": 49,
+    "Germany": 374,
+    "India": 138,
+    "Pakistan": 573,
+    "USA": 73382
+  },
+  "by_layer": {
+    "ndc": 73382,
+    "pakistani": 573,
+    "homeopathic": 561
+  },
+  "records_with_price": 213,
+  "records_with_uses": 417,
+  "records_with_usage": 371,
+  "records_with_advantages": 407,
+  "records_with_disadvantages": 223,
+  "records_with_image": 343,
+  "origins": [
+    "Germany",
+    "India",
+    "Pakistan",
+    "USA"
+  ],
+  "sources": [
+    {
+      "layer": "ndc",
+      "name": "openFDA NDC Directory",
+      "export": "2026-12-04",
+      "licence": "CC0 1.0 Universal (public domain, commercial use allowed)",
+      "url": "https://download.open.fda.gov/drug/ndc/drug-ndc-0001-of-0001.json.zip",
+      "raw_records": 138829,
+      "note": "Deduped to 73,382 distinct products (see NDC-BUILD-LOG.md). US products only; no uses, side effects, precautions or prices in this layer."
+    },
+    {
+      "layer": "pakistani",
+      "name": "Per-brand public web verification (manufacturer/pharmacy listings and DRAP-price pages)",
+      "licence": "Facts verified one by one against public listings; no bulk source copied. DRAP Herbal/Neutra PDFs were NOT bulk-copied (DRAP disclaimer forbids reuse).",
+      "url": null,
+      "note": "39 verified Pakistani allopathic brands. Prices only where a public source gives them, with price_as_of. See CURATED-BUILD-LOG.md."
+    },
+    {
+      "layer": "pakistani",
+      "name": "OpenDoc Pakistan — Pakistan Pharmaceutical Product Registry",
+      "licence": "MIT (commercial use explicitly allowed). Upstream: Open Data Pakistan / Kaggle, Talha Sattar, July 2026.",
+      "url": "https://github.com/munsts/opendoc-pakistan",
+      "note": "238 Pakistani marketed brands (163 brands, 83 companies); 178 with PKR price, 60 without. All 238 verified against the source CSV, 0 mismatches."
+    },
+    {
+      "layer": "pakistani",
+      "name": "Pakistan National Essential Medicines List, S.R.O. 1423(I)/2023 (Ministry of National Health Services, Regulations & Coordination, adopting the WHO Model List)",
+      "licence": "Public statutory notification (gazette). Attribution to MoNHSR&C / WHO required — see the page's Data sources line.",
+      "url": null,
+      "note": "296 essential-medicines generics; 111 with form+strength. No prices or uses in this source. Kept as a separate chunk (pk-essential.json) so it can be held back if needed."
+    },
+    {
+      "layer": "homeopathic",
+      "name": "SBL official catalogue; Bakson Product Booklet 2019; Dr. Reckeweg reference lists; Dr. Willmar Schwabe catalogue/WSG lists; Cowperthwaite, A Text-Book of Materia Medica (1885); Boericke, Pocket Manual of Homoeopathic Materia Medica (1906)",
+      "licence": "Manufacturer booklets / reference lists; product names and compositions are facts with source cited per record. All 'uses' text is paraphrased in our own words ('Traditionally used for ...'), never copied verbatim; no cure claims. Cowperthwaite 1885 + Boericke 1906 are public domain (CC0 via drsamonline).",
+      "url": null,
+      "note": "561 records: SBL 56, Bakson 82, Reckeweg 130, Schwabe 244, single remedies (Cowperthwaite/Boericke) 49. See CURATED-BUILD-LOG.md."
+    }
+  ],
+  "price_note": "Prices are in Pakistani rupees (PKR) where given, and only for Pakistani records whose source gives a price. Each priced record carries price_as_of (the DRAP price effective date or the listing date). Records without a price show 'Price not listed'. Prices are point-in-time and will drift.",
+  "search_excluded_forms": [
+    "SHAMPOO",
+    "SOAP",
+    "LOTION/SHAMPOO",
+    "LIPSTICK",
+    "PASTE, DENTIFRICE",
+    "GEL, DENTIFRICE",
+    "MOUTHWASH",
+    "RINSE"
+  ],
+  "search_excluded_count": 1945,
+  "loading": {
+    "priority_chunks": [
+      "pk-a.json",
+      "pk-b.json",
+      "pk-c.json",
+      "pk-d.json",
+      "pk-e.json",
+      "pk-essential.json",
+      "pk-f.json",
+      "pk-g.json",
+      "pk-k.json",
+      "pk-l.json",
+      "pk-n.json",
+      "pk-opendoc.json",
+      "pk-p.json",
+      "pk-r.json",
+      "pk-s.json",
+      "pk-v.json",
+      "pk-z.json",
+      "homeo-a.json",
+      "homeo-b.json",
+      "homeo-c.json",
+      "homeo-cowperthwaite.json",
+      "homeo-d.json",
+      "homeo-e.json",
+      "homeo-f.json",
+      "homeo-g.json",
+      "homeo-h.json",
+      "homeo-i.json",
+      "homeo-j.json",
+      "homeo-k.json",
+      "homeo-l.json",
+      "homeo-m.json",
+      "homeo-n.json",
+      "homeo-o.json",
+      "homeo-p.json",
+      "homeo-q.json",
+      "homeo-r.json",
+      "homeo-s.json",
+      "homeo-t.json",
+      "homeo-u.json",
+      "homeo-v.json",
+      "homeo-w.json",
+      "homeo-x.json",
+      "homeo-y.json",
+      "homeo-z.json"
+    ],
+    "lazy_chunks": [
+      "ndc-a.json",
+      "ndc-b.json",
+      "ndc-c.json",
+      "ndc-d.json",
+      "ndc-e.json",
+      "ndc-f.json",
+      "ndc-g.json",
+      "ndc-h.json",
+      "ndc-i.json",
+      "ndc-j.json",
+      "ndc-k.json",
+      "ndc-l.json",
+      "ndc-m.json",
+      "ndc-n.json",
+      "ndc-o.json",
+      "ndc-p.json",
+      "ndc-q.json",
+      "ndc-r.json",
+      "ndc-s.json",
+      "ndc-t.json",
+      "ndc-u.json",
+      "ndc-v.json",
+      "ndc-w.json",
+      "ndc-x.json",
+      "ndc-y.json",
+      "ndc-z.json",
+      "ndc-other.json"
+    ],
+    "strategy": "Load medicines-meta.json, then the priority chunks (Pakistani + homeopathic, ~397 KB) upfront so search works immediately. Load the 27 NDC chunks (~14.46 MB) lazily in the background after first paint, in chunk order, updating the loaded count. Search runs over whatever is loaded and never blocks on the full download."
+  },
+  "chunks": [
+    {
+      "file": "ndc-a.json",
+      "count": 7352,
+      "bytes": 1503741,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-b.json",
+      "count": 4330,
+      "bytes": 896286,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-c.json",
+      "count": 7134,
+      "bytes": 1365362,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-d.json",
+      "count": 4824,
+      "bytes": 989278,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-e.json",
+      "count": 3142,
+      "bytes": 630308,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-f.json",
+      "count": 2422,
+      "bytes": 495989,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-g.json",
+      "count": 2188,
+      "bytes": 444339,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-h.json",
+      "count": 2751,
+      "bytes": 561223,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-i.json",
+      "count": 1684,
+      "bytes": 337199,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-j.json",
+      "count": 477,
+      "bytes": 101625,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-k.json",
+      "count": 1001,
+      "bytes": 186281,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-l.json",
+      "count": 3218,
+      "bytes": 627653,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-m.json",
+      "count": 4712,
+      "bytes": 929544,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-n.json",
+      "count": 2920,
+      "bytes": 566231,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-o.json",
+      "count": 1763,
+      "bytes": 332525,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-p.json",
+      "count": 4555,
+      "bytes": 879503,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-q.json",
+      "count": 446,
+      "bytes": 83757,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-r.json",
+      "count": 2381,
+      "bytes": 455064,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-s.json",
+      "count": 6527,
+      "bytes": 1254827,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-t.json",
+      "count": 4073,
+      "bytes": 775149,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-u.json",
+      "count": 773,
+      "bytes": 152078,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-v.json",
+      "count": 1659,
+      "bytes": 333776,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-w.json",
+      "count": 1034,
+      "bytes": 203146,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-x.json",
+      "count": 335,
+      "bytes": 56967,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-y.json",
+      "count": 251,
+      "bytes": 47780,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-z.json",
+      "count": 950,
+      "bytes": 157264,
+      "layer": "ndc"
+    },
+    {
+      "file": "ndc-other.json",
+      "count": 480,
+      "bytes": 97368,
+      "layer": "ndc"
+    },
+    {
+      "file": "pk-a.json",
+      "count": 5,
+      "bytes": 5369,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-b.json",
+      "count": 2,
+      "bytes": 2312,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-c.json",
+      "count": 5,
+      "bytes": 5220,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-d.json",
+      "count": 1,
+      "bytes": 1124,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-e.json",
+      "count": 1,
+      "bytes": 1065,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-essential.json",
+      "count": 296,
+      "bytes": 64166,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-f.json",
+      "count": 2,
+      "bytes": 2198,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-g.json",
+      "count": 2,
+      "bytes": 2344,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-k.json",
+      "count": 1,
+      "bytes": 1042,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-l.json",
+      "count": 1,
+      "bytes": 1240,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-n.json",
+      "count": 2,
+      "bytes": 2092,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-opendoc.json",
+      "count": 238,
+      "bytes": 47456,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-p.json",
+      "count": 4,
+      "bytes": 5005,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-r.json",
+      "count": 3,
+      "bytes": 3280,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-s.json",
+      "count": 2,
+      "bytes": 1985,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-v.json",
+      "count": 4,
+      "bytes": 4731,
+      "layer": "pakistani"
+    },
+    {
+      "file": "pk-z.json",
+      "count": 4,
+      "bytes": 4391,
+      "layer": "pakistani"
+    },
+    {
+      "file": "homeo-a.json",
+      "count": 61,
+      "bytes": 20239,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-b.json",
+      "count": 42,
+      "bytes": 13981,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-c.json",
+      "count": 42,
+      "bytes": 12889,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-cowperthwaite.json",
+      "count": 49,
+      "bytes": 13104,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-d.json",
+      "count": 15,
+      "bytes": 5406,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-e.json",
+      "count": 12,
+      "bytes": 3593,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-f.json",
+      "count": 18,
+      "bytes": 6777,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-g.json",
+      "count": 16,
+      "bytes": 5094,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-h.json",
+      "count": 14,
+      "bytes": 4400,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-i.json",
+      "count": 4,
+      "bytes": 790,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-j.json",
+      "count": 3,
+      "bytes": 737,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-k.json",
+      "count": 11,
+      "bytes": 5379,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-l.json",
+      "count": 13,
+      "bytes": 3663,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-m.json",
+      "count": 13,
+      "bytes": 4640,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-n.json",
+      "count": 9,
+      "bytes": 4582,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-o.json",
+      "count": 3,
+      "bytes": 1259,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-p.json",
+      "count": 19,
+      "bytes": 7867,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-q.json",
+      "count": 2,
+      "bytes": 754,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-r.json",
+      "count": 132,
+      "bytes": 100876,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-s.json",
+      "count": 42,
+      "bytes": 17983,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-t.json",
+      "count": 20,
+      "bytes": 9339,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-u.json",
+      "count": 4,
+      "bytes": 1398,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-v.json",
+      "count": 9,
+      "bytes": 3442,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-w.json",
+      "count": 5,
+      "bytes": 2510,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-x.json",
+      "count": 1,
+      "bytes": 336,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-y.json",
+      "count": 1,
+      "bytes": 316,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-z.json",
+      "count": 1,
+      "bytes": 479,
+      "layer": "homeopathic"
+    }
+  ],
+  "total_bytes": 14871116
+}

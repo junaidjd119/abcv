@@ -43,7 +43,7 @@
 <!-- SEO Optimized Title -->
 <title>Medicine Database Pakistan — Search Medicines | GymTranning</title>
 <!-- SEO Meta Tags -->
-<meta name="description" content="Search a free database of medicines available in Pakistan — allopathic and homeopathic — by name, generic, company or use. Educational information only, not medical advice.">
+<meta name="description" content="Search a free database of medicines available in Pakistan — allopathic and homeopathic — by name, generic, company or use. Educational information only.">
 <meta name="keywords" content="medicine database Pakistan, search medicines Pakistan, allopathic medicines, homeopathic medicines, drug search, gymtranning">
 <meta content="GymTranning Editorial Team" name="author">
 <meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
@@ -56,7 +56,7 @@
 <meta content="https://gymtranning.com/medicines.html" property="og:url">
 <meta content="GymTranning" property="og:site_name">
 <meta content="Medicine Database Pakistan — Search Medicines | GymTranning" property="og:title">
-<meta content="Search a free database of medicines available in Pakistan — allopathic and homeopathic — by name, generic, company or use. Educational information only, not medical advice." property="og:description">
+<meta content="Search a free database of medicines available in Pakistan — allopathic and homeopathic — by name, generic, company or use. Educational information only." property="og:description">
 <meta content="https://gymtranning.com/og-image.jpg" property="og:image">
 <meta content="1200" property="og:image:width">
 <meta content="630" property="og:image:height">
@@ -65,7 +65,7 @@
 <meta content="summary_large_image" name="twitter:card">
 <meta content="https://gymtranning.com/medicines.html" name="twitter:url">
 <meta content="Medicine Database Pakistan — Search Medicines | GymTranning" name="twitter:title">
-<meta content="Search a free database of medicines available in Pakistan — allopathic and homeopathic — by name, generic, company or use. Educational information only, not medical advice." name="twitter:description">
+<meta content="Search a free database of medicines available in Pakistan — allopathic and homeopathic — by name, generic, company or use. Educational information only." name="twitter:description">
 <meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
 <!-- Favicon -->
 <link href="/favicon.ico" rel="icon" type="image/x-icon">
@@ -160,7 +160,7 @@
     "@id": "https://gymtranning.com/medicines.html",
     "url": "https://gymtranning.com/medicines.html",
     "name": "Medicine Database Pakistan — Search Medicines | GymTranning",
-    "description": "Search a free database of medicines available in Pakistan — allopathic and homeopathic — by name, generic, company or use. Educational information only, not medical advice.",
+    "description": "Search a free database of medicines available in Pakistan — allopathic and homeopathic — by name, generic, company or use. Educational information only.",
     "isPartOf": {
         "@id": "https://gymtranning.com/#website"
     },
@@ -168,6 +168,39 @@
         "@id": "https://gymtranning.com/#organization"
     },
     "inLanguage": "en-US"
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@id": "https://gymtranning.com/medicines.html#dataset",
+    "@type": "Dataset",
+    "about": {
+        "@type": "MedicalEntity",
+        "name": "Medicines"
+    },
+    "creator": {
+        "@id": "https://gymtranning.com/#organization"
+    },
+    "dateModified": "2026-12-06",
+    "datePublished": "2026-12-06",
+    "description": "A searchable database of 74,516 medicines: the openFDA NDC Directory plus 573 Pakistani medicines and 561 homeopathic remedies. Search by name, generic, company or use. Educational information only, not medical advice.",
+    "inLanguage": "en",
+    "isBasedOn": {
+        "@type": "Dataset",
+        "name": "openFDA NDC Directory",
+        "url": "https://download.open.fda.gov/drug/ndc/"
+    },
+    "keywords": [
+        "medicine database Pakistan",
+        "medicines in Pakistan",
+        "homeopathic medicines",
+        "allopathic medicines",
+        "drug search",
+        "medicine price Pakistan"
+    ],
+    "name": "GymTranning Medicine Database",
+    "url": "https://gymtranning.com/medicines.html"
 }
 </script>
 <style>
@@ -290,6 +323,20 @@
             background: #eff6ff;
             color: #1D4ED8;
         }
+
+        /* Medicine detail pack image (WS-C): shown only when the record
+           carries an `image` filename; hidden by onerror until uploaded */
+        .medicine-detail-image {
+            display: block;
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            background: white;
+            border: 1px solid #eef2f6;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin: 0.75rem 0;
+        }
 </style>
 </head>
 <body class="overflow-x-hidden">
@@ -364,6 +411,9 @@
         <p style="font-size: 0.875rem; color: #6b5b00; margin: 0;">The information provided on GymTranning.com is for general educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Do not start, stop, or change any medicine based on this database — always confirm with a doctor or pharmacist. Read our <a class="text-primary hover:underline" href="medical_disclaimer.html">Medical Disclaimer</a> and <a class="text-primary hover:underline" href="editorial-policy.html">Editorial Policy</a> for more information.</p>
     </div>
 </div>
+
+<!-- Data sources (attribution — full detail in data/medicines-meta.json "sources") -->
+<p class="text-sm text-slate-500" style="margin: 0 0 1.5rem;">Data sources: openFDA NDC Directory (CC0, public domain) &middot; OpenDoc Pakistan &mdash; Pakistan Pharmaceutical Product Registry (MIT; source: Open Data Pakistan / Kaggle, Talha Sattar) &middot; Pakistan National Essential Medicines List, S.R.O. 1423(I)/2023 (Ministry of National Health Services, Regulations &amp; Coordination / WHO) &middot; Cowperthwaite, <em>A Text-Book of Materia Medica</em> (1885) and Boericke, <em>Pocket Manual of Homoeopathic Materia Medica</em> (1906) (public domain, CC0) &middot; SBL, Bakson, Dr. Reckeweg and Dr. Willmar Schwabe catalogues. Individual Pakistani brands were verified one by one against manufacturer and pharmacy listings.</p>
 
 <!-- Results (empty container — populated by the data loader below; no medicine data is hard-coded in this file) -->
 <section class="card p-4 md:p-6" id="search-results" aria-live="polite">
@@ -531,17 +581,28 @@
                     (med.c ? ' &middot; ' + escapeHtml(med.c) : '') + '</p>' +
                     '<p><span class="medicine-tag medicine-tag-' + escapeHtml(med.t || '') + '">' +
                     escapeHtml(med.t || '') + '</span> ' + escapeHtml(med.o || '') + '</p>' +
+                    (med.image ? '<img class="medicine-detail-image" src="images/medicines/' + escapeHtml(med.image) +
+                        '" alt="' + escapeHtml(med.n) + ' pack" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
                     (med.s ? '<p><strong>Strength:</strong> ' + escapeHtml(med.s) + '</p>' : '') +
                     (med.f ? '<p><strong>Form:</strong> ' + escapeHtml(med.f) + '</p>' : '');
                 if (med.u) {
                     html += '<p><strong>' + (med.t === 'homeopathic' ? 'Traditional use:' : 'Uses:') +
                         '</strong> ' + escapeHtml(med.u) + '</p>';
                 }
+                if (med.usage) {
+                    html += '<p><strong>How to use:</strong> ' + escapeHtml(med.usage) + '</p>';
+                }
                 if (med.side_effects) {
                     html += '<p><strong>Side effects:</strong> ' + escapeHtml(med.side_effects) + '</p>';
                 }
                 if (med.precautions) {
                     html += '<p><strong>Precautions:</strong> ' + escapeHtml(med.precautions) + '</p>';
+                }
+                if (med.advantages) {
+                    html += '<p><strong>Advantages:</strong> ' + escapeHtml(med.advantages) + '</p>';
+                }
+                if (med.disadvantages) {
+                    html += '<p><strong>Disadvantages:</strong> ' + escapeHtml(med.disadvantages) + '</p>';
                 }
                 html += '<p><strong>Price:</strong> ' + formatPrice(med) + '</p>';
                 if (med.p != null) {

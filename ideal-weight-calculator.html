@@ -44,7 +44,7 @@
     :root {
         --primary: #2d5bff; --primary-dark: #1a49e6; --accent: #00c896; --dark: #2c3e50;
         --gray: #e6e9f0; --text: #4a5568; --card-shadow: 0 10px 30px rgba(45, 91, 255, 0.1);
-        --transition: all 0.3s ease; --calc-color: #8b5cf6; --calc-dark: #6d28d9;
+        --transition: all 0.3s ease; --calc-color: #6d28d9; --calc-dark: #6d28d9;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Poppins', 'Roboto', sans-serif; background-color: #f0f3ff; color: var(--text); line-height: 1.7; min-height: 100vh; overflow-x: hidden; }
@@ -57,7 +57,7 @@
     .medical-disclaimer-banner .icon { flex-shrink: 0; width: 40px; height: 40px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
     .medical-disclaimer-banner .icon i { color: #f59e0b; font-size: 1.1rem; }
     .medical-disclaimer-banner .content { flex: 1; min-width: 250px; }
-    .medical-disclaimer-banner strong { color: #bf8600; display: block; margin-bottom: 0.35rem; font-size: 0.95rem; }
+    .medical-disclaimer-banner strong { color: #7a5c00; display: block; margin-bottom: 0.35rem; font-size: 0.95rem; }
     .medical-disclaimer-banner p { font-size: 0.875rem; color: #6b5b00; margin: 0; }
     .calc-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: var(--card-shadow); border: 1px solid rgba(0,0,0,0.05); margin-bottom: 2rem; }
     .input-group { margin-bottom: 1.25rem; }
@@ -82,6 +82,9 @@
 </style>
 
 <style id="seo-enhancements-style">
+    /* Deterministic hero crop (design audit 2026-12-06): explicit height instead of aspect-ratio + max-height */
+    .gt-hero-img{height:430px}
+    @media(max-width:640px){.gt-hero-img{height:200px}}
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
     .skip-link {
         position: absolute !important;
@@ -339,7 +342,7 @@
         <div class="calculator-header">
             <div class="icon"><i aria-hidden="true" class="fas fa-weight-hanging"></i></div>
             <h1>Ideal Body Weight (IBW) Calculator</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Ideal Weight Calculator" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
+<img src="https://gymtranning.com/og-image.jpg" alt="Ideal Weight Calculator" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center">
             <p>Compare consensus ideal body weight targets across validated medical algorithms based on gender and frame height.</p>
         </div>
 

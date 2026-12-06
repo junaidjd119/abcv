@@ -48,7 +48,7 @@
 <link href="css/tailwind.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
 <style>
-        :root { --primary:#2d5bff;--primary-dark:#1a49e6;--accent:#00c896;--dark:#2c3e50;--gray:#e6e9f0;--text:#4a5568;--card-shadow:0 10px 30px rgba(45,91,255,0.1);--transition:all 0.3s ease;--liver:#e11d48;--liver-dark:#be123c; }
+        :root { --primary:#2d5bff;--primary-dark:#1a49e6;--accent:#00796B;--dark:#2c3e50;--gray:#e6e9f0;--text:#4a5568;--card-shadow:0 10px 30px rgba(45,91,255,0.1);--transition:all 0.3s ease;--liver:#e11d48;--liver-dark:#be123c; }
         *{margin:0;padding:0;box-sizing:border-box} body{font-family:'Poppins','Roboto',sans-serif;background:#f0f3ff;color:var(--text);line-height:1.7;min-height:100vh;overflow-x:hidden}
         .center-page{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
         .container{max-width:1100px;margin:0 auto;padding:0 1.5rem}
@@ -86,6 +86,9 @@
 </style>
 
 <style id="seo-enhancements-style">
+    /* Deterministic hero crop (design audit 2026-12-06): explicit height instead of aspect-ratio + max-height */
+    .gt-hero-img{height:430px}
+    @media(max-width:640px){.gt-hero-img{height:200px}}
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
     .skip-link {
         position: absolute !important;
@@ -299,7 +302,7 @@
             <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
         </div>
         <header class="section-header"><span class="badge">3 Liver Tools</span><h1>Liver Health Calculators</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Liver Health Calculators" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center"><p>Educational tools for liver health assessment. Not diagnostic — clearly labeled as risk indicators only.</p></header>
+<img src="https://gymtranning.com/og-image.jpg" alt="Liver Health Calculators" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center"><p>Educational tools for liver health assessment. Not diagnostic — clearly labeled as risk indicators only.</p></header>
 <section class="hub-intro max-w-7xl mx-auto px-4 pt-6">
 <h2>Liver Health Calculators</h2>
 <p>These liver health calculators help you understand common liver markers before you talk to a doctor. The <a href="fib4-calculator.html">FIB-4 calculator</a> estimates liver fibrosis risk from age, AST, ALT and platelet count, while the <a href="ast-alt-ratio-calculator.html">AST/ALT ratio calculator</a> compares two key liver enzymes. Use the <a href="liver-unit-converter.html">liver unit converter</a> if your lab report uses different units. All results are educational estimates based on published clinical formulas and are not a diagnosis. Abnormal or worrying results should always be discussed with a healthcare professional, especially if you have symptoms, drink regularly, or take medication that affects the liver. Keep your lab reports handy, enter the values exactly as printed, and re-check your numbers after follow-up tests.</p>
@@ -307,7 +310,7 @@
         <div class="category-grid" role="list" aria-label="Liver calculators">
             <a href="/ast-alt-ratio-calculator.html" class="calc-card" role="listitem"><div class="calc-icon" style="background:linear-gradient(135deg,#e11d48,#be123c);" aria-hidden="true"><i aria-hidden="true" class="fas fa-divide"></i></div><h2>AST/ALT Ratio Calculator</h2><p>Calculate AST divided by ALT. Ratio > 1 may suggest alcoholic liver disease or cirrhosis; < 1 suggests viral hepatitis or NAFLD. Not diagnostic — pattern recognition only.</p><span class="btn btn-primary">Calculate <i aria-hidden="true" class="fas fa-arrow-right"></i></span><span class="calc-badge"><i aria-hidden="true" class="fas fa-calculator"></i> AST/ALT</span></a>
             <a href="/fib4-calculator.html" class="calc-card" role="listitem"><div class="calc-icon" style="background:linear-gradient(135deg,#f43f5e,#e11d48);" aria-hidden="true"><i aria-hidden="true" class="fas fa-calculator"></i></div><h3>FIB-4 Liver Fibrosis Index</h3><p>Non-invasive liver fibrosis assessment: FIB-4 = (Age × AST) ÷ (Platelets × √ALT). < 1.45 low risk; 1.45-3.25 indeterminate; > 3.25 high risk of advanced fibrosis.</p><span class="btn btn-primary">Calculate FIB-4 <i aria-hidden="true" class="fas fa-arrow-right"></i></span><span class="calc-badge"><i aria-hidden="true" class="fas fa-flask"></i> Validated Formula</span></a>
-            <a href="/liver-unit-converter.html" class="calc-card" role="listitem"><div class="calc-icon" style="background:linear-gradient(135deg,#fb7185,#f43f5e);" aria-hidden="true"><i aria-hidden="true" class="fas fa-exchange-alt"></i></div><h3>Liver Test Unit Converter</h3><p>Convert liver enzymes and bilirubin between units: AST/ALT (U/L ↔ µkat/L), bilirubin (mg/dL ↔ µmol/L), ALP/GGT (U/L ↔ µkat/L).</p><span class="btn btn-primary">Convert <i aria-hidden="true" class="fas fa-arrow-right"></i></span><span class="calc-badge"><i aria-hidden="true" class="fas fa-exchange-alt"></i> Unit Conversion</span></a>
+            <a href="/liver-unit-converter.html" class="calc-card" role="listitem"><div class="calc-icon" style="background:linear-gradient(135deg,#f43f5e,#f43f5e);" aria-hidden="true"><i aria-hidden="true" class="fas fa-exchange-alt"></i></div><h3>Liver Test Unit Converter</h3><p>Convert liver enzymes and bilirubin between units: AST/ALT (U/L ↔ µkat/L), bilirubin (mg/dL ↔ µmol/L), ALP/GGT (U/L ↔ µkat/L).</p><span class="btn btn-primary">Convert <i aria-hidden="true" class="fas fa-arrow-right"></i></span><span class="calc-badge"><i aria-hidden="true" class="fas fa-exchange-alt"></i> Unit Conversion</span></a>
         </div>
         
         <h2><i aria-hidden="true" class="fas fa-flask text-primary"></i> Liver Tests: What ALT, AST and FIB-4 Measure</h2>

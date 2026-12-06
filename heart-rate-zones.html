@@ -44,7 +44,7 @@
     :root {
         --primary: #2d5bff; --primary-dark: #1a49e6; --accent: #00c896; --dark: #2c3e50;
         --gray: #e6e9f0; --text: #4a5568; --card-shadow: 0 10px 30px rgba(45, 91, 255, 0.1);
-        --transition: all 0.3s ease; --calc-color: #22c55e; --calc-dark: #16a34a;
+        --transition: all 0.3s ease; --calc-color: #15803d; --calc-dark: #166534;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Poppins', 'Roboto', sans-serif; background-color: #f0f3ff; color: var(--text); line-height: 1.7; min-height: 100vh; overflow-x: hidden; }
@@ -55,9 +55,9 @@
     .calculator-header h1 { font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 800; color: var(--dark); margin-bottom: 0.5rem; }
     .medical-disclaimer-banner { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border: 1px solid #ffb74d; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; }
     .medical-disclaimer-banner .icon { flex-shrink: 0; width: 40px; height: 40px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-    .medical-disclaimer-banner .icon i { color: #f59e0b; font-size: 1.1rem; }
+    .medical-disclaimer-banner .icon i { color: #b45309; font-size: 1.1rem; }
     .medical-disclaimer-banner .content { flex: 1; min-width: 250px; }
-    .medical-disclaimer-banner strong { color: #bf8600; display: block; margin-bottom: 0.35rem; font-size: 0.95rem; }
+    .medical-disclaimer-banner strong { color: #92400e; display: block; margin-bottom: 0.35rem; font-size: 0.95rem; }
     .medical-disclaimer-banner p { font-size: 0.875rem; color: #6b5b00; margin: 0; }
     .calc-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: var(--card-shadow); border: 1px solid rgba(0,0,0,0.05); margin-bottom: 2rem; }
     .input-group { margin-bottom: 1.25rem; }
@@ -74,6 +74,9 @@
     .limitations-box h3 { color: var(--dark); font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
     .limitations-box ul { list-style: disc; margin-left: 1.5rem; }
     .limitations-box li { margin-bottom: 0.35rem; }
+    /* Deterministic hero crop: explicit height instead of aspect-ratio + max-height */
+    .gt-hero-img { height: 430px; }
+    @media (max-width: 640px) { .gt-hero-img { height: 200px; } }
 </style>
 
 
@@ -340,7 +343,7 @@
             </div>
         </div>
         <header class="calculator-header"><div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-dumbbell"></i></div><h1>Heart Rate Training Zones Calculator</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Heart Rate Zones Calculator - 5-Zone Training Model" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center"><p class="calculator-intro">Determine your custom 5-zone heart rate training boundaries using the Karvonen Heart Rate Reserve (HRR) method to maximize aerobic endurance, fat oxidation, and VO2 max.</p></header>
+<img src="https://gymtranning.com/og-image.jpg" alt="Heart Rate Zones Calculator - 5-Zone Training Model" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center"><p class="calculator-intro">Determine your custom 5-zone heart rate training boundaries using the Karvonen Heart Rate Reserve (HRR) method to maximize aerobic endurance, fat oxidation, and VO2 max.</p></header>
 
         <div class="calc-card">
             <form id="hrzForm" onsubmit="calcZones(event)">

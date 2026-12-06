@@ -89,7 +89,8 @@
             --success: #2ecc71;
             --warning: #f39c12;
             --danger: #e74c3c;
-            --pregnancy: #ec4899;
+            --pregnancy: #be185d;
+            --pregnancy-dark: #9d174d;
             --bmi-under: #6c757d;
             --bmi-normal: #28a745;
             --bmi-over: #fd7e14;
@@ -248,7 +249,7 @@
         .bmi-under { background: #e9ecef; color: var(--bmi-under); }
         .bmi-normal { background: #d1e7dd; color: var(--bmi-normal); }
         .bmi-over { background: #ffe6cc; color: var(--bmi-over); }
-        .bmi-obese { background: #f8d7da; color: var::bmi-obese; }
+        .bmi-obese { background: #f8d7da; color: var(--bmi-obese); }
 
         /* Buttons */
         .btn-calculate {
@@ -338,6 +339,9 @@
 </style>
 
 <style id="seo-enhancements-style">
+    /* Deterministic hero crop (design audit 2026-12-06): explicit height instead of aspect-ratio + max-height */
+    .gt-hero-img{height:430px}
+    @media(max-width:640px){.gt-hero-img{height:200px}}
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
     .skip-link {
         position: absolute !important;
@@ -598,7 +602,7 @@
         <header class="calculator-header"><div class="icon" aria-hidden="true">
                 <i aria-hidden="true" class="fas fa-weight-scale"></i>
             </div><h1>Pregnancy Weight Gain Calculator</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Pregnancy Weight Gain Calculator" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center"><p class="calculator-intro">Assess your recommended gestational weight gain targets according to your pre-pregnancy Body Mass Index (BMI) and current gestational week.</p></header>
+<img src="https://gymtranning.com/og-image.jpg" alt="Pregnancy Weight Gain Calculator" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center"><p class="calculator-intro">Assess your recommended gestational weight gain targets according to your pre-pregnancy Body Mass Index (BMI) and current gestational week.</p></header>
 
 <div class="medical-disclaimer" role="region" aria-labelledby="medical-disclaimer-title" style="
     background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
@@ -625,7 +629,7 @@
         <i aria-hidden="true" class="fas fa-exclamation-triangle" style="color: #f39c12; font-size: 1.1rem;"></i>
     </div>
     <div class="content" style="flex: 1; min-width: 250px;">
-        <strong id="medical-disclaimer-title" style="color: #bf8600; display: block; margin-bottom: 0.35rem; font-size: 0.95rem;">Medical Disclaimer</strong>
+        <strong id="medical-disclaimer-title" style="color: #7a5c00; display: block; margin-bottom: 0.35rem; font-size: 0.95rem;">Medical Disclaimer</strong>
         <p style="font-size: 0.875rem; color: #6b5b00; margin: 0;">These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p>
     </div>
 </div>

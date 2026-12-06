@@ -556,7 +556,7 @@
 </script>
 </head>
 <body class="min-h-screen flex flex-col bg-[#f4f7fa]">
-<a class="skip-link" href="#program-view" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#00C9A7;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
+<a class="skip-link" href="#program-view" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#2563eb;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
 <header>
 <div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/sitemap.html">All Pages</a></nav></noscript></div>
 </header>
@@ -2563,7 +2563,9 @@
                         </div>
                     </div>
                     <div class="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <div class="overflow-x-auto">
                         <table class="workout-table">
+                            <caption>Exercises for this workout day with sets, reps and video preview</caption>
                             <thead class="desktop-table-header">
                                 <tr>
                                     <th class="p-4 text-left">Exercise</th>
@@ -2609,6 +2611,7 @@
                 }).join('')}
                             </tbody>
                         </table>
+                        </div>
                     </div>
                 `;
                 container.appendChild(dayCard);
@@ -2655,7 +2658,9 @@
             container.innerHTML = `
                 <div class="bg-white rounded-lg border border-gray-200 p-8 shadow-sm">
                     <h2>Today's HIIT Circuit</h2>
+                    <div class="overflow-x-auto">
                     <table class="workout-table w-full">
+                         <caption>Today's HIIT circuit moves with duration and video preview</caption>
                          <tbody>
                             ${challengeMoves.map((ex, idx) => `
                                 <tr class="border-b mobile-card-row">
@@ -2675,6 +2680,7 @@
                             `).join('')}
                          </tbody>
                     </table>
+                    </div>
                 </div>
             `;
             window.scrollTo(0, 0);

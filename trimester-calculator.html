@@ -333,41 +333,41 @@
 </script>
 </head><body> 
 <a href="#main-content" class="skip-link">Skip to main content</a>
-<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/index.html">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/sitemap.html">All Pages</a></nav></noscript></div>
+<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/sitemap.html">All Pages</a></nav></noscript></div>
 <main id="main-content" class="center-page">
     <div class="container">
 
         
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
-            <div class="icon" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-exclamation-triangle"></i></div>
             <div class="content">
                 <strong id="disclaimer-title">Medical Disclaimer</strong>
                 <p>Calculations provide educational estimates based on ACOG/IOM guidelines. Individual nutritional and prenatal needs vary. Always consult your obstetrician or midwife. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice.</p>
             </div>
         </div>
         <div class="pregnancy-notice" role="region" aria-labelledby="pregnancy-notice-title">
-            <div class="icon" aria-hidden="true"><i class="fas fa-baby"></i></div>
+            <div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-baby"></i></div>
             <div class="content">
                 <strong id="pregnancy-notice-title">Prenatal Nutrition Notice</strong>
                 <p>Intentional severe calorie restriction or aggressive weight loss during pregnancy is not recommended. Focus on wholesome nutrient density, balanced macronutrients, and prenatal vitamins.</p>
             </div>
         </div>
-        <header class="calculator-header"><div class="icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div><h1>Pregnancy Trimester Calculator</h1>
+        <header class="calculator-header"><div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-layer-group"></i></div><h1>Pregnancy Trimester Calculator</h1>
 <img src="https://gymtranning.com/og-image.jpg" alt="Pregnancy Trimester Calculator" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center"><p class="calculator-intro">Find out your exact trimester, key calendar milestone dates, and physiological checkpoints throughout your 40-week pregnancy journey.</p></header>
 
         <div class="calc-card">
             <form id="triForm" onsubmit="calcTrimester(event)">
                 <div class="input-group">
-                    <label for="triDateInput">Select First Day of LMP or Due Date</label>
+                    <label for="triDateType">Select First Day of LMP or Due Date</label>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <select id="triDateType" required>
                             <option value="lmp">First Day of LMP</option>
                             <option value="edd">Estimated Due Date (EDD)</option>
                         </select>
-                        <input type="date" id="triDate" required>
+                        <input type="date" id="triDate" required aria-label="Date (first day of last menstrual period or estimated due date)">
                     </div>
                 </div>
-                <button type="submit" class="btn-calculate"><i class="fas fa-calendar-check mr-2"></i> Track Trimester Dates</button>
+                <button type="submit" class="btn-calculate"><i aria-hidden="true" class="fas fa-calendar-check mr-2"></i> Track Trimester Dates</button>
             </form>
             <div id="triResult" class="result-box text-left">
                 <h2 class="text-center font-bold text-slate-800 text-lg mb-3">Your Trimester Timeline</h2>
@@ -376,7 +376,7 @@
         </div>
 
         <div class="limitations-box">
-            <h3><i class="fas fa-calendar-alt text-pink-500"></i> Standard Trimester Definitions</h3>
+            <h3><i aria-hidden="true" class="fas fa-calendar-alt text-pink-500"></i> Standard Trimester Definitions</h3>
             <ul>
                 <li><strong>First Trimester:</strong> Conception to Week 13 (+6 days). Rapid organogenesis and development.</li>
                 <li><strong>Second Trimester:</strong> Week 14 to Week 27 (+6 days). Energy returns; anatomy scan typically at 18–20 weeks.</li>
@@ -385,29 +385,29 @@
         </div>    
 
         <section class="educational-section" aria-labelledby="what-is-heading">
-            <h2 id="what-is-heading"><i class="fas fa-info-circle text-primary"></i> What Is a Pregnancy Trimester Calculator?</h2>
+            <h2 id="what-is-heading"><i aria-hidden="true" class="fas fa-info-circle text-primary"></i> What Is a Pregnancy Trimester Calculator?</h2>
             <p>A Pregnancy Trimester Calculator is a specialized clinical reference tool designed for expectant mothers and healthcare observers to track gestational progress and maternal nutritional needs. By evaluating key developmental parameters such as the last menstrual period, conception timing, or pre-pregnancy baseline metrics, it provides evidence-based estimates to support healthy prenatal planning. All outputs are educational estimates and do not replace professional obstetrical ultrasound or clinical prenatal care.</p>
 
-            <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
+            <h2><i aria-hidden="true" class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
                 <li>Input the first day of your last menstrual period (LMP) or your established due date.</li>
                 <li>Click 'Calculate Trimester'.</li>
                 <li>Review your current trimester badge, week breakdown, and upcoming transition milestones.</li>
             </ol>
 
-            <h2><i class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
+            <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
             <p>Human pregnancy is clinically organized into three distinct trimesters spanning approximately 13 to 14 weeks each: First Trimester (weeks 1 through 13), Second Trimester (weeks 14 through 27), and Third Trimester (week 28 through delivery).</p>
 
-            <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
+            <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>Each trimester represents unique maternal physiological adaptations and fetal developmental stages, guiding the frequency of prenatal checkups and diagnostic testing.</p>
 
-            <h2><i class="fas fa-calendar-alt text-primary"></i> Trimesters, Due Dates and How Pregnancy Is Dated</h2>
+            <h2><i aria-hidden="true" class="fas fa-calendar-alt text-primary"></i> Trimesters, Due Dates and How Pregnancy Is Dated</h2>
             <p>Pregnancy is dated from the first day of the last menstrual period, a convention that predates ultrasound and is still used because it is simple and consistent. From that date, a pregnancy is counted as 40 weeks, or 280 days — a method known as Naegele’s rule, which adds a year, subtracts three months, and adds seven days to the last period date. Because conception usually happens about two weeks after the last period, the baby is actually about 38 weeks old at the due date, even though the pregnancy is counted as 40 weeks.</p>
             <p>The 40 weeks are divided into three trimesters of roughly 13 weeks each: the first trimester runs from week 1 to week 13, the second from week 14 to week 27, and the third from week 28 until delivery. Different sources draw the lines a week apart — some end the second trimester at week 26 — but the clinical meaning is the same. The first trimester is when the baby’s organs form and morning sickness is most common; the second is when most women feel their energy return and first feel the baby move; the third is the fastest growth phase, with the baby gaining most of its birth weight.</p>
             <p>Ultrasound dating is more accurate than date arithmetic, especially in the first trimester, when the baby’s length can be measured precisely. If the ultrasound date and the period-based date differ by more than a few days, doctors usually go with the ultrasound. Later scans are less precise for dating, because babies grow at different rates.</p>
             <p>It helps to remember that the due date is an estimate, not an appointment. Only about one baby in twenty arrives on the exact due date; most arrive within two weeks either side, and full term is counted as 39 to 40 weeks. A baby born between 37 and 39 weeks is considered early term, and before 37 weeks is preterm — distinctions that matter far more than whether the due date itself was met.</p>
 
-            <h2><i class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
+            <h2><i aria-hidden="true" class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
             <div class="faq-accordion">
                 
                 <div class="faq-item">
@@ -426,7 +426,7 @@
                 </div>
             </div>
 
-            <h2><i class="fas fa-calculator text-primary"></i> Related Calculators</h2>
+            <h2><i aria-hidden="true" class="fas fa-calculator text-primary"></i> Related Calculators</h2>
             <div class="related-calculators-grid">
                 
                 <a href="/gestational-age-calculator.html" class="related-calc-card">
@@ -450,10 +450,10 @@
                 </a>
             </div>
             <div class="category-back-wrapper">
-                <a href="/pregnancy-calculators.html" class="category-back-link"><i class="fas fa-arrow-left"></i> Explore all Pregnancy Calculators</a>
+                <a href="/pregnancy-calculators.html" class="category-back-link"><i aria-hidden="true" class="fas fa-arrow-left"></i> Explore all Pregnancy Calculators</a>
             </div>
 
-            <h2><i class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
+            <h2><i aria-hidden="true" class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
                 <p><strong>Notice:</strong> Trimester dates are educational references. Always confirm your clinical schedule and prenatal screening timelines with your obstetric physician.</p>
             </div>

@@ -2,8 +2,8 @@
 (function () {
     // Google Analytics (GA4) — shared install for every page that loads layout.js.
     // Pages with an inline gtag snippet (calculators, homepage) already define
-    // window.gtag, so skip those to avoid double-counting pageviews. Blog pages
-    // have no inline snippet (134 of 141 were unmeasured), so this covers them.
+    // window.gtag, so skip those to avoid double-counting pageviews. Pages
+    // without an inline snippet get their GA install from this loader.
     if (!window.gtag) {
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
@@ -56,7 +56,7 @@
                 // (offline, blocked request, or no JS rendering), show plain
                 // static links so the page still has navigation.
                 var fallbackLinks = {
-                    'navbar-container': '<nav aria-label="Site navigation"><a href="/index.html">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/sitemap.html">All Pages</a></nav>',
+                    'navbar-container': '<nav aria-label="Site navigation"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/sitemap.html">All Pages</a></nav>',
                     'footer-container': '<nav aria-label="Footer links"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a></nav>'
                 };
                 if (fallbackLinks[containerId]) {

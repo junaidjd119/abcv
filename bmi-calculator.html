@@ -331,20 +331,20 @@
 </script>
 </head><body> 
 <a href="#main-content" class="skip-link">Skip to main content</a>
-<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/index.html">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/sitemap.html">All Pages</a></nav></noscript></div>
+<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/sitemap.html">All Pages</a></nav></noscript></div>
 <main id="main-content" class="center-page">
     <div class="container">
 
         
         <div class="calculator-header">
-            <div class="icon"><i class="fas fa-weight-scale"></i></div>
+            <div class="icon"><i aria-hidden="true" class="fas fa-weight-scale"></i></div>
             <h1>Body Mass Index (BMI) Calculator</h1>
 <img src="https://gymtranning.com/og-image.jpg" alt="BMI Calculator - Body Mass Index and healthy weight range" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
             <p>Determine your body mass index, weight category, and healthy target weight range based on World Health Organization standards.</p>
         </div>
 
         <div class="medical-disclaimer-banner">
-            <div class="icon"><i class="fas fa-shield-halved"></i></div>
+            <div class="icon"><i aria-hidden="true" class="fas fa-shield-halved"></i></div>
             <div class="content">
                 <strong>Fitness & Health Advisory</strong>
                 <p>Calculations provide educational estimations based on clinical consensus. They do not replace individualized medical advice or diagnostics from a physician. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice.</p>
@@ -355,7 +355,7 @@
             <div class="calc-card">
                 <form id="bmiForm" onsubmit="calculateBMI(event)">
                     <div class="input-group">
-                        <label>Unit System</label>
+                        <label for="bmiUnit">Unit System</label>
                         <select id="bmiUnit" onchange="toggleBmiUnits()">
                             <option value="metric">Metric (kg, cm)</option>
                             <option value="imperial" selected>Imperial (lbs, feet & inches)</option>
@@ -364,8 +364,8 @@
                     <div class="input-group" id="bmiImperialHeight">
                         <label>Height (Feet & Inches)</label>
                         <div style="display: flex; gap: 10px;">
-                            <input type="number" id="bmiFeet" placeholder="Feet" min="3" max="8" value="5" required>
-                            <input type="number" id="bmiInches" placeholder="Inches" min="0" max="11" value="10" required>
+                            <input type="number" id="bmiFeet" placeholder="Feet" min="3" max="8" value="5" required aria-label="Height in feet">
+                            <input type="number" id="bmiInches" placeholder="Inches" min="0" max="11" value="10" required aria-label="Height in inches">
                         </div>
                     </div>
                     <div class="input-group" id="bmiMetricHeight" style="display: none;">
@@ -398,7 +398,7 @@
                 </div>
             </div>
             <div class="limitations-box">
-                <h2><i class="fas fa-info-circle"></i> World Health Organization BMI Categories</h2>
+                <h2><i aria-hidden="true" class="fas fa-info-circle"></i> World Health Organization BMI Categories</h2>
                 <ul>
                     <li><strong>Underweight:</strong> BMI less than 18.5</li>
                     <li><strong>Normal weight:</strong> BMI between 18.5 and 24.9</li>
@@ -412,30 +412,30 @@
         
 
         <div class="cross-links">
-            <a href="/caloriecalculator.html"><i class="fas fa-calculator"></i> Master Calorie Suite</a>
-            <a href="/health-calculators.html"><i class="fas fa-heartbeat"></i> Health & Clinical Suite</a>
-            <a href="/workoutplanner.html"><i class="fas fa-dumbbell"></i> Workout Programs</a>
+            <a href="/caloriecalculator.html"><i aria-hidden="true" class="fas fa-calculator"></i> Master Calorie Suite</a>
+            <a href="/health-calculators.html"><i aria-hidden="true" class="fas fa-heartbeat"></i> Health & Clinical Suite</a>
+            <a href="/workoutplanner.html"><i aria-hidden="true" class="fas fa-dumbbell"></i> Workout Programs</a>
         </div>
     
 
         <section class="educational-section" aria-labelledby="what-is-heading">
-            <h2 id="what-is-heading"><i class="fas fa-info-circle text-primary"></i> What Is a Body Mass Index (BMI) Calculator?</h2>
+            <h2 id="what-is-heading"><i aria-hidden="true" class="fas fa-info-circle text-primary"></i> What Is a Body Mass Index (BMI) Calculator?</h2>
             <p>A Body Mass Index (BMI) Calculator is a comprehensive body composition and metabolic calculation tool designed to establish baseline physiological energy expenditure, target macronutrient targets, and healthy weight metrics. By evaluating anthropometric inputs such as age, gender, height, body weight, and physical activity level, it produces scientifically supported benchmarks to optimize personal fitness, athletic conditioning, and healthy body recomposition.</p>
 
-            <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
+            <h2><i aria-hidden="true" class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
                 <li>Select your preferred measurement units (Metric: cm/kg or Imperial: ft-in/lbs).</li>
                 <li>Input your exact height and current body weight.</li>
                 <li>Click 'Calculate BMI' to see your index score, WHO category, and prime weight targets.</li>
             </ol>
 
-            <h2><i class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
+            <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
             <p>Applies the standard clinical formula: $\text{BMI} = \frac{\text{Weight (kg)}}{\text{Height (m)}^2}$, or in imperial units: $\text{BMI} = \frac{\text{Weight (lbs)} \times 703}{\text{Height (inches)}^2}$. It standardizes weight relative to height squared.</p>
 
-            <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
+            <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>WHO classifications: Underweight ($<18.5$), Normal weight ($18.5–24.9$), Overweight ($25.0–29.9$), and Obesity (Class I: $30.0–34.9$, Class II: $35.0–39.9$, Class III: $\ge 40.0$). Healthy target weights generally correspond to a BMI between 18.5 and 24.9.</p>
 
-            <h2><i class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
+            <h2><i aria-hidden="true" class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
             <div class="faq-accordion">
                 
                 <div class="faq-item">
@@ -454,7 +454,7 @@
                 </div>
             </div>
 
-            <h2><i class="fas fa-calculator text-primary"></i> Related Calculators</h2>
+            <h2><i aria-hidden="true" class="fas fa-calculator text-primary"></i> Related Calculators</h2>
             <div class="related-calculators-grid">
                 
                 <a href="/bodyfat-calculator.html" class="related-calc-card">
@@ -478,10 +478,10 @@
                 </a>
             </div>
             <div class="category-back-wrapper">
-                <a href="/weight-metabolic-calculators.html" class="category-back-link"><i class="fas fa-arrow-left"></i> Explore all Weight & Metabolic Calculators</a>
+                <a href="/weight-metabolic-calculators.html" class="category-back-link"><i aria-hidden="true" class="fas fa-arrow-left"></i> Explore all Weight & Metabolic Calculators</a>
             </div>
 
-            <h2><i class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
+            <h2><i aria-hidden="true" class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
                 <p><strong>Notice:</strong> BMI is a population-level screening metric. It is not a diagnostic tool for individual body composition or metabolic health. Evaluate results alongside lipid panels, blood glucose, and body composition tests.</p>
             </div>

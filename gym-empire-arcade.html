@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Play the Gym Empire game free online — fun fitness-themed browser games for fitness enthusiasts looking for entertainment between workouts.">
     <meta name="keywords" content="fitness games, gym empire game, browser games, HTML5 fitness games, gymtranning">
     <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
@@ -455,6 +455,7 @@
     </script>
 
     <style>
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
         /* Custom Scrollbars */
         ::-webkit-scrollbar {
             width: 8px;
@@ -2413,6 +2414,7 @@
 </script>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans min-h-screen overflow-x-hidden selection:bg-emerald-500 selection:text-slate-950 bg-scanlines relative" id="artifacts-component-root-html">
+<a class="skip-link" href="#arcade-stage" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#2563eb;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
 <div id="navbar-container">
 </div>
 
@@ -2484,7 +2486,7 @@
                     <div class="flex-1 mx-2.5 sm:mx-4 flex flex-col gap-1.5 sm:gap-2 max-w-[17rem] sm:max-w-sm bg-slate-900/70 border border-slate-700/50 rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 backdrop-blur-sm shadow-xl">
                         <div class="h-2 sm:h-2.5 bg-slate-800 rounded-full border border-slate-700 overflow-hidden relative shadow-inner">
                             <div id="truck-progress" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 w-0 transition-all duration-300"></div>
-                            <div class="absolute right-1 top-0 text-[8px] h-full flex items-center"><i class="fas fa-gas-pump text-amber-400"></i></div>
+                            <div class="absolute right-1 top-0 text-[8px] h-full flex items-center"><i aria-hidden="true" class="fas fa-gas-pump text-amber-400"></i></div>
                         </div>
                         <div class="flex items-center gap-1.5 sm:gap-2">
                             <span class="text-[9px] sm:text-[10px] font-bold text-rose-400 uppercase tracking-widest w-7 sm:w-9 shrink-0">Fuel</span>
@@ -2520,7 +2522,7 @@
                             <span class="text-slate-400 text-[9px] sm:text-xs font-bold uppercase tracking-wider block mb-0.5">Score</span>
                             <span id="fs-score" class="text-lg sm:text-3xl font-display font-black text-orange-400">0</span>
                         </div>
-                        <div id="fs-lives" class="bg-slate-900/80 border border-slate-700/50 rounded-xl px-2.5 py-1.5 sm:px-4 sm:py-2 backdrop-blur-sm shadow-xl text-base sm:text-xl leading-none tracking-wider"><i class="fas fa-heart text-rose-500 mr-1"></i><i class="fas fa-heart text-rose-500 mr-1"></i><i class="fas fa-heart text-rose-500"></i></div>
+                        <div id="fs-lives" class="bg-slate-900/80 border border-slate-700/50 rounded-xl px-2.5 py-1.5 sm:px-4 sm:py-2 backdrop-blur-sm shadow-xl text-base sm:text-xl leading-none tracking-wider"><i aria-hidden="true" class="fas fa-heart text-rose-500 mr-1"></i><i aria-hidden="true" class="fas fa-heart text-rose-500 mr-1"></i><i aria-hidden="true" class="fas fa-heart text-rose-500"></i></div>
                         <div class="bg-slate-900/80 border border-slate-700/50 rounded-xl px-2.5 py-1.5 sm:px-4 sm:py-2 backdrop-blur-sm shadow-xl text-right">
                             <span class="text-slate-400 text-[9px] sm:text-xs font-bold uppercase tracking-wider block mb-0.5">Best</span>
                             <span id="fs-best" class="text-base sm:text-2xl font-display font-black text-white">0</span>

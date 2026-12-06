@@ -331,20 +331,20 @@
 </script>
 </head><body> 
 <a href="#main-content" class="skip-link">Skip to main content</a>
-<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/index.html">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/sitemap.html">All Pages</a></nav></noscript></div>
+<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/sitemap.html">All Pages</a></nav></noscript></div>
 <main id="main-content" class="center-page">
     <div class="container">
 
         
         <div class="calculator-header">
-            <div class="icon"><i class="fas fa-person"></i></div>
+            <div class="icon"><i aria-hidden="true" class="fas fa-person"></i></div>
             <h1>Body Fat Percentage Calculator</h1>
 <img src="https://gymtranning.com/og-image.jpg" alt="Body Fat Calculator - US Navy Method" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
             <p>Estimate your body fat percentage, lean body mass, and fat mass using standardized tape measurement algorithms.</p>
         </div>
 
         <div class="medical-disclaimer-banner">
-            <div class="icon"><i class="fas fa-shield-halved"></i></div>
+            <div class="icon"><i aria-hidden="true" class="fas fa-shield-halved"></i></div>
             <div class="content">
                 <strong>Fitness & Health Advisory</strong>
                 <p>Calculations provide educational estimations based on clinical consensus. They do not replace individualized medical advice or diagnostics from a physician. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice.</p>
@@ -355,7 +355,7 @@
             <div class="calc-card">
                 <form id="bfForm" onsubmit="calculateBodyFat(event)">
                     <div class="input-group">
-                        <label>Gender</label>
+                        <label for="bfGender">Gender</label>
                         <select id="bfGender" onchange="toggleBfGender()">
                             <option value="male" selected>Male</option>
                             <option value="female">Female</option>
@@ -403,7 +403,7 @@
                 </div>
             </div>
             <div class="limitations-box">
-                <h2><i class="fas fa-info-circle"></i> Body Fat Reference Standards (ACE)</h2>
+                <h2><i aria-hidden="true" class="fas fa-info-circle"></i> Body Fat Reference Standards (ACE)</h2>
                 <ul>
                     <li><strong>Essential Fat:</strong> Men: 2–5% | Women: 10–13%</li>
                     <li><strong>Athletes:</strong> Men: 6–13% | Women: 14–20%</li>
@@ -415,17 +415,17 @@
         
 
         <div class="cross-links">
-            <a href="/caloriecalculator.html"><i class="fas fa-calculator"></i> Master Calorie Suite</a>
-            <a href="/health-calculators.html"><i class="fas fa-heartbeat"></i> Health & Clinical Suite</a>
-            <a href="/workoutplanner.html"><i class="fas fa-dumbbell"></i> Workout Programs</a>
+            <a href="/caloriecalculator.html"><i aria-hidden="true" class="fas fa-calculator"></i> Master Calorie Suite</a>
+            <a href="/health-calculators.html"><i aria-hidden="true" class="fas fa-heartbeat"></i> Health & Clinical Suite</a>
+            <a href="/workoutplanner.html"><i aria-hidden="true" class="fas fa-dumbbell"></i> Workout Programs</a>
         </div>
     
 
         <section class="educational-section" aria-labelledby="what-is-heading">
-            <h2 id="what-is-heading"><i class="fas fa-info-circle text-primary"></i> What Is a Body Fat Percentage Calculator?</h2>
+            <h2 id="what-is-heading"><i aria-hidden="true" class="fas fa-info-circle text-primary"></i> What Is a Body Fat Percentage Calculator?</h2>
             <p>A Body Fat Percentage Calculator is a comprehensive body composition and metabolic calculation tool designed to establish baseline physiological energy expenditure, target macronutrient targets, and healthy weight metrics. By evaluating anthropometric inputs such as age, gender, height, body weight, and physical activity level, it produces scientifically supported benchmarks to optimize personal fitness, athletic conditioning, and healthy body recomposition.</p>
 
-            <h2><i class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
+            <h2><i aria-hidden="true" class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
                 <li>Select your gender and enter your height and weight.</li>
                 <li>Measure neck circumference just below the larynx, and waist at the narrowest point (or navel for men).</li>
@@ -433,13 +433,13 @@
                 <li>Click 'Calculate Body Fat' to view your percentage and body composition chart.</li>
             </ol>
 
-            <h2><i class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
+            <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
             <p>Utilizes the US Navy anthropometric algorithm: For men, $\text{Body Fat \%} = 86.010 \times \log_{10}(\text{abdomen} - \text{neck}) - 70.041 \times \log_{10}(\text{height}) + 36.76$. For women, $\text{Body Fat \%} = 163.205 \times \log_{10}(\text{waist} + \text{hip} - \text{neck}) - 97.684 \times \log_{10}(\text{height}) - 78.387$.</p>
 
-            <h2><i class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
+            <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>The American Council on Exercise (ACE) categorizes body fat for men: Essential (2–5%), Athletes (6–13%), Fitness (14–17%), Acceptable (18–24%), Obesity (≥25%). For women: Essential (10–13%), Athletes (14–20%), Fitness (21–24%), Acceptable (25–31%), Obesity (≥32%).</p>
 
-            <h2><i class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
+            <h2><i aria-hidden="true" class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
             <div class="faq-accordion">
                 
                 <div class="faq-item">
@@ -458,7 +458,7 @@
                 </div>
             </div>
 
-            <h2><i class="fas fa-calculator text-primary"></i> Related Calculators</h2>
+            <h2><i aria-hidden="true" class="fas fa-calculator text-primary"></i> Related Calculators</h2>
             <div class="related-calculators-grid">
                 
                 <a href="/bmi-calculator.html" class="related-calc-card">
@@ -482,13 +482,13 @@
                 </a>
             </div>
             <div class="category-back-wrapper">
-                <a href="/weight-metabolic-calculators.html" class="category-back-link"><i class="fas fa-arrow-left"></i> Explore all Weight & Metabolic Calculators</a>
+                <a href="/weight-metabolic-calculators.html" class="category-back-link"><i aria-hidden="true" class="fas fa-arrow-left"></i> Explore all Weight & Metabolic Calculators</a>
             </div>
 
             <h2>Sources</h2>
             <p>This calculator estimates body fat percentage with the U.S. Navy circumference method (Hodgdon &amp; Beckett, Naval Health Research Center, 1984). The equations are reproduced in Potter et al., <em>Frontiers in Physiology</em> 2022: <a href="https://doi.org/10.3389/fphys.2022.868627">doi:10.3389/fphys.2022.868627</a>.</p>
 
-            <h2><i class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
+            <h2><i aria-hidden="true" class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
                 <p><strong>Notice:</strong> Circumference formulas provide statistical body composition approximations. For medical-grade body composition assessment, consider clinical DEXA scanning, hydrostatic weighing, or multi-frequency bioimpedance.</p>
             </div>

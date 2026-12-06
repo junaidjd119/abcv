@@ -1,28 +1,28 @@
 {
   "title": "GymTranning Medicine Database",
   "updated": "2026-12-06",
-  "total_records": 74516,
+  "total_records": 74790,
   "by_type": {
-    "allopathic": 61131,
-    "homeopathic": 13385
+    "allopathic": 61226,
+    "homeopathic": 13564
   },
   "by_origin": {
-    "?": 49,
+    "?": 228,
     "Germany": 374,
     "India": 138,
-    "Pakistan": 573,
+    "Pakistan": 668,
     "USA": 73382
   },
   "by_layer": {
     "ndc": 73382,
-    "pakistani": 573,
-    "homeopathic": 561
+    "pakistani": 668,
+    "homeopathic": 740
   },
-  "records_with_price": 213,
-  "records_with_uses": 417,
-  "records_with_usage": 371,
-  "records_with_advantages": 407,
-  "records_with_disadvantages": 223,
+  "records_with_price": 298,
+  "records_with_uses": 691,
+  "records_with_usage": 845,
+  "records_with_advantages": 924,
+  "records_with_disadvantages": 700,
   "records_with_image": 343,
   "origins": [
     "Germany",
@@ -62,11 +62,25 @@
       "note": "296 essential-medicines generics; 111 with form+strength. No prices or uses in this source. Kept as a separate chunk (pk-essential.json) so it can be held back if needed."
     },
     {
+      "layer": "pakistani",
+      "name": "Round-2 verified Pakistani brands (95, verified one by one against public pharmacy listings and DRAP-price pages)",
+      "licence": "Facts verified one by one against public listings; no bulk source copied.",
+      "url": null,
+      "note": "95 brands (85 with PKR price, 10 without). 6 candidates dropped as unverifiable/withdrawn. See repo-search/round2/ws-pk-brands/REPORT.md."
+    },
+    {
+      "layer": "homeopathic",
+      "name": "Cowperthwaite, A Text-Book of Materia Medica (1885) — remaining remedies (round 2); Allen, Keynotes (1916); Kent, Lectures on Materia Medica (1904); Felter, Eclectic Materia Medica (1922)",
+      "licence": "Public domain (CC0 via drsamonline). All 'uses' text is paraphrased in our own words ('Traditionally used for ...'), never copied verbatim; no cure claims.",
+      "url": null,
+      "note": "179 single remedies: 171 Cowperthwaite round-2 (Cowperthwaite fully worked: 49 + 171 = 220; 4 dropped at integration — see REPO-SEARCH-ROUND2-REPORT.md) + 8 previously-missing remedies (Rhus Toxicodendron, Silicea, Staphysagria, China, Causticum, Magnesia Phosphorica, Crataegus, Ferrum Phosphoricum). Crataegus is cited to Felter 1922 (eclectic) and can be held back alone."
+    },
+    {
       "layer": "homeopathic",
       "name": "SBL official catalogue; Bakson Product Booklet 2019; Dr. Reckeweg reference lists; Dr. Willmar Schwabe catalogue/WSG lists; Cowperthwaite, A Text-Book of Materia Medica (1885); Boericke, Pocket Manual of Homoeopathic Materia Medica (1906)",
       "licence": "Manufacturer booklets / reference lists; product names and compositions are facts with source cited per record. All 'uses' text is paraphrased in our own words ('Traditionally used for ...'), never copied verbatim; no cure claims. Cowperthwaite 1885 + Boericke 1906 are public domain (CC0 via drsamonline).",
       "url": null,
-      "note": "561 records: SBL 56, Bakson 82, Reckeweg 130, Schwabe 244, single remedies (Cowperthwaite/Boericke) 49. See CURATED-BUILD-LOG.md."
+      "note": "740 records: SBL 56, Bakson 82, Reckeweg 130, Schwabe 244, single remedies 228 (49 round-1 Cowperthwaite/Boericke + 171 round-2 Cowperthwaite + 8 round-2 Allen/Kent/Felter). See CURATED-BUILD-LOG.md."
     }
   ],
   "price_note": "Prices are in Pakistani rupees (PKR) where given, and only for Pakistani records whose source gives a price. Each priced record carries price_as_of (the DRAP price effective date or the listing date). Records without a price show 'Price not listed'. Prices are point-in-time and will drift.",
@@ -85,6 +99,7 @@
     "priority_chunks": [
       "pk-a.json",
       "pk-b.json",
+      "pk-brands-r2.json",
       "pk-c.json",
       "pk-d.json",
       "pk-e.json",
@@ -104,6 +119,7 @@
       "homeo-b.json",
       "homeo-c.json",
       "homeo-cowperthwaite.json",
+      "homeo-cowperthwaite-r2.json",
       "homeo-d.json",
       "homeo-e.json",
       "homeo-f.json",
@@ -119,6 +135,7 @@
       "homeo-p.json",
       "homeo-q.json",
       "homeo-r.json",
+      "homeo-8-remedies-r2.json",
       "homeo-s.json",
       "homeo-t.json",
       "homeo-u.json",
@@ -157,7 +174,7 @@
       "ndc-z.json",
       "ndc-other.json"
     ],
-    "strategy": "Load medicines-meta.json, then the priority chunks (Pakistani + homeopathic, ~397 KB) upfront so search works immediately. Load the 27 NDC chunks (~14.46 MB) lazily in the background after first paint, in chunk order, updating the loaded count. Search runs over whatever is loaded and never blocks on the full download."
+    "strategy": "Load medicines-meta.json, then the priority chunks (Pakistani + homeopathic, ~853 KB) upfront so search works immediately. Load the 27 NDC chunks (~14.46 MB) lazily in the background after first paint, in chunk order, updating the loaded count. Search runs over whatever is loaded and never blocks on the full download."
   },
   "chunks": [
     {
@@ -335,6 +352,12 @@
       "layer": "pakistani"
     },
     {
+      "file": "pk-brands-r2.json",
+      "count": 95,
+      "bytes": 53054,
+      "layer": "pakistani"
+    },
+    {
       "file": "pk-c.json",
       "count": 5,
       "bytes": 5220,
@@ -355,7 +378,7 @@
     {
       "file": "pk-essential.json",
       "count": 296,
-      "bytes": 64166,
+      "bytes": 233799,
       "layer": "pakistani"
     },
     {
@@ -391,7 +414,7 @@
     {
       "file": "pk-opendoc.json",
       "count": 238,
-      "bytes": 47456,
+      "bytes": 230597,
       "layer": "pakistani"
     },
     {
@@ -445,7 +468,13 @@
     {
       "file": "homeo-cowperthwaite.json",
       "count": 49,
-      "bytes": 13104,
+      "bytes": 23032,
+      "layer": "homeopathic"
+    },
+    {
+      "file": "homeo-cowperthwaite-r2.json",
+      "count": 171,
+      "bytes": 48154,
       "layer": "homeopathic"
     },
     {
@@ -539,6 +568,12 @@
       "layer": "homeopathic"
     },
     {
+      "file": "homeo-8-remedies-r2.json",
+      "count": 8,
+      "bytes": 3056,
+      "layer": "homeopathic"
+    },
+    {
       "file": "homeo-s.json",
       "count": 42,
       "bytes": 17983,
@@ -587,5 +622,5 @@
       "layer": "homeopathic"
     }
   ],
-  "total_bytes": 14871116
+  "total_bytes": 15338082
 }

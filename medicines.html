@@ -324,6 +324,11 @@
             color: #1D4ED8;
         }
 
+        .medicine-tag-ayurvedic {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
         /* Medicine detail pack image (WS-C): shown only when the record
            carries an `image` filename; hidden by onerror until uploaded */
         .medicine-detail-image {
@@ -371,6 +376,21 @@
 <button class="filter-btn active" data-filter="all" type="button">All</button>
 <button class="filter-btn" data-filter="allopathic" type="button">Allopathic</button>
 <button class="filter-btn" data-filter="homeopathic" type="button">Homeopathic</button>
+<button class="filter-btn" data-filter="ayurvedic" type="button">Ayurvedic</button>
+</div>
+<!-- Browse by condition (WS-4): each chip filters by keywords matched against the record's uses / how-to-use / advantages text only — never against disadvantages, so a side effect never makes a medicine "for" a condition. The keywords are search terms, not data: no record is labelled with a condition. -->
+<div class="flex flex-wrap justify-center gap-2 mb-4" role="group" aria-label="Browse by condition">
+<span class="text-sm font-semibold text-slate-600 self-center">Condition:</span>
+<button class="filter-btn" data-condition="pain" type="button">Pain</button>
+<button class="filter-btn" data-condition="fever" type="button">Fever</button>
+<button class="filter-btn" data-condition="infection" type="button">Infection</button>
+<button class="filter-btn" data-condition="allergy" type="button">Allergy</button>
+<button class="filter-btn" data-condition="diabetes" type="button">Diabetes</button>
+<button class="filter-btn" data-condition="blood-pressure" type="button">Blood pressure</button>
+<button class="filter-btn" data-condition="stomach" type="button">Stomach &amp; acidity</button>
+<button class="filter-btn" data-condition="cold" type="button">Cold &amp; flu</button>
+<button class="filter-btn" data-condition="skin" type="button">Skin</button>
+<button class="filter-btn" data-condition="sleep" type="button">Sleep &amp; anxiety</button>
 </div>
 <div class="flex flex-wrap justify-center gap-2 mb-6">
 <label class="sr-only" for="origin-filter">Filter by origin</label>
@@ -378,6 +398,13 @@
 <option value="all">All origins</option>
 <!-- Origin <option> elements are rendered from data/medicines/medicines-meta.json (origins list). No hard-coded origins. -->
 </select>
+<label class="sr-only" for="price-sort">Sort by price</label>
+<select id="price-sort" class="rounded-full border-2 border-slate-100 bg-white px-4 py-2 text-sm font-semibold text-slate-600 focus:border-primary focus:outline-none">
+<option value="relevance">Sort: Relevance</option>
+<option value="low">Price: low to high</option>
+<option value="high">Price: high to low</option>
+</select>
+<label class="text-sm font-semibold text-slate-600 self-center"><input id="price-only" type="checkbox"> Only with a price</label>
 <span id="medicine-count" class="text-sm text-slate-500 self-center" aria-live="polite"></span>
 </div>
 
@@ -437,6 +464,7 @@
 <li><a href="/workoutplanner.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-dumbbell" aria-hidden="true" style="margin-right:6px;"></i>Workout Planner</a></li>
 <li><a href="/dietplanner.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-utensils" aria-hidden="true" style="margin-right:6px;"></i>Diet Generator</a></li>
 <li><a href="/blog.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-book-open" aria-hidden="true" style="margin-right:6px;"></i>Training Articles</a></li>
+<li><a href="blog/top-10-supplements.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-pills" aria-hidden="true" style="margin-right:6px;"></i>Top 10 Science-Backed Supplements</a></li>
 </ul>
 </section>
 </main>
@@ -452,8 +480,9 @@
         // record is hard-coded in this file.
         // Record shape (short keys, as built by WS2a/WS2b):
         //   {"n": brand, "g": generic, "c": company, "s": strength (may be
-        //   omitted), "f": form, "t": "allopathic"|"homeopathic",
-        //   "o": origin, "u": uses (homeopathic paraphrase only),
+        //   omitted), "f": form, "t": "allopathic"|"homeopathic"|"ayurvedic",
+        //   "o": origin, "u": uses (homeopathic/ayurvedic traditional-use
+        //   paraphrase only),
         //   "p": price in PKR (Pakistani records only, where sourced),
         //   "pa": price_as_of (YYYY-MM-DD), "src": source}
         // A missing price renders as "Price not listed" — never invented.
@@ -481,6 +510,29 @@
             var detailContainer = document.getElementById('detail-container');
             var detailBack = document.getElementById('detail-back');
             var activeType = 'all';
+            // Browse by condition (WS-4): each condition is a list of
+            // keywords matched (substring, case-insensitive) against the
+            // record's uses + how-to-use + advantages text only — never
+            // against disadvantages (so a side effect never makes a
+            // medicine "for" a condition). The keywords are search terms,
+            // not data: no record is labelled with a condition.
+            var CONDITIONS = {
+                'pain': ['pain', 'headache', 'migraine', 'backache', 'toothache', 'analgesic', 'anti-inflammatory', 'muscle pain', 'period pain', 'rheumatic'],
+                'fever': ['fever'],
+                'infection': ['infection', 'bacterial', 'antibiotic', 'antifungal'],
+                'allergy': ['allergy', 'allergic', 'antihistamine', 'hay fever', 'sneezing', 'itching'],
+                'diabetes': ['diabetes', 'blood sugar', 'glucose'],
+                'blood-pressure': ['blood pressure', 'hypertension'],
+                'stomach': ['stomach', 'acidity', 'heartburn', 'reflux', 'ulcer', 'gastritis', 'indigestion', 'nausea', 'vomiting', 'diarrhoea', 'diarrhea'],
+                'cold': ['cold', 'cough', 'flu', 'sore throat', 'congestion', 'runny nose'],
+                'skin': ['skin', 'eczema', 'psoriasis', 'fungal', 'wound', 'burn', 'acne'],
+                'sleep': ['sleep', 'insomnia', 'anxiety', 'sedative']
+            };
+            var activeCondition = '';
+            var priceSort = 'relevance';
+            var priceOnly = false;
+            var priceSortEl = document.getElementById('price-sort');
+            var priceOnlyEl = document.getElementById('price-only');
             var currentMatches = [];
             // On-demand NDC enrichment (WS-PAGE): per-chunk enrich files are
             // fetched only when an NDC detail view opens, at most once per
@@ -521,6 +573,16 @@
                 if (!isSearchable(med)) return false;
                 if (activeType !== 'all' && med.t !== activeType) return false;
                 if (originFilter.value !== 'all' && med.o !== originFilter.value) return false;
+                if (priceOnly && med.p == null) return false;
+                if (activeCondition) {
+                    var condHaystack = [med.u, med.usage, med.advantages].join(' ').toLowerCase();
+                    var keywords = CONDITIONS[activeCondition] || [];
+                    var hit = false;
+                    for (var k = 0; k < keywords.length; k++) {
+                        if (condHaystack.indexOf(keywords[k]) !== -1) { hit = true; break; }
+                    }
+                    if (!hit) return false;
+                }
                 if (!query) return true;
                 var haystack = [med.n, med.g, med.c, med.u]
                     .join(' ').toLowerCase();
@@ -534,12 +596,25 @@
             function renderResults() {
                 var query = searchInput.value.trim().toLowerCase();
                 currentMatches = [];
-                if (query.length < 2) {
+                var hasFilter = activeType !== 'all' || activeCondition !== '' || priceOnly ||
+                    priceSort !== 'relevance' || originFilter.value !== 'all';
+                if (query.length < 2 && !hasFilter) {
                     resultsContainer.innerHTML = '';
                     resultsHint.textContent = 'Type at least 2 characters to search the medicine database.';
                     return;
                 }
                 var matches = searchMedicines(query);
+                if (priceSort === 'low' || priceSort === 'high') {
+                    // Priced records first, sorted by price; unpriced last
+                    // in their original order (both directions).
+                    matches = matches.slice().sort(function (a, b) {
+                        var aPriced = a.p != null, bPriced = b.p != null;
+                        if (aPriced && !bPriced) return -1;
+                        if (!aPriced && bPriced) return 1;
+                        if (!aPriced && !bPriced) return 0;
+                        return priceSort === 'low' ? a.p - b.p : b.p - a.p;
+                    });
+                }
                 currentMatches = matches;
                 var shown = matches.slice(0, 50);
                 resultsHint.textContent = matches.length.toLocaleString('en-US') + ' result' +
@@ -623,7 +698,7 @@
                     (med.s ? '<p><strong>Strength:</strong> ' + escapeHtml(med.s) + '</p>' : '') +
                     (med.f ? '<p><strong>Form:</strong> ' + escapeHtml(med.f) + '</p>' : '');
                 if (med.u) {
-                    html += '<p><strong>' + (med.t === 'homeopathic' ? 'Traditional use:' : 'Uses:') +
+                    html += '<p><strong>' + (med.t === 'homeopathic' || med.t === 'ayurvedic' ? 'Traditional use:' : 'Uses:') +
                         '</strong> ' + escapeHtml(med.u) + '</p>';
                 }
                 if (med.usage) {
@@ -647,6 +722,9 @@
                 }
                 if (med.t === 'homeopathic') {
                     html += '<p class="text-sm" style="color:#6b5b00;"><strong>About homeopathy:</strong> homeopathy is a traditional practice. Homeopathic remedies are not proven to cure or treat any disease, and the traditional uses above are not efficacy claims. Always confirm with a doctor or pharmacist.</p>';
+                }
+                if (med.t === 'ayurvedic') {
+                    html += '<p class="text-sm" style="color:#6b5b00;"><strong>About Ayurveda:</strong> Ayurveda is a traditional system of medicine. These formulations and herbs are traditional remedies, not modern medicines. They are not proven to cure or treat any disease, and the traditional uses above are not efficacy claims. Always confirm with a doctor or pharmacist.</p>';
                 }
                 var source = formatSource(med);
                 if (source) html += '<p class="text-sm text-slate-500">' + source + '</p>';
@@ -794,6 +872,34 @@
                     renderResults();
                 });
             });
+            // Browse by condition (WS-4): single-select chips; clicking the
+            // active chip clears the condition.
+            document.querySelectorAll('.filter-btn[data-condition]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var cond = btn.getAttribute('data-condition');
+                    if (activeCondition === cond) {
+                        activeCondition = '';
+                        btn.classList.remove('active');
+                    } else {
+                        document.querySelectorAll('.filter-btn[data-condition]').forEach(function (b) { b.classList.remove('active'); });
+                        btn.classList.add('active');
+                        activeCondition = cond;
+                    }
+                    renderResults();
+                });
+            });
+            if (priceSortEl) {
+                priceSortEl.addEventListener('change', function () {
+                    priceSort = priceSortEl.value;
+                    renderResults();
+                });
+            }
+            if (priceOnlyEl) {
+                priceOnlyEl.addEventListener('change', function () {
+                    priceOnly = priceOnlyEl.checked;
+                    renderResults();
+                });
+            }
             resultsContainer.addEventListener('click', function (e) {
                 var row = e.target.closest('.medicine-result');
                 if (!row) return;

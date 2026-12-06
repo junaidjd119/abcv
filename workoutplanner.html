@@ -237,17 +237,17 @@
 
         /* Difficulty Badges */
         .badge-easy {
-            background: #10b981;
+            background: #047857;
             color: white;
         }
 
         .badge-medium {
-            background: #f59e0b;
+            background: #b45309;
             color: white;
         }
 
         .badge-hard {
-            background: #ef4444;
+            background: #b91c1c;
             color: white;
         }
 
@@ -425,6 +425,10 @@
             justify-content: center;
             padding: 10px 0;
         }
+            /* Deterministic hero crop: explicit height instead of aspect-ratio + max-height
+           (340px: hero sits in a half-width column, so 16/9 of ~600px) */
+        .gt-hero-img { height: 340px; }
+        @media (max-width: 640px) { .gt-hero-img { height: 200px; } }
     </style>
 <script defer="" src="js/ads.min.js"></script>
 <style>lite-youtube { max-width: 100% !important; margin: 0 auto; }</style>
@@ -569,7 +573,7 @@
 <span class="bg-blue-600 text-white text-xs font-bold px-2 py-1 uppercase rounded mb-4 inline-block tracking-wider">AI-Powered
                         Plan Generator</span>
 <h1>Create Your Workout</h1>
-<img src="images/heroes/hero-workout-planner.svg" alt="Create Your Workout - Free Workout Planner" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
+<img src="images/heroes/hero-workout-planner.svg" alt="Create Your Workout - Free Workout Planner" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center">
 <p class="text-lg md:text-xl text-gray-300 mb-4 max-w-lg mx-auto lg:mx-0 font-light">Generate the
                         perfect custom fitness plan tailored to your goals. AI-driven routines for muscle building, fat
                         loss, strength, and endurance. Start transforming today!</p>

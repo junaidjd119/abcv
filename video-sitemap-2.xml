@@ -2,21 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://gymtranning.com/blog/ultimate-back-training-beginners.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-home-back-workout.jpg</video:thumbnail_loc>
-      <video:title>Reverse Snow Angels</video:title>
-      <video:description>Start building a powerful back with beginner-friendly lat pulldowns, rows, and face pulls. Learn proper form, mind-muscle connection, and programming.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Back/10-Minute%20Back%20Workout.mp4</video:content_loc>
-      <video:duration>12</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-  <url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-11.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0351.jpg</video:thumbnail_loc>
@@ -31,7 +16,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-11.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0351.jpg</video:thumbnail_loc>
@@ -46,7 +31,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-11.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-lower-abs-challenge.jpg</video:thumbnail_loc>
@@ -61,7 +46,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-42.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0368.jpg</video:thumbnail_loc>
@@ -76,7 +61,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-42.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0368.jpg</video:thumbnail_loc>
@@ -91,7 +76,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-42.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-post-workout-cool-down.jpg</video:thumbnail_loc>
@@ -106,7 +91,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-74.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-full-core-circuit.jpg</video:thumbnail_loc>
@@ -121,7 +106,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-74.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-full-core-circuit.jpg</video:thumbnail_loc>
@@ -136,7 +121,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-74.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0348.jpg</video:thumbnail_loc>
@@ -151,7 +136,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-75.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0359.jpg</video:thumbnail_loc>
@@ -166,7 +151,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-75.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0359.jpg</video:thumbnail_loc>
@@ -181,7 +166,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-75.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0357.jpg</video:thumbnail_loc>
@@ -196,7 +181,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-76.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-and-glute-activation.jpg</video:thumbnail_loc>
@@ -211,7 +196,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-76.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-and-glute-activation.jpg</video:thumbnail_loc>
@@ -226,7 +211,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-76.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0346.jpg</video:thumbnail_loc>
@@ -241,7 +226,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-98.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-resistance-band-warmup.jpg</video:thumbnail_loc>
@@ -256,7 +241,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-98.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-resistance-band-warmup.jpg</video:thumbnail_loc>
@@ -271,7 +256,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-cardio-part-98.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0365.jpg</video:thumbnail_loc>
@@ -286,7 +271,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-13.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-abs-for-runners.jpg</video:thumbnail_loc>
@@ -301,7 +286,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-13.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-abs-for-runners.jpg</video:thumbnail_loc>
@@ -316,7 +301,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-13.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-and-glute-activation.jpg</video:thumbnail_loc>
@@ -331,7 +316,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-20.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-quick-lower-body-burnout.jpg</video:thumbnail_loc>
@@ -346,7 +331,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-20.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-quick-lower-body-burnout.jpg</video:thumbnail_loc>
@@ -361,7 +346,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-20.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-resistance-band-warmup.jpg</video:thumbnail_loc>
@@ -376,7 +361,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-28.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-no-equipment-leg-tone-up.jpg</video:thumbnail_loc>
@@ -391,7 +376,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-28.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-no-equipment-leg-tone-up.jpg</video:thumbnail_loc>
@@ -406,7 +391,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-28.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-abs-for-runners.jpg</video:thumbnail_loc>
@@ -421,7 +406,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-37.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-7-min-abs-workout.jpg</video:thumbnail_loc>
@@ -436,7 +421,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-37.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0341.jpg</video:thumbnail_loc>
@@ -451,7 +436,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-37.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-7-min-abs-workout.jpg</video:thumbnail_loc>
@@ -466,7 +451,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-40.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-15-minute-legs-glutes-burn-no-equipment.jpg</video:thumbnail_loc>
@@ -481,7 +466,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-40.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-15-minute-legs-glutes-burn-no-equipment.jpg</video:thumbnail_loc>
@@ -496,7 +481,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-40.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0348.jpg</video:thumbnail_loc>
@@ -511,7 +496,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-47.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0348.jpg</video:thumbnail_loc>
@@ -526,7 +511,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-47.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0348.jpg</video:thumbnail_loc>
@@ -541,7 +526,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-47.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-full-core-circuit.jpg</video:thumbnail_loc>
@@ -556,7 +541,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-49.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-bodyweight-lower-body-workout.jpg</video:thumbnail_loc>
@@ -571,7 +556,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-49.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-bodyweight-lower-body-workout.jpg</video:thumbnail_loc>
@@ -586,7 +571,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-49.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-resistance-band-warmup.jpg</video:thumbnail_loc>
@@ -601,7 +586,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-56.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-resistance-band-warmup.jpg</video:thumbnail_loc>
@@ -616,7 +601,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-56.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-resistance-band-warmup.jpg</video:thumbnail_loc>
@@ -631,7 +616,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-57.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-leg-strength-builder-no-equipment-.jpg</video:thumbnail_loc>
@@ -646,7 +631,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-57.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0341.jpg</video:thumbnail_loc>
@@ -661,7 +646,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-67.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-leg-strength-builder-no-equipment-.jpg</video:thumbnail_loc>
@@ -676,7 +661,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-67.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-leg-strength-builder-no-equipment-.jpg</video:thumbnail_loc>
@@ -691,7 +676,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-67.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0343.jpg</video:thumbnail_loc>
@@ -706,7 +691,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-69.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-bodyweight-lower-body-workout.jpg</video:thumbnail_loc>
@@ -721,7 +706,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-69.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-obliques-focus.jpg</video:thumbnail_loc>
@@ -736,7 +721,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-69.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-bodyweight-lower-body-workout.jpg</video:thumbnail_loc>
@@ -751,7 +736,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-97.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-leg-control-balance-challenge.jpg</video:thumbnail_loc>
@@ -766,7 +751,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-97.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-leg-control-balance-challenge.jpg</video:thumbnail_loc>
@@ -781,7 +766,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-fat-loss-part-97.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0341.jpg</video:thumbnail_loc>
@@ -796,7 +781,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-10.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0347.jpg</video:thumbnail_loc>
@@ -811,7 +796,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-10.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0347.jpg</video:thumbnail_loc>
@@ -826,7 +811,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-10.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0364.jpg</video:thumbnail_loc>
@@ -841,7 +826,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-24.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-daily-stretching.jpg</video:thumbnail_loc>
@@ -856,7 +841,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-24.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-daily-stretching.jpg</video:thumbnail_loc>
@@ -871,7 +856,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-24.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0365.jpg</video:thumbnail_loc>
@@ -886,7 +871,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-27.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dyanmic-flow-stretching.jpg</video:thumbnail_loc>
@@ -901,7 +886,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-27.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dyanmic-flow-stretching.jpg</video:thumbnail_loc>
@@ -916,7 +901,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-27.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0365.jpg</video:thumbnail_loc>
@@ -931,7 +916,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-29.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dyanmic-flow-stretching.jpg</video:thumbnail_loc>
@@ -946,7 +931,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-29.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dyanmic-flow-stretching.jpg</video:thumbnail_loc>
@@ -961,7 +946,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-29.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0365.jpg</video:thumbnail_loc>
@@ -976,7 +961,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-38.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dyanmic-flow-stretching.jpg</video:thumbnail_loc>
@@ -991,7 +976,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-38.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dyanmic-flow-stretching.jpg</video:thumbnail_loc>
@@ -1006,7 +991,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-38.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0365.jpg</video:thumbnail_loc>
@@ -1021,7 +1006,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-41.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0345.jpg</video:thumbnail_loc>
@@ -1036,7 +1021,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-41.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0345.jpg</video:thumbnail_loc>
@@ -1051,7 +1036,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-41.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0363.jpg</video:thumbnail_loc>
@@ -1066,7 +1051,7 @@
       <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
     </video:video>
   </url>
-  <url>
+<url>
     <loc>https://gymtranning.com/blog/ultimate-guide-flexibility-part-50.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0341.jpg</video:thumbnail_loc>
@@ -1074,6 +1059,21 @@
       <video:description>Improve thoracic spine mobility and shoulder range of motion with targeted exercises. Fix rounded back posture, open your chest, and lift heavier with better form.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0347.mp4</video:content_loc>
       <video:duration>10</video:duration>
+      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+    </video:video>
+  </url>
+<url>
+    <loc>https://gymtranning.com/blog/ultimate-back-training-beginners.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-back-workout-for-muscle-growth.jpg</video:thumbnail_loc>
+      <video:title>Back training for beginners</video:title>
+      <video:description>Start building a powerful back with beginner-friendly lat pulldowns, rows, and face pulls. Learn proper form, mind-muscle connection, and programming.</video:description>
+      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Back%20workout%20for%20muscle%20growth.mp4</video:content_loc>
+      <video:duration>18</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>

@@ -594,11 +594,15 @@
 <input aria-label="Search workouts, videos, and articles" class="w-full max-w-2xl px-4 py-3 focus:outline-none" id="search-input" placeholder="Search workouts, videos, articles..." type="text">
 <button class="btn-primary ml-2" id="search-btn">Search</button>
 </div>
+<div class="mt-4 flex flex-wrap justify-center gap-3">
+<a class="btn-primary" href="/caloriecalculator.html" style="text-decoration:none;display:inline-block">Calculate your calories</a>
+<a class="btn-secondary" href="/workoutplanner.html" style="text-decoration:none;display:inline-block">Build my workout plan</a>
+</div>
 </div>
 </div>
 <!-- Hero image (P0 audit fix: homepage had 0 images and only ~7 content links) -->
 <div class="max-w-7xl mx-auto px-4 pt-4">
-<img src="/og-image.jpg" alt="GymTranning — free workout plans, calorie calculator and diet planner" width="640" height="640" loading="eager" fetchpriority="high" class="w-full object-cover rounded-lg shadow gt-hero-img" style="display:block;width:100%;height:360px;max-height:360px;aspect-ratio:16/9;object-fit:cover;object-position:center">
+<img src="/og-image.jpg" alt="GymTranning — free workout plans, calorie calculator and diet planner" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-lg shadow gt-hero-img" style="display:block;width:100%;height:360px;max-height:360px;aspect-ratio:16/9;object-fit:cover;object-position:center">
 
 </div>
 <!-- Main Navigation Tabs -->
@@ -627,15 +631,15 @@
 <button class="tab-btn" data-target="gym-biceps">Biceps</button>
 <button class="tab-btn" data-target="gym-chest">Chest</button>
 <button class="tab-btn" data-target="gym-stretching">Stretching</button>
-<button class="tab-btn" data-target="gym-kalai">Kalai</button>
-<button class="tab-btn" data-target="gym-leg">Leg</button>
+<button class="tab-btn" data-target="gym-kalai">Kalai (Wrist &amp; Forearm)</button>
+<button class="tab-btn" data-target="gym-leg">Legs</button>
 <button class="tab-btn" data-target="gym-shoulder">Shoulder</button>
-<button class="tab-btn" data-target="gym-tri-scps">Triceps &amp; Scapular</button>
+<button class="tab-btn" data-target="gym-tri-scps">Triceps</button>
 </div>
 <!-- Containers for each Gym category -->
 <div class="hidden p-3 md:p-4 card" id="gym-back">
 <div class="intro-section">
-<h2>Free Fitness Tools</h2>
+<h2>Gym Back Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Discover effective back exercises to build strength, improve posture, and avoid injuries.</p>
 </div>
 <div class="video-grid">
@@ -731,7 +735,7 @@
 </div>
 </div>
 <div class="mt-2 md:mt-6">
-<h3>Key Concepts for Online Gym Training Hub</h3>
+<h3>Continue Learning: Back Training Guides</h3>
 <ul>
 <li class="mb-2"><a class="text-primary hover:underline" href="/top-7-back-exercises-for-muscle-growth.html">Top 7 Back Exercises for Muscle Growth</a> — <span class="text-gray-600 text-sm md:text-base">Explore the most effective back exercises to build a strong, balanced posterior chain.</span></li>
 </ul>
@@ -739,7 +743,7 @@
 </div>
 <div class="hidden p-3 md:p-4 card" id="gym-biceps">
 <div class="intro-section">
-<h2>Expert Training Guides</h2>
+<h2>Gym Biceps Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Target your biceps with proven exercises for growth and definition.</p>
 </div>
 <div class="video-grid">
@@ -850,7 +854,7 @@
 </div>
 </div>
 <div class="mt-2 md:mt-6">
-<h3>Key Concepts for Online Gym Training Hub</h3>
+<h3>Continue Learning: Biceps Training Guides</h3>
 <ul>
 <li class="mb-2"><a class="text-primary hover:underline" href="top-5-bicep-exercises-for-muscle-growth.html">Progressive Overload for Biceps</a> — <span class="text-gray-600 text-sm md:text-base">How to apply progressive overload principle to your arm training.</span></li>
 <li class="mb-2"><a class="text-primary hover:underline" href="blog/ultimate-guide-muscle-gain-part-23.html">Optimal Training Volume for Hypertrophy: Sets Per Week</a></li>
@@ -860,7 +864,7 @@
 </div>
 <div class="hidden p-3 md:p-4 card" id="gym-chest">
 <div class="intro-section">
-<h2>Interactive Workout & Nutrition Tools</h2>
+<h2>Gym Chest Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Build a powerful chest with these curated workout routines.</p>
 </div>
 <div class="video-grid">
@@ -946,7 +950,7 @@
 </div>
 </div>
 <div class="mt-2 md:mt-6">
-<h3>Key Concepts for Online Gym Training Hub</h3>
+<h3>Continue Learning: Chest Training Guides</h3>
 <ul>
 <li class="mb-2"><a class="text-primary hover:underline" href="/top-5-chest-exercises-for-muscle-growth.html">Combine flat and incline bench presses to build a thicker, more balanced chest – flat for overall mass, incline for upper chest definition?</a> — <span class="text-gray-600 text-sm md:text-base">Understand differences and benefits of incline and flat bench press.</span></li>
 </ul>
@@ -1015,11 +1019,6 @@
 <lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="kmvTbrd8WEY"></lite-youtube>
 <p class="mt-2 text-center text-sm font-semibold text-dark">Resistance Band Warmup</p>
 <p class="mt-1 text-xs text-gray-600 px-1">Use bands to activate muscle fibers.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gAyTBB4mu3g-1">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="gAyTBB4mu3g"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Total Body Readiness</p>
-<p class="mt-1 text-xs text-gray-600 px-1">The ultimate pre-training routine.</p>
 </div>
 <div class="video-card bg-white p-2 rounded-lg shadow" id="video-IoVuIB9yJzA-1">
 <lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="IoVuIB9yJzA"></lite-youtube>
@@ -1166,7 +1165,7 @@
 </div>
 <div class="hidden p-3 md:p-4 card" id="gym-leg">
 <div class="intro-section">
-<h2>Gym Leg Workout Exercises</h2>
+<h2>Gym Legs Workout Exercises</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Build powerful. Strong legs with these targeted gym leg exercises covering quads, hamstrings, glutes and calves.</p>
 </div>
 <div class="video-grid">
@@ -1414,8 +1413,8 @@
 <div class="category-tabs">
 <button class="tab-btn" data-target="home-back">Back</button>
 <button class="tab-btn" data-target="home-abs">ABS</button>
-<button class="tab-btn" data-target="home-arm">ARM</button>
-<button class="tab-btn" data-target="home-butt">BUTT</button>
+<button class="tab-btn" data-target="home-arm">Arms</button>
+<button class="tab-btn" data-target="home-butt">Glutes</button>
 <button class="tab-btn" data-target="home-legs">Legs</button>
 <button class="tab-btn" data-target="home-calve">Calves</button>
 <button class="tab-btn" data-target="home-shoulder">Shoulder</button>
@@ -1577,7 +1576,7 @@
 </div>
 <div class="hidden p-3 md:p-4 card" id="home-arm">
 <div class="intro-section">
-<h2>Home Arm Workouts</h2>
+<h2>Home Arms Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Build powerful biceps and triceps with these targeted workouts.</p>
 </div>
 <div class="video-grid">
@@ -1618,7 +1617,7 @@
 </div>
 </div>
 <div class="mt-2 md:mt-6">
-<h3>Key Concepts for Online Gym Training Hub</h3>
+<h3>Continue Learning: Arm Training Guides</h3>
 <ul>
 <li class="mb-2"><a class="text-primary hover:underline" href="/blog/science-based-bicep-growth.html">Arm Training Tips for Hypertrophy</a> — <span class="text-gray-600 text-sm md:text-base">Maximize your arm development with expert-backed training strategies.</span></li>
 </ul>
@@ -1626,7 +1625,7 @@
 </div>
 <div class="hidden p-3 md:p-4 card" id="home-butt">
 <div class="intro-section">
-<h2>Home Butt Workouts</h2>
+<h2>Home Glutes Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Sculpt, lift. Strengthen your glutes right from home with these highly effective bodyweight workouts—no equipment needed!</p>
 </div>
 <div class="video-grid">
@@ -1874,11 +1873,6 @@
 <p class="mt-2 text-center text-sm font-semibold text-dark">Joint Lubrication Routine</p>
 <p class="mt-1 text-xs text-gray-600 px-1">Safe and gentle warmup.</p>
 </div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gAyTBB4mu3g-2">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="gAyTBB4mu3g"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Total Readiness Drill</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Prep the mind and body.</p>
-</div>
 <div class="video-card bg-white p-2 rounded-lg shadow" id="video-IoVuIB9yJzA-4">
 <lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="IoVuIB9yJzA"></lite-youtube>
 <p class="mt-2 text-center text-sm font-semibold text-dark">Lower Body Home Warmup</p>
@@ -2047,11 +2041,11 @@
 <div class="author-badge">
 <p class="font-bold">By <a href="blog/author-gymtranning-editorial-team.html">GymTranning Editorial Team</a></p>
 </div>
-<p class="mb-3 md:mb-4">When starting any fitness journey, safety should be your top priority. Many beginners make the mistake of lifting too heavy too soon. Can lead to injuries that set
+<p class="mb-3 md:mb-4">When starting any fitness journey, safety should be your top priority. Many beginners make the mistake of lifting too heavy too soon, which can lead to injuries that set
                     back progress for months. For more tips, visit our<a class="text-primary underline" href="/blog.html">fitness blog</a>.
                 </p>
-<h3>Key Concepts for Online Gym Training Hub</h3>
-<p class="mb-3 md:mb-4">Before adding weight to any exercise. Master the movement pattern with just your bodyweight or very
+<h3>Master the Movement First</h3>
+<p class="mb-3 md:mb-4">Before adding weight to any exercise, master the movement pattern with just your bodyweight or very
                     light resistance. Focus on:</p>
 <ul class="list-disc pl-5 mb-4 space-y-1 md:space-y-2">
 <li>Maintaining a neutral spine position</li>
@@ -2091,20 +2085,20 @@
 <section class="max-w-7xl mx-auto px-4 py-12 md:py-16 text-gray-800 mt-12 mb-8">
 <div class="bg-white rounded-2xl shadow-sm p-8 md:p-12 border border-gray-100">
 <h2>Comprehensive Guide to Online Gym Training Hub</h2>
-<p class="text-lg text-gray-600 mb-8 leading-relaxed">Welcome to GymTranning, your ultimate online destination for building a stronger, healthier. More aesthetic physique. If you are a beginner looking to step into the gym for the first time or an advanced bodybuilder aiming to shatter plateaus. Our platform provides everything you need to succeed—completely free of charge.</p>
+<p class="text-lg text-gray-600 mb-8 leading-relaxed">Welcome to GymTranning, your ultimate online destination for building a stronger, healthier, more aesthetic physique. Whether you are a beginner stepping into the gym for the first time or an advanced bodybuilder aiming to shatter plateaus, our platform provides everything you need to succeed—completely free of charge.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
 <div>
-<h3>Key Concepts for Online Gym Training Hub</h3>
-<p class="text-gray-600 leading-relaxed mb-4">We believe that top-tier fitness guidance shouldn't be locked behind a paywall. That's why we've developed a suite of highly accurate, easy-to-use tools. Our<a href="/workoutplanner.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-dumbbell" aria-hidden="true" style="margin-right:6px;"></i>Workout Planner</a>generates personalized routines based on your specific goals (muscle building. Fat loss, or strength). Meanwhile, our<a class="text-blue-600 font-semibold hover:underline" href="/dietplanner.html">Diet &amp; Macro Generator</a>helps you pinpoint exactly what to eat to fuel your workouts. Recover optimally.</p>
+<h3>Free Tools for Your Training Plan</h3>
+<p class="text-gray-600 leading-relaxed mb-4">We believe that top-tier fitness guidance shouldn't be locked behind a paywall. That's why we've developed a suite of highly accurate, easy-to-use tools. Our<a href="/workoutplanner.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-dumbbell" aria-hidden="true" style="margin-right:6px;"></i>Workout Planner</a>generates personalized routines based on your specific goals (muscle building, fat loss, or strength). Meanwhile, our<a class="text-blue-600 font-semibold hover:underline" href="/dietplanner.html">Diet &amp; Macro Generator</a>helps you pinpoint exactly what to eat to fuel your workouts and recover optimally.</p>
 </div>
 <div>
 <h3>The Science Behind the Training</h3>
-<p class="text-gray-600 leading-relaxed mb-4">Every exercise, routine. Nutritional tip on GymTranning is rooted in sports science and proven bodybuilding principles. From understanding the<a class="text-blue-600 font-semibold hover:underline" href="/caloriecalculator.html">importance of TDEE (Total Daily Energy Expenditure)</a>to mastering progressive overload, we cut through the noise. Deliver actionable advice. Explore our<a class="text-blue-600 font-semibold hover:underline" href="/blog.html">fitness blog</a>for deep dives into anatomy, form correction, and recovery strategies.</p>
+<p class="text-gray-600 leading-relaxed mb-4">Every exercise, routine, and nutritional tip on GymTranning is rooted in sports science and proven bodybuilding principles. From understanding the<a class="text-blue-600 font-semibold hover:underline" href="/caloriecalculator.html">importance of TDEE (Total Daily Energy Expenditure)</a>to mastering progressive overload, we cut through the noise and deliver actionable advice. Explore our<a class="text-blue-600 font-semibold hover:underline" href="/blog.html">fitness blog</a>for deep dives into anatomy, form correction, and recovery strategies.</p>
 </div>
 </div>
 <div class="mt-10 bg-gray-50 p-6 rounded-xl border border-gray-200">
 <h3>Your Dream Physique Starts Here</h3>
-<p class="text-gray-600">Your dream physique is built through <a class="text-blue-600 hover:underline" href="blog/ultimate-guide-mindset-part-88.html">routine</a>, the right training plan. Proper nutrition. Browse our extensive library of<a class="text-blue-600 hover:underline" href="/top-7-back-exercises-for-muscle-growth.html">muscle-specific exercises</a>, generate your custom plan. Take the first step towards a better you. Browse 200+ free guides and calculators on GymTranning.</p>
+<p class="text-gray-600">Your dream physique is built through <a class="text-blue-600 hover:underline" href="blog/ultimate-guide-mindset-part-88.html">routine</a>, the right training plan, and proper nutrition. Browse our extensive library of<a class="text-blue-600 hover:underline" href="/top-7-back-exercises-for-muscle-growth.html">muscle-specific exercises</a>, generate your custom plan, and take the first step towards a better you. Browse 200+ free guides and calculators on GymTranning.</p>
 </div>
 </div>
 </section>
@@ -4247,7 +4241,7 @@
     },
     "home-arm": {
         "intro": {
-            "title": "Home Arm Workouts",
+            "title": "Home Arms Workouts",
             "description": "Build powerful biceps and triceps with these targeted workouts."
         },
         "videos": [
@@ -4429,7 +4423,7 @@
     },
     "home-butt": {
         "intro": {
-            "title": "Home Butt Workouts",
+            "title": "Home Glutes Workouts",
             "description": "Sculpt, lift, and strengthen your glutes right from home with these highly effective bodyweight workouts—no equipment needed!"
         },
         "videos": [
@@ -5419,107 +5413,148 @@
             {
                 "title": "Core Mobility & Stretch",
                 "shortDescription": "Target your spine and core with deep mobility movements that improve posture and reduce lower back tension.",
-                "localPath": "downloads/gym-workouts/Stretching/Core Mobility and Stretch.mp4"
+                "id": "gym-stretching-core-mobility-and-stretch",
+                "localPath": "downloads/gym-workouts/Stretching/Core Mobility and Stretch.mp4",
+                "poster": "thumbnails/video-core-mobility-and-stretch.jpg"
             },
             {
                 "title": "Dynamic Flow Stretching",
                 "shortDescription": "A flowing full-body stretch sequence that warms up joints and increases range of motion before heavy lifting.",
-                "localPath": "downloads/gym-workouts/Stretching/Dyanmic Flow Stretching.mp4"
+                "id": "gym-stretching-dyanmic-flow-stretching",
+                "localPath": "downloads/gym-workouts/Stretching/Dyanmic Flow Stretching.mp4",
+                "poster": "thumbnails/video-dyanmic-flow-stretching.jpg"
             },
             {
                 "title": "Hip & Ankle Mobility",
                 "shortDescription": "Open up tight hips and improve ankle flexibility — essential for squats, deadlifts and athletic performance.",
-                "localPath": "downloads/gym-workouts/Stretching/Hip and Ankle Mobility.mp4"
+                "id": "gym-stretching-hip-and-ankle-mobility",
+                "localPath": "downloads/gym-workouts/Stretching/Hip and Ankle Mobility.mp4",
+                "poster": "thumbnails/video-hip-and-ankle-mobility.jpg"
             },
             {
                 "title": "Hamstring & Lower Back Stretch",
                 "shortDescription": "Deep stretch for hamstrings and lower back to relieve tension and improve flexibility.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0349.mp4"
+                "id": "gym-stretching-mvi-0349",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0349.mp4",
+                "poster": "thumbnails/video-mvi-0349.jpg"
             },
             {
                 "title": "Chest & Shoulder Opener",
                 "shortDescription": "Open up tight chest and shoulder muscles for better posture and upper body mobility.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0350.mp4"
+                "id": "gym-stretching-mvi-0350",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0350.mp4",
+                "poster": "thumbnails/video-mvi-0350.jpg"
             },
             {
                 "title": "Quad & Hip Flexor Stretch",
                 "shortDescription": "Lengthen tight quads and hip flexors — crucial for athletes who sit for long periods.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0351.mp4"
+                "id": "gym-stretching-mvi-0351",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0351.mp4",
+                "poster": "thumbnails/video-mvi-0351.jpg"
             },
             {
                 "title": "Thoracic Spine Mobility",
                 "shortDescription": "Improve thoracic spine rotation and extension for a healthier, more mobile upper back.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0352.mp4"
+                "id": "gym-stretching-mvi-0352",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0352.mp4",
+                "poster": "thumbnails/video-mvi-0352.jpg"
             },
             {
                 "title": "Glute & Piriformis Stretch",
                 "shortDescription": "Release tension in the glutes and piriformis muscle to reduce hip tightness and sciatic pain.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0353.mp4"
+                "id": "gym-stretching-mvi-0353",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0353.mp4",
+                "poster": "thumbnails/video-mvi-0353.jpg"
             },
             {
                 "title": "Calf & Achilles Stretch",
                 "shortDescription": "Stretch the calves and Achilles tendon to prevent tightness and improve lower leg mobility.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0355.mp4"
+                "id": "gym-stretching-mvi-0355",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0355.mp4",
+                "poster": "thumbnails/video-mvi-0355.jpg"
             },
             {
                 "title": "Neck & Trap Release",
                 "shortDescription": "Release tension in the neck and trapezius muscles — ideal after heavy upper body sessions.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0356.mp4"
+                "id": "gym-stretching-mvi-0356",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0356.mp4",
+                "poster": "thumbnails/video-mvi-0356.jpg"
             },
             {
                 "title": "Lat & Side Body Stretch",
                 "shortDescription": "Elongate the lats and stretch the side body for improved pull day recovery and overhead mobility.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0357.mp4"
+                "id": "gym-stretching-mvi-0357",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0357.mp4",
+                "poster": "thumbnails/video-mvi-0357.jpg"
             },
             {
                 "title": "Adductor & Groin Stretch",
                 "shortDescription": "Open up the inner thighs and groin — vital for leg day recovery and squat depth.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0359.mp4"
+                "id": "gym-stretching-mvi-0359",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0359.mp4",
+                "poster": "thumbnails/video-mvi-0359.jpg"
             },
             {
                 "title": "Standing Full Body Stretch",
                 "shortDescription": "A comprehensive standing stretch sequence targeting all major muscle groups from head to toe.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0361.mp4"
+                "id": "gym-stretching-mvi-0361",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0361.mp4",
+                "poster": "thumbnails/video-mvi-0361.jpg"
             },
             {
                 "title": "Spinal Decompression Stretch",
                 "shortDescription": "Decompress the spine with gentle traction movements to relieve pressure after heavy compound lifts.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0362.mp4"
+                "id": "gym-stretching-mvi-0362",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0362.mp4",
+                "poster": "thumbnails/video-mvi-0362.jpg"
             },
             {
                 "title": "Wrist & Forearm Flexibility",
                 "shortDescription": "Improve wrist mobility and forearm flexibility — essential for bench press and overhead movements.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0363.mp4"
+                "id": "gym-stretching-mvi-0363",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0363.mp4",
+                "poster": "thumbnails/video-mvi-0363.jpg"
             },
             {
                 "title": "Shoulder Capsule Stretch",
                 "shortDescription": "Target the shoulder capsule and rotator cuff with deep stretches for injury prevention.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0364.mp4"
+                "id": "gym-stretching-mvi-0364",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0364.mp4",
+                "poster": "thumbnails/video-mvi-0364.jpg"
             },
             {
                 "title": "IT Band & TFL Release",
                 "shortDescription": "Stretch the IT band and TFL to reduce knee pain and improve leg day recovery.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0365.mp4"
+                "id": "gym-stretching-mvi-0365",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0365.mp4",
+                "poster": "thumbnails/video-mvi-0365.jpg"
             },
             {
                 "title": "Active Recovery Flow",
                 "shortDescription": "A gentle active recovery stretch routine to keep blood flowing and muscles supple on rest days.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0366.mp4"
+                "id": "gym-stretching-mvi-0366",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0366.mp4",
+                "poster": "thumbnails/video-mvi-0366.jpg"
             },
             {
                 "title": "Full Body Flexibility Routine",
                 "shortDescription": "A complete head-to-toe flexibility session to improve overall range of motion and movement quality.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0368.mp4"
+                "id": "gym-stretching-mvi-0368",
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0368.mp4",
+                "poster": "thumbnails/video-mvi-0368.jpg"
             },
             {
                 "title": "Morning Flex Routine",
                 "shortDescription": "Start your day right with this morning flexibility routine that loosens stiff muscles and energizes your body.",
+                "id": "gym-stretching-morning-flex-routine",
                 "localPath": "downloads/gym-workouts/Stretching/Morning Flex Routine.mp4"
             },
             {
                 "title": "Post-Workout Cool Down",
                 "shortDescription": "Reduce muscle soreness and improve recovery with this complete cool down stretch after your workout.",
-                "localPath": "downloads/gym-workouts/Stretching/Post-Workout Cool Down.mp4"
+                "id": "gym-stretching-post-workout-cool-down",
+                "localPath": "downloads/gym-workouts/Stretching/Post-Workout Cool Down.mp4",
+                "poster": "thumbnails/video-post-workout-cool-down.jpg"
             }
         ],
         "articles": []
@@ -5533,16 +5568,19 @@
             {
                 "title": "Wrist Curls & Reverse Curls",
                 "shortDescription": "Build wrist flexor and extensor strength with controlled curls using a barbell or dumbbell.",
+                "id": "gym-kalai-mvi-0202",
                 "localPath": "downloads/gym-workouts/kalai/MVI_0202.mp4"
             },
             {
                 "title": "Forearm Pronation & Supination",
                 "shortDescription": "Improve forearm rotation strength and stability — key for better grip on pulling and pushing movements.",
+                "id": "gym-kalai-mvi-0203",
                 "localPath": "downloads/gym-workouts/kalai/MVI_0203.mp4"
             },
             {
                 "title": "Grip Strength & Wrist Stability",
                 "shortDescription": "Develop crushing grip strength and wrist stability for deadlifts, rows, and all pulling exercises.",
+                "id": "gym-kalai-mvi-0204",
                 "localPath": "downloads/gym-workouts/kalai/MVI_0204.mp4"
             }
         ],
@@ -5550,44 +5588,54 @@
     },
     "gym-leg": {
         "intro": {
-            "title": "Gym Leg Workout Exercises",
+            "title": "Gym Legs Workout Exercises",
             "description": "Build powerful and strong legs with these targeted gym leg exercises covering quads, hamstrings, glutes and calves."
         },
         "videos": [
             {
                 "title": "Barbell Back Squat",
                 "shortDescription": "The king of all leg exercises — build quad, hamstring and glute mass with the classic barbell back squat.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0254.mp4"
+                "id": "gym-leg-mvi-0254",
+                "localPath": "downloads/gym-workouts/leg/MVI_0254.mp4",
+                "poster": "thumbnails/video-mvi-0254.jpg"
             },
             {
                 "title": "Romanian Deadlift (RDL)",
                 "shortDescription": "Target your hamstrings and glutes with this essential hip hinge movement for posterior chain strength.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0255.mp4"
+                "id": "gym-leg-mvi-0255",
+                "localPath": "downloads/gym-workouts/leg/MVI_0255.mp4",
+                "poster": "thumbnails/video-mvi-0255.jpg"
             },
             {
                 "title": "Leg Press Machine",
                 "shortDescription": "Load up the leg press to target quads with reduced spinal load — perfect for quad isolation and volume.",
+                "id": "gym-leg-mvi-0256",
                 "localPath": "downloads/gym-workouts/leg/MVI_0256.mp4"
             },
             {
                 "title": "Walking Lunges",
                 "shortDescription": "Improve single-leg strength, balance and glute activation with weighted walking lunges.",
+                "id": "gym-leg-mvi-0258",
                 "localPath": "downloads/gym-workouts/leg/MVI_0258.mp4"
             },
             {
                 "title": "Leg Curl — Hamstring Focus",
                 "shortDescription": "Isolate and develop the hamstrings with controlled leg curls on the machine for balanced leg development.",
+                "id": "gym-leg-mvi-0259",
                 "localPath": "downloads/gym-workouts/leg/MVI_0259.mp4"
             },
             {
                 "title": "Leg Extension — Quad Isolation",
                 "shortDescription": "Finish off your quads with leg extensions to achieve full quad development and muscle definition.",
+                "id": "gym-leg-mvi-0260",
                 "localPath": "downloads/gym-workouts/leg/MVI_0260.mp4"
             },
             {
                 "title": "Standing Calf Raises",
                 "shortDescription": "Build thick and defined calves with heavy standing calf raises for complete lower leg development.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0262.mp4"
+                "id": "gym-leg-mvi-0262",
+                "localPath": "downloads/gym-workouts/leg/MVI_0262.mp4",
+                "poster": "thumbnails/video-mvi-0262.jpg"
             }
         ],
         "articles": []
@@ -5601,127 +5649,172 @@
             {
                 "title": "Overhead Barbell Press",
                 "shortDescription": "The foundational shoulder movement — press a barbell overhead to build overall shoulder mass and strength.",
+                "id": "gym-shoulder-mvi-0220",
                 "localPath": "downloads/gym-workouts/shoulder/MVI_0220.mp4"
             },
             {
                 "title": "Dumbbell Shoulder Press",
                 "shortDescription": "Build equal shoulder strength and improve stability with dumbbell presses that allow natural joint movement.",
+                "id": "gym-shoulder-mvi-0221",
                 "localPath": "downloads/gym-workouts/shoulder/MVI_0221.mp4"
             },
             {
                 "title": "Lateral Raises — Side Delts",
                 "shortDescription": "Isolate the lateral deltoid head to create wide, capped shoulders with controlled lateral raises.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0222.mp4"
+                "id": "gym-shoulder-mvi-0222",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0222.mp4",
+                "poster": "thumbnails/video-mvi-0222.jpg"
             },
             {
                 "title": "Front Raises — Anterior Delt",
                 "shortDescription": "Target the front (anterior) deltoid for complete shoulder development and pressing strength.",
+                "id": "gym-shoulder-mvi-0223",
                 "localPath": "downloads/gym-workouts/shoulder/MVI_0223.mp4"
             },
             {
                 "title": "Bent-Over Rear Delt Fly",
                 "shortDescription": "Hit the often-neglected rear deltoids for balanced shoulders and improved posture.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0224.mp4"
+                "id": "gym-shoulder-mvi-0224",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0224.mp4",
+                "poster": "thumbnails/video-mvi-0224.jpg"
             },
             {
                 "title": "Arnold Press",
                 "shortDescription": "Use this classic rotational press to hit all three heads of the deltoid in one powerful movement.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0225.mp4"
+                "id": "gym-shoulder-mvi-0225",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0225.mp4",
+                "poster": "thumbnails/video-mvi-0225.jpg"
             },
             {
                 "title": "Cable Lateral Raise",
                 "shortDescription": "Achieve constant tension on the side delts throughout the full range of motion with cable lateral raises.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0226.mp4"
+                "id": "gym-shoulder-mvi-0226",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0226.mp4",
+                "poster": "thumbnails/video-mvi-0226.jpg"
             },
             {
                 "title": "Face Pulls — Rear Delt & Rotator Cuff",
                 "shortDescription": "Strengthen rear delts and rotator cuff with face pulls — essential for shoulder health and injury prevention.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0227.mp4"
+                "id": "gym-shoulder-mvi-0227",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0227.mp4",
+                "poster": "thumbnails/video-mvi-0227.jpg"
             },
             {
                 "title": "Upright Row",
                 "shortDescription": "Build upper traps and lateral delts together with this compound pulling movement.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0228.mp4"
+                "id": "gym-shoulder-mvi-0228",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0228.mp4",
+                "poster": "thumbnails/video-mvi-0228.jpg"
             },
             {
                 "title": "Plate Front Raise",
                 "shortDescription": "Add variety to front delt training with plate front raises for enhanced mind-muscle connection.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0229.mp4"
+                "id": "gym-shoulder-mvi-0229",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0229.mp4",
+                "poster": "thumbnails/video-mvi-0229.jpg"
             },
             {
                 "title": "Machine Shoulder Press",
                 "shortDescription": "Use the shoulder press machine to safely push through high rep sets for maximum hypertrophy.",
+                "id": "gym-shoulder-mvi-0230",
                 "localPath": "downloads/gym-workouts/shoulder/MVI_0230.mp4"
             },
             {
                 "title": "Cable Front Raise",
                 "shortDescription": "Constant tension cable front raise to fully activate the anterior deltoid for size and strength.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0231.mp4"
+                "id": "gym-shoulder-mvi-0231",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0231.mp4",
+                "poster": "thumbnails/video-mvi-0231.jpg"
             },
             {
                 "title": "Seated Dumbbell Lateral Raise",
                 "shortDescription": "Eliminate body momentum with seated lateral raises for strict side delt isolation and growth.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0233.mp4"
+                "id": "gym-shoulder-mvi-0233",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0233.mp4",
+                "poster": "thumbnails/video-mvi-0233.jpg"
             },
             {
                 "title": "Push Press — Explosive Shoulder Power",
                 "shortDescription": "Build explosive shoulder power and strength with the push press using leg drive to overload the delts.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0234.mp4"
+                "id": "gym-shoulder-mvi-0234",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0234.mp4",
+                "poster": "thumbnails/video-mvi-0234.jpg"
             },
             {
                 "title": "Single-Arm Cable Lateral",
                 "shortDescription": "Single-arm cable lateral raises for improved muscle symmetry and unilateral side delt development.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0237.mp4"
+                "id": "gym-shoulder-mvi-0237",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0237.mp4",
+                "poster": "thumbnails/video-mvi-0237.jpg"
             },
             {
                 "title": "Rear Delt Machine Fly",
                 "shortDescription": "Use the fly machine reversed to isolate rear deltoids with strict form and full range of motion.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0238.mp4"
+                "id": "gym-shoulder-mvi-0238",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0238.mp4",
+                "poster": "thumbnails/video-mvi-0238.jpg"
             },
             {
                 "title": "DB Bent-Over Reverse Fly",
                 "shortDescription": "Target rear delts and upper back simultaneously for improved shoulder balance and aesthetics.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0239.mp4"
+                "id": "gym-shoulder-mvi-0239",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0239.mp4",
+                "poster": "thumbnails/video-mvi-0239.jpg"
             },
             {
                 "title": "Landmine Press",
                 "shortDescription": "Build shoulder strength and stability with the landmine press — great for shoulder-friendly pressing.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0240.mp4"
+                "id": "gym-shoulder-mvi-0240",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0240.mp4",
+                "poster": "thumbnails/video-mvi-0240.jpg"
             },
             {
                 "title": "Z-Press — Core & Shoulder Stability",
                 "shortDescription": "Press from a seated floor position to challenge core stability and strict shoulder strength.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0241.mp4"
+                "id": "gym-shoulder-mvi-0241",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0241.mp4",
+                "poster": "thumbnails/video-mvi-0241.jpg"
             },
             {
                 "title": "Shoulder Width Superset",
                 "shortDescription": "Superset lateral raises with overhead press for maximum side delt pump and width gains.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0244.mp4"
+                "id": "gym-shoulder-mvi-0244",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0244.mp4",
+                "poster": "thumbnails/video-mvi-0244.jpg"
             },
             {
                 "title": "Cable Y-Raise — Lower Trap & Rear Delt",
                 "shortDescription": "Strengthen lower traps and rear delts with the Y-raise for improved scapular health and posture.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0245.mp4"
+                "id": "gym-shoulder-mvi-0245",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0245.mp4",
+                "poster": "thumbnails/video-mvi-0245.jpg"
             },
             {
                 "title": "Band Pull-Aparts",
                 "shortDescription": "Use resistance bands to activate and strengthen rear delts and rotator cuff muscles efficiently.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0246.mp4"
+                "id": "gym-shoulder-mvi-0246",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0246.mp4",
+                "poster": "thumbnails/video-mvi-0246.jpg"
             },
             {
                 "title": "High Pull — Upper Body Power",
                 "shortDescription": "Develop explosive upper body power and trap thickness with the high pull movement.",
+                "id": "gym-shoulder-mvi-0251",
                 "localPath": "downloads/gym-workouts/shoulder/MVI_0251.mp4"
             },
             {
                 "title": "Shoulder Finisher — Drop Set",
                 "shortDescription": "Finish your shoulder workout with a brutal drop set of lateral raises for maximum muscle fatigue and growth.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0252.mp4"
+                "id": "gym-shoulder-mvi-0252",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0252.mp4",
+                "poster": "thumbnails/video-mvi-0252.jpg"
             },
             {
                 "title": "Shoulder Stability & Activation",
                 "shortDescription": "Activation drills and stability exercises to prepare your shoulders and prevent injury before heavy pressing.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0253.mp4"
+                "id": "gym-shoulder-mvi-0253",
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0253.mp4",
+                "poster": "thumbnails/video-mvi-0253.jpg"
             }
         ],
         "articles": []
@@ -5735,62 +5828,80 @@
             {
                 "title": "Close-Grip Bench Press",
                 "shortDescription": "Overload the triceps with the close-grip bench press — the best compound movement for triceps mass.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0184.mp4"
+                "id": "gym-tri-scps-mvi-0184",
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0184.mp4",
+                "poster": "thumbnails/video-mvi-0184.jpg"
             },
             {
                 "title": "Tricep Pushdown — Cable",
                 "shortDescription": "Isolate all three tricep heads with cable pushdowns using strict form and a full range of motion.",
+                "id": "gym-tri-scps-mvi-0185",
                 "localPath": "downloads/gym-workouts/tri-scps/MVI_0185.mp4"
             },
             {
                 "title": "Overhead Tricep Extension",
                 "shortDescription": "Stretch and strengthen the long head of the tricep with overhead extensions for complete arm development.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0186.mp4"
+                "id": "gym-tri-scps-mvi-0186",
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0186.mp4",
+                "poster": "thumbnails/video-mvi-0186.jpg"
             },
             {
                 "title": "Skull Crushers (EZ Bar)",
                 "shortDescription": "Build tricep mass and strength with skull crushers — a classic mass builder for the tricep long head.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0187.mp4"
+                "id": "gym-tri-scps-mvi-0187",
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0187.mp4",
+                "poster": "thumbnails/video-mvi-0187.jpg"
             },
             {
                 "title": "Rope Pushdown",
                 "shortDescription": "Achieve maximum tricep peak contraction with the rope pushdown and thumbs-down finish position.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0188.mp4"
+                "id": "gym-tri-scps-mvi-0188",
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0188.mp4",
+                "poster": "thumbnails/video-mvi-0188.jpg"
             },
             {
                 "title": "Dips — Tricep Focus",
                 "shortDescription": "Use parallel bar dips with upright torso to target the triceps for serious size and pushing strength.",
+                "id": "gym-tri-scps-mvi-0189",
                 "localPath": "downloads/gym-workouts/tri-scps/MVI_0189.mp4"
             },
             {
                 "title": "Kickbacks — Tricep Isolation",
                 "shortDescription": "Fully contract the tricep at the top of each rep with dumbbell kickbacks for shape and definition.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0190.mp4"
+                "id": "gym-tri-scps-mvi-0190",
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0190.mp4",
+                "poster": "thumbnails/video-mvi-0190.jpg"
             },
             {
                 "title": "Single-Arm Overhead Extension",
                 "shortDescription": "Address tricep muscle imbalances and maximize long head stretch with unilateral overhead extensions.",
+                "id": "gym-tri-scps-mvi-0191",
                 "localPath": "downloads/gym-workouts/tri-scps/MVI_0191.mp4"
             },
             {
                 "title": "Scapular Retraction Drill",
                 "shortDescription": "Activate and strengthen the scapular stabilizers — essential for healthy shoulders and proper posture.",
+                "id": "gym-tri-scps-mvi-0192",
                 "localPath": "downloads/gym-workouts/tri-scps/MVI_0192.mp4"
             },
             {
                 "title": "Serratus & Scapular Push-Up",
                 "shortDescription": "Build serratus anterior strength and improve scapular winging with targeted push-up variations.",
+                "id": "gym-tri-scps-mvi-0193",
                 "localPath": "downloads/gym-workouts/tri-scps/MVI_0193.mp4"
             },
             {
                 "title": "Tricep Superset — Mass Builder",
                 "shortDescription": "Combine pushdowns with overhead extensions in a superset for maximum tricep volume and pump.",
+                "id": "gym-tri-scps-mvi-0194",
                 "localPath": "downloads/gym-workouts/tri-scps/MVI_0194.mp4"
             },
             {
                 "title": "Tricep Finisher — Burnout Set",
                 "shortDescription": "End your arm day with a high-rep tricep burnout to fully exhaust the muscle for maximum growth stimulus.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0195.mp4"
+                "id": "gym-tri-scps-mvi-0195",
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0195.mp4",
+                "poster": "thumbnails/video-mvi-0195.jpg"
             }
         ],
         "articles": []
@@ -5804,41 +5915,49 @@
             {
                 "title": "Dumbbell Lateral Raise",
                 "shortDescription": "Isolate the side deltoids at home with controlled lateral raises for wider, capped shoulders.",
+                "id": "home-shoulder-mvi-0298",
                 "localPath": "downloads/home-workouts/shoulders/MVI_0298.mp4"
             },
             {
                 "title": "Dumbbell Shoulder Press",
                 "shortDescription": "Build overall shoulder mass and strength with seated or standing dumbbell shoulder press at home.",
+                "id": "home-shoulder-mvi-0299",
                 "localPath": "downloads/home-workouts/shoulders/MVI_0299.mp4"
             },
             {
                 "title": "Front Raise — Anterior Delt",
                 "shortDescription": "Target the front deltoid head with dumbbell front raises for complete shoulder development.",
+                "id": "home-shoulder-mvi-0300",
                 "localPath": "downloads/home-workouts/shoulders/MVI_0300.mp4"
             },
             {
                 "title": "Bent-Over Rear Delt Fly",
                 "shortDescription": "Hit the rear deltoids at home with bent-over flies for balanced, injury-resistant shoulders.",
+                "id": "home-shoulder-mvi-0301",
                 "localPath": "downloads/home-workouts/shoulders/MVI_0301.mp4"
             },
             {
                 "title": "Pike Push-Up — Overhead Press Alternative",
                 "shortDescription": "Use your bodyweight as resistance in this push-up variation that directly targets the deltoids.",
+                "id": "home-shoulder-mvi-0303",
                 "localPath": "downloads/home-workouts/shoulders/MVI_0303.mp4"
             },
             {
                 "title": "Arnold Press at Home",
                 "shortDescription": "Rotate through all three deltoid heads with the Arnold press using dumbbells at home.",
+                "id": "home-shoulder-mvi-0304",
                 "localPath": "downloads/home-workouts/shoulders/MVI_0304.mp4"
             },
             {
                 "title": "Band Pull-Aparts",
                 "shortDescription": "Use a resistance band to strengthen rear delts and improve shoulder health and posture.",
+                "id": "home-shoulder-mvi-0305",
                 "localPath": "downloads/home-workouts/shoulders/MVI_0305.mp4"
             },
             {
                 "title": "Shoulder Burnout Superset",
                 "shortDescription": "Finish your home shoulder workout with a superset burnout — lateral raises + front raise combo.",
+                "id": "home-shoulder-mvi-0306",
                 "localPath": "downloads/home-workouts/shoulders/MVI_0306.mp4"
             }
         ],
@@ -5853,26 +5972,34 @@
             {
                 "title": "Core Flexibility Path",
                 "shortDescription": "Stretch your abdominals and lower back to improve posture and reduce stiffness through targeted core flexibility work.",
+                "id": "home-stretching-core-flexibility-path",
                 "localPath": "downloads/home-workouts/Stretching/Core Flexibility Path.mp4"
             },
             {
                 "title": "Daily Full Body Stretching",
                 "shortDescription": "A complete daily stretching routine for every major muscle group — perfect for morning or evening flexibility maintenance.",
-                "localPath": "downloads/home-workouts/Stretching/Daily Stretching.mp4"
+                "id": "home-stretching-daily-stretching",
+                "localPath": "downloads/home-workouts/Stretching/Daily Stretching.mp4",
+                "poster": "thumbnails/video-daily-stretching.jpg"
             },
             {
                 "title": "Lower Body Deep Stretch",
                 "shortDescription": "Deeply stretch hamstrings, glutes, hip flexors and calves to relieve tightness and improve leg mobility.",
-                "localPath": "downloads/home-workouts/Stretching/Lower Body Deep Stretch.mp4"
+                "id": "home-stretching-lower-body-deep-stretch",
+                "localPath": "downloads/home-workouts/Stretching/Lower Body Deep Stretch.mp4",
+                "poster": "thumbnails/video-lower-body-deep-stretch.jpg"
             },
             {
                 "title": "Office Worker Stretch Break",
                 "shortDescription": "Counter the effects of prolonged sitting with targeted stretches for the neck, back, hips and shoulders.",
-                "localPath": "downloads/home-workouts/Stretching/Office Worker Stretch Break.mp4"
+                "id": "home-stretching-office-worker-stretch-break",
+                "localPath": "downloads/home-workouts/Stretching/Office Worker Stretch Break.mp4",
+                "poster": "thumbnails/video-office-worker-stretch-break.jpg"
             },
             {
                 "title": "Total Body Mobility Flow",
                 "shortDescription": "A flowing mobility sequence that moves every joint through its full range — great for active recovery days.",
+                "id": "home-stretching-total-body-mobility-flow",
                 "localPath": "downloads/home-workouts/Stretching/Total Body Mobility Flow.mp4"
             }
         ],
@@ -5887,37 +6014,51 @@
             {
                 "title": "Full Body Dynamic Warm-Up",
                 "shortDescription": "Get your whole body moving with this dynamic warm-up — perfect before any home workout session.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0341.mp4"
+                "id": "home-warmup-mvi-0341",
+                "localPath": "downloads/home-workouts/warm-up/MVI_0341.mp4",
+                "poster": "thumbnails/video-mvi-0341.jpg"
             },
             {
                 "title": "Joint Mobility Warm-Up",
                 "shortDescription": "Lubricate every joint from neck to ankles with this joint circulation warm-up routine.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0343.mp4"
+                "id": "home-warmup-mvi-0343",
+                "localPath": "downloads/home-workouts/warm-up/MVI_0343.mp4",
+                "poster": "thumbnails/video-mvi-0343.jpg"
             },
             {
                 "title": "Cardio Activation Warm-Up",
                 "shortDescription": "Raise your heart rate and body temperature with this light cardio warm-up before high intensity training.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0344.mp4"
+                "id": "home-warmup-mvi-0344",
+                "localPath": "downloads/home-workouts/warm-up/MVI_0344.mp4",
+                "poster": "thumbnails/video-mvi-0344.jpg"
             },
             {
                 "title": "Hip & Leg Activation",
                 "shortDescription": "Wake up the glutes, hip flexors and leg muscles with targeted activation drills before lower body workouts.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0345.mp4"
+                "id": "home-warmup-mvi-0345",
+                "localPath": "downloads/home-workouts/warm-up/MVI_0345.mp4",
+                "poster": "thumbnails/video-mvi-0345.jpg"
             },
             {
                 "title": "Upper Body Warm-Up",
                 "shortDescription": "Activate shoulders, chest and arms before upper body workouts with this targeted warm-up sequence.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0346.mp4"
+                "id": "home-warmup-mvi-0346",
+                "localPath": "downloads/home-workouts/warm-up/MVI_0346.mp4",
+                "poster": "thumbnails/video-mvi-0346.jpg"
             },
             {
                 "title": "Core Activation Warm-Up",
                 "shortDescription": "Activate your core and stabilizer muscles before any workout to improve performance and protect your spine.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0347.mp4"
+                "id": "home-warmup-mvi-0347",
+                "localPath": "downloads/home-workouts/warm-up/MVI_0347.mp4",
+                "poster": "thumbnails/video-mvi-0347.jpg"
             },
             {
                 "title": "5-Minute Quick Warm-Up",
                 "shortDescription": "Short on time? This 5-minute full body warm-up gets you ready to train fast and effectively.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0348.mp4"
+                "id": "home-warmup-mvi-0348",
+                "localPath": "downloads/home-workouts/warm-up/MVI_0348.mp4",
+                "poster": "thumbnails/video-mvi-0348.jpg"
             }
         ],
         "articles": []
@@ -5931,22 +6072,29 @@
             {
                 "title": "Diamond Push-Ups",
                 "shortDescription": "Target all three tricep heads with diamond push-ups — the most effective bodyweight tricep exercise.",
+                "id": "home-triceps-mvi-0312",
                 "localPath": "downloads/home-workouts/triceps/MVI_0312.mp4"
             },
             {
                 "title": "Dumbbell Overhead Tricep Extension",
                 "shortDescription": "Stretch and build the long head of the tricep with overhead extensions for complete arm mass.",
-                "localPath": "downloads/home-workouts/triceps/MVI_0313.mp4"
+                "id": "home-triceps-mvi-0313",
+                "localPath": "downloads/home-workouts/triceps/MVI_0313.mp4",
+                "poster": "thumbnails/video-mvi-0313.jpg"
             },
             {
                 "title": "Bench Dips — Tricep Overload",
                 "shortDescription": "Use a chair or bench for dips that effectively overload the triceps without any gym equipment.",
-                "localPath": "downloads/home-workouts/triceps/MVI_0315.mp4"
+                "id": "home-triceps-mvi-0315",
+                "localPath": "downloads/home-workouts/triceps/MVI_0315.mp4",
+                "poster": "thumbnails/video-mvi-0315.jpg"
             },
             {
                 "title": "Dumbbell Kickbacks",
                 "shortDescription": "Fully contract and define the triceps with dumbbell kickbacks for sharp arm definition at home.",
-                "localPath": "downloads/home-workouts/triceps/MVI_0317.mp4"
+                "id": "home-triceps-mvi-0317",
+                "localPath": "downloads/home-workouts/triceps/MVI_0317.mp4",
+                "poster": "thumbnails/video-mvi-0317.jpg"
             }
         ],
         "articles": []
@@ -5961,6 +6109,12 @@
             const homeSection = document.getElementById('home');
             const gymBtns = document.querySelectorAll('#gym [data-target]');
             const homeBtns = document.querySelectorAll('#home [data-target]');
+
+            // Stable id for a local video, matching the static card id (video-<category>-<slug>)
+            function localVideoId(categoryKey, localPath) {
+                const slug = localPath.split('/').pop().replace(/\.mp4$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+                return `${categoryKey}-${slug}`;
+            }
 
             // Helper: inject content for a category
             function injectCategoryContent(container, categoryKey) {
@@ -5982,11 +6136,14 @@
                     data.videos.forEach((video) => {
                         const card = document.createElement('div'); card.className = 'video-card bg-white p-2 rounded-lg shadow';
                         if (video.id) card.id = `video-${video.id}`;
+                        else if (video.localPath) card.id = `video-${localVideoId(categoryKey, video.localPath)}`;
                         
                         if (video.localPath) {
                             const videoEl = document.createElement('video');
                             videoEl.src = video.localPath;
                             videoEl.controls = true;
+                            videoEl.preload = 'none';
+                            if (video.poster) videoEl.poster = video.poster;
                             videoEl.className = 'w-full aspect-video rounded shadow';
                             card.appendChild(videoEl);
                         } else {
@@ -6008,7 +6165,7 @@
                 // Articles List
                 if (data.articles && data.articles.length) {
                     const artSection = document.createElement('div'); artSection.className = 'mt-2 md:mt-6';
-                    artSection.innerHTML = `<h3>Key Concepts for Online Gym Training Hub</h3>`;
+                    artSection.innerHTML = `<h3>Continue Learning: ${data.intro.title}</h3>`;
                     const ul = document.createElement('ul');
                     data.articles.forEach(({ title, url, summary }) => {
                         const li = document.createElement('li'); li.className = 'mb-2';
@@ -6100,11 +6257,13 @@
                         const data = dataStore[categoryKey];
                         // Videos
                         if (data.videos) {
-                            data.videos.forEach(({ id, title, shortDescription }) => {
+                            data.videos.forEach((video) => {
+                                const { id, title, shortDescription, localPath } = video;
+                                const videoId = id || (localPath ? localVideoId(categoryKey, localPath) : undefined);
                                 const titleLower = title.toLowerCase();
                                 const descLower = shortDescription ? shortDescription.toLowerCase() : '';
                                 if (titleLower.includes(query) || descLower.includes(query)) {
-                                    foundItems.push({ type: 'video', categoryKey, id, title, description: shortDescription });
+                                    foundItems.push({ type: 'video', categoryKey, id: videoId, title, description: shortDescription });
                                 }
                             });
                         }
@@ -6148,6 +6307,11 @@
                         noneEl.textContent = 'No results found. Try different keywords.';
                         resultsContainer.appendChild(noneEl);
                     }
+                });
+
+                // Enter key runs the same search as the Search button
+                searchInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); searchBtn.click(); }
                 });
 
                 // Handle view result button clicks

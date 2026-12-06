@@ -844,23 +844,61 @@
                 resultValue.textContent = formattedDate;
                 resultLabel.textContent = 'Estimated Due Date';
                 resultDisplay.classList.add('active');
-                
+
+                // Conception window + trimester starts, derived from the same
+                // dates as the due date. Effective LMP is the first day of the
+                // last period the 280-day count runs from: the entered LMP,
+                // or conception minus 14 days, or IVF transfer minus the
+                // embryo age (3 or 5 days) minus 14 days.
+                function addDays(date, n) { const d = new Date(date); d.setDate(d.getDate() + n); return d; }
+                function fmtDate(d) { return d.toLocaleDateString('en-US', options); }
+                let effLmp = null, conceptionStart = null, conceptionEnd = null;
+                if (lmpDate) {
+                    const lmp = new Date(lmpDate);
+                    if (!isNaN(lmp.getTime())) {
+                        effLmp = new Date(lmp);
+                        const adj = cycleLength - 28;
+                        conceptionStart = addDays(lmp, 11 + adj);
+                        conceptionEnd = addDays(lmp, 16 + adj);
+                    }
+                } else if (conceptionDate) {
+                    const conception = new Date(conceptionDate);
+                    if (!isNaN(conception.getTime())) {
+                        effLmp = addDays(conception, -14);
+                        conceptionStart = addDays(conception, -2);
+                        conceptionEnd = addDays(conception, 2);
+                    }
+                } else if (ivfTransferDate) {
+                    const transfer = new Date(ivfTransferDate);
+                    if (!isNaN(transfer.getTime())) {
+                        const embryoAge = transferType === '3d' ? 3 : 5;
+                        const conception = addDays(transfer, -embryoAge);
+                        effLmp = addDays(conception, -14);
+                        conceptionStart = addDays(conception, -2);
+                        conceptionEnd = addDays(conception, 2);
+                    }
+                }
+                if (conceptionStart && conceptionEnd) {
+                    conceptionWindow.textContent = fmtDate(conceptionStart) + ' – ' + fmtDate(conceptionEnd);
+                } else {
+                    conceptionWindow.textContent = '—';
+                }
+                if (effLmp) {
+                    trimesterStart.textContent = '1st trimester: ' + fmtDate(effLmp) + ' · 2nd trimester: ' + fmtDate(addDays(effLmp, 98)) + ' · 3rd trimester: ' + fmtDate(addDays(effLmp, 196));
+                } else {
+                    trimesterStart.textContent = '—';
+                }
+
                 // Timeline info
                 const today = new Date();
                 const daysUntil = Math.round((dueDate - today) / (1000 * 60 * 60 * 24));
-                
+
                 if (daysUntil > 0) {
                     currentStatus.textContent = `${daysUntil} days until due date`;
-                    conceptionWindow.textContent = '—';
-                    trimesterStart.textContent = '—';
                 } else if (daysUntil === 0) {
                     currentStatus.textContent = 'Due today!';
-                    conceptionWindow.textContent = '—';
-                    trimesterStart.textContent = '—';
                 } else {
                     currentStatus.textContent = `${Math.abs(daysUntil)} days since due date`;
-                    conceptionWindow.textContent = '—';
-                    trimesterStart.textContent = '—';
                 }
                 
                 timelineInfo.style.display = 'block';

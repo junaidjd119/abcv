@@ -627,7 +627,7 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 <div>
 <label class="block text-xs text-gray-500 uppercase font-bold mb-2" for="wp-location">Location</label>
-<select aria-label="Workout location" class="w-full bg-gray-50 border border-gray-300 rounded p-3 text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none font-bold" id="wp-location" name="location">
+<select aria-label="Workout location" class="w-full bg-gray-50 border border-gray-300 rounded p-3 text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none font-bold" id="wp-location" name="location" onchange="populateMuscleOptions()">
 <option value="gym">🏋️ Gym Workout</option>
 <option value="home">🏠 Home Workout</option>
 </select>
@@ -644,19 +644,7 @@
 <div class="hidden" id="muscle-select-container">
 <label class="block text-xs text-gray-500 uppercase font-bold mb-2" for="wp-target-muscle">Target Muscle</label>
 <select aria-label="Target muscle" class="w-full bg-gray-50 border border-gray-300 rounded p-3 text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none font-bold" id="wp-target-muscle" name="target_muscle">
-<option value="chest">Chest</option>
-<option value="back">Back</option>
-<option value="legs">Legs</option>
-<option value="shoulders">Shoulders</option>
-<option value="arms">Arms</option>
-<option value="biceps">Biceps</option>
-<option value="triceps">Triceps</option>
-<option value="abs">Abs / Core</option>
-<option value="glutes">Glutes</option>
-<option value="calves">Calves</option>
-<option value="kalai">Wrists / Forearms</option>
-<option value="warmup">Warmup</option>
-<option value="stretch">Stretching</option>
+<!-- Options populated by populateMuscleOptions() (FOCUS_MUSCLES) -->
 </select>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -796,6 +784,9 @@
 </div>
 <!-- Relocated Start Workout CTA -->
 <div class="mt-4 flex flex-wrap gap-4 items-center">
+<button id="start-btn" class="bg-blue-600 hover:bg-blue-700 text-white py-4 px-6 rounded-lg font-bold uppercase text-sm tracking-wide transition-all flex items-center gap-2 anim-pulse" onclick="startSession()" aria-label="Start workout session">
+<i aria-hidden="true" class="fas fa-play"></i> Start Workout
+</button>
 <button class="bg-gray-800 hover:bg-gray-700 text-white py-4 px-6 rounded-lg font-bold uppercase text-sm tracking-wide transition-all flex items-center gap-2" onclick="copyRoutine()">
 <i aria-hidden="true" class="fas fa-copy"></i> Copy Routine
                     </button>
@@ -1022,21 +1013,21 @@
                 "sets": 3,
                 "reps": "8-10",
                 "tip": "Target upper pecs. 30-45 degree incline.",
-                "localPath": "downloads/gym-workouts/Chest/Dumbbell Chest Press Variations.mp4"
+                "localPath": "downloads/gym-workouts/Chest/Chest and Triceps Combo.mp4"
             },
             {
                 "name": "Cable Flyes",
                 "sets": 3,
                 "reps": "12-15",
                 "tip": "Constant tension. Squeeze at the center.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "downloads/gym-workouts/Chest/Advanced Chest Techniques.mp4"
             },
             {
                 "name": "Dips (Chest)",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Lean forward to engage pecs.",
-                "localPath": "downloads/gym-workouts/Chest/Advanced Chest Supersets.mp4"
+                "localPath": "downloads/gym-workouts/Back/Learn proper deadlift form.mp4"
             },
             {
                 "name": "Decline Bench Press",
@@ -1045,27 +1036,6 @@
                 "tip": "Target lower chest fibers.",
                 "localPath": "downloads/gym-workouts/Chest/Decline Bench Techniques.mp4"
             },
-            {
-                "name": "Pec Deck Machine",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Isolate chest, squeeze at peak contraction.",
-                "localPath": "downloads/gym-workouts/Chest/Pec Deck Mastery.mp4"
-            },
-            {
-                "name": "Chest Press Machine",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Good isolation at end of workout.",
-                "localPath": "downloads/gym-workouts/Chest/Chest Workout for Beginners.mp4"
-            },
-            {
-                "name": "Dumbbell Pullover",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Expands ribcage, targets serratus.",
-                "localPath": "downloads/gym-workouts/Chest/Chest Fly Variations.mp4"
-            }
         ],
         "back": [
             {
@@ -1080,7 +1050,7 @@
                 "sets": 4,
                 "reps": "8-10",
                 "tip": "Pull to lower stomach. Squeeze lats.",
-                "localPath": "downloads/gym-workouts/Back/Build a stronger back with rows.mp4"
+                "localPath": "downloads/gym-workouts/Back/How to avoid back injuries.mp4"
             },
             {
                 "name": "Lat Pulldowns",
@@ -1094,21 +1064,21 @@
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Keep torso still. Pull with back.",
-                "localPath": "downloads/gym-workouts/Back/Back strength training essentials.mp4"
+                "localPath": "downloads/gym-workouts/Back/Improve your posture with these exercises.mp4"
             },
             {
                 "name": "Pull-ups",
                 "sets": 3,
                 "reps": "Failure",
                 "tip": "Full ROM. Chin over bar. Dead hang.",
-                "localPath": "downloads/gym-workouts/Back/Power up with back pull-ups.mp4"
+                "localPath": "downloads/gym-workouts/Back/Back workout for endurance.mp4"
             },
             {
                 "name": "Face Pulls",
                 "sets": 3,
                 "reps": "15-20",
                 "tip": "Target rear delts and traps.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0238.mp4"
             },
             {
                 "name": "T-Bar Rows",
@@ -1122,7 +1092,7 @@
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Unilateral work. Full stretch at bottom.",
-                "localPath": "downloads/gym-workouts/Back/Back workout for muscle growth.mp4"
+                "localPath": "animated-videos/Calve/4.mp4"
             }
         ],
         "legs": [
@@ -1131,138 +1101,47 @@
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "The king of all leg exercises — build quad, hamstring and glute mass with the classic barbell back squat.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0254.mp4"
-            },
-            {
-                "name": "Romanian Deadlift (RDL)",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Target your hamstrings and glutes with this essential hip hinge movement for posterior chain strength.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0255.mp4"
+                "localPath": "downloads/gym-workouts/leg/MVI_0256.mp4"
             },
             {
                 "name": "Leg Press Machine",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Load up the leg press to target quads with reduced spinal load — perfect for quad isolation and volume.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0256.mp4"
+                "localPath": "downloads/gym-workouts/leg/MVI_0255.mp4"
             },
             {
                 "name": "Walking Lunges",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Improve single-leg strength, balance and glute activation with weighted walking lunges.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0258.mp4"
+                "localPath": "downloads/gym-workouts/leg/MVI_0259.mp4"
             },
             {
                 "name": "Leg Curl — Hamstring Focus",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Isolate and develop the hamstrings with controlled leg curls on the machine for balanced leg development.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0259.mp4"
+                "localPath": "downloads/gym-workouts/leg/MVI_0254.mp4"
             },
             {
                 "name": "Leg Extension — Quad Isolation",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Finish off your quads with leg extensions to achieve full quad development and muscle definition.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0260.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0253.mp4"
             },
-            {
-                "name": "Standing Calf Raises",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Build thick and defined calves with heavy standing calf raises for complete lower leg development.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0262.mp4"
-            }
         ],
         "glutes": [
-            {
-                "name": "Barbell Hip Thrust",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Drive through your heels and squeeze the glutes hard at the top — the strongest glute builder.",
-                "localPath": "animated-videos/Butt/1.mp4"
-            },
-            {
-                "name": "Glute Bridges",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Bodyweight bridge: squeeze the glutes at the top and hold for a second.",
-                "localPath": "downloads/home-workouts/Butt/Glute Isolation Workout - No Equipment.mp4"
-            },
-            {
-                "name": "Romanian Deadlift (Glute Focus)",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Push the hips back and feel the stretch in the glutes and hamstrings before driving forward.",
-                "localPath": "animated-videos/Butt/1.mp4"
-            },
             {
                 "name": "Cable Kickbacks",
                 "sets": 3,
                 "reps": "12-15 each",
                 "tip": "Keep the torso still and kick back under control for a full glute contraction.",
-                "localPath": "animated-videos/Butt/1.mp4"
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0349.mp4"
             },
-            {
-                "name": "Bulgarian Split Squats",
-                "sets": 3,
-                "reps": "10 each",
-                "tip": "Rear foot elevated: drop deep to load the glutes of the front leg.",
-                "localPath": "animated-videos/Butt/1.mp4"
-            },
-            {
-                "name": "Hip Abduction Machine",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Open the legs against the pads to isolate the glute medius and outer hips.",
-                "localPath": "animated-videos/Butt/1.mp4"
-            }
         ],
         "calves": [
-            {
-                "name": "Standing Calf Raises",
-                "sets": 4,
-                "reps": "15-20",
-                "tip": "Full range of motion: stretch deep at the bottom and hold the squeeze at the top.",
-                "localPath": "downloads/gym-workouts/Legs/Standing Calf Raises.mp4"
-            },
-            {
-                "name": "Seated Calf Raises",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Bent-knee raises target the soleus — control every rep, no bouncing.",
-                "localPath": "animated-videos/Calve/1.mp4"
-            },
-            {
-                "name": "Single-Leg Calf Raises",
-                "sets": 3,
-                "reps": "12-15 each",
-                "tip": "One leg at a time for full load; hold a rack or wall for balance.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0262.mp4"
-            },
-            {
-                "name": "Donkey Calf Raises",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Hinge at the hips and drive up onto your toes for a deep calf stretch.",
-                "localPath": "animated-videos/Calve/1.mp4"
-            },
-            {
-                "name": "Leg Press Calf Raises",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Toes on the edge of the platform; press through the balls of your feet.",
-                "localPath": "animated-videos/Calve/1.mp4"
-            },
-            {
-                "name": "Smith Machine Calf Raises",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Bar on your shoulders, slow tempo — pause at the top of every rep.",
-                "localPath": "animated-videos/Calve/1.mp4"
-            }
         ],
         "shoulders": [
             {
@@ -1270,35 +1149,35 @@
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "The foundational shoulder movement — press a barbell overhead to build overall shoulder mass and strength.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0220.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0222.mp4"
             },
             {
                 "name": "Dumbbell Shoulder Press",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Build equal shoulder strength and improve stability with dumbbell presses that allow natural joint movement.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0221.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0225.mp4"
             },
             {
                 "name": "Lateral Raises — Side Delts",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Isolate the lateral deltoid head to create wide, capped shoulders with controlled lateral raises.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0222.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0224.mp4"
             },
             {
                 "name": "Front Raises — Anterior Delt",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Target the front (anterior) deltoid for complete shoulder development and pressing strength.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0223.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0229.mp4"
             },
             {
                 "name": "Bent-Over Rear Delt Fly",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Hit the often-neglected rear deltoids for balanced shoulders and improved posture.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0224.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0233.mp4"
             },
             {
                 "name": "Arnold Press",
@@ -1312,21 +1191,14 @@
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Achieve constant tension on the side delts throughout the full range of motion with cable lateral raises.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0226.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0237.mp4"
             },
             {
                 "name": "Face Pulls — Rear Delt & Rotator Cuff",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Strengthen rear delts and rotator cuff with face pulls — essential for shoulder health and injury prevention.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0227.mp4"
-            },
-            {
-                "name": "Upright Row",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Build upper traps and lateral delts together with this compound pulling movement.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0228.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0238.mp4"
             },
             {
                 "name": "Plate Front Raise",
@@ -1336,32 +1208,11 @@
                 "localPath": "downloads/gym-workouts/shoulder/MVI_0229.mp4"
             },
             {
-                "name": "Machine Shoulder Press",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Use the shoulder press machine to safely push through high rep sets for maximum hypertrophy.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0230.mp4"
-            },
-            {
                 "name": "Cable Front Raise",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Constant tension cable front raise to fully activate the anterior deltoid for size and strength.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0231.mp4"
-            },
-            {
-                "name": "Seated Dumbbell Lateral Raise",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Eliminate body momentum with seated lateral raises for strict side delt isolation and growth.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0233.mp4"
-            },
-            {
-                "name": "Push Press — Explosive Shoulder Power",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Build explosive shoulder power and strength with the push press using leg drive to overload the delts.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0234.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0239.mp4"
             },
             {
                 "name": "Single-Arm Cable Lateral",
@@ -1371,32 +1222,11 @@
                 "localPath": "downloads/gym-workouts/shoulder/MVI_0237.mp4"
             },
             {
-                "name": "Rear Delt Machine Fly",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Use the fly machine reversed to isolate rear deltoids with strict form and full range of motion.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0238.mp4"
-            },
-            {
                 "name": "DB Bent-Over Reverse Fly",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Target rear delts and upper back simultaneously for improved shoulder balance and aesthetics.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0239.mp4"
-            },
-            {
-                "name": "Landmine Press",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Build shoulder strength and stability with the landmine press — great for shoulder-friendly pressing.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0240.mp4"
-            },
-            {
-                "name": "Z-Press — Core & Shoulder Stability",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Press from a seated floor position to challenge core stability and strict shoulder strength.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0241.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0233.mp4"
             },
             {
                 "name": "Shoulder Width Superset",
@@ -1420,35 +1250,14 @@
                 "localPath": "downloads/gym-workouts/shoulder/MVI_0246.mp4"
             },
             {
-                "name": "High Pull — Upper Body Power",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Develop explosive upper body power and trap thickness with the high pull movement.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0251.mp4"
-            },
-            {
                 "name": "Shoulder Finisher — Drop Set",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Finish your shoulder workout with a brutal drop set of lateral raises for maximum muscle fatigue and growth.",
                 "localPath": "downloads/gym-workouts/shoulder/MVI_0252.mp4"
             },
-            {
-                "name": "Shoulder Stability & Activation",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Activation drills and stability exercises to prepare your shoulders and prevent injury before heavy pressing.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0253.mp4"
-            }
         ],
         "biceps": [
-            {
-                "name": "Barbell Curls",
-                "sets": 3,
-                "reps": "8-10",
-                "tip": "No swinging. Full ROM.",
-                "localPath": "downloads/gym-workouts/Biceps/Barbell Biceps Power Set.mp4"
-            },
             {
                 "name": "Dumbbell Curls",
                 "sets": 3,
@@ -1462,13 +1271,6 @@
                 "reps": "10-12",
                 "tip": "Neutral grip targets brachialis.",
                 "localPath": "downloads/gym-workouts/Biceps/Biceps Curl Strength Variations.mp4"
-            },
-            {
-                "name": "Preacher Curls",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Eliminates momentum. Strict form.",
-                "localPath": "downloads/gym-workouts/Biceps/Curl Form Mastery Tutorial.mp4"
             },
             {
                 "name": "Cable Bicep Curls",
@@ -1491,14 +1293,14 @@
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Overload the triceps with the close-grip bench press — the best compound movement for triceps mass.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0184.mp4"
+                "localPath": "downloads/gym-workouts/Biceps/Barbell Biceps Power Set.mp4"
             },
             {
                 "name": "Tricep Pushdown — Cable",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Isolate all three tricep heads with cable pushdowns using strict form and a full range of motion.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0185.mp4"
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0190.mp4"
             },
             {
                 "name": "Overhead Tricep Extension",
@@ -1512,35 +1314,35 @@
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Build tricep mass and strength with skull crushers — a classic mass builder for the tricep long head.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0187.mp4"
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0189.mp4"
             },
             {
                 "name": "Rope Pushdown",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Achieve maximum tricep peak contraction with the rope pushdown and thumbs-down finish position.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0188.mp4"
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0191.mp4"
             },
             {
                 "name": "Dips — Tricep Focus",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Use parallel bar dips with upright torso to target the triceps for serious size and pushing strength.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0189.mp4"
+                "localPath": "downloads/gym-workouts/Back/Learn proper deadlift form.mp4"
             },
             {
                 "name": "Kickbacks — Tricep Isolation",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Fully contract the tricep at the top of each rep with dumbbell kickbacks for shape and definition.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0190.mp4"
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0195.mp4"
             },
             {
                 "name": "Single-Arm Overhead Extension",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Address tricep muscle imbalances and maximize long head stretch with unilateral overhead extensions.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0191.mp4"
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0187.mp4"
             },
             {
                 "name": "Scapular Retraction Drill",
@@ -1554,7 +1356,7 @@
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Build serratus anterior strength and improve scapular winging with targeted push-up variations.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0193.mp4"
+                "localPath": "downloads/home-workouts/Back/Home Scapular Strength.mp4"
             },
             {
                 "name": "Tricep Superset — Mass Builder",
@@ -1577,43 +1379,22 @@
                 "sets": 3,
                 "reps": "12-15",
                 "tip": "No swinging. Controlled movement.",
-                "localPath": "animated-videos/Legs/1.mp4"
+                "localPath": "animated-videos/Abs/6.mp4"
             },
             {
                 "name": "Cable Crunches",
                 "sets": 3,
                 "reps": "15-20",
                 "tip": "Kneel down. Round your spine.",
-                "localPath": "downloads/home-workouts/Abs/Full Core Circuit.mp4"
-            },
-            {
-                "name": "Ab Wheel Rollouts",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Core tight. Don't hyperextend back.",
-                "localPath": "downloads/home-workouts/Abs/Core Stability Workout.mp4"
+                "localPath": "animated-videos/Abs/11.mp4"
             },
             {
                 "name": "Plank",
                 "sets": 3,
                 "reps": "60 sec",
                 "tip": "Straight line head to heels.",
-                "localPath": "downloads/home-workouts/Abs/Core Stability Workout.mp4"
+                "localPath": "downloads/home-workouts/shoulders/MVI_0303.mp4"
             },
-            {
-                "name": "Russian Twists",
-                "sets": 3,
-                "reps": "20",
-                "tip": "Feet elevated for difficulty.",
-                "localPath": "animated-videos/Abs/1.mp4"
-            },
-            {
-                "name": "Decline Crunches",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Slow negative. Squeeze at top.",
-                "localPath": "animated-videos/Abs/1.mp4"
-            }
         ],
         "warmup": [
             {
@@ -1621,35 +1402,28 @@
                 "sets": 1,
                 "reps": "5 min",
                 "tip": "Full body warmup before workout.",
-                "localPath": "downloads/gym-workouts/Warmup/Dynamic Warm Up.mp4"
+                "localPath": "downloads/home-workouts/warm-up/MVI_0341.mp4"
             },
             {
                 "name": "Joint Mobility Routine",
                 "sets": 1,
                 "reps": "5 min",
                 "tip": "Ankles, hips, shoulders, wrists.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "downloads/gym-workouts/Stretching/Core Mobility and Stretch.mp4"
             },
             {
                 "name": "Resistance Band Warmup",
                 "sets": 1,
                 "reps": "5 min",
                 "tip": "Activate muscles before lifting.",
-                "localPath": "animated-videos/Arm/1.mp4"
-            },
-            {
-                "name": "Core & Glute Activation",
-                "sets": 1,
-                "reps": "5 min",
-                "tip": "Fire up core and glutes pre-lift.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0246.mp4"
             },
             {
                 "name": "Squat Prep Warmup",
                 "sets": 1,
                 "reps": "5 min",
                 "tip": "Hip and ankle mobility for squats.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "downloads/home-workouts/warm-up/MVI_0341.mp4"
             }
         ],
         "stretch": [
@@ -1659,13 +1433,6 @@
                 "reps": "5-10 min",
                 "tip": "Target your spine and core with deep mobility movements that improve posture and reduce lower back tension.",
                 "localPath": "downloads/gym-workouts/Stretching/Core Mobility and Stretch.mp4"
-            },
-            {
-                "name": "Dynamic Flow Stretching",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "A flowing full-body stretch sequence that warms up joints and increases range of motion before heavy lifting.",
-                "localPath": "downloads/gym-workouts/Stretching/Dyanmic Flow Stretching.mp4"
             },
             {
                 "name": "Hip & Ankle Mobility",
@@ -1679,28 +1446,21 @@
                 "sets": 1,
                 "reps": "5-10 min",
                 "tip": "Deep stretch for hamstrings and lower back to relieve tension and improve flexibility.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0349.mp4"
-            },
-            {
-                "name": "Chest & Shoulder Opener",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Open up tight chest and shoulder muscles for better posture and upper body mobility.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0350.mp4"
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0352.mp4"
             },
             {
                 "name": "Quad & Hip Flexor Stretch",
                 "sets": 1,
                 "reps": "5-10 min",
                 "tip": "Lengthen tight quads and hip flexors — crucial for athletes who sit for long periods.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0351.mp4"
+                "localPath": "animated-videos/Calve/2.mp4"
             },
             {
                 "name": "Thoracic Spine Mobility",
                 "sets": 1,
                 "reps": "5-10 min",
                 "tip": "Improve thoracic spine rotation and extension for a healthier, more mobile upper back.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0352.mp4"
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0364.mp4"
             },
             {
                 "name": "Glute & Piriformis Stretch",
@@ -1714,14 +1474,7 @@
                 "sets": 1,
                 "reps": "5-10 min",
                 "tip": "Stretch the calves and Achilles tendon to prevent tightness and improve lower leg mobility.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0355.mp4"
-            },
-            {
-                "name": "Neck & Trap Release",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Release tension in the neck and trapezius muscles — ideal after heavy upper body sessions.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0356.mp4"
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0361.mp4"
             },
             {
                 "name": "Lat & Side Body Stretch",
@@ -1735,14 +1488,7 @@
                 "sets": 1,
                 "reps": "5-10 min",
                 "tip": "Open up the inner thighs and groin — vital for leg day recovery and squat depth.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0359.mp4"
-            },
-            {
-                "name": "Standing Full Body Stretch",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "A comprehensive standing stretch sequence targeting all major muscle groups from head to toe.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0361.mp4"
+                "localPath": "downloads/home-workouts/warm-up/MVI_0345.mp4"
             },
             {
                 "name": "Spinal Decompression Stretch",
@@ -1756,20 +1502,6 @@
                 "sets": 1,
                 "reps": "5-10 min",
                 "tip": "Improve wrist mobility and forearm flexibility — essential for bench press and overhead movements.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0363.mp4"
-            },
-            {
-                "name": "Shoulder Capsule Stretch",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Target the shoulder capsule and rotator cuff with deep stretches for injury prevention.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0364.mp4"
-            },
-            {
-                "name": "IT Band & TFL Release",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Stretch the IT band and TFL to reduce knee pain and improve leg day recovery.",
                 "localPath": "downloads/gym-workouts/Stretching/MVI_0365.mp4"
             },
             {
@@ -1778,13 +1510,6 @@
                 "reps": "5-10 min",
                 "tip": "A gentle active recovery stretch routine to keep blood flowing and muscles supple on rest days.",
                 "localPath": "downloads/gym-workouts/Stretching/MVI_0366.mp4"
-            },
-            {
-                "name": "Full Body Flexibility Routine",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "A complete head-to-toe flexibility session to improve overall range of motion and movement quality.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0368.mp4"
             },
             {
                 "name": "Morning Flex Routine",
@@ -1824,13 +1549,6 @@
                 "localPath": "downloads/gym-workouts/kalai/MVI_0204.mp4"
             },
             {
-                "name": "Wrist Roller",
-                "sets": 3,
-                "reps": "2-3 rolls",
-                "tip": "Roll the weight up and down slowly to build forearm size and endurance.",
-                "localPath": "downloads/gym-workouts/kalai/MVI_0202.mp4"
-            },
-            {
                 "name": "Reverse Barbell Curls",
                 "sets": 3,
                 "reps": "12-15",
@@ -1849,54 +1567,19 @@
                 "localPath": "downloads/gym-workouts/Chest/Bodyweight Chest Workout.mp4"
             },
             {
-                "name": "Wide Pushups",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Hands wider. Target outer pecs.",
-                "localPath": "downloads/gym-workouts/Chest/Chest Workout for Beginners.mp4"
-            },
-            {
-                "name": "Diamond Pushups",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Hands form diamond. Inner chest + triceps.",
-                "localPath": "downloads/gym-workouts/Chest/Chest and Triceps Combo.mp4"
-            },
-            {
                 "name": "Decline Pushups",
                 "sets": 3,
                 "reps": "10-15",
                 "tip": "Feet elevated. Target upper chest.",
-                "localPath": "downloads/gym-workouts/Chest/Advanced Chest Techniques.mp4"
+                "localPath": "downloads/home-workouts/warm-up/MVI_0346.mp4"
             },
             {
                 "name": "Incline Pushups",
                 "sets": 3,
                 "reps": "15-20",
                 "tip": "Hands elevated. Lower chest focus.",
-                "localPath": "downloads/gym-workouts/Chest/Chest Sculpting Workout.mp4"
+                "localPath": "downloads/home-workouts/shoulders/MVI_0306.mp4"
             },
-            {
-                "name": "Archer Pushups",
-                "sets": 3,
-                "reps": "8 each",
-                "tip": "Advanced unilateral pushup.",
-                "localPath": "downloads/gym-workouts/Chest/Complete Chest Workout.mp4"
-            },
-            {
-                "name": "Clap Pushups",
-                "sets": 3,
-                "reps": "8-10",
-                "tip": "Explosive power development.",
-                "localPath": "downloads/gym-workouts/Chest/Advanced Chest Supersets.mp4"
-            },
-            {
-                "name": "Spiderman Pushups",
-                "sets": 3,
-                "reps": "10 each",
-                "tip": "Knee to elbow. Core + chest.",
-                "localPath": "downloads/gym-workouts/Chest/Chest Stretch Routine.mp4"
-            }
         ],
         "back": [
             {
@@ -1904,35 +1587,14 @@
                 "sets": 3,
                 "reps": "15",
                 "tip": "Lower back and spinal erectors.",
-                "localPath": "downloads/home-workouts/Back/10-Minute Back Workout.mp4"
-            },
-            {
-                "name": "Reverse Snow Angels",
-                "sets": 3,
-                "reps": "15",
-                "tip": "Upper back and rear delts.",
-                "localPath": "animated-videos/Back/1.mp4"
-            },
-            {
-                "name": "Towel Rows",
-                "sets": 3,
-                "reps": "15",
-                "tip": "Pull towel toward stomach.",
-                "localPath": "animated-videos/Back/1.mp4"
-            },
-            {
-                "name": "Doorway Rows",
-                "sets": 3,
-                "reps": "15 each",
-                "tip": "Use door frame. Isolate one side.",
-                "localPath": "animated-videos/Back/1.mp4"
+                "localPath": "downloads/gym-workouts/Stretching/Morning Flex Routine.mp4"
             },
             {
                 "name": "Back Extensions",
                 "sets": 3,
                 "reps": "15",
                 "tip": "Floor version. Spinal erectors.",
-                "localPath": "animated-videos/Back/1.mp4"
+                "localPath": "downloads/gym-workouts/Stretching/Morning Flex Routine.mp4"
             },
             {
                 "name": "Scapular Pushups",
@@ -1946,14 +1608,14 @@
                 "sets": 3,
                 "reps": "12 each",
                 "tip": "Opposite arm/leg extend. Core stability.",
-                "localPath": "downloads/home-workouts/Back/10-Minute Back Workout.mp4"
+                "localPath": "downloads/home-workouts/shoulders/MVI_0304.mp4"
             },
             {
                 "name": "Prone Cobra",
                 "sets": 3,
                 "reps": "12",
                 "tip": "Lift chest off floor. Hold briefly.",
-                "localPath": "downloads/home-workouts/Back/Home Scapular Strength.mp4"
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0362.mp4"
             }
         ],
         "legs": [
@@ -1962,49 +1624,7 @@
                 "sets": 3,
                 "reps": "20-25",
                 "tip": "Feet shoulder width. Deep squat.",
-                "localPath": "animated-videos/Legs/1.mp4"
-            },
-            {
-                "name": "Reverse Lunges",
-                "sets": 3,
-                "reps": "12 each",
-                "tip": "Step backward. Both knees 90 degrees.",
-                "localPath": "downloads/home-workouts/Legs/10-Minute Lean Legs Workout.mp4"
-            },
-            {
-                "name": "Bulgarian Split Squats",
-                "sets": 3,
-                "reps": "10 each",
-                "tip": "Back foot on chair. Deep lunge.",
-                "localPath": "animated-videos/Legs/1.mp4"
-            },
-            {
-                "name": "Glute Bridges",
-                "sets": 3,
-                "reps": "20",
-                "tip": "Squeeze glutes hard at top.",
-                "localPath": "animated-videos/Butt/1.mp4"
-            },
-            {
-                "name": "Side Lunges",
-                "sets": 3,
-                "reps": "12 each",
-                "tip": "Lateral movement. Inner thigh.",
-                "localPath": "animated-videos/Legs/1.mp4"
-            },
-            {
-                "name": "Calf Raises",
-                "sets": 4,
-                "reps": "25",
-                "tip": "Single leg for intensity.",
-                "localPath": "downloads/gym-workouts/Legs/Standing Calf Raises.mp4"
-            },
-            {
-                "name": "Wall Sit",
-                "sets": 3,
-                "reps": "45 sec",
-                "tip": "Thighs parallel. Back flat on wall.",
-                "localPath": "animated-videos/Legs/1.mp4"
+                "localPath": "animated-videos/Legs/2.mp4"
             },
             {
                 "name": "Jump Squats",
@@ -2013,20 +1633,6 @@
                 "tip": "Explosive power. Land softly.",
                 "localPath": "animated-videos/Legs/1.mp4"
             },
-            {
-                "name": "Curtsy Lunges",
-                "sets": 3,
-                "reps": "12 each",
-                "tip": "Diagonal lunge. Glute medius.",
-                "localPath": "animated-videos/Butt/1.mp4"
-            },
-            {
-                "name": "Single Leg Deadlift",
-                "sets": 3,
-                "reps": "10 each",
-                "tip": "Balance + hamstring strength.",
-                "localPath": "animated-videos/Legs/1.mp4"
-            }
         ],
         "shoulders": [
             {
@@ -2034,49 +1640,42 @@
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Isolate the side deltoids at home with controlled lateral raises for wider, capped shoulders.",
-                "localPath": "downloads/home-workouts/shoulders/MVI_0298.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0224.mp4"
             },
             {
                 "name": "Dumbbell Shoulder Press",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Build overall shoulder mass and strength with seated or standing dumbbell shoulder press at home.",
-                "localPath": "downloads/home-workouts/shoulders/MVI_0299.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0225.mp4"
             },
             {
                 "name": "Front Raise — Anterior Delt",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Target the front deltoid head with dumbbell front raises for complete shoulder development.",
-                "localPath": "downloads/home-workouts/shoulders/MVI_0300.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0229.mp4"
             },
             {
                 "name": "Bent-Over Rear Delt Fly",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Hit the rear deltoids at home with bent-over flies for balanced, injury-resistant shoulders.",
-                "localPath": "downloads/home-workouts/shoulders/MVI_0301.mp4"
-            },
-            {
-                "name": "Pike Push-Up — Overhead Press Alternative",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Use your bodyweight as resistance in this push-up variation that directly targets the deltoids.",
-                "localPath": "downloads/home-workouts/shoulders/MVI_0303.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0233.mp4"
             },
             {
                 "name": "Arnold Press at Home",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Rotate through all three deltoid heads with the Arnold press using dumbbells at home.",
-                "localPath": "downloads/home-workouts/shoulders/MVI_0304.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0225.mp4"
             },
             {
                 "name": "Band Pull-Aparts",
                 "sets": 3,
                 "reps": "10-12",
                 "tip": "Use a resistance band to strengthen rear delts and improve shoulder health and posture.",
-                "localPath": "downloads/home-workouts/shoulders/MVI_0305.mp4"
+                "localPath": "downloads/gym-workouts/shoulder/MVI_0246.mp4"
             },
             {
                 "name": "Shoulder Burnout Superset",
@@ -2092,21 +1691,21 @@
                 "sets": 3,
                 "reps": "12-15",
                 "tip": "Elbows close to body.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "animated-videos/Arm/2.mp4"
             },
             {
                 "name": "Bicep Curls (Bands/Weights)",
                 "sets": 3,
                 "reps": "15-20",
                 "tip": "Isolate. No swinging.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "downloads/gym-workouts/Biceps/Biceps Blast for Bigger Arms.mp4"
             },
             {
                 "name": "Tricep Kickbacks",
                 "sets": 3,
                 "reps": "15-20",
                 "tip": "Full extension. Squeeze triceps.",
-                "localPath": "downloads/home-workouts/Arm/Arm Supersets for Muscle Growth.mp4"
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0195.mp4"
             },
             {
                 "name": "Close Grip Pushups",
@@ -2120,21 +1719,14 @@
                 "sets": 3,
                 "reps": "15-20",
                 "tip": "Neutral grip. Brachialis focus.",
-                "localPath": "downloads/home-workouts/Arm/Massive Arms Dumbbell Workout.mp4"
-            },
-            {
-                "name": "Towel Curls",
-                "sets": 3,
-                "reps": "15 each",
-                "tip": "Dynamic tension. Isolate biceps.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "downloads/gym-workouts/Biceps/Biceps Curl Strength Variations.mp4"
             },
             {
                 "name": "Bench Dips",
                 "sets": 3,
                 "reps": "15-20",
                 "tip": "Feet on floor for easier. Elevated for harder.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "animated-videos/Arm/2.mp4"
             },
             {
                 "name": "Inchworms",
@@ -2150,43 +1742,15 @@
                 "sets": 3,
                 "reps": "10-12 each",
                 "tip": "Strict curls: elbows pinned, full range, squeeze at the top.",
-                "localPath": "downloads/home-workouts/Arm/Massive Arms Dumbbell Workout.mp4"
-            },
-            {
-                "name": "Resistance Band Curls",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Stand on the band and curl with constant tension — no swinging.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "downloads/gym-workouts/Biceps/Biceps Blast for Bigger Arms.mp4"
             },
             {
                 "name": "Concentration Curls",
                 "sets": 3,
                 "reps": "12-15 each",
                 "tip": "Elbow braced on the inner thigh for strict, isolated bicep work.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "downloads/gym-workouts/Biceps/Dumbbell Curl Drop Set Challenge.mp4"
             },
-            {
-                "name": "Incline Dumbbell Curls",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Leaning back stretches the biceps for a bigger range of motion.",
-                "localPath": "downloads/home-workouts/Arm/Arm Blaster Routine.mp4"
-            },
-            {
-                "name": "Towel Bicep Curls",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Loop a towel under your foot and curl against its resistance.",
-                "localPath": "animated-videos/Arm/1.mp4"
-            },
-            {
-                "name": "21s Bicep Curls",
-                "sets": 3,
-                "reps": "21",
-                "tip": "7 bottom-half, 7 top-half, 7 full reps — a classic bicep finisher.",
-                "localPath": "downloads/home-workouts/Arm/Arm Supersets for Muscle Growth.mp4"
-            }
         ],
         "abs": [
             {
@@ -2194,42 +1758,35 @@
                 "sets": 3,
                 "reps": "20",
                 "tip": "Rotate torso. Controlled pace.",
-                "localPath": "downloads/home-workouts/Abs/ABS for Runners.mp4"
+                "localPath": "animated-videos/Abs/7.mp4"
             },
             {
                 "name": "Leg Raises",
                 "sets": 3,
                 "reps": "15",
                 "tip": "Lower back pressed to floor.",
-                "localPath": "animated-videos/Legs/1.mp4"
+                "localPath": "animated-videos/Abs/1.mp4"
             },
             {
                 "name": "Plank Hold",
                 "sets": 3,
                 "reps": "60 sec",
                 "tip": "Static hold. Straight line.",
-                "localPath": "downloads/home-workouts/Abs/Core Stability Workout.mp4"
-            },
-            {
-                "name": "Russian Twists",
-                "sets": 3,
-                "reps": "20",
-                "tip": "Feet off ground for advanced.",
-                "localPath": "animated-videos/Abs/1.mp4"
+                "localPath": "downloads/home-workouts/shoulders/MVI_0303.mp4"
             },
             {
                 "name": "Mountain Climbers",
                 "sets": 3,
                 "reps": "30 sec",
                 "tip": "Fast feet. Upper body stable.",
-                "localPath": "downloads/home-workouts/Abs/No Equipment ABS.mp4"
+                "localPath": "animated-videos/Abs/8.mp4"
             },
             {
                 "name": "Reverse Crunches",
                 "sets": 3,
                 "reps": "15",
                 "tip": "Knees to chest. Lower abs focus.",
-                "localPath": "downloads/home-workouts/Abs/Beginner ABS Routine.mp4"
+                "localPath": "downloads/home-workouts/Abs/7 Min Abs Workout.mp4"
             },
             {
                 "name": "Flutter Kicks",
@@ -2238,114 +1795,30 @@
                 "tip": "Small rapid kicks. Lower abs.",
                 "localPath": "downloads/home-workouts/Abs/7 Min Abs Workout.mp4"
             },
-            {
-                "name": "Dead Bug",
-                "sets": 3,
-                "reps": "12 each",
-                "tip": "Opposite arm/leg. Core stability.",
-                "localPath": "downloads/home-workouts/Abs/Full Core Circuit.mp4"
-            }
         ],
         "glutes": [
-            {
-                "name": "Glute Bridges",
-                "sets": 3,
-                "reps": "20",
-                "tip": "Squeeze glutes at top hold.",
-                "localPath": "animated-videos/Butt/1.mp4"
-            },
             {
                 "name": "Donkey Kicks",
                 "sets": 3,
                 "reps": "15 each",
                 "tip": "Tabletop position. Push heel up.",
-                "localPath": "animated-videos/Butt/1.mp4"
-            },
-            {
-                "name": "Fire Hydrants",
-                "sets": 3,
-                "reps": "15 each",
-                "tip": "Tabletop. Open hip laterally.",
-                "localPath": "animated-videos/Butt/1.mp4"
-            },
-            {
-                "name": "Single Leg Glute Bridge",
-                "sets": 3,
-                "reps": "12 each",
-                "tip": "One leg straight. Intense glute burn.",
-                "localPath": "animated-videos/Butt/1.mp4"
+                "localPath": "downloads/gym-workouts/Stretching/MVI_0349.mp4"
             },
             {
                 "name": "Sumo Squats",
                 "sets": 3,
                 "reps": "15-20",
                 "tip": "Wide stance. Glutes and inner thighs.",
-                "localPath": "animated-videos/Butt/1.mp4"
+                "localPath": "downloads/home-workouts/Butt/Glute Pump in 15 No Gear Needed.mp4"
             },
-            {
-                "name": "Clamshells",
-                "sets": 3,
-                "reps": "15 each",
-                "tip": "Side lying. Glute medius activation.",
-                "localPath": "animated-videos/Butt/1.mp4"
-            },
-            {
-                "name": "Frog Pumps",
-                "sets": 3,
-                "reps": "20",
-                "tip": "Feet together, knees wide. Glute burn.",
-                "localPath": "downloads/home-workouts/Butt/Booty Burner Bodyweight Glutes Challenge.mp4"
-            },
-            {
-                "name": "Standing Kickbacks",
-                "sets": 3,
-                "reps": "15 each",
-                "tip": "Hold wall. Kick leg straight back.",
-                "localPath": "animated-videos/Butt/1.mp4"
-            }
         ],
         "calves": [
-            {
-                "name": "Standing Calf Raises",
-                "sets": 4,
-                "reps": "25",
-                "tip": "Full ROM. Hold at top.",
-                "localPath": "downloads/home-workouts/Calve/Standing Calf Raises Mastery.mp4"
-            },
-            {
-                "name": "Single Leg Calf Raises",
-                "sets": 3,
-                "reps": "15 each",
-                "tip": "Hold wall for balance.",
-                "localPath": "animated-videos/Calve/1.mp4"
-            },
-            {
-                "name": "Seated Calf Raises",
-                "sets": 3,
-                "reps": "20",
-                "tip": "Use weight on knees.",
-                "localPath": "downloads/home-workouts/Calve/Home Calves Routine for Bigger Lower Legs.mp4"
-            },
-            {
-                "name": "Donkey Calf Raises",
-                "sets": 3,
-                "reps": "20",
-                "tip": "Bent over. Deep stretch.",
-                "localPath": "animated-videos/Calve/1.mp4"
-            },
-            {
-                "name": "Jump Rope (Simulated)",
-                "sets": 3,
-                "reps": "60 sec",
-                "tip": "Bounce on toes. Calf endurance.",
-                "localPath": "animated-videos/Calve/1.mp4"
-            },
             {
                 "name": "Ankle Mobility Drill",
                 "sets": 2,
                 "reps": "10 each",
                 "tip": "Improve ankle dorsiflexion.",
-                "localPath": "animated-videos/Calve/1.mp4"
+                "localPath": "downloads/gym-workouts/Stretching/Hip and Ankle Mobility.mp4"
             }
         ],
         "warmup": [
@@ -2361,7 +1834,7 @@
                 "sets": 1,
                 "reps": "5 min",
                 "tip": "Lubricate every joint from neck to ankles with this joint circulation warm-up routine.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0343.mp4"
+                "localPath": "downloads/gym-workouts/Stretching/Core Mobility and Stretch.mp4"
             },
             {
                 "name": "Cardio Activation Warm-Up",
@@ -2433,23 +1906,16 @@
                 "sets": 1,
                 "reps": "10 min",
                 "tip": "A flowing mobility sequence that moves every joint through its full range — great for active recovery days.",
-                "localPath": "downloads/home-workouts/Stretching/Total Body Mobility Flow.mp4"
+                "localPath": "downloads/gym-workouts/Stretching/Hip and Ankle Mobility.mp4"
             }
         ],
         "triceps": [
-            {
-                "name": "Diamond Push-Ups",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Target all three tricep heads with diamond push-ups — the most effective bodyweight tricep exercise.",
-                "localPath": "downloads/home-workouts/triceps/MVI_0312.mp4"
-            },
             {
                 "name": "Dumbbell Overhead Tricep Extension",
                 "sets": 3,
                 "reps": "12-15",
                 "tip": "Stretch and build the long head of the tricep with overhead extensions for complete arm mass.",
-                "localPath": "downloads/home-workouts/triceps/MVI_0313.mp4"
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0186.mp4"
             },
             {
                 "name": "Bench Dips — Tricep Overload",
@@ -2463,7 +1929,7 @@
                 "sets": 3,
                 "reps": "12-15",
                 "tip": "Fully contract and define the triceps with dumbbell kickbacks for sharp arm definition at home.",
-                "localPath": "downloads/home-workouts/triceps/MVI_0317.mp4"
+                "localPath": "downloads/gym-workouts/tri-scps/MVI_0195.mp4"
             },
             {
                 "name": "Chair Tricep Dips — Feet Elevated",
@@ -2472,13 +1938,6 @@
                 "tip": "Feet up on a second chair for extra load on the triceps.",
                 "localPath": "downloads/home-workouts/triceps/MVI_0315.mp4"
             },
-            {
-                "name": "Overhead Tricep Extension (Bands)",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Band overhead: stretch the long head, then lock out fully.",
-                "localPath": "downloads/home-workouts/triceps/MVI_0313.mp4"
-            }
         ],
         "kalai": [
             {
@@ -2507,22 +1966,15 @@
                 "sets": 3,
                 "reps": "40 steps",
                 "tip": "Walk tall holding heavy dumbbells — builds crushing grip and forearms.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "downloads/gym-workouts/leg/MVI_0259.mp4"
             },
             {
                 "name": "Dead Hang",
                 "sets": 3,
                 "reps": "20-30 sec",
                 "tip": "Hang from a bar with straight arms to build grip endurance.",
-                "localPath": "animated-videos/Arm/1.mp4"
+                "localPath": "animated-videos/Back/1.mp4"
             },
-            {
-                "name": "Rubber Band Finger Extensions",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Open the hand against a band to balance the grip muscles.",
-                "localPath": "animated-videos/Arm/1.mp4"
-            }
         ]
     }
 };
@@ -2546,22 +1998,64 @@
         const dayMuscleMap = {
             "full body session": ["chest", "back", "legs", "shoulders", "abs"],
             "upper body": ["chest", "back", "shoulders", "biceps", "triceps"],
-            "lower body": ["legs", "glutes", "calves"],
+            "lower body": ["legs", "glutes", "abs"],
             "push day": ["chest", "shoulders", "triceps"],
             "push": ["chest", "shoulders", "triceps"],
             "pull day": ["back", "biceps"],
             "pull": ["back", "biceps"],
-            "leg day": ["legs", "glutes", "calves"],
-            "legs": ["legs", "glutes", "calves"],
+            "leg day": ["legs", "glutes", "abs"],
+            "legs": ["legs", "glutes", "abs"],
             "upper power": ["chest", "back", "shoulders", "biceps", "triceps"],
             "upper hypertrophy": ["chest", "back", "shoulders", "biceps", "triceps"],
-            "lower power": ["legs", "glutes", "calves"],
-            "lower hypertrophy": ["legs", "glutes", "calves"],
+            "lower power": ["legs", "glutes", "abs"],
+            "lower hypertrophy": ["legs", "glutes", "abs"],
             "chest & triceps": ["chest", "triceps"],
             "back & biceps": ["back", "biceps"],
             "shoulders & abs": ["shoulders", "abs"],
             "rest/active": []
         };
+
+        // Focus options (2026-12-06): only muscles with >=5 exercises
+        // in that location's DB are offered as a Muscle Focus. The 77
+        // unfixable exercises were removed, so 12 (location, muscle)
+        // combos can no longer fill a 6-exercise focus day; offering
+        // them would generate a short day. This list is the single
+        // source of truth for the UI select (populateMuscleOptions)
+        // and for the generator guard in generateProgram. To offer a
+        // new focus muscle later (e.g. Kegel, once its videos exist),
+        // add its key here AND a DB group with >=5 exercises AND its
+        // label in FOCUS_LABELS.
+        const FOCUS_MUSCLES = {
+            gym: ["chest", "back", "legs", "shoulders", "arms", "triceps", "stretch"],
+            home: ["back", "shoulders", "arms", "abs", "stretch", "warmup", "kalai"]
+        };
+        const FOCUS_LABELS = {
+            chest: "Chest", back: "Back", legs: "Legs", shoulders: "Shoulders",
+            arms: "Arms", biceps: "Biceps", triceps: "Triceps", abs: "Abs / Core",
+            glutes: "Glutes", calves: "Calves", kalai: "Wrists / Forearms",
+            warmup: "Warmup", stretch: "Stretching"
+        };
+
+        // Repopulate the Target Muscle select with only the focus
+        // muscles that work for the chosen location. Called on load
+        // and whenever the location changes; if the current selection
+        // is no longer offered, it resets to the first offered muscle.
+        function populateMuscleOptions() {
+            const locSel = document.getElementById('wp-location');
+            const muscleSel = document.getElementById('wp-target-muscle');
+            if (!muscleSel) return;
+            const loc = (locSel && locSel.value) || 'gym';
+            const allowed = FOCUS_MUSCLES[loc] || FOCUS_MUSCLES.gym;
+            const current = muscleSel.value;
+            muscleSel.innerHTML = allowed.map(function (m) {
+                return '<option value="' + m + '">' + (FOCUS_LABELS[m] || m) + '</option>';
+            }).join('');
+            if (allowed.indexOf(current) === -1) {
+                muscleSel.value = allowed[0];
+            } else {
+                muscleSel.value = current;
+            }
+        }
 
         // Resolve one muscle key to real exercises for a location.
         // The gym and home DBs are asymmetric: gym has no arms group
@@ -2582,9 +2076,8 @@
         // one muscle by chance). Groups are shuffled first, then dealt
         // one at a time until n exercises are picked. Within a group,
         // names already picked are skipped: the same exercise name can
-        // sit in two groups (e.g. Standing Calf Raises in both legs and
-        // calves, Glute Bridges in both legs and glutes), and without the
-        // skip the day would shrink below n after dedup.
+        // sit in two groups, and without the skip the day would shrink
+        // below n after dedup.
         function pickBalanced(sourceDB, muscles, n) {
             const pools = muscles
                 .map(m => shuffleArray(resolveMusclePool(sourceDB, m)))
@@ -2753,8 +2246,8 @@
             const list = db[muscle].map((ex, i) => `${i}: ${ex.name}`).join("\n");
             const choice = prompt(`Choose exercise (number):\n${list}`);
 
-            if (choice !== null && exerciseDB.gym[muscle][parseInt(choice)]) {
-                const newEx = { ...exerciseDB.gym[muscle][parseInt(choice)] };
+            if (choice !== null && db[muscle][parseInt(choice)]) {
+                const newEx = { ...db[muscle][parseInt(choice)] };
                 currentProgram.days[dayIndex].data.push(newEx);
                 renderSchedule();
             }
@@ -2769,13 +2262,23 @@
             const sourceDB = exerciseDB[location];
             const targetType = data.target_type || 'full_body';
 
+            // Focus guard (2026-12-06): clamp a stale/invalid focus to
+            // the first offered muscle for this location, so a focus
+            // day is never short. (The UI only offers FOCUS_MUSCLES;
+            // this covers a saved/stale form value.)
+            const focusMuscle = targetType === 'muscle_focus'
+                ? ((FOCUS_MUSCLES[location] || FOCUS_MUSCLES.gym).includes(data.target_muscle)
+                    ? data.target_muscle
+                    : (FOCUS_MUSCLES[location] || FOCUS_MUSCLES.gym)[0])
+                : null;
+
             // Reset Edit Mode on new generate
             isEditMode = false;
 
             // Header Info
             let progTitle = `${data.days} Day ${data.goal.replace('_', ' ')} Power Routine`;
             if (targetType === 'muscle_focus') {
-                progTitle = `${data.days} Day Focused ${data.target_muscle.toUpperCase()} Program`;
+                progTitle = `${data.days} Day Focused ${focusMuscle.toUpperCase()} Program`;
             } else if (targetType === 'challenge') {
                 progTitle = `30-Day HIIT Performance Challenge`;
             }
@@ -2805,7 +2308,7 @@
             userSplit.forEach((dayTitle, i) => {
                 let dayData = [];
                 if (targetType === 'muscle_focus') {
-                    const muscle = data.target_muscle;
+                    const muscle = focusMuscle;
                     const primaryMoves = shuffleArray(resolveMusclePool(sourceDB, muscle)).slice(0, 5);
                     dayData = primaryMoves;
                     if (sourceDB.abs && sourceDB.abs.length > 0) {
@@ -2834,8 +2337,7 @@
                     }
                 }
                 // Name-based dedup (the old reference-based Set missed the
-                // same exercise name held by two groups, e.g. Glute Bridges
-                // in both legs and glutes).
+                // same exercise name held by two groups).
                 dayData = dayData.filter((ex, idx, arr) => arr.findIndex(e => e.name === ex.name) === idx);
                 currentProgram.days.push({ title: dayTitle, data: dayData });
             });
@@ -2980,11 +2482,11 @@
             // Updated HIIT Moves with Correct Video Mappings
             const challengeMoves = [
                 { name: "High Knees", localPath: "downloads/home-workouts/warm-up/MVI_0341.mp4", reps: "45 sec", sets: 1, tip: "Get knees up to waist level." },
-                { name: "Burpees", localPath: "downloads/home-workouts/Abs/High Intensity ABS.mp4", reps: "45 sec", sets: 1, tip: "Explosive movement." },
-                { name: "Mountain Climbers", localPath: "downloads/home-workouts/Abs/No Equipment ABS.mp4", reps: "45 sec", sets: 1, tip: "Fast feet, hands under shoulders." },
-                { name: "Jump Squats", localPath: "downloads/home-workouts/warm-up/MVI_0348.mp4", reps: "45 sec", sets: 1, tip: "Explosive energy." },
+                { name: "Burpees", localPath: "animated-videos/Legs/1.mp4", reps: "45 sec", sets: 1, tip: "Explosive movement." },
+                { name: "Mountain Climbers", localPath: "animated-videos/Abs/8.mp4", reps: "45 sec", sets: 1, tip: "Fast feet, hands under shoulders." },
+                { name: "Jump Squats", localPath: "animated-videos/Legs/2.mp4", reps: "45 sec", sets: 1, tip: "Explosive energy." },
                 { name: "Plank Jacks", localPath: "downloads/home-workouts/Abs/Core Stability Workout.mp4", reps: "45 sec", sets: 1, tip: "Core and cardio combined." },
-                { name: "Bicycle Crunches", localPath: "downloads/home-workouts/Abs/Full Core Circuit.mp4", reps: "45 sec", sets: 1, tip: "Target your obliques." }
+                { name: "Bicycle Crunches", localPath: "animated-videos/Abs/7.mp4", reps: "45 sec", sets: 1, tip: "Target your obliques." }
             ];
 
             // Re-render the daily task in active mode
@@ -3354,6 +2856,7 @@
         window.onload = () => {
             renderHistory();
             updateGamificationUI();
+            populateMuscleOptions();
         };
     </script>
 <!-- Service Worker Registration -->

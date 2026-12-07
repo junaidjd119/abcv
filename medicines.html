@@ -47,7 +47,7 @@
 <meta name="keywords" content="medicine database Pakistan, search medicines Pakistan, allopathic medicines, homeopathic medicines, drug search, gymtranning">
 <meta content="GymTranning Editorial Team" name="author">
 <meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
@@ -75,7 +75,7 @@
 <!-- Preconnect & Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
 <!-- Tailwind CSS -->
 <link as="style" href="css/tailwind.min.css" rel="preload">
 <link href="css/tailwind.min.css" rel="stylesheet">
@@ -256,7 +256,7 @@
 
         .btn-secondary {
             background: white;
-            color: #FF6B6B;
+            color: #c92a2a;
             border: 2px solid #FF6B6B;
             border-radius: 8px;
             padding: 12px 24px;
@@ -269,6 +269,13 @@
             color: white;
         }
 
+        /* No-results empty state (R113): same pattern as search.html .no-results-box. */
+        .no-results-box { background: #fff; border: 1px solid #FED7D7; border-radius: 12px; padding: 1.5rem; margin-top: 1rem; }
+        .no-results-box h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+        .popular-links { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+        .popular-links li { margin: 0.35rem 0; }
+        .popular-links a { color: #1D4ED8; text-decoration: none; font-weight: 500; }
+        .popular-links a:hover { text-decoration: underline; }
         /* Filter buttons (copied from blog.html inline <style>) */
         .filter-btn {
             padding: 10px 24px;
@@ -447,7 +454,65 @@
 <h2>Search Results</h2>
 <p class="text-gray-600" id="results-hint">Type at least 2 characters to search the medicine database.</p>
 <div class="space-y-3 md:space-y-4" id="results-container"></div>
+<div id="medicine-no-results" class="no-results-box" hidden>
+<h2>No results found</h2>
+<p>We couldn't find any medicine matching your search. Check the spelling, try a shorter or more general word (for example "panadol" instead of "panadol extra strength"), or browse all medicines:</p>
+<ul class="popular-links">
+<li><a href="#all-medicines">Browse all medicines</a></li>
+<li><a href="/medicines/panadol.html">Panadol</a></li>
+<li><a href="/medicines/suprax.html">Suprax</a></li>
+<li><a href="/sitemap.html">Site map</a></li>
+</ul>
+</div>
 </section>
+
+<noscript>
+<section class="card p-4 md:p-6 mt-6" id="all-medicines" aria-label="Browse all medicines">
+<h2>Browse All Medicines</h2>
+<p class="text-gray-600">All 39 medicines in the GymTranning database. Search and filtering need JavaScript; these links work without it.</p>
+<ul>
+<li><a href="/medicines/amoxil.html">Amoxil — Price in Pakistan</a></li>
+<li><a href="/medicines/ascard.html">Ascard — Price in Pakistan</a></li>
+<li><a href="/medicines/augmentin.html">Augmentin — Price in Pakistan</a></li>
+<li><a href="/medicines/avelox.html">Avelox — Price in Pakistan</a></li>
+<li><a href="/medicines/azomax.html">Azomax — Price in Pakistan</a></li>
+<li><a href="/medicines/bactrim.html">Bactrim — Price in Pakistan</a></li>
+<li><a href="/medicines/brufen.html">Brufen — Price in Pakistan</a></li>
+<li><a href="/medicines/caflam.html">Caflam — Price in Pakistan</a></li>
+<li><a href="/medicines/cefspan.html">Cefspan — Price in Pakistan</a></li>
+<li><a href="/medicines/ciproxin.html">Ciproxin — Price in Pakistan</a></li>
+<li><a href="/medicines/clarityne.html">Clarityne — Uses, Dosage &amp; Side Effects</a></li>
+<li><a href="/medicines/controloc.html">Controloc — Uses, Dosage &amp; Side Effects</a></li>
+<li><a href="/medicines/disprin.html">Disprin — Price in Pakistan</a></li>
+<li><a href="/medicines/erythrocin.html">Erythrocin — Price in Pakistan</a></li>
+<li><a href="/medicines/fasigyn.html">Fasigyn — Price in Pakistan</a></li>
+<li><a href="/medicines/flagyl.html">Flagyl — Price in Pakistan</a></li>
+<li><a href="/medicines/gaviscon.html">Gaviscon — Price in Pakistan</a></li>
+<li><a href="/medicines/glucophage.html">Glucophage — Price in Pakistan</a></li>
+<li><a href="/medicines/keflex.html">Keflex — Price in Pakistan</a></li>
+<li><a href="/medicines/levaquin.html">Levaquin — Price in Pakistan</a></li>
+<li><a href="/medicines/nexum.html">Nexum — Price in Pakistan, Uses &amp; Side Effects</a></li>
+<li><a href="/medicines/norvasc.html">Norvasc — Price in Pakistan</a></li>
+<li><a href="/medicines/panadol-cf.html">Panadol CF — Price in Pakistan</a></li>
+<li><a href="/medicines/panadol-extra.html">Panadol Extra — Price in Pakistan</a></li>
+<li><a href="/medicines/panadol.html">Panadol — Price in Pakistan</a></li>
+<li><a href="/medicines/ponstan-forte.html">Ponstan Forte — Price in Pakistan</a></li>
+<li><a href="/medicines/rigix.html">Rigix — Price in Pakistan, Uses &amp; Side Effects</a></li>
+<li><a href="/medicines/risek.html">Risek — Price in Pakistan, Uses &amp; Side Effects</a></li>
+<li><a href="/medicines/rocephin.html">Rocephin — Price in Pakistan</a></li>
+<li><a href="/medicines/septran.html">Septran — Price in Pakistan</a></li>
+<li><a href="/medicines/suprax.html">Suprax — Price in Pakistan</a></li>
+<li><a href="/medicines/velosef.html">Velosef — Price in Pakistan</a></li>
+<li><a href="/medicines/ventolin.html">Ventolin — Price in Pakistan</a></li>
+<li><a href="/medicines/vibramycin.html">Vibramycin — Price in Pakistan</a></li>
+<li><a href="/medicines/voltral.html">Voltral — Price in Pakistan</a></li>
+<li><a href="/medicines/zentel.html">Zentel — Price in Pakistan</a></li>
+<li><a href="/medicines/zinnat.html">Zinnat — Uses, Dosage &amp; Side Effects</a></li>
+<li><a href="/medicines/zithromax.html">Zithromax — Price in Pakistan</a></li>
+<li><a href="/medicines/zyrtec.html">Zyrtec — Price in Pakistan</a></li>
+</ul>
+</section>
+</noscript>
 
 <!-- Detail view (empty container — populated when a result is clicked; hidden until then) -->
 <section class="card p-4 md:p-6 mt-6 hidden" id="medicine-detail" aria-live="polite">
@@ -459,12 +524,12 @@
 <h3 style="margin-top:0; color:#2D3748;">Related Fitness Tools &amp; Popular Guides</h3>
 <p style="color:#4A5568; margin-bottom:15px;">Explore our suite of science-backed tools and popular training resources:</p>
 <ul style="display:flex; flex-wrap:wrap; gap:15px; list-style:none; padding:0;">
-<li><a href="/health-calculators.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-heartbeat" aria-hidden="true" style="margin-right:6px;"></i>Health &amp; Medical Calculators</a></li>
-<li><a href="/caloriecalculator.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-calculator" aria-hidden="true" style="margin-right:6px;"></i>Calorie Calculator</a></li>
-<li><a href="/workoutplanner.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-dumbbell" aria-hidden="true" style="margin-right:6px;"></i>Workout Planner</a></li>
-<li><a href="/dietplanner.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-utensils" aria-hidden="true" style="margin-right:6px;"></i>Diet Generator</a></li>
-<li><a href="/blog.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-book-open" aria-hidden="true" style="margin-right:6px;"></i>Training Articles</a></li>
-<li><a href="blog/top-10-supplements.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i class="fas fa-pills" aria-hidden="true" style="margin-right:6px;"></i>Top 10 Science-Backed Supplements</a></li>
+<li><a href="/health-calculators.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i class="fas fa-heartbeat" aria-hidden="true" style="margin-right:6px;"></i>Health &amp; Medical Calculators</a></li>
+<li><a href="/caloriecalculator.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i class="fas fa-calculator" aria-hidden="true" style="margin-right:6px;"></i>Calorie Calculator</a></li>
+<li><a href="/workoutplanner.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i class="fas fa-dumbbell" aria-hidden="true" style="margin-right:6px;"></i>Workout Planner</a></li>
+<li><a href="/dietplanner.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i class="fas fa-utensils" aria-hidden="true" style="margin-right:6px;"></i>Diet Generator</a></li>
+<li><a href="/blog.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i class="fas fa-book-open" aria-hidden="true" style="margin-right:6px;"></i>Training Articles</a></li>
+<li><a href="blog/top-10-supplements.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i class="fas fa-pills" aria-hidden="true" style="margin-right:6px;"></i>Top 10 Science-Backed Supplements</a></li>
 </ul>
 </section>
 </main>
@@ -509,6 +574,7 @@
             var detailSection = document.getElementById('medicine-detail');
             var detailContainer = document.getElementById('detail-container');
             var detailBack = document.getElementById('detail-back');
+            var noResultsEl = document.getElementById('medicine-no-results');
             var activeType = 'all';
             // Browse by condition (WS-4): each condition is a list of
             // keywords matched (substring, case-insensitive) against the
@@ -600,6 +666,7 @@
                     priceSort !== 'relevance' || originFilter.value !== 'all';
                 if (query.length < 2 && !hasFilter) {
                     resultsContainer.innerHTML = '';
+                    if (noResultsEl) noResultsEl.hidden = true;
                     resultsHint.textContent = 'Type at least 2 characters to search the medicine database.';
                     return;
                 }
@@ -616,6 +683,7 @@
                     });
                 }
                 currentMatches = matches;
+                if (noResultsEl) noResultsEl.hidden = matches.length !== 0;
                 var shown = matches.slice(0, 50);
                 resultsHint.textContent = matches.length.toLocaleString('en-US') + ' result' +
                     (matches.length === 1 ? '' : 's') + ' found' +

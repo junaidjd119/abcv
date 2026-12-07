@@ -12,11 +12,15 @@
                 Transform your fitness journey with science-backed training programs, personalized nutrition plans, and
                 expert coaching to help you achieve your goals faster and healthier.
             </p>
+            <div class="gtn-social-links">
+                <a href="https://www.facebook.com/people/gymtranning/61591330648204/" target="_blank" rel="noopener" class="gtn-social-link" aria-label="GymTranning on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/@junaidashraf4288" target="_blank" rel="noopener" class="gtn-social-link" aria-label="GymTranning on YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+            </div>
         </div>
 
         <!-- Resources Column -->
         <div class="gtn-footer-column">
-            <h4 class="gtn-footer-heading">Resources</h4>
+            <h2 class="gtn-footer-heading">Resources</h2>
             <div class="gtn-footer-links">
                 <a href="/blog.html" class="gtn-footer-link" title="Training Articles">Training Articles</a>
                 <a href="/workoutplanner.html" class="gtn-footer-link" title="Workout Programs">Workout Programs</a>
@@ -28,12 +32,13 @@
                 <a href="/pregnancy-calculators.html" class="gtn-footer-link" title="Pregnancy Calculators">Pregnancy Calculators</a>
                 <a href="/resources.html" class="gtn-footer-link" title="Resources Hub">Resources Hub</a>
                 <a href="/search.html" class="gtn-footer-link" title="Site Search">Site Search</a>
+                <a href="/gym-empire-arcade.html" class="gtn-footer-link" title="Gym Arcade">Gym Arcade</a>
             </div>
         </div>
 
         <!-- Tools Column -->
         <div class="gtn-footer-column">
-            <h4 class="gtn-footer-heading">Tools</h4>
+            <h2 class="gtn-footer-heading">Tools</h2>
             <div class="gtn-footer-links">
                 <a href="/bmi-calculator.html" class="gtn-footer-link" title="BMI Calculator">BMI Calculator</a>
                 <a href="/bodyfat-calculator.html" class="gtn-footer-link" title="Body Fat Calculator">Body Fat Calculator</a>
@@ -46,10 +51,12 @@
 
         <!-- Support Column -->
         <div class="gtn-footer-column">
-            <h4 class="gtn-footer-heading">Support</h4>
+            <h2 class="gtn-footer-heading">Support</h2>
             <div class="gtn-footer-links">
                 <a href="/contact.html" class="gtn-footer-link" title="Contact Us">Contact Us</a>
                 <a href="/faq.html" class="gtn-footer-link" title="FAQ">FAQ</a>
+                <a href="/accessibility.html" class="gtn-footer-link" title="Accessibility Statement">Accessibility</a>
+                <a href="/sitemap.html" class="gtn-footer-link" title="Site Map">Site Map</a>
             </div>
         </div>
     </div>
@@ -59,13 +66,11 @@
             &copy; 2026 <span class="gtn-brand-highlight">GYMTRANNING</span>. All rights reserved.
         </p>
         <p class="gtn-copyright">
-            Workout videos on GymTranning are from our YouTube channel: <a href="https://www.youtube.com/@junaidashraf4288" target="_blank" rel="noopener" style="color:#00C9A7;">Gym Workout &amp; Home Workout (@junaidashraf4288)</a>.
+            Workout videos on GymTranning are from our YouTube channel: <a href="https://www.youtube.com/@junaidashraf4288" target="_blank" rel="noopener" style="color:#00C9A7; text-decoration:underline;">Gym Workout &amp; Home Workout (@junaidashraf4288)</a>.
         </p>
 
         <div class="gtn-legal-links">
             <a href="/about.html" class="gtn-legal-link">About Us</a>
-            <span class="gtn-separator">|</span>
-            <a href="/gym-empire-arcade.html" class="gtn-legal-link">Gym Arcade</a>
             <span class="gtn-separator">|</span>
             <a href="/privacy.html" class="gtn-legal-link">Privacy Policy</a>
             <span class="gtn-separator">|</span>
@@ -88,32 +93,40 @@
                 <a href="/rss.xml" class="gtn-legal-link">RSS Feed</a>
                 <span class="gtn-separator">|</span>
                 <a href="/links.html" class="gtn-legal-link">Partner Links</a>
+                <span class="gtn-separator">|</span>
+                <button type="button" id="cookie-settings-btn" class="gtn-legal-link">Cookie Settings</button>
         </div>
     </div>
 
     <!-- Global Cookie Consent Banner -->
-    <div id="cookie-consent-banner" role="dialog" aria-label="Cookie consent" aria-describedby="cookie-consent-text"
+    <div id="cookie-consent-banner" role="region" aria-label="Cookie consent" aria-live="polite" aria-describedby="cookie-consent-text"
         style="display:none; position:fixed; bottom:0; left:0; width:100%; min-height:80px; background:#111; color:#fff; z-index:9999; padding:20px; text-align:center; flex-wrap:wrap; align-items:center; justify-content:center; gap:20px; box-shadow: 0 -4px 10px rgba(0,0,0,0.3);">
         <p id="cookie-consent-text" style="margin:0; font-size:14px; max-width:800px; text-align:left;">We use cookies to improve your experience. By clicking "Accept All", you agree to our <a href="/cookie_policy.html"
                 style="color:#00C9A7; text-decoration:underline;">Cookie Policy</a>.</p>
         <div style="display:flex; gap:10px;">
-            <button onclick="acceptCookies()"
+            <button id="cookie-accept-btn"
                 style="background:#0F766E; color:#fff; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-weight:bold;">Accept
                 All</button>
-            <button onclick="rejectCookies()"
+            <button id="cookie-decline-btn"
                 style="background:transparent; color:#bbb; border:1px solid #777; padding:10px 20px; border-radius:5px; cursor:pointer;">Decline</button>
         </div>
     </div>
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        function checkCookieBanner() {
             const consent = localStorage.getItem('cookieConsent');
             const banner = document.getElementById('cookie-consent-banner');
+            if (!banner) return;
             if (!consent) {
                 banner.style.display = 'flex';
             } else if (consent === 'accepted' && typeof gtag === 'function') {
                 gtag('consent', 'update', { 'ad_storage': 'granted', 'analytics_storage': 'granted' });
             }
-        });
+        }
+        if (document.readyState !== 'loading') {
+            checkCookieBanner();
+        } else {
+            document.addEventListener('DOMContentLoaded', checkCookieBanner);
+        }
         function acceptCookies() {
             localStorage.setItem('cookieConsent', 'accepted');
             document.getElementById('cookie-consent-banner').style.display = 'none';
@@ -123,6 +136,22 @@
         function rejectCookies() {
             localStorage.setItem('cookieConsent', 'rejected');
             document.getElementById('cookie-consent-banner').style.display = 'none';
+        }
+        /* W9 (2026-12-07, R099/R118): Escape closes the banner (same as Decline - an
+           explicit choice, stored so it does not reappear); Cookie Settings re-opens it.
+           Runs at script evaluation (layout.js re-executes this block on footer load),
+           not inside DOMContentLoaded. */
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            var banner = document.getElementById('cookie-consent-banner');
+            if (banner && banner.style.display === 'flex') rejectCookies();
+        });
+        var cookieSettingsBtn = document.getElementById('cookie-settings-btn');
+        if (cookieSettingsBtn) {
+            cookieSettingsBtn.addEventListener('click', function () {
+                try { localStorage.removeItem('cookieConsent'); } catch (err) { /* private mode */ }
+                document.getElementById('cookie-consent-banner').style.display = 'flex';
+            });
         }
     </script>
 </footer>
@@ -197,7 +226,34 @@
         margin: 0;
     }
 
-    .gtn-footer-column h4 {
+    /* W9 (2026-12-07, R118): social icons (were text-only YouTube link in the copyright line). */
+    .gtn-social-links {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+    }
+
+    .gtn-social-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #e2e8f0;
+        font-size: 1.1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .gtn-social-link:hover {
+        color: #fff;
+        border-color: #0F766E;
+        background: #0F766E;
+    }
+
+    .gtn-footer-column .gtn-footer-heading {
         font-size: 1rem;
         font-weight: 700;
         color: white;
@@ -206,7 +262,7 @@
         padding-bottom: 0.5rem;
     }
 
-    .gtn-footer-column h4::after {
+    .gtn-footer-column .gtn-footer-heading::after {
         content: '';
         position: absolute;
         bottom: 0;
@@ -296,6 +352,14 @@
         color: #00C9A7;
     }
 
+    button.gtn-legal-link {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        font: inherit;
+    }
+
     .gtn-separator {
         color: #4a5568;
         font-size: 0.8rem;
@@ -323,7 +387,7 @@
             justify-content: center;
         }
 
-        .gtn-footer-column h4::after {
+        .gtn-footer-column .gtn-footer-heading::after {
             left: 50%;
             transform: translateX(-50%);
         }

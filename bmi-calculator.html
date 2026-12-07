@@ -55,7 +55,7 @@
 <meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link as="style" href="css/tailwind.min.css" rel="preload">
 <link href="css/tailwind.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
@@ -378,7 +378,7 @@
             <div class="icon"><i aria-hidden="true" class="fas fa-shield-halved"></i></div>
             <div class="content">
                 <strong>Fitness & Health Advisory</strong>
-                <p>Calculations provide educational estimations based on clinical consensus. They do not replace individualized medical advice or diagnostics from a physician. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice.</p>
+                <p>Calculations provide educational estimations based on clinical consensus. They do not replace individualized medical advice or diagnostics from a physician. They are not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional for personal medical advice.</p>
             </div>
         </div>
 
@@ -391,6 +391,13 @@
                             <option value="metric">Metric (kg, cm)</option>
                             <option value="imperial" selected>Imperial (lbs, feet & inches)</option>
                         </select>
+                    </div>
+                    <div class="input-group">
+                        <label>BMI Standard</label>
+                        <div role="radiogroup" aria-label="BMI standard" style="display: flex; flex-direction: column; gap: 6px; font-size: 0.925rem;">
+                            <label style="font-weight: 400; display: flex; gap: 8px; align-items: flex-start;"><input type="radio" name="bmiStandard" value="asian" checked onchange="recalcBmiIfShown()"> <span><strong>Asian (WHO 2004)</strong> &mdash; overweight from 23.0, obesity from 27.5. Recommended for Pakistan &amp; South Asia.</span></label>
+                            <label style="font-weight: 400; display: flex; gap: 8px; align-items: flex-start;"><input type="radio" name="bmiStandard" value="global" onchange="recalcBmiIfShown()"> <span><strong>Global (WHO international)</strong> &mdash; overweight from 25.0, obesity from 30.0.</span></label>
+                        </div>
                     </div>
                     <div class="input-group" id="bmiImperialHeight">
                         <label>Height (Feet & Inches)</label>
@@ -416,6 +423,7 @@
                     <div class="result-score" id="bmiScore">--</div>
                     <div class="result-badge" id="bmiBadge">Normal</div>
                     <p class="result-desc" id="bmiDesc"></p>
+                    <p class="result-desc" id="bmiStandardNote" style="font-size: 0.8rem; color: #64748b;"></p>
                     <div class="metric-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 1rem;">
                         <div class="metric-card" style="background: white; padding: 0.75rem; border-radius: 8px; border: 1px solid #e2e8f0;">
                             <small style="color: #64748b; display: block;">Prime BMI</small>
@@ -438,6 +446,14 @@
                     <li><strong>Obesity Class II:</strong> BMI 35.0 to 39.9</li>
                     <li><strong>Obesity Class III:</strong> BMI 40.0 or greater</li>
                 </ul>
+                <h3 style="margin-top: 1rem; font-size: 1rem;">Asian cut-offs (WHO Expert Consultation, 2004)</h3>
+                <ul>
+                    <li><strong>Underweight:</strong> BMI less than 18.5</li>
+                    <li><strong>Healthy weight:</strong> BMI between 18.5 and 22.9</li>
+                    <li><strong>Overweight:</strong> BMI between 23.0 and 27.4</li>
+                    <li><strong>Obese:</strong> BMI 27.5 or greater</li>
+                </ul>
+                <p style="margin-top: 0.75rem; font-size: 0.85rem; color: #64748b;"><strong>For readers in Pakistan:</strong> South Asian adults carry more body fat and cardiometabolic risk at the same BMI as European adults, so the Asian cut-offs above are the more relevant scale here &mdash; this calculator uses them by default. The WHO framed 23.0 and 27.5 as public-health action points rather than a replacement classification; some South Asian guidance uses 25.0 for obesity. Source: WHO Expert Consultation, <em>Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies</em>, The Lancet 2004;363:157&ndash;163.</p>
                 <p style="margin-top: 0.75rem; font-size: 0.85rem; color: #64748b;"><strong>Note:</strong> BMI does not distinguish between muscle mass and adipose tissue. Muscular athletes may register as overweight or obese despite possessing low body fat.</p>
             </div>
         
@@ -456,15 +472,16 @@
             <h2><i aria-hidden="true" class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
                 <li>Select your preferred measurement units (Metric: cm/kg or Imperial: ft-in/lbs).</li>
+                <li>Choose your BMI standard: Asian (WHO 2004, default &mdash; for Pakistan and South Asia) or Global (WHO international).</li>
                 <li>Input your exact height and current body weight.</li>
-                <li>Click 'Calculate BMI' to see your index score, WHO category, and prime weight targets.</li>
+                <li>Click 'Calculate BMI' to see your index score, category under your chosen standard, and prime weight targets.</li>
             </ol>
 
             <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
             <p>Applies the standard clinical formula: $\text{BMI} = \frac{\text{Weight (kg)}}{\text{Height (m)}^2}$, or in imperial units: $\text{BMI} = \frac{\text{Weight (lbs)} \times 703}{\text{Height (inches)}^2}$. It standardizes weight relative to height squared.</p>
 
             <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
-            <p>WHO classifications: Underweight ($<18.5$), Normal weight ($18.5–24.9$), Overweight ($25.0–29.9$), and Obesity (Class I: $30.0–34.9$, Class II: $35.0–39.9$, Class III: $\ge 40.0$). Healthy target weights generally correspond to a BMI between 18.5 and 24.9.</p>
+            <p>WHO classifications: Underweight ($<18.5$), Normal weight ($18.5–24.9$), Overweight ($25.0–29.9$), and Obesity (Class I: $30.0–34.9$, Class II: $35.0–39.9$, Class III: $\ge 40.0$). Healthy target weights generally correspond to a BMI between 18.5 and 24.9. Under the Asian cut-offs (WHO 2004, the default on this page for Pakistan and South Asia), the bands are: healthy 18.5&ndash;22.9, overweight 23.0&ndash;27.4, obese 27.5 or greater.</p>
 
             <h2><i aria-hidden="true" class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
             <div class="faq-accordion">
@@ -520,7 +537,7 @@
     </div>
 </main>
 <div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a></nav></noscript></div>
-<script src="layout.js"></script>
+<script defer src="layout.js"></script>
 <script>
 
         function toggleBmiUnits() {
@@ -573,8 +590,12 @@
 
             const bmi = weightKg / (heightM * heightM);
             const prime = bmi / 25.0;
+            const std = (document.querySelector('input[name="bmiStandard"]:checked') || {}).value || 'asian';
+            const owCut = std === 'asian' ? 23.0 : 25.0;
+            const obCut = std === 'asian' ? 27.5 : 30.0;
+            const hiNormal = std === 'asian' ? 22.9 : 24.9;
             const minHealthyKg = 18.5 * (heightM * heightM);
-            const maxHealthyKg = 24.9 * (heightM * heightM);
+            const maxHealthyKg = hiNormal * (heightM * heightM);
 
             const resBox = document.getElementById('bmiResultBox');
             const scoreEl = document.getElementById('bmiScore');
@@ -594,18 +615,19 @@
                 rangeText = (minHealthyKg * 2.20462).toFixed(1) + ' - ' + (maxHealthyKg * 2.20462).toFixed(1) + ' lbs';
             }
             rangeEl.textContent = rangeText;
+            document.getElementById('bmiStandardNote').textContent = std === 'asian' ? 'Classified using the Asian (WHO 2004) cut-offs: overweight from 23.0, obesity from 27.5 \u2014 the scale recommended for South Asian adults.' : 'Classified using the WHO global cut-offs: overweight from 25.0, obesity from 30.0.';
 
             if (bmi < 18.5) {
                 resBox.style.background = '#eff6ff'; resBox.style.borderColor = '#93c5fd';
                 badgeEl.style.background = '#dbeafe'; badgeEl.style.color = '#1d4ed8';
                 badgeEl.textContent = 'Underweight';
                 descEl.textContent = 'Your BMI indicates you are underweight. Consider consulting a nutritionist or doctor to assess nutritional intake and rule out deficiencies.';
-            } else if (bmi < 25.0) {
+            } else if (bmi < owCut) {
                 resBox.style.background = '#f0fdf4'; resBox.style.borderColor = '#86efac';
                 badgeEl.style.background = '#dcfce7'; badgeEl.style.color = '#166534';
                 badgeEl.textContent = 'Normal Weight';
                 descEl.textContent = 'Your BMI is within the healthy range. Maintaining a balanced diet and regular exercise routine supports overall longevity and cardio fitness.';
-            } else if (bmi < 30.0) {
+            } else if (bmi < obCut) {
                 resBox.style.background = '#fffbeb'; resBox.style.borderColor = '#fde68a';
                 badgeEl.style.background = '#fef3c7'; badgeEl.style.color = '#92400e';
                 badgeEl.textContent = 'Overweight';
@@ -613,10 +635,14 @@
             } else {
                 resBox.style.background = '#fef2f2'; resBox.style.borderColor = '#fca5a5';
                 badgeEl.style.background = '#fee2e2'; badgeEl.style.color = '#991b1b';
-                badgeEl.textContent = bmi >= 35 ? 'Severe Obesity' : 'Obesity (Class I)';
+                badgeEl.textContent = std === 'asian' ? 'Obese' : (bmi >= 35 ? 'Severe Obesity' : 'Obesity (Class I)');
                 descEl.textContent = 'Your BMI indicates obesity, which may increase cardiometabolic risk. We encourage speaking with a healthcare professional regarding personalized health management.';
             }
             resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        function recalcBmiIfShown() {
+            const resBox = document.getElementById('bmiResultBox');
+            if (resBox && resBox.style.display === 'block') calculateBMI(new Event('submit'));
         }
         function resetBMI() {
             document.getElementById('bmiForm').reset();

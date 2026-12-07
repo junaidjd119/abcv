@@ -12,7 +12,7 @@
 <meta name="keywords" content="accessibility statement, WCAG compliance, accessible fitness site, gymtranning accessibility">
 <meta content="GymTranning Editorial Team" name="author">
 <meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Open Graph / Facebook -->
@@ -35,7 +35,7 @@
 <link as="style" href="css/tailwind.min.css" rel="preload">
 <link href="css/tailwind.min.css" rel="stylesheet">
 <!-- Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
         * {
             margin: 0;
@@ -133,6 +133,13 @@
         a {
             color: var(--accent);
             text-decoration: none
+        }
+
+        /* W9 (2026-12-07): in-text links underlined by default (WCAG 1.4.1). .link-card
+           links keep text-decoration:none via their own higher-specificity rule. */
+        main a {
+            text-decoration: underline;
+            text-underline-offset: 2px;
         }
 
         dl {
@@ -319,7 +326,6 @@
             padding: 10px 0;
         }
     </style>
-<script defer="" src="js/ads.min.js"></script>
 <link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect">
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect">
 <link crossorigin="" href="https://www.googletagmanager.com" rel="preconnect">
@@ -464,7 +470,7 @@
 </div>
 <div class="card">
 <h2 class="text-2xl font-bold mb-4">Accessibility Statement</h2>
-<p class="meta">GymTranning.com &bull; <strong>Last Updated: December 5, 2026</strong></p>
+<p class="meta">GymTranning.com &bull; <strong>Last Updated: December 7, 2026</strong></p>
 <p class="lead">At GymTranning.com, we believe that fitness should be accessible to
                     everyone. We are committed to ensuring digital accessibility for people with disabilities. We are
                     continually improving the user feel for everyone. Applying the relevant accessibility
@@ -485,15 +491,15 @@
                         to improve accessibility for people with disabilities. It defines three levels of conformance:
                         Level A, Level AA. Level AAA.</p>
 <div class="compliance-level">
-<div class="level-card full">
-<h3>Level AA</h3>
-<p><strong>Fully Conformant</strong></p>
-<p>Core features meet WCAG 2.1 AA standards</p>
-</div>
 <div class="level-card partial">
-<h3>Level AAA</h3>
+<h3>Level AA</h3>
 <p><strong>Partially Conformant</strong></p>
-<p>Some features exceed AA needs</p>
+<p>Core features do not yet meet WCAG 2.1 AA — see Known Limitations below (audit of 7 December 2026)</p>
+</div>
+<div class="level-card planned">
+<h3>Level AAA</h3>
+<p><strong>Not Conformant</strong></p>
+<p>Level AAA conformance is not claimed</p>
 </div>
 <div class="level-card planned">
 <h3>Continuous</h3>
@@ -508,7 +514,7 @@
 <div class="accessibility-grid">
 <div class="feature-card">
 <h3><i aria-hidden="true" class="fas fa-keyboard feature-icon"></i> Keyboard Navigation</h3>
-<p>Full website functionality accessible via keyboard without requiring mouse interaction
+<p>Most functionality is keyboard accessible; the mobile menu cannot yet be closed with Escape and calculator results are not announced — see Known Limitations
                             </p>
 </div>
 <div class="feature-card">
@@ -521,7 +527,7 @@
 </div>
 <div class="feature-card">
 <h3><i aria-hidden="true" class="fas fa-palette feature-icon"></i> Color Contrast</h3>
-<p>Sufficient color contrast ratio (minimum 4.5:1) for normal text</p>
+<p>Link and muted text contrast is being fixed to meet 4.5:1 — some text is still below the minimum, see Known Limitations</p>
 </div>
 <div class="feature-card">
 <h3><i aria-hidden="true" class="fas fa-closed-captioning feature-icon"></i> Alternative Text</h3>
@@ -549,12 +555,12 @@
 <tr>
 <td>Third-party content</td>
 <td>Some embedded videos from external sources may lack captions</td>
-<td>We provide transcript links where possible</td>
+<td>Transcript links are not yet available for homepage workout videos</td>
 </tr>
 <tr>
 <td>Complex calculators</td>
 <td>Some interactive fitness calculators may be challenging for screen reader users</td>
-<td>Text-based alternatives provided</td>
+<td>Calculator results are not yet announced to screen readers; a fix is in progress</td>
 </tr>
 <tr>
 <td>User-generated content</td>
@@ -566,6 +572,36 @@
 <td>Older articles and resources may have accessibility issues</td>
 <td>Ongoing content audit and update process</td>
 </tr>
+<tr>
+<td>Link text contrast (7 Dec 2026 audit)</td>
+<td>Brand teal #00C9A7 used for link text measures 2.12:1 on white (WCAG AA needs 4.5:1); secondary-button text #ff6b6b is 2.78:1; muted grey text is 3.8–4.0:1</td>
+<td>Link text is being changed to #0f766e (5.47:1), buttons to #c92a2a (5.46:1), muted text to #4a5568 (7.53:1) — fixes staged 7 December 2026</td>
+</tr>
+<tr>
+<td>Dark-card text (7 Dec 2026 audit)</td>
+<td>Video-caption paragraphs in dark cards on blog articles measure 1.64:1 (#334155 on #131c30)</td>
+<td>Caption colour is being set explicitly to #cbd5e1 (11.44:1) — fix staged 7 December 2026</td>
+</tr>
+<tr>
+<td>Calculator results (7 Dec 2026 audit)</td>
+<td>Calculator results are never announced to screen readers and the tab switcher has no tab semantics; one button name does not match its visible text</td>
+<td>Live regions, ARIA tabs and the corrected button name are being added — fixes staged 7 December 2026</td>
+</tr>
+<tr>
+<td>Blog link names (7 Dec 2026 audit)</td>
+<td>“Read Full Article” is repeated 151 times on the blog hub, each pointing at a different article</td>
+<td>Each link will get a unique accessible name (“Read full article: &lt;Title&gt;”) — fix specified 7 December 2026</td>
+</tr>
+<tr>
+<td>Mobile menu keyboard (7 Dec 2026 audit)</td>
+<td>The mobile menu cannot be closed with Escape and focus does not move into it on open</td>
+<td>Escape-to-close, a close button and focus management are being added — fix specified 7 December 2026</td>
+</tr>
+<tr>
+<td>Focus indicator (7 Dec 2026 audit)</td>
+<td>The focus outline #60a5fa measures 2.54:1 on white (WCAG 2.4.11 needs 3:1)</td>
+<td>Focus outline is being changed to #2563eb (5.17:1) — fix staged 7 December 2026</td>
+</tr>
 </tbody>
 </table></div>
 </section>
@@ -575,13 +611,13 @@
                         improvements include:</p>
 <ul>
 <li><strong>Enhanced Keyboard Navigation:</strong> Improving focus indicators and keyboard
-                            shortcuts for calculators (Q4 2025)</li>
-<li><strong>Audio Descriptions:</strong> Adding audio descriptions for key workout demonstration
-                            videos (Q1 2026)</li>
+                            shortcuts for calculators (Q1 2027)</li>
+<li><strong>Audio Descriptions:</strong> Checking whether homepage videos contain speech, then adding captions or transcripts for key workout demonstration
+                            videos (Q2 2027)</li>
 <li><strong>Sign Language Support:</strong> Including sign language interpretation for popular
-                            workout routines (Q2 2026)</li>
+                            workout routines (Q3 2027)</li>
 <li><strong>Alternative Input Methods:</strong> Supporting voice commands and switch access (Q3
-                            2026)</li>
+                            2027)</li>
 </ul>
 </section>
 <!-- Related Pages Section -->

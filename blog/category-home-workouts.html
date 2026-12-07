@@ -12,7 +12,7 @@
 <meta name="keywords" content="home-workouts, fitness guides, workout articles, gymtranning">
 <meta name="author" content="GymTranning Editorial Team">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
 <link href="../manifest.json" rel="manifest">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -33,7 +33,7 @@
 <!-- Fonts & Styles -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" as="style" href="../css/tailwind.min.css">
 <link rel="stylesheet" href="../css/tailwind.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
@@ -68,29 +68,30 @@
 <style>
     body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; color: #1e293b; }
     h1, h2, h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; }
-    .category-hero { background: linear-gradient(135deg, #00796B 0%, #1D4ED8 100%); color: white; padding: 48px 20px; text-align: center; margin-bottom: 2rem; border-radius: 0 0 24px 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-    .hero-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .category-hero { background: linear-gradient(135deg, #1D4ED8 0%, #00796B 100%); color: white; padding: 48px 20px; text-align: center; margin-bottom: 2rem; border-radius: 0 0 24px 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    .hero-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
     .hero-sub { font-size: 1.1rem; opacity: 0.95; max-width: 700px; margin: 0 auto; font-weight: 400; }
     .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
     .article-card { background: white; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: all 0.3s ease; display: flex; flex-direction: column; }
     .article-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); border-color: #00C9A7; }
     .article-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.article-thumb--colour { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
     .article-body { padding: 1.25rem; display: flex; flex-direction: column; flex-grow: 1; }
     .article-title { font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem; line-height: 1.4; }
     .article-desc { font-size: 0.875rem; color: #64748b; line-height: 1.5; margin-bottom: 1rem; flex-grow: 1; }
     .btn-read { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #f1f5f9; color: #0f172a; font-weight: 600; font-size: 0.875rem; padding: 10px 16px; border-radius: 8px; text-decoration: none; transition: all 0.2s ease; }
-    .article-card:hover .btn-read { background: #00C9A7; color: white; }
+    .article-card:hover .btn-read { background: #0f766e; color: white; }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#2563eb;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;text-decoration:none;" onfocus="this.style.top='0'" onblur="this.style.top='-100px'">Skip to main content</a>
-<div id="navbar-container"></div>
+<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/links.html">Partner Links</a></nav></noscript></div>
 
 <!-- Hero Banner -->
 <header class="category-hero">
     <div class="max-w-4xl mx-auto">
         <span class="inline-block bg-white/20 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3"><i aria-hidden="true" class="fas fa-home mr-1.5"></i> Category Pillar</span>
-        <h1 class="hero-title">HOME WORKOUTS</h1>
+        <h1 class="hero-title">Home workouts</h1>
         <p class="hero-sub">Bodyweight mastery, resistance band protocols, and minimal-equipment home training programs.</p>
 <div class="flex items-center gap-4 text-gray-500"><a class="text-blue-600 hover:text-blue-800 transition-colors flex items-center gap-2 font-semibold" href="https://www.facebook.com/people/gymtranning/61591330648204/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fab fa-facebook text-2xl"></i> Follow us on Facebook</a></div>
         <img src="../images/heroes/hero-home-workouts.svg" alt="Home Workouts — Bodyweight mastery, resistance band protocols, and minimal-equipment home training programs" class="w-full object-cover rounded-xl mt-6 gt-hero-img" loading="eager" fetchpriority="high" width="1200" height="630" style="display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
@@ -112,14 +113,14 @@
         <span>/</span>
         <a href="../blog.html" class="hover:text-primary">Blog</a>
         <span>/</span>
-        <span class="text-slate-900 font-semibold">HOME WORKOUTS</span>
+        <span class="text-slate-900 font-semibold">Home workouts</span>
     </nav>
 
     <div class="flex flex-col lg:flex-row gap-10">
         <!-- Main Grid -->
         <div class="lg:w-2/3">
             <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-                <i aria-hidden="true" class="fas fa-home text-primary"></i> HOME WORKOUTS Articles (8)
+                <i aria-hidden="true" class="fas fa-home text-primary"></i> Home Workouts Articles (9)
             </h2>
             <div class="card-grid">
                 
@@ -194,6 +195,15 @@
                         <a href="ultimate-guide-home-workouts-part-93.html" class="btn-read">Read Article <i aria-hidden="true" class="fas fa-arrow-right text-xs"></i></a>
                     </div>
                 </article>
+                <article class="article-card">
+                    <div class="article-thumb article-thumb--colour" role="img" aria-label="Kegel Exercises for Beginners: Complete Guide"></div>
+                    <div class="article-body">
+                        <h3 class="article-title">Kegel Exercises for Beginners: Complete Guide</h3>
+                        <p class="article-desc">Kegel exercises for beginners: find your pelvic floor muscles, learn the correct squeeze-and-lift technique, and follow a simple daily routine.</p>
+                        <a href="kegel-exercises-complete-guide.html" class="btn-read">Read Article <i aria-hidden="true" class="fas fa-arrow-right text-xs"></i></a>
+                    </div>
+                </article>
+
                 
             </div>
         </div>
@@ -289,7 +299,7 @@
 <section class="max-w-7xl mx-auto px-4 pb-10"><h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2"><i aria-hidden="true" class="fas fa-home text-primary"></i> Home Workouts: Building Strength Without a Gym</h2><p class="text-slate-600 mb-4 leading-relaxed">Training at home fails for one reason more than any other: people run out of ways to make exercises harder. In a gym you add weight; at home you have to add difficulty another way, and the eight articles in this category are all about those ways. Push-up progressions move from incline to standard to archer and one-arm variations. Pull-up and row hacks use doors, tables, and resistance bands when there is no bar. Bodyweight leg training uses unilateral loading — split squats, step-ups, and pistol squat progressions — because two legs together are rarely hard enough without weight. And calisthenics leverage changes the angle of your body to change the load, so the same exercise can be easy or brutally hard depending on where you put your hands and feet.</p><p class="text-slate-600 mb-4 leading-relaxed">Progressive overload still applies at home; it just looks different. Instead of adding kilograms, you add repetitions, slow the tempo, increase the range of motion, shorten the rest, move to a harder variation, or train one side at a time. The resistance band guide in this category explains how to choose bands and use them for every muscle group, and the budget home gym guide shows how to put together a complete setup — bands, a pull-up bar, and adjustable dumbbells or a kettlebell — for under 200 dollars, with clear advice on what to skip. A small, well-chosen set of tools covers almost everything a beginner or intermediate lifter needs.</p><p class="text-slate-600 mb-4 leading-relaxed">The article most people skip is the one that matters most: core stability and bracing. Bracing — creating pressure through the trunk before a lift — protects the spine and transfers force between the upper and lower body, and it is a skill that has to be practised, not a muscle that gets trained by crunches alone. The same principle applies to every home exercise: control the lowering phase, keep tension through the whole range, and stop the set when form breaks down rather than when you are merely tired.</p><p class="text-slate-600 mb-4 leading-relaxed">A simple home routine that works is three or four sessions a week, each built around a push, a pull, a squat or hinge, and a core movement, with one or two sets taken close to failure and the rest kept a few repetitions short of it. Warm up with five minutes of easy movement, train for 30 to 45 minutes, and add a small progression every week — one more repetition, a slower lowering phase, or a harder variation. Track what you do, because progress at home is easy to lose track of without a logbook. These articles are general educational information, not medical advice — if you have an injury, a heart condition, or pain during exercise, consult a healthcare professional before starting a new programme.</p></section>
 </main>
 
-<div id="footer-container"></div>
+<div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a> | <a href="/search.html">Search</a></nav></noscript></div>
 
 <!-- Service Worker Registration -->
 <script>

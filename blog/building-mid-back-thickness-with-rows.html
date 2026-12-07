@@ -35,13 +35,12 @@
 <!-- Tailwind CSS -->
 <link href="../css/tailwind.min.css" rel="stylesheet">
 <!-- Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Montserrat:wght@700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" rel="stylesheet">
 <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></noscript>
 <!-- Lite YouTube Embed -->
 <script defer="" src="./js/lite-yt-embed.min.js"></script>
 <script defer="" src="../layout.js"></script>
-<script defer="" src="./js/ads.min.js"></script>
 <link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect">
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect">
 <link crossorigin="" href="https://www.googletagmanager.com" rel="preconnect">
@@ -267,8 +266,10 @@
 }</script>
 </head>
 <body>
+<div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
 <a class="skip-link" href="#main-content" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#2563eb;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
-<div id="navbar-container">
+<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/links.html">Partner Links</a></nav></noscript>
 </div>
 <main class="container mx-auto px-4 py-8 max-w-7xl" id="main-content">
 <!-- Breadcrumbs -->
@@ -304,6 +305,7 @@
 </div>
 </nav>
 </div>
+<div class="share-bar" role="group" aria-label="Share this article"><span class="share-label">Share this article:</span> <button type="button" class="share-btn" data-action="twitter" aria-label="Share on X (Twitter)">X</button> <button type="button" class="share-btn" data-action="facebook" aria-label="Share on Facebook">Facebook</button> <button type="button" class="share-btn" data-action="copy" aria-label="Copy article link">Copy link</button></div>
 <div class="article-content text-lg text-slate-700">
 <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-6 rounded-r-lg">
 <p class="font-bold text-lg mb-1">Who Is This For?</p>
@@ -466,14 +468,14 @@
 <p>Need help figuring out your macros? Check out our <a class="text-primary font-bold hover:underline" href="../caloriecalculator.html">Maintenance Calorie Calculator</a> to start building your nutrition plan.</p>
 <h2>Row Variations Compared</h2>
 <p>The table below lines them up with their best use, the sets and reps given in this guide, and a key cue, so you can see at a glance which row does what.</p>
-<div class="overflow-x-auto my-8 border border-slate-200 rounded-xl shadow-sm"><table style="width:100%;border-collapse:collapse;margin:1rem 0"><caption>Row Variations With Their Best Use, Sets and Reps, and Key Cue</caption>
+<div class="overflow-x-auto my-8 border border-slate-200 rounded-xl shadow-sm"><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:1rem 0"><caption>Row Variations With Their Best Use, Sets and Reps, and Key Cue</caption>
 <tr><th style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top;background:#f8fafc">Variation</th><th style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top;background:#f8fafc">Best for</th><th style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top;background:#f8fafc">Sets and reps in this guide</th><th style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top;background:#f8fafc">Key cue</th></tr>
 <tr><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">Barbell bent-over row</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">Mass. Pendlay (bar from the floor every rep, torso parallel) for explosive power; Yates (about 70 degrees, underhand grip, pull to the lower abs) for lower lats and heavier loads</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">4 sets of 8&ndash;10 reps (Pendlay), rest 2 minutes</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">Explosive concentric, controlled eccentric</td></tr>
 <tr><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">One-arm dumbbell row</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">Fixing imbalances, lat and mid-back contraction</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">3 sets of 12&ndash;15 reps per side, rest 90 seconds</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">&ldquo;Sawing wood&rdquo;: pull the dumbbell back toward your hip in an arc</td></tr>
 <tr><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">Seated cable row</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">Constant tension on the scapular retractors</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">4 sets of 15 reps (wide grip), rest 60 seconds</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">V-grip for lats or wide bar for upper back; hold the contraction for 1 second</td></tr>
 <tr><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">T-bar row</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">Heavy thickness with a fixed, stable path</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">Use the same heavy scheme as the barbell row above (8&ndash;10 reps)</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">Chest-supported version is the best of all for thickness, because you cannot cheat with body English</td></tr>
 <tr><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">Inverted row</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">Mid-back and rear delts without spinal compression</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">Bodyweight; elevate your feet to make it harder, raise the bar to make it easier</td><td style="border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top">A bodyweight option that still engages the mid-back fully</td></tr>
-</table></div>
+</table></div></div>
 <p>Round out the session with the rest of the protocol: deadlifts 3 sets of 5 reps (rest 3&ndash;5 minutes), face pulls 3 sets of 20 reps and back extensions 2 sets to failure. Recover like the guide says: a caloric surplus for dense tissue, 20&ndash;40g of protein every 3&ndash;4 hours, and a strong core to protect your lower back. To isolate the details rows cannot reach, see <a href="advanced-back-isolation.html">advanced back isolation</a>; for the vertical-pulling half of a complete back, see <a href="mastering-the-lat-pulldown.html">mastering the lat pulldown</a>; and for the heavy compound that opens the protocol, see <a href="deadlift-masterclass-strength-safety.html">the deadlift masterclass</a>.</p>
 <h2>The Bottom Line: Rows Build the Back You See From the Side</h2>
 <p>Building a thick back is a marathon, not a sprint. It requires years of heavy pulling, strict form, and plenty of food. But the reward is a physique that commands respect: a wide back says you work out, while a thick back says you lift heavy.</p>
@@ -541,7 +543,7 @@
 <h3 class="mt-0 text-lg border-b pb-4 mb-4">RECOMMENDED ARTICLES</h3>
 <div class="space-y-6">
 <a class="flex gap-4 group" href="advanced-back-isolation.html">
-<img alt="3D Back Development: Advanced Isolation Techniques Feb 16, 2026" class="w-20 h-20 rounded-lg object-cover" decoding="async" height="360" loading="lazy" src="https://gymtranning.com/thumbnails/video-advanced-back-isolation-exercises.jpg" width="640">
+<img alt="3D Back Development: Advanced Isolation Techniques" class="w-20 h-20 rounded-lg object-cover" decoding="async" height="360" loading="lazy" src="https://gymtranning.com/thumbnails/video-advanced-back-isolation-exercises.jpg" width="640">
 <div>
 <h4 class="text-sm font-bold group-hover:text-primary transition-colors line-clamp-2">
                                         3D Back Development: Advanced Isolation Techniques</h4>
@@ -549,7 +551,7 @@
 </div>
 </a>
 <a class="flex gap-4 group" href="ultimate-back-training-beginners.html">
-<img alt="The Ultimate Back Training Guide for Beginners Feb 17, 2026" class="w-20 h-20 rounded-lg object-cover" decoding="async" height="360" loading="lazy" src="https://gymtranning.com/thumbnails/video-home-back-workout.jpg" width="640">
+<img alt="The Ultimate Back Training Guide for Beginners" class="w-20 h-20 rounded-lg object-cover" decoding="async" height="360" loading="lazy" src="https://gymtranning.com/thumbnails/video-home-back-workout.jpg" width="640">
 <div>
 <h4 class="text-sm font-bold group-hover:text-primary transition-colors line-clamp-2">
                                         The Ultimate Back Training Guide for Beginners</h4>
@@ -557,7 +559,7 @@
 </div>
 </a>
 <a class="flex gap-4 group" href="deadlift-masterclass-strength-safety.html">
-<img alt="Deadlift Masterclass: Strength &amp; Safety Jan 25, 2026" class="w-20 h-20 rounded-lg object-cover" decoding="async" height="360" loading="lazy" src="https://gymtranning.com/thumbnails/video-barbell-deadlift-mastery.jpg" width="640">
+<img alt="Deadlift Masterclass: Strength &amp; Safety" class="w-20 h-20 rounded-lg object-cover" decoding="async" height="360" loading="lazy" src="https://gymtranning.com/thumbnails/video-barbell-deadlift-mastery.jpg" width="640">
 <div>
 <h4 class="text-sm font-bold group-hover:text-primary transition-colors line-clamp-2">
                                         Deadlift Masterclass: Strength &amp; Safety</h4>
@@ -582,16 +584,16 @@
 <h3 style="margin-top:0; color:#2D3748;">Related Fitness Tools &amp; Popular Guides</h3>
 <p style="color:#4A5568; margin-bottom:15px;">Explore our suite of tools and popular training resources:</p>
 <ul style="display:flex; flex-wrap:wrap; gap:15px; list-style:none; padding:0;">
-<li><a href="../workoutplanner.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-dumbbell" style="margin-right:5px;"></i> Workout Planner</a></li>
-<li><a href="../dietplanner.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-utensils" style="margin-right:5px;"></i> Diet Generator</a></li>
-<li><a href="../caloriecalculator.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-calculator" style="margin-right:5px;"></i> Calorie Calculator</a></li>
-<li><a href="../nutrition.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-apple-alt" style="margin-right:5px;"></i> Nutrition Guide</a></li>
-<li><a href="../gym-empire-arcade.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-gamepad" style="margin-right:5px;"></i> Gym Arcade Game</a></li>
-<li><a href="../about.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-info-circle" style="margin-right:5px;"></i> About GymTranning</a></li>
-<li><a href="../faq.html" style="color:#00C9A7; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-question-circle" style="margin-right:5px;"></i> Frequently Asked Questions</a></li>
+<li><a href="../workoutplanner.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-dumbbell" style="margin-right:5px;"></i> Workout Planner</a></li>
+<li><a href="../dietplanner.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-utensils" style="margin-right:5px;"></i> Diet Generator</a></li>
+<li><a href="../caloriecalculator.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-calculator" style="margin-right:5px;"></i> Calorie Calculator</a></li>
+<li><a href="../nutrition.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-apple-alt" style="margin-right:5px;"></i> Nutrition Guide</a></li>
+<li><a href="../gym-empire-arcade.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-gamepad" style="margin-right:5px;"></i> Gym Arcade Game</a></li>
+<li><a href="../about.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-info-circle" style="margin-right:5px;"></i> About GymTranning</a></li>
+<li><a href="../faq.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i aria-hidden="true" class="fas fa-question-circle" style="margin-right:5px;"></i> Frequently Asked Questions</a></li>
 </ul>
 </section>
-<div id="footer-container">
+<div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a> | <a href="/search.html">Search</a></nav></noscript>
 </div>
 <script defer="" src="./js/blog-post.min.js"></script>
 

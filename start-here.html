@@ -1,0 +1,470 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<link href="https://gymtranning.com/start-here.html" rel="canonical">
+<title>Start Here — GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="description" content="Start here at GymTranning: check your BMI, daily calories and body fat, build a free workout and diet plan, and read beginner fitness guides and calorie diet plans.">
+<!-- SEO Meta Tags -->
+<meta content="GymTranning" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link href="/manifest.json" rel="manifest">
+<!-- Open Graph -->
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/start-here.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="Start Here — GymTranning" property="og:title">
+<meta content="Start here at GymTranning: check your BMI, daily calories and body fat, build a free workout and diet plan, and read beginner fitness guides and calorie diet plans." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="640" property="og:image:width">
+<meta content="640" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card">
+<meta content="https://gymtranning.com/start-here.html" name="twitter:url">
+<meta content="Start Here — GymTranning" name="twitter:title">
+<meta content="Start here at GymTranning: check your BMI, daily calories and body fat, build a free workout and diet plan, and read beginner fitness guides and calorie diet plans." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<!-- Schema.org -->
+<!-- Breadcrumb Schema -->
+
+<!-- Preconnect & Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        justify-content: flex-start; }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Design audit 2026-12-06: Tailwind preflight resets all headings to
+           inherited size/weight, so bare h1/h2/h3 rendered as 16px body text. */
+        h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; line-height: 1.2; }
+        h2 { font-size: 1.6rem; font-weight: 700; line-height: 1.3; }
+        h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
+
+        .hero-section {
+            background: linear-gradient(135deg, #1A202C 0%, #2D3748 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #0F766E, #1D4ED8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #00C9A7;
+            margin-bottom: 20px;
+        }
+
+        .step-label {
+            display: inline-block;
+            background: #0F766E;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+        }
+
+        .goal-list {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .goal-list li {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            padding: 20px 24px;
+        }
+
+        .goal-list a {
+            font-weight: 700;
+            color: #0F766E;
+            text-decoration: none;
+        }
+
+        .goal-list a:hover {
+            text-decoration: underline;
+        }
+
+        .goal-list p {
+            color: #475569;
+            margin: 8px 0 0;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #0F766E 0%, #1D4ED8 100%);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+            box-shadow: 0 20px 40px rgba(0, 201, 167, 0.2);
+        }
+
+        .btn-white {
+            background: white;
+            color: #0F766E;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-white:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+<script defer="" src="layout.js"></script>
+<style>
+        #footer-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+    </style>
+<link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect">
+<link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect">
+<link crossorigin="" href="https://www.googletagmanager.com" rel="preconnect">
+<!-- Google Consent Mode & Analytics -->
+<script>
+  /* GA4 deferred: the inline gtag() stub below still queues
+     page_view + consent into window.dataLayer at parse time; this loader
+     fetches gtag.js only after the page has loaded (or 3 s after parse,
+     whichever is first) so the 183 KB download no longer competes with
+     render-critical resources. Analytics ID unchanged. */
+  (function () {
+    var done = false;
+    function loadGtag() {
+      if (done) return;
+      done = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T';
+      document.head.appendChild(s);
+    }
+    window.addEventListener('load', loadGtag);
+    setTimeout(loadGtag, 3000);
+  })();
+</script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-J3YYRQ301T');
+
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+
+        const consent = localStorage.getItem('cookieConsent');
+        if (consent === 'accepted') {
+            gtag('consent', 'update', {
+                'ad_storage': 'granted',
+                'analytics_storage': 'granted'
+            });
+        }
+    </script>
+<style>lite-youtube { max-width: 100% !important; margin: 0 auto; }</style>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://gymtranning.com/#organization",
+    "name": "GymTranning",
+    "url": "https://gymtranning.com/",
+    "logo": {
+        "@type": "ImageObject",
+        "url": "https://gymtranning.com/og-image.jpg"
+    },
+    "description": "Free fitness guides, workout plans, nutrition advice, and interactive tools for muscle building and fat loss.",
+    "sameAs": [
+        "https://www.facebook.com/people/gymtranning/61591330648204/"
+    ],
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "url": "https://gymtranning.com/contact.html",
+        "availableLanguage": "English"
+    },
+    "mainEntityOfPage": [
+        "https://gymtranning.com/about.html",
+        "https://gymtranning.com/editorial-policy.html",
+        "https://gymtranning.com/affiliate-disclosure.html"
+    ]
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://gymtranning.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Start Here",
+            "item": "https://gymtranning.com/start-here.html"
+        }
+    ]
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Start Here",
+    "url": "https://gymtranning.com/start-here.html",
+    "description": "Start here at GymTranning: check your BMI, daily calories and body fat, build a free workout and diet plan, and read beginner fitness guides and calorie diet plans.",
+    "isPartOf": {
+        "@id": "https://gymtranning.com/#organization"
+    }
+}
+</script>
+  <meta name="keywords" content="start here, beginner fitness guide, BMI calculator, calorie calculator, workout planner, diet planner, gymtranning">
+</head>
+<body>
+<a class="skip-link" href="#main-content" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#2563eb;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
+<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/links.html">Partner Links</a></nav></noscript>
+</div>
+<header class="hero-section">
+<div class="hero-content">
+<h1>Start Here — Your First Steps with GymTranning</h1>
+<img src="https://gymtranning.com/og-image.jpg" alt="Start Here — Your First Steps with GymTranning" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:clamp(200px,40vw,430px);object-fit:cover;object-position:center">
+<p class="text-xl text-gray-300 font-light">Three steps: assess where you are now, build a plan, then learn and track as you go.</p>
+</div>
+</header>
+<main class="content-section" id="main-content">
+<p class="text-sm text-gray-600 mb-6"><strong>Last Updated:</strong> December 7, 2026</p>
+<p class="text-lg text-gray-600 mb-4">New to GymTranning? This page is a starting point. Step 1 helps you assess where you are now, Step 2 helps you build a workout and diet plan, and Step 3 points to guides and tools to keep learning. Everything linked below is free to use.</p>
+
+<!-- Step 1: Assess -->
+<section class="mb-20">
+<span class="step-label">Step 1</span>
+<h2>Assess</h2>
+<p class="text-lg text-gray-600 mb-4">Start with your numbers. These calculators work out your targets from the numbers you enter.</p>
+<div class="feature-grid">
+<div class="feature-card">
+<div class="feature-icon"><i aria-hidden="true" class="fas fa-weight-scale"></i></div>
+<h3><a href="/bmi-calculator.html">BMI Calculator – Body Mass Index &amp; Healthy Weight Range</a></h3>
+<p class="text-gray-500">Calculate your Body Mass Index (BMI), healthy weight range, and WHO weight classification using metric or imperial units with GymTranning.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon"><i aria-hidden="true" class="fas fa-fire"></i></div>
+<h3><a href="/caloriecalculator.html">Free Calorie Calculator – TDEE &amp; BMR</a></h3>
+<p class="text-gray-500">Calculate your daily calories, BMR and TDEE free with our calorie calculator. Get custom targets for weight loss, maintenance or muscle gain.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon"><i aria-hidden="true" class="fas fa-ruler"></i></div>
+<h3><a href="/bodyfat-calculator.html">Body Fat Calculator – US Navy Circumference Method</a></h3>
+<p class="text-gray-500">Estimate body fat percentage and lean body mass using the validated US Navy circumference method with GymTranning. Includes ACE category breakdown.</p>
+</div>
+</div>
+</section>
+
+<!-- Step 2: Plan -->
+<section class="mb-20">
+<span class="step-label">Step 2</span>
+<h2>Plan</h2>
+<p class="text-lg text-gray-600 mb-4">Turn your numbers into a routine. Build a workout plan and a diet plan, or follow a beginner plan to get started.</p>
+<div class="feature-grid">
+<div class="feature-card">
+<div class="feature-icon"><i aria-hidden="true" class="fas fa-dumbbell"></i></div>
+<h3><a href="/workoutplanner.html">Free Workout Planner – Custom Routines</a></h3>
+<p class="text-gray-500">Generate a free custom workout routine tailored to your goals. Choose gym or home, muscle building or fat loss — instant plan with video demos.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon"><i aria-hidden="true" class="fas fa-utensils"></i></div>
+<h3><a href="/dietplanner.html">Free Diet Planner – Meal Plans &amp; Macros</a></h3>
+<p class="text-gray-500">Generate a personalized meal plan for your fitness goals. Free diet planner with macros, grocery lists &amp; meal swaps for muscle gain or weight loss.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon"><i aria-hidden="true" class="fas fa-person-running"></i></div>
+<h3><a href="/blog/beginner-gym-workout-plan-pakistan.html">Beginner Gym Workout Plan Pakistan: 3-Day Guide</a></h3>
+<p class="text-gray-500">A simple 3-day beginner gym workout plan for Pakistan — full-body workouts with sets and reps, warm-up, progression, rest and common mistakes.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon"><i aria-hidden="true" class="fas fa-house"></i></div>
+<h3><a href="/blog/home-workout-plan-pakistan.html">Home Workout Plan Pakistan: No-Equipment 3-Day Guide</a></h3>
+<p class="text-gray-500">A home workout plan for Pakistan without equipment: 3-day bodyweight plan with squats, push-ups, lunges and planks. Sets, reps and progressions.</p>
+</div>
+</div>
+</section>
+
+<!-- Step 3: Learn & track -->
+<section class="mb-20">
+<span class="step-label">Step 3</span>
+<h2>Learn &amp; Track</h2>
+<p class="text-lg text-gray-600 mb-4">Keep learning from the blog and the diet plans, and track more health numbers with the calculators hub.</p>
+<div class="feature-grid">
+<div class="feature-card">
+<div class="feature-icon"><i aria-hidden="true" class="fas fa-book-open"></i></div>
+<h3><a href="/blog.html">GymTranning Fitness Blog: Training &amp; Nutrition Guides</a></h3>
+<p class="text-gray-500">Browse GymTranning's expert fitness blog with science-based guides on training, nutrition, recovery, and mindset. Evidence-backed articles.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon"><i aria-hidden="true" class="fas fa-bowl-food"></i></div>
+<h3><a href="/blog/1200-calorie-diet-plan-pakistan.html">1200 Calorie Diet Plan Pakistan: Full Day Meal Plan</a></h3>
+<p class="text-gray-500">A practical 1200 calorie diet plan for Pakistan with roti, dal, eggs, chicken and dahi. Full-day meal plan, macros, safety limits and FAQs.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon"><i aria-hidden="true" class="fas fa-bowl-food"></i></div>
+<h3><a href="/blog/1500-calorie-diet-plan-pakistan.html">1500 Calorie Diet Plan Pakistan: Full Day Meal Plan</a></h3>
+<p class="text-gray-500">A practical 1500 calorie diet plan for Pakistan with roti, dal, eggs, chicken and dahi. Full-day meal plan, macros, cost tips and FAQs.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon"><i aria-hidden="true" class="fas fa-bowl-food"></i></div>
+<h3><a href="/blog/2000-calorie-diet-plan-pakistan.html">2000 Calorie Diet Plan Pakistan: Full Day Meal Plan</a></h3>
+<p class="text-gray-500">A practical 2000 calorie diet plan for Pakistan with roti, dal, chicken, eggs and dahi. Full-day meal plan, macros, cost tips and FAQs.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon"><i aria-hidden="true" class="fas fa-heart-pulse"></i></div>
+<h3><a href="/health-calculators.html">Free Health &amp; Medical Calculators | GymTranning</a></h3>
+<p class="text-gray-500">Explore 40+ free, evidence-based health and medical calculators for pregnancy, heart health, diabetes, kidney function, and nutrition.</p>
+</div>
+</div>
+</section>
+
+<!-- Browse by goal -->
+<section class="mb-20">
+<h2>Browse by Goal</h2>
+<p class="text-lg text-gray-600 mb-4">Pick a goal and read the guides for it.</p>
+<ul class="goal-list">
+<li><a href="/blog/category-fat-loss.html">Fat Loss &amp; Caloric Deficit Guides | GymTranning</a><p>Achieve sustainable fat loss with science-based caloric deficit protocols, metabolic rate optimization, and body recomposition.</p></li>
+<li><a href="/blog/category-muscle-gain.html">Muscle Gain &amp; Hypertrophy Guides | GymTranning</a><p>Maximize muscle hypertrophy with science-based training volume, frequency, mechanical tension, progressive overload and muscle-building nutrition.</p></li>
+<li><a href="/blog/category-strength-training.html">Strength Training Guides &amp; Protocols | GymTranning</a><p>Master strength training with science-backed protocols. Explore progressive overload, bar speed, neural drive, compound lifts, and periodization.</p></li>
+<li><a href="/blog/category-home-workouts.html">Home Workouts &amp; Bodyweight Guides | GymTranning</a><p>Effective home workout plans using bodyweight exercises, minimal equipment, resistance bands and calisthenics — no gym membership needed.</p></li>
+<li><a href="/blog/category-nutrition.html">Sports Nutrition for Athletes | GymTranning</a><p>Sports nutrition for athletes: evidence-based guides on protein, calorie tracking, nutrient timing and meal prep strategies.</p></li>
+<li><a href="/blog/category-recovery.html">Recovery &amp; Active Rest Guides | GymTranning</a><p>Optimize muscle recovery with sleep hygiene, active rest protocols, HRV tracking, soreness relief and inflammation management guides.</p></li>
+</ul>
+</section>
+
+<!-- Health note -->
+<div class="bg-amber-50 border border-amber-200 rounded-2xl p-8 mb-8">
+<h2>Health Note</h2>
+<p class="text-gray-600">Our content is for education only. It is not medical advice, diagnosis or treatment.
+                Before starting a new workout or diet plan, check with a qualified healthcare professional,
+                especially if you have a medical condition, are pregnant, or take medication. Read the full
+                <a href="/medical_disclaimer.html">Medical Disclaimer</a>.</p>
+</div>
+<!-- CTA -->
+<div class="cta-box">
+<h2>Ready to Start?</h2>
+<p class="text-lg opacity-90 mb-4 max-w-2xl mx-auto">Begin with Step 1: check your numbers, then build your plan.</p>
+<div class="flex flex-wrap justify-center gap-4">
+<a class="btn-white text-primary px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition-all" href="/bmi-calculator.html">Check Your BMI</a>
+<a class="bg-black/20 text-white border border-white/50 px-8 py-3 rounded-full font-bold hover:bg-black/40 transition-all" href="/blog.html">Explore
+                    Workout Guides</a>
+</div>
+</div>
+</main>
+<div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a> | <a href="/search.html">Search</a></nav></noscript>
+</div>
+
+<!-- Service Worker Registration -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('[SW] Registered:', reg.scope))
+      .catch(err => console.log('[SW] Registration failed:', err));
+  });
+}
+</script>
+<!-- Layout Loader -->
+</body></html>

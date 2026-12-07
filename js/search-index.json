@@ -3879,6 +3879,39 @@
         "articles",
         "waiting"
       ]
+    },
+    {
+      "u": "/video-library.html",
+      "t": "Video Library \u2014 GymTranning",
+      "d": "Browse 210 workout videos across 17 categories on GymTranning, with a link to watch each video.",
+      "c": "Library",
+      "k": [
+        "video",
+        "library",
+        "workout",
+        "videos",
+        "categories"
+      ]
+    },
+    {
+      "u": "/start-here.html",
+      "t": "Start Here \u2014 GymTranning",
+      "d": "Start here at GymTranning: check your BMI, daily calories and body fat, build a free workout and diet plan, and read beginner fitness guides and calorie diet plans.",
+      "c": "Guide",
+      "k": [
+        "start",
+        "here",
+        "bmi",
+        "calories",
+        "body",
+        "fat",
+        "workout",
+        "diet",
+        "plan",
+        "beginner",
+        "fitness",
+        "guides"
+      ]
     }
   ]
 }

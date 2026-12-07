@@ -594,6 +594,7 @@
 <header>
 <div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/links.html">Partner Links</a></nav></noscript></div>
 </header>
+<main class="mt-2 md:mt-4 px-4 mb-4 md:mb-6 max-w-7xl mx-auto relative" id="main-content">
 <!-- Hero Section -->
 <div class="hero-section py-4 md:py-6 px-4">
 <div class="max-w-7xl mx-auto text-center">
@@ -628,7 +629,6 @@
 </li>
 </ul>
 </div>
-<main class="mt-2 md:mt-4 px-4 mb-4 md:mb-6 max-w-7xl mx-auto relative" id="main-content">
         <!-- Search Results Section -->
 <section class="hidden card p-4 md:p-6" id="search-results">
 <h2>Science-Based Workout Programs</h2>
@@ -1927,7 +1927,7 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
 <div>
 <h3>Free Tools for Your Training Plan</h3>
-<p class="text-gray-600 leading-relaxed mb-4">We believe that top-tier fitness guidance shouldn't be locked behind a paywall. That's why we've developed a suite of highly accurate, easy-to-use tools. Our<a href="/workoutplanner.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-dumbbell" aria-hidden="true" style="margin-right:6px;"></i>Workout Planner</a>generates personalized routines based on your specific goals (muscle building, fat loss, or strength). Meanwhile, our<a class="text-blue-600 font-semibold hover:underline" href="/dietplanner.html">Diet &amp; Macro Generator</a>helps you pinpoint exactly what to eat to fuel your workouts and recover optimally.</p>
+<p class="text-gray-600 leading-relaxed mb-4">We believe that top-tier fitness guidance shouldn't be locked behind a paywall. That's why we've developed a suite of highly accurate, easy-to-use tools. Our<a href="/workoutplanner.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><svg aria-hidden="true" focusable="false" viewBox="0 0 640 512" fill="currentColor" style="height:1em;vertical-align:-0.125em;margin-right:6px;"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M96 64c0-17.7 14.3-32 32-32l32 0c17.7 0 32 14.3 32 32l0 160 0 64 0 160c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32l0-64-32 0c-17.7 0-32-14.3-32-32l0-64c-17.7 0-32-14.3-32-32s14.3-32 32-32l0-64c0-17.7 14.3-32 32-32l32 0 0-64zm448 0l0 64 32 0c17.7 0 32 14.3 32 32l0 64c17.7 0 32 14.3 32 32s-14.3 32-32 32l0 64c0 17.7-14.3 32-32 32l-32 0 0 64c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32l0-160 0-64 0-160c0-17.7 14.3-32 32-32l32 0c17.7 0 32 14.3 32 32zM416 224l0 64-192 0 0-64 192 0z"/></svg>Workout Planner</a>generates personalized routines based on your specific goals (muscle building, fat loss, or strength). Meanwhile, our<a class="text-blue-600 font-semibold hover:underline" href="/dietplanner.html">Diet &amp; Macro Generator</a>helps you pinpoint exactly what to eat to fuel your workouts and recover optimally.</p>
 </div>
 <div>
 <h3>The Science Behind the Training</h3>
@@ -1995,6 +1995,39 @@
                 return `${categoryKey}-${slug}`;
             }
 
+            // Pagination size for the homepage video grid (12 cards per batch).
+            const VIDEO_PAGE_SIZE = 12;
+
+            // Build one video card (local <video> or lite-youtube); used by the
+            // initial render and by the "Show more" button. (W10-perf: pagination.)
+            function createVideoCard(video, categoryKey) {
+                const card = document.createElement('div'); card.className = 'video-card bg-white p-2 rounded-lg shadow';
+                if (video.id) card.id = `video-${video.id}`;
+                else if (video.localPath) card.id = `video-${localVideoId(categoryKey, video.localPath)}`;
+
+                if (video.localPath) {
+                    const videoEl = document.createElement('video');
+                    videoEl.src = video.localPath;
+                    videoEl.controls = true;
+                    videoEl.preload = 'none';
+                    if (video.poster) videoEl.poster = video.poster;
+                    videoEl.className = 'w-full aspect-video rounded shadow';
+                    card.appendChild(videoEl);
+                } else {
+                    const lite = document.createElement('lite-youtube');
+                    lite.setAttribute('videoid', video.id);
+                    lite.setAttribute('params', `enablejsapi=1&origin=${window.location.origin}`);
+                    lite.className = 'w-full aspect-video rounded shadow';
+                    card.appendChild(lite);
+                }
+
+                const cap = document.createElement('p'); cap.className = 'mt-2 text-center text-sm font-semibold text-dark'; cap.textContent = video.title; card.appendChild(cap);
+                if (video.shortDescription) {
+                    const descEl = document.createElement('p'); descEl.className = 'mt-1 text-xs text-gray-600 px-1'; descEl.textContent = video.shortDescription; card.appendChild(descEl);
+                }
+                return card;
+            }
+
             // Helper: inject content for a category
             function injectCategoryContent(container, categoryKey) {
                 const data = dataStore[categoryKey];
@@ -2009,37 +2042,33 @@
                 introEl.innerHTML = `<h2>${data.intro.title || 'Workout Videos'}</h2><p class="mb-3 md:mb-4 text-gray-600">${data.intro.description}</p>`;
                 container.appendChild(introEl);
 
-                // Videos Grid
+                // Videos Grid — paginated: 12 cards at a time, "Show more" appends the next 12.
+                // (W10-perf: lazy-load via deferred videoid NOT used — lite-youtube-embed
+                // v0.3.3 has no attributeChangedCallback, so a videoid set after connect
+                // never renders the poster. Pagination only.)
                 if (data.videos && data.videos.length) {
                     const grid = document.createElement('div'); grid.className = 'video-grid';
-                    data.videos.forEach((video) => {
-                        const card = document.createElement('div'); card.className = 'video-card bg-white p-2 rounded-lg shadow';
-                        if (video.id) card.id = `video-${video.id}`;
-                        else if (video.localPath) card.id = `video-${localVideoId(categoryKey, video.localPath)}`;
-                        
-                        if (video.localPath) {
-                            const videoEl = document.createElement('video');
-                            videoEl.src = video.localPath;
-                            videoEl.controls = true;
-                            videoEl.preload = 'none';
-                            if (video.poster) videoEl.poster = video.poster;
-                            videoEl.className = 'w-full aspect-video rounded shadow';
-                            card.appendChild(videoEl);
-                        } else {
-                            const lite = document.createElement('lite-youtube');
-                            lite.setAttribute('videoid', video.id);
-                            lite.setAttribute('params', `enablejsapi=1&origin=${window.location.origin}`);
-                            lite.className = 'w-full aspect-video rounded shadow';
-                            card.appendChild(lite);
-                        }
-
-                        const cap = document.createElement('p'); cap.className = 'mt-2 text-center text-sm font-semibold text-dark'; cap.textContent = video.title; card.appendChild(cap);
-                        if (video.shortDescription) {
-                            const descEl = document.createElement('p'); descEl.className = 'mt-1 text-xs text-gray-600 px-1'; descEl.textContent = video.shortDescription; card.appendChild(descEl);
-                        }
-                        grid.appendChild(card);
-                    });
+                    let shown = 0;
+                    const renderNextBatch = () => {
+                        const next = data.videos.slice(shown, shown + VIDEO_PAGE_SIZE);
+                        next.forEach((video) => grid.appendChild(createVideoCard(video, categoryKey)));
+                        shown += next.length;
+                    };
+                    renderNextBatch();
                     container.appendChild(grid);
+                    if (shown < data.videos.length) {
+                        const moreBtn = document.createElement('button');
+                        moreBtn.type = 'button';
+                        moreBtn.className = 'btn-secondary mt-4 w-full md:w-auto';
+                        const updateLabel = () => { moreBtn.textContent = `Show more videos (${data.videos.length - shown} more)`; };
+                        updateLabel();
+                        moreBtn.addEventListener('click', () => {
+                            renderNextBatch();
+                            if (shown >= data.videos.length) moreBtn.remove();
+                            else updateLabel();
+                        });
+                        container.appendChild(moreBtn);
+                    }
                 }
                 // Articles List
                 if (data.articles && data.articles.length) {

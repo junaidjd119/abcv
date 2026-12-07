@@ -184,7 +184,7 @@
     },
     "dateModified": "2026-12-06",
     "datePublished": "2026-12-06",
-    "description": "A searchable database of 74,516 medicines: the openFDA NDC Directory plus 573 Pakistani medicines and 561 homeopathic remedies. Search by name, generic, company or use. Educational information only, not medical advice.",
+    "description": "A searchable database of 74,790 medicines: the openFDA NDC Directory plus Pakistani and homeopathic medicines. Search by name, generic, company or use. Educational information only, not medical advice.",
     "inLanguage": "en",
     "isBasedOn": {
         "@type": "Dataset",
@@ -302,6 +302,12 @@
             color: #0F766E;
         }
 
+        /* A–Z index buttons (enhancement 2026-12-07): compact version of .filter-btn */
+        .az-btn {
+            padding: 6px 10px;
+            font-size: 0.85rem;
+        }
+
         /* Medicine result rows reuse the .card pattern; detail view is a card too */
         .medicine-result {
             cursor: pointer;
@@ -399,6 +405,28 @@
 <button class="filter-btn" data-condition="skin" type="button">Skin</button>
 <button class="filter-btn" data-condition="sleep" type="button">Sleep &amp; anxiety</button>
 </div>
+<!-- Price-range filter (enhancement 2026-12-07): applies to the record's PKR price only; records without a price are excluded while a range is active. Single-select; clicking the active chip clears it. -->
+<div class="flex flex-wrap justify-center gap-2 mb-4" role="group" aria-label="Filter by price range">
+<span class="text-sm font-semibold text-slate-600 self-center">Price:</span>
+<button class="filter-btn active" data-price-range="" type="button">Any price</button>
+<button class="filter-btn" data-price-range="under100" type="button">Under Rs 100</button>
+<button class="filter-btn" data-price-range="100-500" type="button">Rs 100&ndash;500</button>
+<button class="filter-btn" data-price-range="over500" type="button">Over Rs 500</button>
+</div>
+<!-- Quick filters (enhancement 2026-12-07): Pakistan-made = origin is Pakistan (same data as the origin dropdown). Brand / Generic uses the record's own fields: Brand = the pack name differs from its generic name; Generic = the name is the generic name (or no generic is recorded). No record is re-labelled. -->
+<div class="flex flex-wrap justify-center gap-2 mb-4" role="group" aria-label="Quick filters">
+<span class="text-sm font-semibold text-slate-600 self-center">Quick filters:</span>
+<button class="filter-btn" data-quick="pakistan" type="button">Pakistan-made</button>
+<button class="filter-btn" data-quick="brand" type="button">Brand name</button>
+<button class="filter-btn" data-quick="generic" type="button">Generic name</button>
+</div>
+<p class="text-sm text-slate-500" style="text-align:center; margin: -0.5rem 0 1rem;">Brand = the pack name differs from its generic name. Generic = the name is the generic name.</p>
+<!-- A–Z index (enhancement 2026-12-07): filter results by the first letter of the medicine name. Single-select; clicking the active letter clears it. -->
+<div class="flex flex-wrap justify-center gap-2 mb-4" role="group" aria-label="Browse by first letter">
+<span class="text-sm font-semibold text-slate-600 self-center">A&ndash;Z:</span>
+<button class="filter-btn az-btn active" data-letter="" type="button">All</button>
+<button class="filter-btn az-btn" data-letter="A" type="button">A</button><button class="filter-btn az-btn" data-letter="B" type="button">B</button><button class="filter-btn az-btn" data-letter="C" type="button">C</button><button class="filter-btn az-btn" data-letter="D" type="button">D</button><button class="filter-btn az-btn" data-letter="E" type="button">E</button><button class="filter-btn az-btn" data-letter="F" type="button">F</button><button class="filter-btn az-btn" data-letter="G" type="button">G</button><button class="filter-btn az-btn" data-letter="H" type="button">H</button><button class="filter-btn az-btn" data-letter="I" type="button">I</button><button class="filter-btn az-btn" data-letter="J" type="button">J</button><button class="filter-btn az-btn" data-letter="K" type="button">K</button><button class="filter-btn az-btn" data-letter="L" type="button">L</button><button class="filter-btn az-btn" data-letter="M" type="button">M</button><button class="filter-btn az-btn" data-letter="N" type="button">N</button><button class="filter-btn az-btn" data-letter="O" type="button">O</button><button class="filter-btn az-btn" data-letter="P" type="button">P</button><button class="filter-btn az-btn" data-letter="Q" type="button">Q</button><button class="filter-btn az-btn" data-letter="R" type="button">R</button><button class="filter-btn az-btn" data-letter="S" type="button">S</button><button class="filter-btn az-btn" data-letter="T" type="button">T</button><button class="filter-btn az-btn" data-letter="U" type="button">U</button><button class="filter-btn az-btn" data-letter="V" type="button">V</button><button class="filter-btn az-btn" data-letter="W" type="button">W</button><button class="filter-btn az-btn" data-letter="X" type="button">X</button><button class="filter-btn az-btn" data-letter="Y" type="button">Y</button><button class="filter-btn az-btn" data-letter="Z" type="button">Z</button>
+</div>
 <div class="flex flex-wrap justify-center gap-2 mb-6">
 <label class="sr-only" for="origin-filter">Filter by origin</label>
 <select id="origin-filter" class="rounded-full border-2 border-slate-100 bg-white px-4 py-2 text-sm font-semibold text-slate-600 focus:border-primary focus:outline-none">
@@ -415,6 +443,23 @@
 <span id="medicine-count" class="text-sm text-slate-500 self-center" aria-live="polite"></span>
 </div>
 
+<!-- PENDING USER APPROVAL — DO NOT PUBLISH (staged 2026-12-07).
+     Proposed replacement wording for the Medical Disclaimer box below,
+     from ~/workspace/gymtranning-audit/pending-triage/ws-drafts/MEDICINE-DISCLAIMER-DRAFT.md.
+     The live wording stays until the user approves this text. It is NOT
+     a pharmacist/doctor review and claims no such review.
+     --- proposed text (~157 words) ---
+     Medical disclaimer — please read before using this database. The information in this medicine
+     database is for general education and information only. It is not medical advice, and it is not
+     a substitute for a doctor's or pharmacist's advice, diagnosis, or treatment. Do not start, stop,
+     or change the dose of any medicine because of something you read here — always check first with
+     your doctor or pharmacist, especially if you are pregnant, nursing, elderly, or have another
+     health condition. Doses, prices, and availability can change and may differ by pharmacy, so please
+     verify them with a pharmacist before buying or taking a medicine. Homeopathic entries are listed
+     for information only; no claim is made that they cure, treat, or prevent any disease. Every record
+     cites its source, and you can check the original source before relying on any entry. If you have a
+     medical emergency, seek urgent medical care. For the full disclaimer, see our Medical Disclaimer page.
+-->
 <!-- Medical Disclaimer (markup + styling copied verbatim from caloriecalculator.html lines 1294-1324; wording from medical_disclaimer.html — see DESIGN-BRIEF.md §(e)) -->
 <div class="medical-disclaimer" role="region" aria-labelledby="medical-disclaimer-title" style="
     background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
@@ -442,12 +487,13 @@
     </div>
     <div class="content" style="flex: 1; min-width: 250px;">
         <strong id="medical-disclaimer-title" style="color: #7a5c00; display: block; margin-bottom: 0.35rem; font-size: 0.95rem;">Medical Disclaimer</strong>
-        <p style="font-size: 0.875rem; color: #6b5b00; margin: 0;">The information provided on GymTranning.com is for general educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Do not start, stop, or change any medicine based on this database — always confirm with a doctor or pharmacist. Read our <a class="text-primary hover:underline" href="medical_disclaimer.html">Medical Disclaimer</a> and <a class="text-primary hover:underline" href="editorial-policy.html">Editorial Policy</a> for more information.</p>
+        <p style="font-size: 0.875rem; color: #6b5b00; margin: 0;">The information provided on GymTranning.com is for general educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Do not start, stop, or change any medicine based on this database — always confirm with a doctor or pharmacist. Read our <a class="text-primary hover:underline" href="medical_disclaimer.html">Medical Disclaimer</a>, <a class="text-primary hover:underline" href="editorial-policy.html">Editorial Policy</a> and <a class="text-primary hover:underline" href="medical-review-policy.html">Medical Review Policy</a> for more information.</p>
     </div>
 </div>
 
 <!-- Data sources (attribution — full detail in data/medicines-meta.json "sources") -->
 <p class="text-sm text-slate-500" style="margin: 0 0 1.5rem;">Data sources: openFDA NDC Directory (CC0, public domain) &middot; OpenDoc Pakistan &mdash; Pakistan Pharmaceutical Product Registry (MIT; source: Open Data Pakistan / Kaggle, Talha Sattar) &middot; Pakistan National Essential Medicines List, S.R.O. 1423(I)/2023 (Ministry of National Health Services, Regulations &amp; Coordination / WHO) &middot; Cowperthwaite, <em>A Text-Book of Materia Medica</em> (1885) and Boericke, <em>Pocket Manual of Homoeopathic Materia Medica</em> (1906) (public domain, CC0) &middot; SBL, Bakson, Dr. Reckeweg and Dr. Willmar Schwabe catalogues &middot; usage, advantages and disadvantages text from FDA drug labels via the openFDA drug label API (CC0, public domain). Individual Pakistani brands were verified one by one against manufacturer and pharmacy listings.</p>
+<p class="text-sm text-slate-500" style="margin: 0 0 1.5rem;">Database last updated: 6 December 2026. Individual prices show the date each price was last checked; prices change — confirm at a pharmacy.</p>
 
 <!-- Results (empty container — populated by the data loader below; no medicine data is hard-coded in this file) -->
 <section class="card p-4 md:p-6" id="search-results" aria-live="polite">
@@ -518,6 +564,53 @@
 <section class="card p-4 md:p-6 mt-6 hidden" id="medicine-detail" aria-live="polite">
 <button class="btn-secondary mb-4" id="detail-back" type="button"><i aria-hidden="true" class="fas fa-arrow-left"></i> Back to results</button>
 <div id="detail-container"></div>
+</section>
+
+<!-- Featured Pakistani medicines (enhancement 2026-12-07): the 39 Pakistani brands with their own detail page. Names and generics come from data/pk-*.json; no prices shown here (each page shows its price with the date it was last checked). -->
+<section class="card p-4 md:p-6 mt-6" id="featured-medicines" aria-label="Featured Pakistani medicines">
+<h2>Featured Pakistani medicines</h2>
+<p class="text-gray-600">The 39 Pakistani brands with their own detail page — price, how to use, uses and side effects. Prices on each page show the date they were last checked.</p>
+<ul>
+<li><a href="/medicines/amoxil.html">Amoxil &mdash; Amoxicillin</a></li>
+<li><a href="/medicines/ascard.html">Ascard &mdash; Aspirin (Acetylsalicylic Acid)</a></li>
+<li><a href="/medicines/augmentin.html">Augmentin &mdash; Co-amoxiclav (Amoxicillin + Clavulanic Acid)</a></li>
+<li><a href="/medicines/avelox.html">Avelox &mdash; Moxifloxacin</a></li>
+<li><a href="/medicines/azomax.html">Azomax &mdash; Azithromycin</a></li>
+<li><a href="/medicines/bactrim.html">Bactrim &mdash; Co-trimoxazole (Sulfamethoxazole + Trimethoprim)</a></li>
+<li><a href="/medicines/brufen.html">Brufen &mdash; Ibuprofen</a></li>
+<li><a href="/medicines/caflam.html">Caflam &mdash; Diclofenac Potassium</a></li>
+<li><a href="/medicines/cefspan.html">Cefspan &mdash; Cefixime</a></li>
+<li><a href="/medicines/ciproxin.html">Ciproxin &mdash; Ciprofloxacin</a></li>
+<li><a href="/medicines/clarityne.html">Clarityne &mdash; Loratadine</a></li>
+<li><a href="/medicines/controloc.html">Controloc &mdash; Pantoprazole</a></li>
+<li><a href="/medicines/disprin.html">Disprin &mdash; Aspirin (Acetylsalicylic Acid)</a></li>
+<li><a href="/medicines/erythrocin.html">Erythrocin &mdash; Erythromycin</a></li>
+<li><a href="/medicines/fasigyn.html">Fasigyn &mdash; Tinidazole</a></li>
+<li><a href="/medicines/flagyl.html">Flagyl &mdash; Metronidazole</a></li>
+<li><a href="/medicines/gaviscon.html">Gaviscon &mdash; Sodium Alginate + Sodium Bicarbonate + Calcium Carbonate</a></li>
+<li><a href="/medicines/glucophage.html">Glucophage &mdash; Metformin</a></li>
+<li><a href="/medicines/keflex.html">Keflex &mdash; Cephalexin</a></li>
+<li><a href="/medicines/levaquin.html">Levaquin &mdash; Levofloxacin</a></li>
+<li><a href="/medicines/nexum.html">Nexum &mdash; Esomeprazole</a></li>
+<li><a href="/medicines/norvasc.html">Norvasc &mdash; Amlodipine</a></li>
+<li><a href="/medicines/panadol.html">Panadol &mdash; Paracetamol</a></li>
+<li><a href="/medicines/panadol-cf.html">Panadol CF &mdash; Paracetamol + Pseudoephedrine + Chlorpheniramine</a></li>
+<li><a href="/medicines/panadol-extra.html">Panadol Extra &mdash; Paracetamol + Caffeine</a></li>
+<li><a href="/medicines/ponstan-forte.html">Ponstan Forte &mdash; Mefenamic Acid</a></li>
+<li><a href="/medicines/rigix.html">Rigix &mdash; Cetirizine Hydrochloride</a></li>
+<li><a href="/medicines/risek.html">Risek &mdash; Omeprazole</a></li>
+<li><a href="/medicines/rocephin.html">Rocephin &mdash; Ceftriaxone</a></li>
+<li><a href="/medicines/septran.html">Septran &mdash; Co-trimoxazole (Sulfamethoxazole + Trimethoprim)</a></li>
+<li><a href="/medicines/suprax.html">Suprax &mdash; Cefixime</a></li>
+<li><a href="/medicines/velosef.html">Velosef &mdash; Cephradine</a></li>
+<li><a href="/medicines/ventolin.html">Ventolin &mdash; Salbutamol</a></li>
+<li><a href="/medicines/vibramycin.html">Vibramycin &mdash; Doxycycline</a></li>
+<li><a href="/medicines/voltral.html">Voltral &mdash; Diclofenac Sodium</a></li>
+<li><a href="/medicines/zentel.html">Zentel &mdash; Albendazole</a></li>
+<li><a href="/medicines/zinnat.html">Zinnat &mdash; Cefuroxime Axetil</a></li>
+<li><a href="/medicines/zithromax.html">Zithromax &mdash; Azithromycin</a></li>
+<li><a href="/medicines/zyrtec.html">Zyrtec &mdash; Cetirizine</a></li>
+</ul>
 </section>
 
 <section id="related-tools-guides" style="margin: 40px 0; padding: 25px; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #00C9A7;">
@@ -594,7 +687,27 @@
                 'skin': ['skin', 'eczema', 'psoriasis', 'fungal', 'wound', 'burn', 'acne'],
                 'sleep': ['sleep', 'insomnia', 'anxiety', 'sedative']
             };
+            // Related medicines (enhancement 2026-12-07): copied from the
+            // related-medicines sections of the 39 live /medicines/*.html pages
+            // (therapeutic-class groupings made by the WS-2 page build). Only
+            // pages that exist are linked; a record with no entry shows no
+            // related block. Keys are record names, lowercased.
+            var RELATED_MAP = {"amoxil":[{"slug":"augmentin","name":"Augmentin (Co-amoxiclav (Amoxicillin + Clavulanic Acid))"},{"slug":"keflex","name":"Keflex (Cephalexin)"},{"slug":"velosef","name":"Velosef (Cephradine)"}],"ascard":[{"slug":"disprin","name":"Disprin (Aspirin (Acetylsalicylic Acid))"},{"slug":"brufen","name":"Brufen (Ibuprofen)"},{"slug":"voltral","name":"Voltral (Diclofenac Sodium)"}],"augmentin":[{"slug":"amoxil","name":"Amoxil (Amoxicillin)"},{"slug":"cefspan","name":"Cefspan (Cefixime)"},{"slug":"zinnat","name":"Zinnat (Cefuroxime Axetil)"}],"avelox":[{"slug":"ciproxin","name":"Ciproxin (Ciprofloxacin)"},{"slug":"levaquin","name":"Levaquin (Levofloxacin)"}],"azomax":[{"slug":"zithromax","name":"Zithromax (Azithromycin)"},{"slug":"erythrocin","name":"Erythrocin (Erythromycin)"}],"bactrim":[{"slug":"septran","name":"Septran (Co-trimoxazole (Sulfamethoxazole + Trimethoprim))"}],"brufen":[{"slug":"voltral","name":"Voltral (Diclofenac Sodium)"},{"slug":"caflam","name":"Caflam (Diclofenac Potassium)"},{"slug":"ponstan-forte","name":"Ponstan Forte (Mefenamic Acid)"}],"caflam":[{"slug":"voltral","name":"Voltral (Diclofenac Sodium)"},{"slug":"brufen","name":"Brufen (Ibuprofen)"},{"slug":"ponstan-forte","name":"Ponstan Forte (Mefenamic Acid)"}],"cefspan":[{"slug":"suprax","name":"Suprax (Cefixime)"},{"slug":"zinnat","name":"Zinnat (Cefuroxime Axetil)"},{"slug":"rocephin","name":"Rocephin (Ceftriaxone)"}],"ciproxin":[{"slug":"avelox","name":"Avelox (Moxifloxacin)"},{"slug":"levaquin","name":"Levaquin (Levofloxacin)"}],"clarityne":[{"slug":"zyrtec","name":"Zyrtec (Cetirizine)"},{"slug":"rigix","name":"Rigix (Cetirizine Hydrochloride)"}],"controloc":[{"slug":"nexum","name":"Nexum (Esomeprazole)"},{"slug":"risek","name":"Risek (Omeprazole)"}],"disprin":[{"slug":"ascard","name":"Ascard (Aspirin (Acetylsalicylic Acid))"},{"slug":"brufen","name":"Brufen (Ibuprofen)"},{"slug":"voltral","name":"Voltral (Diclofenac Sodium)"}],"erythrocin":[{"slug":"azomax","name":"Azomax (Azithromycin)"},{"slug":"zithromax","name":"Zithromax (Azithromycin)"}],"fasigyn":[{"slug":"flagyl","name":"Flagyl (Metronidazole)"}],"flagyl":[{"slug":"fasigyn","name":"Fasigyn (Tinidazole)"}],"keflex":[{"slug":"velosef","name":"Velosef (Cephradine)"},{"slug":"zinnat","name":"Zinnat (Cefuroxime Axetil)"},{"slug":"cefspan","name":"Cefspan (Cefixime)"}],"levaquin":[{"slug":"avelox","name":"Avelox (Moxifloxacin)"},{"slug":"ciproxin","name":"Ciproxin (Ciprofloxacin)"}],"nexum":[{"slug":"risek","name":"Risek"},{"slug":"controloc","name":"Controloc"}],"panadol":[{"slug":"panadol-cf","name":"Panadol CF"},{"slug":"panadol-extra","name":"Panadol Extra"}],"panadol cf":[{"slug":"panadol","name":"Panadol"},{"slug":"panadol-extra","name":"Panadol Extra"}],"panadol extra":[{"slug":"panadol","name":"Panadol"},{"slug":"panadol-cf","name":"Panadol CF"}],"ponstan forte":[{"slug":"brufen","name":"Brufen"},{"slug":"voltral","name":"Voltral"},{"slug":"caflam","name":"Caflam"}],"rigix":[{"slug":"zyrtec","name":"Zyrtec"},{"slug":"clarityne","name":"Clarityne"}],"risek":[{"slug":"nexum","name":"Nexum"},{"slug":"controloc","name":"Controloc"}],"rocephin":[{"slug":"cefspan","name":"Cefspan"},{"slug":"zinnat","name":"Zinnat"},{"slug":"velosef","name":"Velosef"}],"septran":[{"slug":"bactrim","name":"Bactrim"}],"suprax":[{"slug":"cefspan","name":"Cefspan"},{"slug":"zinnat","name":"Zinnat"},{"slug":"rocephin","name":"Rocephin"}],"velosef":[{"slug":"keflex","name":"Keflex"},{"slug":"zinnat","name":"Zinnat"},{"slug":"cefspan","name":"Cefspan"}],"voltral":[{"slug":"caflam","name":"Caflam"},{"slug":"brufen","name":"Brufen"},{"slug":"ponstan-forte","name":"Ponstan Forte"}],"zinnat":[{"slug":"cefspan","name":"Cefspan"},{"slug":"suprax","name":"Suprax"},{"slug":"velosef","name":"Velosef"}],"zithromax":[{"slug":"azomax","name":"Azomax"},{"slug":"erythrocin","name":"Erythrocin"}],"zyrtec":[{"slug":"rigix","name":"Rigix"},{"slug":"clarityne","name":"Clarityne"}]};
+            function relatedFor(med) {
+                var key = String(med.n || '').trim().toLowerCase();
+                var list = RELATED_MAP[key];
+                if (!list || !list.length) return '';
+                var links = list.map(function (r) {
+                    return '<li><a href="/medicines/' + escapeHtml(r.slug) + '.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">' + escapeHtml(r.name) + '</a></li>';
+                }).join('');
+                return '<div style="margin-top:1rem;"><h3 style="margin:0 0 0.5rem;">Related medicines</h3><ul style="display:flex; flex-wrap:wrap; gap:15px; list-style:none; padding:0;">' + links + '</ul></div>';
+            }
             var activeCondition = '';
+            // Enhancement 2026-12-07: new filter states (see the filter rows above).
+            var activePriceRange = '';
+            var pakistanOnly = false;
+            var activeNameKind = '';
+            var activeLetter = '';
             var priceSort = 'relevance';
             var priceOnly = false;
             var priceSortEl = document.getElementById('price-sort');
@@ -640,6 +753,20 @@
                 if (activeType !== 'all' && med.t !== activeType) return false;
                 if (originFilter.value !== 'all' && med.o !== originFilter.value) return false;
                 if (priceOnly && med.p == null) return false;
+                if (activePriceRange) {
+                    if (med.p == null) return false;
+                    if (activePriceRange === 'under100' && !(med.p < 100)) return false;
+                    if (activePriceRange === '100-500' && !(med.p >= 100 && med.p <= 500)) return false;
+                    if (activePriceRange === 'over500' && !(med.p > 500)) return false;
+                }
+                if (pakistanOnly && med.o !== 'Pakistan') return false;
+                if (activeNameKind) {
+                    var hasGeneric = med.g != null && String(med.g).trim() !== '';
+                    var isBrand = hasGeneric && String(med.n).trim().toLowerCase() !== String(med.g).trim().toLowerCase();
+                    if (activeNameKind === 'brand' && !isBrand) return false;
+                    if (activeNameKind === 'generic' && isBrand) return false;
+                }
+                if (activeLetter && String(med.n || '').charAt(0).toUpperCase() !== activeLetter) return false;
                 if (activeCondition) {
                     var condHaystack = [med.u, med.usage, med.advantages].join(' ').toLowerCase();
                     var keywords = CONDITIONS[activeCondition] || [];
@@ -663,7 +790,8 @@
                 var query = searchInput.value.trim().toLowerCase();
                 currentMatches = [];
                 var hasFilter = activeType !== 'all' || activeCondition !== '' || priceOnly ||
-                    priceSort !== 'relevance' || originFilter.value !== 'all';
+                    priceSort !== 'relevance' || originFilter.value !== 'all' ||
+                    activePriceRange !== '' || pakistanOnly || activeNameKind !== '' || activeLetter !== '';
                 if (query.length < 2 && !hasFilter) {
                     resultsContainer.innerHTML = '';
                     if (noResultsEl) noResultsEl.hidden = true;
@@ -796,7 +924,9 @@
                 }
                 var source = formatSource(med);
                 if (source) html += '<p class="text-sm text-slate-500">' + source + '</p>';
-                html += '<p class="text-sm" style="color:#6b5b00;">This information is for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Do not start, stop, or change any medicine based on this database.</p>';
+                html += '<p class="text-sm" style="color:#6b5b00;">This information is for educational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Do not start, stop, or change any medicine based on this database. See our <a class="text-primary hover:underline" href="medical-review-policy.html">Medical Review Policy</a>.</p>';
+                var relHtml = relatedFor(med);
+                if (relHtml) html += relHtml;
                 detailContainer.innerHTML = html;
                 detailSection.classList.remove('hidden');
                 if (doScroll && detailSection.scrollIntoView) {
@@ -952,6 +1082,60 @@
                         document.querySelectorAll('.filter-btn[data-condition]').forEach(function (b) { b.classList.remove('active'); });
                         btn.classList.add('active');
                         activeCondition = cond;
+                    }
+                    renderResults();
+                });
+            });
+            // Price-range chips (enhancement 2026-12-07): single-select; clicking the active chip clears it.
+            document.querySelectorAll('.filter-btn[data-price-range]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var r = btn.getAttribute('data-price-range');
+                    if (activePriceRange === r) {
+                        activePriceRange = '';
+                        btn.classList.remove('active');
+                        var anyBtn = document.querySelector('.filter-btn[data-price-range=""]');
+                        if (anyBtn) anyBtn.classList.add('active');
+                    } else {
+                        document.querySelectorAll('.filter-btn[data-price-range]').forEach(function (b) { b.classList.remove('active'); });
+                        btn.classList.add('active');
+                        activePriceRange = r;
+                    }
+                    renderResults();
+                });
+            });
+            // Quick chips (enhancement 2026-12-07): Pakistan-made toggles on/off; Brand / Generic are single-select.
+            document.querySelectorAll('.filter-btn[data-quick]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var q = btn.getAttribute('data-quick');
+                    if (q === 'pakistan') {
+                        pakistanOnly = !pakistanOnly;
+                        btn.classList.toggle('active', pakistanOnly);
+                    } else if (q === 'brand' || q === 'generic') {
+                        if (activeNameKind === q) {
+                            activeNameKind = '';
+                            btn.classList.remove('active');
+                        } else {
+                            document.querySelectorAll('.filter-btn[data-quick="brand"], .filter-btn[data-quick="generic"]').forEach(function (b) { b.classList.remove('active'); });
+                            btn.classList.add('active');
+                            activeNameKind = q;
+                        }
+                    }
+                    renderResults();
+                });
+            });
+            // A–Z index (enhancement 2026-12-07): single-select; clicking the active letter clears it.
+            document.querySelectorAll('.filter-btn[data-letter]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var l = btn.getAttribute('data-letter');
+                    if (activeLetter === l) {
+                        activeLetter = '';
+                        btn.classList.remove('active');
+                        var allBtn = document.querySelector('.filter-btn[data-letter=""]');
+                        if (allBtn) allBtn.classList.add('active');
+                    } else {
+                        document.querySelectorAll('.filter-btn[data-letter]').forEach(function (b) { b.classList.remove('active'); });
+                        btn.classList.add('active');
+                        activeLetter = l;
                     }
                     renderResults();
                 });

@@ -32,6 +32,8 @@
 - [Contact](https://gymtranning.com/contact.html): gymtranning@gmail.com
 - [Video Library](https://gymtranning.com/video-library.html): all 210 workout videos by category, with a link to watch each video
 - [Start Here](https://gymtranning.com/start-here.html): beginner on-ramp - assess with calculators, build a workout and diet plan, read beginner guides
+- [Progress Tracker](https://gymtranning.com/progress-tracker.html): workout progress saved in this browser — total XP, level, recent plans and streaks
+- [Recipes](https://gymtranning.com/recipes.html): 40 healthy meals from the diet planner — breakfasts, lunches, dinners and snacks with calories and macros
 
 
 ## Calculators
@@ -181,7 +183,7 @@
 ## Optional
 
 
-- [Sitemap](https://gymtranning.com/sitemap.xml) (285 URLs)
+- [Sitemap](https://gymtranning.com/sitemap.xml) (287 URLs)
 
-- [Video sitemap](https://gymtranning.com/video-sitemap.xml) (409 exercise videos)
+- [Video sitemap](https://gymtranning.com/video-sitemap.xml) (544 exercise videos)
 

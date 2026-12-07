@@ -1,0 +1,682 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<link href="https://gymtranning.com/progress-tracker.html" rel="canonical">
+<title>Progress Tracker — GymTranning</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="description" content="See your GymTranning workout progress saved in this browser — total XP, level, recent workout plans and streaks from the Workout Planner.">
+<!-- SEO Meta Tags -->
+<meta content="GymTranning" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link href="/manifest.json" rel="manifest">
+<!-- Open Graph -->
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/progress-tracker.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="Progress Tracker — GymTranning" property="og:title">
+<meta content="See your GymTranning workout progress saved in this browser — total XP, level, recent workout plans and streaks from the Workout Planner." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="640" property="og:image:width">
+<meta content="640" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card">
+<meta content="https://gymtranning.com/progress-tracker.html" name="twitter:url">
+<meta content="Progress Tracker — GymTranning" name="twitter:title">
+<meta content="See your GymTranning workout progress saved in this browser — total XP, level, recent workout plans and streaks from the Workout Planner." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Progress Tracker — GymTranning",
+    "description": "See your GymTranning workout progress saved in this browser — total XP, level, recent workout plans and streaks from the Workout Planner.",
+    "url": "https://gymtranning.com/progress-tracker.html",
+    "isPartOf": {
+        "@type": "WebSite",
+        "name": "GymTranning",
+        "url": "https://gymtranning.com/"
+    }
+}
+</script>
+<!-- Breadcrumb Schema -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://gymtranning.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Progress Tracker",
+            "item": "https://gymtranning.com/progress-tracker.html"
+        }
+    ]
+}
+</script>
+<!-- Preconnect & Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        justify-content: flex-start; }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Design audit 2026-12-06: Tailwind preflight resets all headings to
+           inherited size/weight, so bare h1/h2/h3 rendered as 16px body text. */
+        h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; line-height: 1.2; }
+        h2 { font-size: 1.6rem; font-weight: 700; line-height: 1.3; }
+        h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
+
+        .hero-section {
+            background: linear-gradient(135deg, #1A202C 0%, #2D3748 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #0F766E, #1D4ED8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #0F766E;
+            margin-bottom: 20px;
+        }
+
+        .stat-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1e293b;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 8px;
+        }
+
+        .stat-note {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: 6px;
+        }
+
+        .xp-bar-outer {
+            background: #e2e8f0;
+            border-radius: 9999px;
+            height: 12px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .xp-bar-inner {
+            background: linear-gradient(90deg, #0F766E, #1D4ED8);
+            height: 100%;
+            width: 0%;
+            border-radius: 9999px;
+            transition: width 0.4s ease;
+        }
+
+        .history-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+        }
+
+        .history-item h3 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .history-meta {
+            font-size: 0.85rem;
+            color: #475569;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        .history-goal {
+            color: #0F766E;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #0F766E 0%, #1D4ED8 100%);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+            box-shadow: 0 20px 40px rgba(0, 201, 167, 0.2);
+        }
+
+        .btn-white {
+            background: white;
+            color: #0F766E;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-white:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #0F766E;
+            border: 2px solid #0F766E;
+            padding: 10px 26px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: #0F766E;
+            color: white;
+        }
+
+        .info-note {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-top: 40px;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .info-note h2 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .info-note ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .info-note li {
+            margin-bottom: 6px;
+        }
+
+        .section-heading {
+            margin-top: 48px;
+            margin-bottom: 8px;
+        }
+
+        .section-sub {
+            color: #475569;
+            margin-bottom: 8px;
+        }
+    </style>
+<script defer="" src="layout.js"></script>
+<style>
+        #footer-container {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 40px 20px 30px;
+        }
+        #footer-container a { color: #e2e8f0; }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#2563eb;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
+<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/links.html">Partner Links</a></nav></noscript>
+</div>
+<header class="hero-section">
+<div class="hero-content">
+<h1>Progress Tracker</h1>
+<p class="text-xl text-gray-300 font-light">Your workout progress from the GymTranning Workout Planner — XP, level, recent plans and streaks, saved in this browser.</p>
+</div>
+</header>
+<main class="content-section" id="main-content">
+
+<!-- Empty state: shown when the Workout Planner has not stored any progress
+     yet in this browser. This is the default visible state (also the
+     no-JavaScript state); the script below hides it when stored data exists. -->
+<section id="empty-state" aria-labelledby="empty-heading">
+<h2 id="empty-heading">No progress saved yet</h2>
+<p class="section-sub">You have not generated a workout plan or earned XP in this browser yet. Your progress is stored only on this device, in this browser — nothing has been recorded here so far.</p>
+<div class="cta-box">
+<h2 style="color:#fff;">Start your first workout</h2>
+<p>Build a free custom plan in the Workout Planner. As soon as you generate a plan, it appears here — and every set you complete earns XP.</p>
+<a class="btn-white" href="/workoutplanner.html">Open Workout Planner</a>
+</div>
+</section>
+
+<!-- Dashboard: hidden until the script confirms stored planner data exists. -->
+<section id="dashboard" hidden aria-labelledby="dashboard-heading">
+<h2 id="dashboard-heading" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Your progress</h2>
+
+<div class="feature-grid" role="list">
+<div class="feature-card" role="listitem">
+<div class="feature-icon"><i class="fas fa-trophy" aria-hidden="true"></i></div>
+<div class="stat-value" id="stat-level">–</div>
+<div class="stat-label">Level</div>
+<p class="stat-note" id="stat-xp">0 XP</p>
+<div class="xp-bar-outer" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xp-bar"><div class="xp-bar-inner" id="xp-bar-fill"></div></div>
+<p class="stat-note" id="stat-xp-next"></p>
+</div>
+<div class="feature-card" role="listitem">
+<div class="feature-icon"><i class="fas fa-fire" aria-hidden="true"></i></div>
+<div class="stat-value" id="stat-streak">–</div>
+<div class="stat-label">Day streak</div>
+<p class="stat-note" id="stat-streak-note"></p>
+</div>
+<div class="feature-card" role="listitem">
+<div class="feature-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></div>
+<div class="stat-value" id="stat-plans">–</div>
+<div class="stat-label">Plans generated</div>
+<p class="stat-note">The planner keeps your last 5 plans.</p>
+</div>
+<div class="feature-card" role="listitem">
+<div class="feature-icon"><i class="fas fa-dumbbell" aria-hidden="true"></i></div>
+<div class="stat-value" id="stat-sets">–</div>
+<div class="stat-label">Sets in saved routine</div>
+<p class="stat-note" id="stat-routine-note"></p>
+</div>
+</div>
+
+<h2 class="section-heading">Your saved routine</h2>
+<p class="section-sub" id="routine-sub">The routine currently saved by the Workout Planner.</p>
+<div id="routine-card" class="history-item"></div>
+
+<h2 class="section-heading">Recent plans</h2>
+<p class="section-sub">Your last plans, newest first. A plan is recorded here when you generate it in the Workout Planner.</p>
+<div id="history-list"></div>
+<p class="section-sub" id="history-note"></p>
+
+<div style="text-align:center;">
+<a class="btn-white" style="background:#0F766E;color:#fff;" href="/workoutplanner.html">Open Workout Planner</a>
+<button class="btn-outline" type="button" id="clear-data-btn">Clear my progress data</button>
+</div>
+</section>
+
+<section class="info-note" aria-labelledby="about-heading">
+<h2 id="about-heading">How your progress is stored</h2>
+<ul>
+<li><strong>On this device only.</strong> The Workout Planner saves your progress in this browser (localStorage). It is not sent to GymTranning, not synced to other devices, and it disappears if you clear your browser data.</li>
+<li><strong>XP comes from completed sets.</strong> When you finish a workout session in the planner and press End, you earn 10 XP per completed set. Every 100 XP is one level.</li>
+<li><strong>Recent plans are plans you generated.</strong> A plan is recorded when you generate it in the Workout Planner — not when you finish it. The planner keeps only your last 5 plans.</li>
+<li><strong>Streaks are estimated from plan dates.</strong> The streak counts consecutive days on which you generated a plan, using the dates stored with your last 5 plans. Because only 5 plans are kept, longer streaks cannot be shown.</li>
+<li><strong>Dates are shown exactly as stored.</strong> Plan dates are saved in your browser's own date format, so they are displayed unchanged.</li>
+</ul>
+</section>
+
+<nav class="library-nav" aria-label="Tracker links" style="margin-top:40px;text-align:center;">
+<p><a href="/">Back to home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/sitemap.html">All Pages</a></p>
+</nav>
+</main>
+<div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a> | <a href="/search.html">Search</a></nav></noscript>
+</div>
+
+<!-- Service Worker Registration -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('[SW] Registered:', reg.scope))
+      .catch(err => console.log('[SW] Registration failed:', err));
+  });
+}
+</script>
+<!-- Layout Loader -->
+<script>
+/*
+ * Progress Tracker — reads ONLY the localStorage keys written by
+ * workoutplanner.html. Key reference (workoutplanner.html, main b9799ba1):
+ *   gt_user_xp         line 2200 (read) / 2218 (write) — plain integer string
+ *   gt_workout_history line 2694 (read) / 2701 (write) — JSON array, max 5,
+ *                      entries { title, goal, date } (date = locale string)
+ *   gt_custom_routine  line 2249 (write) / 2707, 2751, 2775 (read) — JSON
+ *                      { title, meta, days: [{ title, data: [exercise] }] }
+ *   gt_note_<day>_<ex> line 2384 (key builder) / 2385-2386 — plain strings
+ * Level rule (planner lines 2202, 2222-2223): level = floor(XP / 100) + 1.
+ * XP rule (planner lines 2606-2608): 10 XP per completed set on End.
+ * History is written when a plan is GENERATED (line 2372 saveToHistory),
+ * not when a workout is finished. The planner stores no per-day XP, no
+ * per-session set counts and no completion dates, so none are shown here.
+ */
+(function () {
+    'use strict';
+
+    function safeGet(key) {
+        try { return window.localStorage.getItem(key); }
+        catch (e) { return null; }
+    }
+
+    function safeParseJSON(raw, fallback) {
+        if (!raw) return fallback;
+        try {
+            var parsed = JSON.parse(raw);
+            return parsed === null || parsed === undefined ? fallback : parsed;
+        } catch (e) { return fallback; }
+    }
+
+    function readXP() {
+        var raw = safeGet('gt_user_xp');
+        var xp = parseInt(raw, 10);
+        return isNaN(xp) || xp < 0 ? 0 : xp;
+    }
+
+    function readHistory() {
+        var history = safeParseJSON(safeGet('gt_workout_history'), []);
+        if (!Array.isArray(history)) return [];
+        return history.filter(function (h) {
+            return h && typeof h === 'object' && typeof h.title === 'string';
+        });
+    }
+
+    function readRoutine() {
+        var routine = safeParseJSON(safeGet('gt_custom_routine'), null);
+        if (!routine || typeof routine !== 'object' || typeof routine.title !== 'string') return null;
+        if (!Array.isArray(routine.days)) routine.days = [];
+        return routine;
+    }
+
+    function countNotes() {
+        var count = 0;
+        try {
+            for (var i = 0; i < window.localStorage.length; i++) {
+                var key = window.localStorage.key(i);
+                if (key && /^gt_note_\d+_\d+$/.test(key) && window.localStorage.getItem(key)) count++;
+            }
+        } catch (e) { /* private mode: notes unreadable */ }
+        return count;
+    }
+
+    /* Streak: consecutive calendar days among the stored plan dates.
+     * Dates are locale strings (planner line 2696:
+     * new Date().toLocaleDateString()), so some may not parse back in a
+     * different browser locale — unparseable dates are ignored, and if
+     * none parse the streak is reported as unknown instead of guessed. */
+    function computeStreak(history) {
+        var dayStarts = [];
+        var seen = {};
+        history.forEach(function (h) {
+            if (!h.date) return;
+            var t = Date.parse(h.date);
+            if (isNaN(t)) return;
+            var d = new Date(t);
+            var dayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+            if (!seen[dayStart]) { seen[dayStart] = true; dayStarts.push(dayStart); }
+        });
+        if (dayStarts.length === 0) return { streak: null, parseable: 0, total: history.length };
+        dayStarts.sort(function (a, b) { return b - a; });
+        var oneDay = 24 * 60 * 60 * 1000;
+        var today = new Date();
+        var todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+        var cursor = dayStarts[0];
+        /* The most recent plan day must be today or yesterday for a live streak. */
+        if (todayStart - cursor > oneDay) return { streak: 0, parseable: dayStarts.length, total: history.length };
+        var streak = 0;
+        var i = 0;
+        while (i < dayStarts.length && cursor - dayStarts[i] <= 0) {
+            streak++;
+            cursor -= oneDay;
+            i++;
+            if (i < dayStarts.length && dayStarts[i] !== cursor) break;
+            if (i < dayStarts.length && dayStarts[i] === cursor) continue;
+            /* Next stored day is not the next consecutive day: streak ends. */
+            if (i < dayStarts.length) break;
+        }
+        return { streak: streak, parseable: dayStarts.length, total: history.length };
+    }
+
+    function el(id) { return document.getElementById(id); }
+
+    function renderRoutine(routine) {
+        var card = el('routine-card');
+        card.innerHTML = '';
+        if (!routine) {
+            var p = document.createElement('p');
+            p.textContent = 'No routine saved yet. Generate a plan in the Workout Planner and it will appear here.';
+            card.appendChild(p);
+            el('stat-sets').textContent = '–';
+            el('stat-routine-note').textContent = 'No saved routine yet.';
+            return;
+        }
+        var totalEx = 0, totalSets = 0;
+        routine.days.forEach(function (day) {
+            if (!Array.isArray(day.data)) return;
+            totalEx += day.data.length;
+            day.data.forEach(function (ex) { totalSets += parseInt(ex.sets, 10) || 0; });
+        });
+        /* Same formulas as the planner: ~2.5 min per set (line 2380) and
+         * difficulty from average sets per day (updateStatsDashboard). */
+        var estMinutes = Math.round(totalSets * 2.5);
+        var avgSets = totalSets / (routine.days.length || 1);
+        var difficulty = avgSets >= 20 ? 'Hard' : (avgSets >= 12 ? 'Medium' : 'Easy');
+        var meta = (routine.meta && typeof routine.meta === 'object') ? routine.meta : {};
+
+        var title = document.createElement('h3');
+        title.textContent = routine.title;
+        card.appendChild(title);
+
+        var metaLine = document.createElement('div');
+        metaLine.className = 'history-meta';
+        var bits = [];
+        if (meta.goal) bits.push('Goal: ' + String(meta.goal).replace(/_/g, ' '));
+        if (meta.location) bits.push('Location: ' + String(meta.location));
+        if (meta.experience) bits.push('Level: ' + String(meta.experience));
+        bits.push(routine.days.length + (routine.days.length === 1 ? ' day' : ' days'));
+        bits.push(totalEx + (totalEx === 1 ? ' exercise' : ' exercises'));
+        bits.push(totalSets + (totalSets === 1 ? ' set' : ' sets'));
+        bits.push('About ' + estMinutes + ' min');
+        bits.push('Difficulty: ' + difficulty);
+        bits.forEach(function (b, idx) {
+            var s = document.createElement('span');
+            s.textContent = b;
+            metaLine.appendChild(s);
+            if (idx < bits.length - 1) {
+                var sep = document.createElement('span');
+                sep.setAttribute('aria-hidden', 'true');
+                sep.textContent = '·';
+                metaLine.appendChild(sep);
+            }
+        });
+        card.appendChild(metaLine);
+
+        el('stat-sets').textContent = String(totalSets);
+        var noteCount = countNotes();
+        el('stat-routine-note').textContent = totalEx + (totalEx === 1 ? ' exercise' : ' exercises') + ' across ' + routine.days.length + (routine.days.length === 1 ? ' day' : ' days') + (noteCount > 0 ? ' · ' + noteCount + (noteCount === 1 ? ' exercise note' : ' exercise notes') + ' saved.' : '.');
+    }
+
+    function renderHistory(history) {
+        var list = el('history-list');
+        list.innerHTML = '';
+        if (history.length === 0) {
+            var p = document.createElement('p');
+            p.textContent = 'No plans recorded yet. Generate a plan in the Workout Planner and it will show up here.';
+            list.appendChild(p);
+            el('history-note').textContent = '';
+            return;
+        }
+        history.forEach(function (h) {
+            var item = document.createElement('div');
+            item.className = 'history-item';
+            var title = document.createElement('h3');
+            title.textContent = h.title;
+            item.appendChild(title);
+            var metaLine = document.createElement('div');
+            metaLine.className = 'history-meta';
+            if (h.goal) {
+                var goal = document.createElement('span');
+                goal.className = 'history-goal';
+                goal.textContent = String(h.goal).replace(/_/g, ' ');
+                metaLine.appendChild(goal);
+            }
+            if (h.date) {
+                var date = document.createElement('span');
+                date.textContent = h.date;
+                metaLine.appendChild(date);
+            }
+            item.appendChild(metaLine);
+            list.appendChild(item);
+        });
+        el('history-note').textContent = history.length >= 5
+            ? 'Showing your last 5 plans — older plans are not kept by the planner.'
+            : 'Showing all ' + history.length + (history.length === 1 ? ' plan' : ' plans') + ' stored in this browser.';
+    }
+
+    function render() {
+        var xp = readXP();
+        var history = readHistory();
+        var routine = readRoutine();
+        var hasData = xp > 0 || history.length > 0 || routine !== null;
+
+        el('empty-state').hidden = hasData;
+        el('dashboard').hidden = !hasData;
+        if (!hasData) return;
+
+        var level = Math.floor(xp / 100) + 1;
+        var xpIntoLevel = xp % 100;
+        var xpToNext = 100 - xpIntoLevel;
+        el('stat-level').textContent = String(level);
+        el('stat-xp').textContent = xp + ' XP total';
+        el('stat-xp-next').textContent = xpToNext + ' XP to Level ' + (level + 1);
+        var bar = el('xp-bar');
+        var fill = el('xp-bar-fill');
+        fill.style.width = xpIntoLevel + '%';
+        bar.setAttribute('aria-valuenow', String(xpIntoLevel));
+        bar.setAttribute('aria-valuetext', xpIntoLevel + ' of 100 XP towards Level ' + (level + 1));
+
+        el('stat-plans').textContent = String(history.length);
+
+        var streakInfo = computeStreak(history);
+        if (streakInfo.streak === null) {
+            el('stat-streak').textContent = '–';
+            el('stat-streak-note').textContent = 'No usable plan dates stored, so a streak cannot be calculated.';
+        } else {
+            el('stat-streak').textContent = String(streakInfo.streak) + (streakInfo.streak === 1 ? ' day' : ' days');
+            el('stat-streak-note').textContent = streakInfo.streak === 0
+                ? 'No plan generated today or yesterday.'
+                : 'Consecutive days with a generated plan, from your last ' + streakInfo.parseable + ' dated ' + (streakInfo.parseable === 1 ? 'plan' : 'plans') + '.';
+        }
+
+        renderRoutine(routine);
+        renderHistory(history);
+    }
+
+    function clearData() {
+        if (!window.confirm('Delete all progress saved by the Workout Planner in this browser (XP, recent plans, saved routine and exercise notes)? This cannot be undone.')) return;
+        try {
+            var toRemove = [];
+            for (var i = 0; i < window.localStorage.length; i++) {
+                var key = window.localStorage.key(i);
+                if (key && (key === 'gt_user_xp' || key === 'gt_workout_history' || key === 'gt_custom_routine' || /^gt_note_\d+_\d+$/.test(key))) toRemove.push(key);
+            }
+            toRemove.forEach(function (k) { window.localStorage.removeItem(k); });
+        } catch (e) { /* private mode: nothing stored */ }
+        window.location.reload();
+    }
+
+    el('clear-data-btn').addEventListener('click', clearData);
+    render();
+})();
+</script>
+</body></html>

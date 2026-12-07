@@ -9,6 +9,7 @@ Anything not yet confirmed is listed as **unconfirmed** — no claim is made abo
 - The YouTube channel **Gym Workout & Home Workout** — https://www.youtube.com/@junaidashraf4288 — **is the site owner's own channel** (confirmed by the owner, 2026-12-07).
 - The site embeds videos from this channel with the official `lite-youtube-embed` player (Apache-2.0, see `js/lite-yt-embed.min.js` header). Nothing was re-uploaded or copied as a file.
 - Credit line + channel link appear on the homepage video section, on `top-5-chest-exercises-for-muscle-growth.html`, `top-5-bicep-exercises-for-muscle-growth.html`, `top-7-back-exercises-for-muscle-growth.html`, and in the site footer (`footer.html`).
+- **172 real-footage videos in `downloads/`** (`downloads/gym-workouts/`, `downloads/home-workouts/`) are the **site owner's own gym recordings**, from their own YouTube channel (confirmed by the owner, 2026-12-07). The 2026-12-06 copyright audit's counter-evidence (same person, same Lahore gym, "GYM TANNING" watermark burned into sampled frames, Canon `MVI_*` filenames, no third-party watermark) is consistent with this; the video sitemap's uploader claim for these entries is no longer provisional.
 - 160 embeds site-wide (143 on the homepage, 17 across the three top-N pages); 131 unique video IDs, all verified live via YouTube oEmbed (2026-12-06 audit).
 
 ## Animated videos — Google Gemini (confirmed)
@@ -20,6 +21,7 @@ Anything not yet confirmed is listed as **unconfirmed** — no claim is made abo
 ## Logos — self-made (confirmed)
 
 - `logo.png` and `logo_cropped.png` were **made by the site owner themselves** (confirmed by the owner, 2026-12-07).
+- `og-image.jpg` was **made by the site owner themselves** (confirmed by the owner, 2026-12-07).
 - Both files are currently unused on the site (the header uses the text/GT monogram); the wordmark spells "GYM TANNING" as made. Removal from the repo is an option only with the owner's approval.
 
 ## Video metadata note
@@ -28,8 +30,6 @@ Anything not yet confirmed is listed as **unconfirmed** — no claim is made abo
 
 ## NOT yet confirmed — no claim made
 
-- **172 real-footage videos in `downloads/`** (`downloads/gym-workouts/`, `downloads/home-workouts/`): the owner has **not yet confirmed** these are their own gym recordings. Counter-evidence noted in the 2026-12-06 copyright audit (same person, same Lahore gym, "GYM TANNING" watermark burned into sampled frames, Canon `MVI_*` filenames, no third-party watermark) is evidence, not proof. Until confirmed, no ownership claim is made here; the video sitemap's uploader claim for these entries should be treated as provisional.
-- **`og-image.jpg`**: source/licence **not yet confirmed** by the owner. No claim is made here.
 - **Kegel planner videos (6)**: not yet recorded/supplied; when supplied, record their provenance here the same way.
 
 ## Audio note

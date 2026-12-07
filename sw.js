@@ -1,5 +1,5 @@
 // Service Worker for GymTranning - Offline Caching
-const CACHE_NAME = 'gymtranning-v2';
+const CACHE_NAME = 'gymtranning-v3';  // bumped: old v2 cache is evicted on activate
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -13,8 +13,11 @@ const STATIC_ASSETS = [
   '/contact.html',
   '/css/tailwind.min.css',
   '/layout.js',
-  '/js/ads.min.js',
-  '/js/lite-yt-embed.min.js',
+  // NOTE: the ads script was removed from precache (R122 — its <script>
+  // include has been removed from all templates). The fetch handler below
+  // still caches it on demand if any page ever loads it again.
+  '/js/lite-yt-embed.min.js',  // KEPT (R123 correction): loaded by 3 live root
+  // pages (top-5-bicep/chest, top-7-back); a /blog/js/ copy serves 7 blog pages.
   '/favicon.ico',
   '/apple-touch-icon.png',
   '/og-image.jpg',
@@ -22,10 +25,14 @@ const STATIC_ASSETS = [
   '/sitemap.html',
   '/logo.png',
   '/logo_cropped.png',
-  'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap',
+  'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap',
   'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap',
-  'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap',
-  'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap',
+  'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap',
+  // NOTE (R123, verified 2026-12-07): the three font CSS URLs above are all
+  // live-used by some template (600;700;800: index/search/medicines/calc.;
+  // 700;800;900: blog/links/404; Outfit+Inter: workoutplanner) — only the
+  // exact duplicate of the 600;700;800 URL was removed. Do NOT drop the
+  // Outfit/Inter entry on "unused" grounds; it is used.
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   'https://cdn.jsdelivr.net/npm/lite-youtube-embed@0.3.3/src/lite-yt-embed.min.css',
   'https://cdn.jsdelivr.net/npm/lite-youtube-embed@0.3.3/src/lite-yt-embed.js'
@@ -37,9 +44,15 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME)
       .then((cache) => {
         console.log('[SW] Caching static assets');
-        return cache.addAll(STATIC_ASSETS.map(url => {
-          return new Request(url, { credentials: 'same-origin' });
-        }).filter(req => req.url.startsWith('http') || req.url.startsWith('/')));
+        // Cache each asset individually (R123): cache.addAll() failed the
+        // whole install when any single asset failed. Failures are logged
+        // and skipped; the fetch handler caches on demand afterwards.
+        return Promise.all(STATIC_ASSETS.map((url) => {
+          const request = new Request(url, { credentials: 'same-origin' });
+          return cache.add(request).catch((err) => {
+            console.log('[SW] Skipped uncacheable asset:', url, err);
+          });
+        }));
       })
       .catch(err => console.log('[SW] Install failed:', err))
   );
@@ -62,6 +75,19 @@ self.addEventListener('activate', (event) => {
   );
   self.clients.claim();
 });
+
+// Cache size eviction (R123): the old fetch handler cached every 200
+// 'basic' response with no limit (unbounded growth). Cap the cache and
+// delete the oldest entries first (cache.keys() is insertion-ordered).
+const MAX_CACHE_ENTRIES = 150;
+function trimCache(cache) {
+  return cache.keys().then((keys) => {
+    if (keys.length > MAX_CACHE_ENTRIES) {
+      const excess = keys.slice(0, keys.length - MAX_CACHE_ENTRIES);
+      return Promise.all(excess.map((key) => cache.delete(key)));
+    }
+  }).catch(() => {});
+}
 
 // Fetch event - serve from cache, fallback to network
 self.addEventListener('fetch', (event) => {
@@ -91,7 +117,8 @@ self.addEventListener('fetch', (event) => {
             const responseToCache = networkResponse.clone();
             caches.open(CACHE_NAME)
               .then((cache) => {
-                cache.put(event.request, responseToCache);
+                return cache.put(event.request, responseToCache)
+                  .then(() => trimCache(cache));
               });
 
             return networkResponse;

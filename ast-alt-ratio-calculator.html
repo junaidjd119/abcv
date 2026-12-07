@@ -36,7 +36,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-<meta name="description" content="Calculate your AST to ALT ratio (De Ritis ratio) to evaluate liver enzyme patterns and screen for viral hepatitis, NAFLD, or alcohol-related liver injury."> 1 may suggest alcoholic liver disease/cirrhosis; < 1 suggests viral hepatitis/NAFLD. Not diagnostic.">
+<meta name="description" content="Calculate your AST to ALT ratio (De Ritis ratio) to evaluate liver enzyme patterns."> 1 may suggest alcoholic liver disease/cirrhosis; < 1 suggests viral hepatitis/NAFLD. Not diagnostic.">
 <meta name="keywords" content="AST ALT ratio calculator, liver enzymes, aspartate aminotransferase, alanine aminotransferase">
 <meta content="GymTranning Editorial Team" name="author">
 <meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
@@ -44,7 +44,7 @@
 <meta content="https://gymtranning.com/ast-alt-ratio-calculator.html" property="og:url">
 <meta content="GymTranning" property="og:site_name">
 <meta property="og:title" content="AST/ALT Ratio Calculator – De Ritis Ratio | GymTranning">
-<meta property="og:description" content="Calculate your AST to ALT ratio (De Ritis ratio) to evaluate liver enzyme patterns and screen for viral hepatitis, NAFLD, or alcohol-related liver injury.">
+<meta property="og:description" content="Calculate your AST to ALT ratio (De Ritis ratio) to evaluate liver enzyme patterns.">
 <meta content="https://gymtranning.com/og-image.jpg" property="og:image">
 <meta content="640" property="og:image:width">
 <meta content="640" property="og:image:height">
@@ -52,14 +52,14 @@
 <meta content="summary_large_image" name="twitter:card">
 <meta content="https://gymtranning.com/ast-alt-ratio-calculator.html" name="twitter:url">
 <meta name="twitter:title" content="AST/ALT Ratio Calculator – De Ritis Ratio | GymTranning">
-<meta name="twitter:description" content="Calculate your AST to ALT ratio (De Ritis ratio) to evaluate liver enzyme patterns and screen for viral hepatitis, NAFLD, or alcohol-related liver injury.">
+<meta name="twitter:description" content="Calculate your AST to ALT ratio (De Ritis ratio) to evaluate liver enzyme patterns.">
 <meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MedicalTest","name":"AST/ALT Ratio Calculator","description":"Calculate AST divided by ALT for liver enzyme pattern recognition.","url":"https://gymtranning.com/ast-alt-ratio-calculator.html","provider":{"@type":"Organization","name":"GymTranning"}}
 </script>
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link as="style" href="css/tailwind.min.css" rel="preload">
 <link href="css/tailwind.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
@@ -91,6 +91,7 @@
         .interpret-card{padding:0.75rem;border-radius:8px;text-align:center}
         .interpret-card.high{background:#fef2f2;border:1px solid #fecaca}
         .interpret-card.low{background:#eff6ff;border:1px solid #bfdbfe}
+        .interpret-card.mid{background:#fffbeb;border:1px solid #fde68a}
         .interpret-card label{font-size:0.85rem;color:var(--text)}
         .interpret-card value{font-weight:600;color:var(--liver);font-size:1.2rem}
         @media(max-width:480px){.container{padding:1rem}.calculator-header h1{font-size:1.75rem}}
@@ -353,7 +354,7 @@
   "url": "https://gymtranning.com/ast-alt-ratio-calculator.html",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "All",
-  "description": "Calculate your AST to ALT ratio (De Ritis ratio) to evaluate liver enzyme patterns and screen for viral hepatitis, NAFLD, or alcohol-related liver injury."
+  "description": "Calculate your AST to ALT ratio (De Ritis ratio) to evaluate liver enzyme patterns."
 }
 </script>
 </head><body>
@@ -382,12 +383,12 @@
             <div class="result-value" id="astaltValue">—</div>
             <div class="result-unit">Ratio</div>
         </div>
-        <div class="interpretation"><h2>Interpretation Guide</h2><div class="interpret-grid"><div class="interpret-card high"><label>Ratio > 1.0</label><value>> 1.0</value><div style="font-size:0.75rem;margin-top:0.5rem;color:var(--muted)">May suggest alcoholic liver disease or cirrhosis</div></div><div class="interpret-card low"><label>Ratio < 1.0</label><value>< 1.0</value><div style="font-size:0.75rem;margin-top:0.5rem;color:var(--muted)">May suggest viral hepatitis or NAFLD</div></div></div><p style="margin-top:1rem;font-size:0.85rem;color:var(--muted)"><em>These are patterns, not diagnoses. Always consult your healthcare provider.</em></p></div>
+        <div class="interpretation"><h2>Interpretation Guide</h2><div class="interpret-grid"><div class="interpret-card high"><label>Ratio > 2.0</label><value>> 2.0</value><div style="font-size:0.75rem;margin-top:0.5rem;color:var(--muted)">Strongly suggests alcohol-related liver injury when enzymes are raised; a pattern, not a diagnosis</div></div><div class="interpret-card mid"><label>Ratio 1.0 &ndash; 2.0</label><value>1.0 &ndash; 2.0</value><div style="font-size:0.75rem;margin-top:0.5rem;color:var(--muted)">AST higher than ALT; can be seen in more advanced fibrosis or cirrhosis &mdash; needs clinical context</div></div><div class="interpret-card low"><label>Ratio < 1.0</label><value>< 1.0</value><div style="font-size:0.75rem;margin-top:0.5rem;color:var(--muted)">More common with viral hepatitis or NAFLD</div></div></div><p style="margin-top:1rem;font-size:0.85rem;color:var(--muted)"><em>These are patterns, not diagnoses. Always consult your healthcare provider.</em></p></div>
         
         
         <section class="educational-section" aria-labelledby="what-is-heading">
             <h2 id="what-is-heading"><i aria-hidden="true" class="fas fa-info-circle text-primary"></i> What Is a AST/ALT Ratio Calculator (De Ritis)?</h2>
-            <p>A AST/ALT Ratio Calculator (De Ritis) is a non-invasive hepatic biomarker reference tool designed to evaluate ratios and indices of liver health. By analyzing routine biochemical panel inputs such as AST, ALT, platelets, or bilirubin, it calculates validated clinical scores (such as the De Ritis ratio or FIB-4 index) to provide educational insight into liver health and warrant follow-up consultation with a physician.</p>
+            <p>A AST/ALT Ratio Calculator (De Ritis) is a non-invasive hepatic biomarker reference tool designed to evaluate ratios and indices of liver health. Using the AST and ALT values from your liver panel, it calculates the De Ritis ratio (AST divided by ALT) to provide educational insight into liver enzyme patterns and warrant follow-up consultation with a physician. It calculates only this ratio &mdash; it does not calculate the FIB-4 index, which also needs your age and platelet count (see our dedicated <a href="/fib4-calculator.html">FIB-4 calculator</a>).</p>
 
             <h2><i aria-hidden="true" class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
@@ -461,7 +462,7 @@
     </div>
 </main>
 <div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a></nav></noscript></div>
-<script src="layout.js"></script>
+<script defer src="layout.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
     const form=document.getElementById('astaltForm'),result=document.getElementById('astaltResult'),value=document.getElementById('astaltValue');

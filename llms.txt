@@ -1,98 +1,187 @@
 # GymTranning.com
 
+
 > GymTranning is a free fitness website with science-based workout plans,
+
 > nutrition guides, diet plans for Pakistan, and interactive health and
+
 > fitness calculators. Content is in English, with a focus on practical
+
 > guidance for Pakistani gym-goers (local foods, PKR prices).
+
 
 ## Key pages
 
+
 - [Home](https://gymtranning.com/): workout plans, nutrition tools, calculators and blog
+
 - [Workout Planner](https://gymtranning.com/workoutplanner.html): build custom workout routines
+
 - [Diet Planner](https://gymtranning.com/dietplanner.html): personalised meal plans with macros and grocery lists
+
 - [Calorie Calculator](https://gymtranning.com/caloriecalculator.html): TDEE and BMR
+
 - [Blog](https://gymtranning.com/blog.html): training, nutrition, recovery and mindset guides
+
 - [About](https://gymtranning.com/about.html): what GymTranning is and its editorial approach
+
 - [Editorial Policy](https://gymtranning.com/editorial-policy.html): writing standards, review process and fact-checking
+
 - [Author: GymTranning Editorial Team](https://gymtranning.com/blog/author-gymtranning-editorial-team.html)
+
 - [Contact](https://gymtranning.com/contact.html): gymtranning@gmail.com
+- [Video Library](https://gymtranning.com/video-library.html): all 210 workout videos by category, with a link to watch each video
+- [Start Here](https://gymtranning.com/start-here.html): beginner on-ramp - assess with calculators, build a workout and diet plan, read beginner guides
+
 
 ## Calculators
 
+
 - [Calorie Calculator (TDEE & BMR)](https://gymtranning.com/caloriecalculator.html)
+
 - [BMI Calculator](https://gymtranning.com/bmi-calculator.html)
+
 - [Macro Calculator](https://gymtranning.com/macro-calculator.html)
+
 - [Protein Calculator](https://gymtranning.com/protein-calculator.html)
+
 - [Body Fat Calculator](https://gymtranning.com/bodyfat-calculator.html)
+
 - [TDEE Calculator](https://gymtranning.com/tdee-calculator.html)
+
 - [Water Intake Calculator](https://gymtranning.com/water-intake-calculator.html)
+
 - [Heart Rate Zones](https://gymtranning.com/heart-rate-zones.html)
+
 - [Blood Pressure Calculator](https://gymtranning.com/blood-pressure-calculator.html)
+
 - [Blood Sugar Converter](https://gymtranning.com/blood-sugar-converter.html)
+
 - [Nutrition Calculator](https://gymtranning.com/nutrition-calculator.html)
+
 - [AST/ALT Ratio Calculator – De Ritis Ratio](https://gymtranning.com/ast-alt-ratio-calculator.html)
+
 - [Breast Cancer Risk Assessment – Simplified Risk Estimate](https://gymtranning.com/breast-cancer-risk.html)
+
 - [Cancer Risk Factors Assessment](https://gymtranning.com/cancer-risk-factors.html)
+
 - [Cardiovascular Risk Calculator – 10-Year ASCVD Score](https://gymtranning.com/cardiovascular-risk-calculator.html)
+
 - [Cholesterol Unit Converter – mg/dL to mmol/L](https://gymtranning.com/cholesterol-unit-converter.html)
+
 - [Colorectal Cancer Risk Assessment – Screening & Risk Factors](https://gymtranning.com/colorectal-cancer-risk.html)
+
 - [Creatinine Clearance Calculator – Cockcroft-Gault](https://gymtranning.com/creatinine-clearance-calculator.html)
+
 - [Creatinine Unit Converter – mg/dL to umol/L](https://gymtranning.com/creatinine-unit-converter.html)
+
 - [Diabetes Risk Calculator – Type 2 Risk Assessment](https://gymtranning.com/diabetes-risk-calculator.html)
+
 - [eGFR Calculator – Estimated Kidney Function](https://gymtranning.com/egfr-calculator.html)
+
 - [FIB-4 Calculator – Non-Invasive Liver Fibrosis Index](https://gymtranning.com/fib4-calculator.html)
+
 - [Gestational Age Calculator – Calculate Weeks & Days](https://gymtranning.com/gestational-age-calculator.html)
+
 - [HbA1c Calculator – A1C to eAG Conversion](https://gymtranning.com/hba1c-calculator.html)
+
 - [Hematocrit Converter – % to L/L Conversion](https://gymtranning.com/hematocrit-converter.html)
+
 - [Hemoglobin Converter – g/dL to mmol/L](https://gymtranning.com/hemoglobin-converter.html)
+
 - [Ideal Weight Calculator – Devine, Robinson & Miller](https://gymtranning.com/ideal-weight-calculator.html)
+
 - [Daily Iron Intake Calculator – RDA & Dietary Iron Needs](https://gymtranning.com/iron-intake-calculator.html)
+
 - [LDL Calculator – Estimate LDL Cholesterol](https://gymtranning.com/ldl-calculator.html)
+
 - [LDL/HDL Ratio Calculator – Atherogenic Balance Index](https://gymtranning.com/ldl-hdl-ratio-calculator.html)
+
 - [Liver Enzyme Unit Converter – U/L to ukat/L](https://gymtranning.com/liver-unit-converter.html)
+
 - [Lung Cancer Risk Assessment – Pack-Years & LDCT Eligibility](https://gymtranning.com/lung-cancer-risk.html)
+
 - [Max Heart Rate Calculator – Tanaka & Fox Equations](https://gymtranning.com/max-heart-rate.html)
+
 - [Mean Arterial Pressure Calculator – MAP Hemodynamics](https://gymtranning.com/mean-arterial-pressure-calculator.html)
+
 - [Non-HDL Cholesterol Calculator – Atherogenic Lipid Burden](https://gymtranning.com/non-hdl-calculator.html)
+
 - [Pregnancy BMI Calculator](https://gymtranning.com/pre-pregnancy-bmi-calculator.html)
+
 - [Pregnancy Calorie Calculator – Estimate Daily Calorie Needs](https://gymtranning.com/pregnancy-calorie-calculator.html)
+
 - [Pregnancy Calorie Needs by Trimester](https://gymtranning.com/pregnancy-calorie-needs-trimester.html)
+
 - [Pregnancy Due Date Calculator – Estimate Your Due Date](https://gymtranning.com/pregnancy-due-date-calculator.html)
+
 - [Pregnancy Weight Gain Calculator – Track Healthy Gain](https://gymtranning.com/pregnancy-weight-gain-calculator.html)
+
 - [Pulse Pressure Calculator – Arterial Stiffness Index](https://gymtranning.com/pulse-pressure-calculator.html)
+
 - [Resting Heart Rate Assessment – Normal Zones by Age](https://gymtranning.com/resting-heart-rate.html)
+
 - [Skin Cancer Risk Assessment – ABCDE Melanoma Factors](https://gymtranning.com/skin-cancer-risk.html)
+
 - [Total Cholesterol HDL Ratio Calculator](https://gymtranning.com/total-hdl-ratio-calculator.html)
+
 - [Pregnancy Trimester Calculator – Milestones & Timeline](https://gymtranning.com/trimester-calculator.html)
+
 - Full list: [Health Calculators](https://gymtranning.com/health-calculators.html)
+
 
 ## Diet plans for Pakistan
 
+
 - [1500 Calorie Diet Plan Pakistan](https://gymtranning.com/blog/1500-calorie-diet-plan-pakistan.html)
+
 - [2000 Calorie Diet Plan Pakistan](https://gymtranning.com/blog/2000-calorie-diet-plan-pakistan.html)
+
 - [Weight Gain Diet Plan Pakistan (2700 kcal)](https://gymtranning.com/blog/weight-gain-diet-plan-pakistan.html)
+
 - [Best Cheap Protein Foods in Pakistan](https://gymtranning.com/blog/best-cheap-protein-foods-pakistan.html)
+
 - [Beginner Gym Workout Plan Pakistan](https://gymtranning.com/blog/beginner-gym-workout-plan-pakistan.html)
+
 - [1200 Calorie Diet Plan Pakistan](https://gymtranning.com/blog/1200-calorie-diet-plan-pakistan.html)
+
 - [Desi Cheap Weight Loss Diet Plan Pakistan](https://gymtranning.com/blog/desi-cheap-weight-loss-diet-plan-pakistan.html)
+
 - [Gym Diet Plan for Beginners Pakistan](https://gymtranning.com/blog/gym-diet-plan-beginners-pakistan.html)
+
 - [Home Workout Plan Pakistan](https://gymtranning.com/blog/home-workout-plan-pakistan.html)
+
 - [Ramadan Diet Plan Pakistan](https://gymtranning.com/blog/ramadan-diet-plan-pakistan.html)
+
 
 ## Blog categories
 
+
 - [Cardio](https://gymtranning.com/blog/category-cardio.html)
+
 - [Fat Loss](https://gymtranning.com/blog/category-fat-loss.html)
+
 - [Muscle Gain](https://gymtranning.com/blog/category-muscle-gain.html)
+
 - [Strength Training](https://gymtranning.com/blog/category-strength-training.html)
+
 - [Nutrition](https://gymtranning.com/blog/category-nutrition.html)
+
 - [Recovery](https://gymtranning.com/blog/category-recovery.html)
+
 - [Flexibility](https://gymtranning.com/blog/category-flexibility.html)
+
 - [Home Workouts](https://gymtranning.com/blog/category-home-workouts.html)
+
 - [Mindset](https://gymtranning.com/blog/category-mindset.html)
+
 - [Supplements](https://gymtranning.com/blog/category-supplements.html)
+
 
 ## Optional
 
-- [Sitemap](https://gymtranning.com/sitemap.xml) (223 URLs)
-- [Video sitemap](https://gymtranning.com/video-sitemap.xml) (347 exercise videos)
+
+- [Sitemap](https://gymtranning.com/sitemap.xml) (285 URLs)
+
+- [Video sitemap](https://gymtranning.com/video-sitemap.xml) (409 exercise videos)
+

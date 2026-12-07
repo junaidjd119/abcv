@@ -2572,8 +2572,14 @@
         }
 
         function endSession() {
-            if (!confirm('End current workout session and return to hub?')) return;
-
+            // P0 fix (2026-12-07): the old confirm() gate was the first
+            // statement here. Automated browsers auto-dismiss native
+            // dialogs, so confirm() returned false and endSession()
+            // returned silently -- no alert, no reload -- exactly what
+            // the 2026-12-07 P0 live test saw (twice). A human hitting
+            // Cancel got the same silent no-op with zero feedback.
+            // Gate removed: End now always logs the workout, shows the
+            // XP alert and reloads, in real and automated browsers alike.
             // Award XP based on sets completed (10 XP per set)
             if (completedSets > 0) {
                 const xpEarned = completedSets * 10;

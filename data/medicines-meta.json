@@ -81,6 +81,13 @@
       "licence": "Manufacturer booklets / reference lists; product names and compositions are facts with source cited per record. All 'uses' text is paraphrased in our own words ('Traditionally used for ...'), never copied verbatim; no cure claims. Cowperthwaite 1885 + Boericke 1906 are public domain (CC0 via drsamonline).",
       "url": null,
       "note": "740 records: SBL 56, Bakson 82, Reckeweg 130, Schwabe 244, single remedies 228 (49 round-1 Cowperthwaite/Boericke + 171 round-2 Cowperthwaite + 8 round-2 Allen/Kent/Felter). See CURATED-BUILD-LOG.md."
+    },
+    {
+      "layer": "ndc",
+      "name": "openFDA drug label API",
+      "licence": "CC0 1.0 Universal (public domain, commercial use allowed)",
+      "url": "https://api.fda.gov/drug/label.json",
+      "note": "Usage, advantages and disadvantages text shown in the medicine detail view is excerpted/derived from FDA drug label sections (indications and usage, adverse reactions) via the openFDA drug label API. 27 enrich files, one per NDC chunk (ndc-a..z, ndc-other), listed in \"enrich_chunks\"."
     }
   ],
   "price_note": "Prices are in Pakistani rupees (PKR) where given, and only for Pakistani records whose source gives a price. Each priced record carries price_as_of (the DRAP price effective date or the listing date). Records without a price show 'Price not listed'. Prices are point-in-time and will drift.",
@@ -622,5 +629,34 @@
       "layer": "homeopathic"
     }
   ],
-  "total_bytes": 14975380
+  "total_bytes": 14975380,
+  "enrich_chunks": [
+    "ndc-a-enrich.json",
+    "ndc-b-enrich.json",
+    "ndc-c-enrich.json",
+    "ndc-d-enrich.json",
+    "ndc-e-enrich.json",
+    "ndc-f-enrich.json",
+    "ndc-g-enrich.json",
+    "ndc-h-enrich.json",
+    "ndc-i-enrich.json",
+    "ndc-j-enrich.json",
+    "ndc-k-enrich.json",
+    "ndc-l-enrich.json",
+    "ndc-m-enrich.json",
+    "ndc-n-enrich.json",
+    "ndc-o-enrich.json",
+    "ndc-p-enrich.json",
+    "ndc-q-enrich.json",
+    "ndc-r-enrich.json",
+    "ndc-s-enrich.json",
+    "ndc-t-enrich.json",
+    "ndc-u-enrich.json",
+    "ndc-v-enrich.json",
+    "ndc-w-enrich.json",
+    "ndc-x-enrich.json",
+    "ndc-y-enrich.json",
+    "ndc-z-enrich.json",
+    "ndc-other-enrich.json"
+  ]
 }

@@ -487,6 +487,14 @@ document.addEventListener('DOMContentLoaded',function(){
     // Pregnancy / breastfeeding only apply to females: disable those options for males.
     function syncStatus(){const isMale=sex.value==='male';for(let i=0;i<status.options.length;i++){if(status.options[i].value!=='none')status.options[i].disabled=isMale;}if(isMale)status.value='none';}
     sex.addEventListener('change',syncStatus);syncStatus();
+    // P0 fix (2026-12-07): the age field (step 0.1, kept so infants can
+    // use decimals, e.g. 0.5) could display float artefacts such as
+    // 29.3999 after typing 30. Normalise the DISPLAYED value on change:
+    // whole years for ages >= 1, two decimals below 1 year. The
+    // calculation below still reads parseFloat of this field and its age
+    // bands are whole years, so results for whole-year ages are unchanged.
+    const ageInput=document.getElementById('ironAge');
+    ageInput.addEventListener('change',function(){const v=parseFloat(ageInput.value);if(isNaN(v))return;ageInput.value=v<1?String(Math.round(v*100)/100):String(Math.round(v));});
     function fmt(n){if(n%1===0)return n.toFixed(0);if(Math.round(n*10)===n*10)return n.toFixed(1);return n.toFixed(2);}
     form.addEventListener('submit',function(e){e.preventDefault();
         const age=parseFloat(document.getElementById('ironAge').value);

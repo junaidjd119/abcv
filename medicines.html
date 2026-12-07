@@ -440,7 +440,7 @@
 </div>
 
 <!-- Data sources (attribution — full detail in data/medicines-meta.json "sources") -->
-<p class="text-sm text-slate-500" style="margin: 0 0 1.5rem;">Data sources: openFDA NDC Directory (CC0, public domain) &middot; OpenDoc Pakistan &mdash; Pakistan Pharmaceutical Product Registry (MIT; source: Open Data Pakistan / Kaggle, Talha Sattar) &middot; Pakistan National Essential Medicines List, S.R.O. 1423(I)/2023 (Ministry of National Health Services, Regulations &amp; Coordination / WHO) &middot; Cowperthwaite, <em>A Text-Book of Materia Medica</em> (1885) and Boericke, <em>Pocket Manual of Homoeopathic Materia Medica</em> (1906) (public domain, CC0) &middot; SBL, Bakson, Dr. Reckeweg and Dr. Willmar Schwabe catalogues. Individual Pakistani brands were verified one by one against manufacturer and pharmacy listings.</p>
+<p class="text-sm text-slate-500" style="margin: 0 0 1.5rem;">Data sources: openFDA NDC Directory (CC0, public domain) &middot; OpenDoc Pakistan &mdash; Pakistan Pharmaceutical Product Registry (MIT; source: Open Data Pakistan / Kaggle, Talha Sattar) &middot; Pakistan National Essential Medicines List, S.R.O. 1423(I)/2023 (Ministry of National Health Services, Regulations &amp; Coordination / WHO) &middot; Cowperthwaite, <em>A Text-Book of Materia Medica</em> (1885) and Boericke, <em>Pocket Manual of Homoeopathic Materia Medica</em> (1906) (public domain, CC0) &middot; SBL, Bakson, Dr. Reckeweg and Dr. Willmar Schwabe catalogues &middot; usage, advantages and disadvantages text from FDA drug labels via the openFDA drug label API (CC0, public domain). Individual Pakistani brands were verified one by one against manufacturer and pharmacy listings.</p>
 
 <!-- Results (empty container — populated by the data loader below; no medicine data is hard-coded in this file) -->
 <section class="card p-4 md:p-6" id="search-results" aria-live="polite">
@@ -648,7 +648,7 @@
             function formatSource(med) {
                 if (!med.src) return '';
                 if (med.src === 'openFDA-NDC') {
-                    return 'Source: openFDA NDC Directory (CC0 public domain)';
+                    return 'Source: FDA drug labels via the openFDA drug label API (CC0 public domain)';
                 }
                 if (/^https?:\/\//.test(med.src)) {
                     return 'Source: <a class="text-primary hover:underline" href="' + escapeHtml(med.src) +

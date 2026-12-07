@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<link href="https://gymtranning.com/search.html" rel="canonical">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<!-- SEO Optimized Title -->
+<title>Search | GymTranning</title>
+<!-- SEO Meta Tags -->
+<meta name="description" content="Search GymTranning for free workout plans, calorie and BMI calculators, diet planners, nutrition guides, blog articles and medicines.">
+<meta name="keywords" content="search gymtranning, gym search, workout search, calorie calculator, bmi calculator, diet planner, fitness guides">
+<meta content="GymTranning Editorial Team" name="author">
+<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<!-- Open Graph / Facebook -->
+<meta content="website" property="og:type">
+<meta content="https://gymtranning.com/search.html" property="og:url">
+<meta content="GymTranning" property="og:site_name">
+<meta content="Search | GymTranning" property="og:title">
+<meta content="Search GymTranning for free workout plans, calorie and BMI calculators, diet planners, nutrition guides, blog articles and medicines." property="og:description">
+<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="en_US" property="og:locale">
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card">
+<meta content="https://gymtranning.com/search.html" name="twitter:url">
+<meta content="Search | GymTranning" name="twitter:title">
+<meta content="Search GymTranning for free workout plans, calorie and BMI calculators, diet planners, nutrition guides, blog articles and medicines." name="twitter:description">
+<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
+<!-- Favicon -->
+<link href="/favicon.ico" rel="icon" type="image/x-icon">
+<link href="/favicon.svg" rel="icon" type="image/svg+xml">
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
+<link href="/manifest.json" rel="manifest">
+<!-- Preconnect & Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<link as="style" href="css/tailwind.min.css" rel="preload">
+<link href="css/tailwind.min.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" rel="stylesheet">
+<noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></noscript>
+<style>
+        /* Global Styles (same as homepage) */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F8F9FA;
+            color: #2D3748;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            overscroll-behavior-x: none;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            color: #2D3748;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #0F766E 0%, #134E4A 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 201, 167, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 201, 167, 0.4);
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #1D4ED8 0%, #00796B 100%);
+            color: white;
+        }
+        .hero-section h1 { color: white; }
+        #footer-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+        /* Search-specific styles */
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fff;
+            border: 2px solid #0F766E;
+            border-radius: 12px;
+            padding: 0.35rem 0.35rem 0.35rem 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            color: #2D3748;
+            background: transparent;
+            min-width: 0;
+        }
+        .search-box input::placeholder { color: #A0AEC0; }
+        .search-box .fa-search { color: #0F766E; font-size: 1.1rem; }
+        .search-clear {
+            border: none;
+            background: #EDF2F7;
+            color: #4A5568;
+            border-radius: 8px;
+            padding: 0.4rem 0.7rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .search-clear.visible { display: inline-block; }
+        .result-item {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #EDF2F7;
+        }
+        .result-item:last-child { border-bottom: none; }
+        .result-item h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+        .result-item h3 a { color: #1D4ED8; text-decoration: none; }
+        .result-item h3 a:hover { text-decoration: underline; }
+        .result-item p { margin: 0; color: #4A5568; font-size: 0.95rem; }
+        .cat-chip {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #0F766E;
+            background: #CCFBF1;
+            border-radius: 999px;
+            padding: 0.15rem 0.6rem;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        .cat-chip.cat-blog { color: #1D4ED8; background: #DBEAFE; }
+        .cat-chip.cat-planner { color: #9D174D; background: #FCE7F3; }
+        .cat-chip.cat-medicine { color: #92400E; background: #FEF3C7; }
+        .cat-chip.cat-guide { color: #5B21B6; background: #EDE9FE; }
+        .cat-chip.cat-info { color: #374151; background: #E5E7EB; }
+        .search-status { color: #718096; font-size: 0.95rem; margin: 1rem 0 0.5rem; }
+        .search-status strong { color: #2D3748; }
+        .no-results-box {
+            background: #fff;
+            border: 1px solid #FED7D7;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        .no-results-box h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+        .popular-links { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+        .popular-links li { margin: 0.35rem 0; }
+        .popular-links a { color: #1D4ED8; text-decoration: none; font-weight: 500; }
+        .popular-links a:hover { text-decoration: underline; }
+        .search-error {
+            background: #FED7D7;
+            color: #9B2C2C;
+            border: 1px solid #FEB2B2;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-top: 1rem;
+        }
+        .byline { color: #718096; font-size: 0.85rem; }
+</style>
+</head>
+<body class="overflow-x-hidden">
+<a class="skip-link" href="#main-content" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#2563eb;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
+<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/sitemap.html">All Pages</a></nav></noscript></div>
+<!-- Hero Section -->
+<div class="hero-section py-4 md:py-6 px-4">
+<div class="max-w-7xl mx-auto text-center">
+<h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Search GymTranning</h1>
+<p class="text-xl md:text-2xl text-white mb-4 max-w-3xl mx-auto">Find workouts, calculators, diet plans, guides and medicines — instantly.</p>
+</div>
+</div>
+<main class="mt-2 md:mt-4 px-4 mb-4 md:mb-6 max-w-7xl mx-auto relative" id="main-content">
+<div class="max-w-3xl mx-auto">
+<form id="search-form" role="search" action="/search.html" method="get">
+<div class="search-box">
+<i class="fas fa-search" aria-hidden="true"></i>
+<input type="search" id="search-input" name="q" autofocus autocomplete="off" placeholder="Search workouts, calculators, diets, medicines..." aria-label="Search GymTranning">
+<button type="button" class="search-clear" id="search-clear" aria-label="Clear search">&times; Clear</button>
+</div>
+</form>
+<p class="search-status" id="search-status" aria-live="polite">Type to search workouts, calculators, diets and more.</p>
+<div id="search-results"></div>
+<div id="search-no-results" class="no-results-box" hidden>
+<h2>No results found</h2>
+<p>We couldn't find anything matching your search. Check the spelling, try a shorter or more general word (for example "protein" instead of "protein powder for weight gain"), or try one of our most popular pages:</p>
+<ul class="popular-links">
+<li><a href="/">GymTranning Home</a></li>
+<li><a href="/caloriecalculator.html">Calorie Calculator</a></li>
+<li><a href="/bmi-calculator.html">BMI Calculator</a></li>
+<li><a href="/workoutplanner.html">Workout Planner</a></li>
+<li><a href="/dietplanner.html">Diet Planner</a></li>
+<li><a href="/blog.html">Fitness Blog</a></li>
+</ul>
+</div>
+<div id="search-error" class="search-error" hidden>
+<strong>Search is temporarily unavailable.</strong> The search index could not be loaded. Please check your connection and refresh the page, or browse the <a href="/sitemap.html">site map</a> instead.
+</div>
+<p class="byline mt-6">By GymTranning Editorial Team &middot; Updated 7 December 2026</p>
+</div>
+</main>
+<!-- Footer placeholder -->
+<div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a></nav></noscript></div>
+<!-- Centralized Layout Loader (Navbar & Footer) -->
+<script defer src="layout.js"></script>
+<script>
+(function () {
+    'use strict';
+    var INDEX_URL = 'js/search-index.json';
+    var MAX_RESULTS = 30;
+    var DEBOUNCE_MS = 150;
+
+    /* Roman Urdu -> English alias map. Only maps to terms that plausibly
+       exist in the index (fitness, nutrition, body-part and health words).
+       Keep this small and documented; do not invent page content. */
+    var ALIASES = {
+        'wazan': 'weight',
+        'motapa': 'weight loss',
+        'patla': 'weight gain',
+        'pet': 'belly stomach abs',
+        'kamar': 'waist back',
+        'seenah': 'chest',
+        'bazu': 'arms biceps',
+        'taqat': 'strength',
+        'sehat': 'health',
+        'kamar dard': 'back pain',
+        'ghutna': 'knee',
+        'kandha': 'shoulder',
+        'taang': 'legs',
+        'khana': 'nutrition food',
+        'warzish': 'workout exercise',
+        'neend': 'sleep',
+        'dawai': 'medicine',
+        'sugar': 'diabetes blood sugar'
+    };
+
+    var input = document.getElementById('search-input');
+    var statusEl = document.getElementById('search-status');
+    var resultsEl = document.getElementById('search-results');
+    var noResultsEl = document.getElementById('search-no-results');
+    var errorEl = document.getElementById('search-error');
+    var clearBtn = document.getElementById('search-clear');
+    var form = document.getElementById('search-form');
+
+    var pages = null;      // loaded index pages
+    var indexFailed = false;
+    var debounceTimer = null;
+
+    function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    /* Expand a query with the Roman Urdu alias map. Multi-word phrases are
+       checked first (e.g. "kamar dard"), then single words. */
+    function expandQuery(query) {
+        var q = ' ' + query.toLowerCase().trim() + ' ';
+        var extra = [];
+        Object.keys(ALIASES).forEach(function (key) {
+            if (q.indexOf(' ' + key + ' ') !== -1) {
+                extra.push(ALIASES[key]);
+            }
+        });
+        return extra.length ? (query + ' ' + extra.join(' ')) : query;
+    }
+
+    function tokenize(text) {
+        return String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    }
+
+    /* Rank pages for a query. Title-token matches score highest, then
+       keyword matches, then description matches. Returns at most 30 pages. */
+    function searchPages(pages, rawQuery) {
+        var query = expandQuery(rawQuery);
+        var tokens = tokenize(query);
+        if (!tokens.length) return [];
+        var scored = [];
+        pages.forEach(function (page) {
+            var titleTokens = tokenize(page.t);
+            var descTokens = tokenize(page.d);
+            var kwTokens = [];
+            (page.k || []).forEach(function (kw) { kwTokens = kwTokens.concat(tokenize(kw)); });
+            var catTokens = tokenize(page.c);
+            var titleHits = 0, kwHits = 0, descHits = 0, catHits = 0;
+            tokens.forEach(function (tok) {
+                if (titleTokens.indexOf(tok) !== -1) titleHits++;
+                else if (kwTokens.indexOf(tok) !== -1) kwHits++;
+                else if (descTokens.indexOf(tok) !== -1) descHits++;
+                else if (catTokens.indexOf(tok) !== -1) catHits++;
+            });
+            var matched = titleHits + kwHits + descHits + catHits;
+            if (matched === 0) return;
+            var score = titleHits * 10 + kwHits * 5 + descHits * 2 + catHits * 1;
+            scored.push({ page: page, score: score, matched: matched });
+        });
+        scored.sort(function (a, b) {
+            if (b.score !== a.score) return b.score - a.score;
+            if (b.matched !== a.matched) return b.matched - a.matched;
+            return a.page.t.localeCompare(b.page.t);
+        });
+        return scored.slice(0, MAX_RESULTS).map(function (s) { return s.page; });
+    }
+
+    function catClass(cat) {
+        var c = String(cat || '').toLowerCase();
+        if (c === 'blog') return 'cat-blog';
+        if (c === 'planner') return 'cat-planner';
+        if (c === 'medicine') return 'cat-medicine';
+        if (c === 'guide') return 'cat-guide';
+        if (c === 'info') return 'cat-info';
+        return '';
+    }
+
+    function renderResults(results, query) {
+        resultsEl.innerHTML = '';
+        noResultsEl.hidden = true;
+        if (!results.length) {
+            statusEl.innerHTML = 'No results for <strong>' + escapeHtml(query) + '</strong>.';
+            noResultsEl.hidden = false;
+            return;
+        }
+        statusEl.innerHTML = results.length + (results.length === 1 ? ' result' : ' results') +
+            ' for <strong>' + escapeHtml(query) + '</strong>.';
+        results.forEach(function (page) {
+            var snippet = page.d || ((page.k || []).join(', '));
+            var item = document.createElement('article');
+            item.className = 'card result-item';
+            var h = document.createElement('h3');
+            var a = document.createElement('a');
+            a.href = page.u;
+            a.textContent = page.t;
+            h.appendChild(a);
+            if (page.c) {
+                var chip = document.createElement('span');
+                chip.className = 'cat-chip ' + catClass(page.c);
+                chip.textContent = page.c;
+                h.appendChild(chip);
+            }
+            var p = document.createElement('p');
+            p.textContent = snippet;
+            item.appendChild(h);
+            item.appendChild(p);
+            resultsEl.appendChild(item);
+        });
+    }
+
+    function runSearch(query) {
+        var q = (query || '').trim();
+        clearBtn.classList.toggle('visible', q.length > 0);
+        if (!q) {
+            resultsEl.innerHTML = '';
+            noResultsEl.hidden = true;
+            statusEl.textContent = indexFailed
+                ? 'Search is unavailable — the index could not be loaded.'
+                : 'Type to search workouts, calculators, diets and more.';
+            return;
+        }
+        if (indexFailed) {
+            statusEl.textContent = 'Search is unavailable — the index could not be loaded.';
+            return;
+        }
+        if (!pages) {
+            statusEl.textContent = 'Loading search index...';
+            return;
+        }
+        renderResults(searchPages(pages, q), q);
+    }
+
+    function scheduleSearch() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(function () { runSearch(input.value); }, DEBOUNCE_MS);
+    }
+
+    input.addEventListener('input', scheduleSearch);
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearTimeout(debounceTimer);
+        runSearch(input.value);
+    });
+    clearBtn.addEventListener('click', function () {
+        input.value = '';
+        input.focus();
+        runSearch('');
+    });
+
+    /* Read ?q= on load (the nav search box jumps here with ?q=). */
+    var params = new URLSearchParams(window.location.search);
+    var initialQ = params.get('q') || '';
+    if (initialQ) input.value = initialQ;
+
+    statusEl.textContent = 'Loading search index...';
+    fetch(INDEX_URL)
+        .then(function (resp) {
+            if (!resp.ok) throw new Error('Index request failed: ' + resp.status);
+            return resp.json();
+        })
+        .then(function (data) {
+            pages = data.pages || [];
+            errorEl.hidden = true;
+            runSearch(input.value);
+        })
+        .catch(function (err) {
+            indexFailed = true;
+            errorEl.hidden = false;
+            statusEl.textContent = 'Search is unavailable — the index could not be loaded.';
+            if (window.console && console.warn) console.warn('Search index failed to load:', err);
+        });
+})();
+</script>
+</body></html>

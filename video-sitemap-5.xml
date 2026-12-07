@@ -5,33 +5,31 @@
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-mobility-and-stretch.jpg</video:thumbnail_loc>
-      <video:title>Core Mobility &amp; Stretch</video:title>
-      <video:description>Target your spine. Core with deep mobility movements that improve posture and reduce lower back tension.</video:description>
+      <video:title>Jump Squat</video:title>
+      <video:description>Drop into a deep squat and jump up explosively to build lower-body power.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4</video:content_loc>
       <video:duration>10</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dyanmic-flow-stretching.jpg</video:thumbnail_loc>
-      <video:title>Dynamic Flow Stretching</video:title>
-      <video:description>A flowing full-body stretch sequence that warms up joints. Increases range of motion before heavy lifting.</video:description>
+      <video:title>Barbell Deadlift Hold</video:title>
+      <video:description>Hold a loaded barbell in the deadlift position to build grip, back and posterior-chain strength.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Dyanmic%20Flow%20Stretching.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-hip-and-ankle-mobility.jpg</video:thumbnail_loc>
@@ -43,175 +41,121 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-post-workout-cool-down.jpg</video:thumbnail_loc>
-      <video:title>Post-Workout Cool Down</video:title>
-      <video:description>Reduce muscle soreness. Improve recovery with this complete cool down stretch after your workout.</video:description>
+      <video:title>Pike Push-Up</video:title>
+      <video:description>Press up from a pike position with hips high to target the shoulders and triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Post-Workout%20Cool%20Down.mp4</video:content_loc>
       <video:duration>11</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
-    <loc>https://gymtranning.com/</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-daily-stretching.jpg</video:thumbnail_loc>
-      <video:title>Daily Full Body Stretching</video:title>
-      <video:description>A complete daily stretching routine for every major muscle group — perfect for morning or evening flexibility normal levels.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Daily%20Stretching.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-<url>
-    <loc>https://gymtranning.com/</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-lower-body-deep-stretch.jpg</video:thumbnail_loc>
-      <video:title>Lower Body Deep Stretch</video:title>
-      <video:description>Deeply stretch hamstrings, glutes, hip flexors. Calves to relieve tightness and improve leg mobility.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Lower%20Body%20Deep%20Stretch.mp4</video:content_loc>
-      <video:duration>11</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-office-worker-stretch-break.jpg</video:thumbnail_loc>
-      <video:title>Office Worker Stretch Break</video:title>
-      <video:description>Counter the effects of prolonged sitting with targeted stretches for the neck, back, hips. Shoulders.</video:description>
+      <video:title>Pike Push-Up</video:title>
+      <video:description>Press up from a pike position with hips high to target the shoulders and triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Office%20Worker%20Stretch%20Break.mp4</video:content_loc>
       <video:duration>11</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0349.jpg</video:thumbnail_loc>
-      <video:title>Hamstring &amp; Lower Back Stretch</video:title>
-      <video:description>Deep stretch for hamstrings. Lower back to relieve tension and improve flexibility.</video:description>
+      <video:title>Donkey Kick — Glute Activation</video:title>
+      <video:description>Kick one leg up and back from all fours to activate and strengthen the glutes.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0349.mp4</video:content_loc>
       <video:duration>17</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
-    <loc>https://gymtranning.com/</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0350.jpg</video:thumbnail_loc>
-      <video:title>Chest &amp; Shoulder Opener</video:title>
-      <video:description>Open up tight chest. Shoulder muscles for better posture and upper body mobility.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0350.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0351.jpg</video:thumbnail_loc>
-      <video:title>Quad &amp; Hip Flexor Stretch</video:title>
-      <video:description>Lengthen tight quads. Hip flexors — crucial for athletes who sit for long periods.</video:description>
+      <video:title>Standing Chest Stretch</video:title>
+      <video:description>Press your hands against a rack upright and lean forward to stretch the chest and front shoulders.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0351.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0352.jpg</video:thumbnail_loc>
-      <video:title>Thoracic Spine Mobility</video:title>
-      <video:description>Improve thoracic spine rotation. Extension for a healthier, more mobile upper back.</video:description>
+      <video:title>Seated Forward Fold Stretch</video:title>
+      <video:description>Sit with legs extended and reach toward your toes to stretch the hamstrings and lower back.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0352.mp4</video:content_loc>
       <video:duration>15</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0353.jpg</video:thumbnail_loc>
-      <video:title>Glute &amp; Piriformis Stretch</video:title>
-      <video:description>Release tension in the glutes. Piriformis muscle to reduce hip tightness and sciatic pain.</video:description>
+      <video:title>Seated Hamstring Stretch</video:title>
+      <video:description>Sit with one leg extended and reach toward its foot to stretch the hamstring and calf.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0353.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0355.jpg</video:thumbnail_loc>
-      <video:title>Calf &amp; Achilles Stretch</video:title>
-      <video:description>Stretch the calves. Achilles tendon to avoid tightness and improve lower leg mobility.</video:description>
+      <video:title>Standing Quad Stretch</video:title>
+      <video:description>Stand on one leg and pull the other foot toward your glutes to stretch the quadriceps and hip flexors.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0355.mp4</video:content_loc>
       <video:duration>8</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0356.jpg</video:thumbnail_loc>
-      <video:title>Neck &amp; Trap Release</video:title>
-      <video:description>Release tension in the neck. Trapezius muscles — ideal after heavy upper body sessions.</video:description>
+      <video:title>Forward Lunge</video:title>
+      <video:description>Step forward into a deep lunge to stretch and strengthen the hips, glutes and thighs.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0356.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0357.jpg</video:thumbnail_loc>
@@ -223,10 +167,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0359.jpg</video:thumbnail_loc>
@@ -238,175 +181,163 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0361.jpg</video:thumbnail_loc>
-      <video:title>Standing Full Body Stretch</video:title>
-      <video:description>A comprehensive standing stretch sequence targeting all major muscle groups from head to toe.</video:description>
+      <video:title>Wall Calf Stretch</video:title>
+      <video:description>Face a wall with hands on it and press the back heel down to stretch the calf.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0361.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0362.jpg</video:thumbnail_loc>
-      <video:title>Spinal Decompression Stretch</video:title>
-      <video:description>Decompress the spine with gentle traction movements to relieve pressure after heavy compound lifts.</video:description>
+      <video:title>Cobra Stretch</video:title>
+      <video:description>Lie face down and press up through your hands to arch the spine and stretch the abdominals.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0362.mp4</video:content_loc>
       <video:duration>15</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0363.jpg</video:thumbnail_loc>
-      <video:title>Wrist &amp; Forearm Flexibility</video:title>
-      <video:description>Improve wrist mobility. Forearm flexibility — key for bench press and overhead movements.</video:description>
+      <video:title>Lying Knee-to-Chest Stretch</video:title>
+      <video:description>Lie on your back and pull one knee toward your chest to stretch the glutes, hips and lower back.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0363.mp4</video:content_loc>
       <video:duration>14</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0364.jpg</video:thumbnail_loc>
-      <video:title>Shoulder Capsule Stretch</video:title>
-      <video:description>Target the shoulder capsule. Rotator cuff with deep stretches for injury avoiding.</video:description>
+      <video:title>Seated Spinal Twist</video:title>
+      <video:description>Sit with legs extended and twist your torso to stretch the spine, obliques and hips.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0364.mp4</video:content_loc>
       <video:duration>10</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0365.jpg</video:thumbnail_loc>
-      <video:title>IT Band &amp; TFL Release</video:title>
-      <video:description>Stretch the IT band. TFL to reduce knee pain and improve leg day recovery.</video:description>
+      <video:title>Seated Wrist Stretch</video:title>
+      <video:description>Sit cross-legged and gently pull your fingers back to stretch the wrist flexors and forearms.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0365.mp4</video:content_loc>
       <video:duration>15</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0366.jpg</video:thumbnail_loc>
-      <video:title>Active Recovery Flow</video:title>
-      <video:description>A gentle active recovery stretch routine to keep blood flowing. Muscles supple on rest days.</video:description>
+      <video:title>Lying Hamstring Stretch</video:title>
+      <video:description>Lie on your back and hold one leg raised to stretch the hamstring and calf.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0366.mp4</video:content_loc>
       <video:duration>15</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0368.jpg</video:thumbnail_loc>
-      <video:title>Full Body Flexibility Routine</video:title>
-      <video:description>A complete head-to-toe flexibility session to improve overall range of motion. Movement quality.</video:description>
+      <video:title>Jumping Jacks</video:title>
+      <video:description>Jump your feet out and arms overhead, then back in, for a full-body cardio warm-up.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0368.mp4</video:content_loc>
       <video:duration>15</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0254.jpg</video:thumbnail_loc>
-      <video:title>Barbell Back Squat</video:title>
-      <video:description>The king of all leg exercises — build quad, hamstring. Glute mass with the classic barbell back squat.</video:description>
+      <video:title>Lying Leg Curl</video:title>
+      <video:description>Curl the pad toward your glutes on the lying leg curl machine to isolate the hamstrings.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0254.mp4</video:content_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0255.jpg</video:thumbnail_loc>
-      <video:title>Romanian Deadlift (RDL)</video:title>
-      <video:description>Target your hamstrings. Glutes with this key hip hinge movement for posterior chain strength.</video:description>
+      <video:title>Leg Press Machine</video:title>
+      <video:description>Press the platform away with your feet on the leg press machine to build the quads and glutes.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0255.mp4</video:content_loc>
       <video:duration>19</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0262.jpg</video:thumbnail_loc>
-      <video:title>Standing Calf Raises</video:title>
-      <video:description>Build thick. Defined calves with heavy standing calf raises for complete lower leg development.</video:description>
+      <video:title>Leg Press Machine</video:title>
+      <video:description>Press the platform away with your feet on the leg press machine to build the quads and glutes.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0262.mp4</video:content_loc>
       <video:duration>13</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0222.jpg</video:thumbnail_loc>
-      <video:title>Lateral Raises — Side Delts</video:title>
-      <video:description>Isolate the lateral deltoid head to create wide. Capped shoulders with controlled lateral raises.</video:description>
+      <video:title>Overhead Barbell Press</video:title>
+      <video:description>Press a barbell overhead from shoulder height to build shoulder mass and pressing strength.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0222.mp4</video:content_loc>
       <video:duration>22</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0224.jpg</video:thumbnail_loc>
@@ -418,10 +349,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0225.jpg</video:thumbnail_loc>
@@ -433,280 +363,247 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0226.jpg</video:thumbnail_loc>
-      <video:title>Cable Lateral Raise</video:title>
-      <video:description>Achieve constant tension on the side delts throughout the full range of motion with cable lateral raises.</video:description>
+      <video:title>Dumbbell Lateral Raise</video:title>
+      <video:description>Raise dumbbells out to your sides to shoulder height to isolate the lateral deltoids.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0226.mp4</video:content_loc>
       <video:duration>17</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0227.jpg</video:thumbnail_loc>
-      <video:title>Face Pulls — Rear Delt &amp; Rotator Cuff</video:title>
-      <video:description>Strengthen rear delts. Rotator cuff with face pulls — key for shoulder health and injury avoiding.</video:description>
+      <video:title>Barbell Shrug</video:title>
+      <video:description>Hold a barbell at thigh level and shrug your shoulders up to build the upper traps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0227.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0228.jpg</video:thumbnail_loc>
-      <video:title>Upright Row</video:title>
-      <video:description>Build upper traps and lateral delts together with this compound pulling movement.</video:description>
+      <video:title>Lat Pulldown</video:title>
+      <video:description>Sit at the cable machine and pull the wide bar down to your chest to work the lats and biceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0228.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0229.jpg</video:thumbnail_loc>
-      <video:title>Plate Front Raise</video:title>
-      <video:description>Add variety to front delt training with plate front raises for enhanced mind-muscle connection.</video:description>
+      <video:title>Dumbbell Front Raise</video:title>
+      <video:description>Raise a dumbbell forward to shoulder height to target the front deltoids.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0229.mp4</video:content_loc>
       <video:duration>20</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
-    <loc>https://gymtranning.com/</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0231.jpg</video:thumbnail_loc>
-      <video:title>Cable Front Raise</video:title>
-      <video:description>Constant tension cable front raise to fully activate the anterior deltoid for size. Strength.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0231.mp4</video:content_loc>
-      <video:duration>19</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0233.jpg</video:thumbnail_loc>
-      <video:title>Seated Dumbbell Lateral Raise</video:title>
-      <video:description>Eliminate body momentum with seated lateral raises for strict side delt isolation. Growth.</video:description>
+      <video:title>One-Arm Dumbbell Row</video:title>
+      <video:description>Row a dumbbell to your torso from a bent-over position to build the lats and upper back.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0233.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0234.jpg</video:thumbnail_loc>
-      <video:title>Push Press — Explosive Shoulder Power</video:title>
-      <video:description>Build explosive shoulder power. Strength with the push press using leg drive to overload the delts.</video:description>
+      <video:title>Seated Dumbbell Shoulder Press</video:title>
+      <video:description>Press dumbbells overhead from a seated position to build strict shoulder strength.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0234.mp4</video:content_loc>
       <video:duration>20</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0237.jpg</video:thumbnail_loc>
-      <video:title>Single-Arm Cable Lateral</video:title>
-      <video:description>Single-arm cable lateral raises for improved muscle symmetry. Unilateral side delt development.</video:description>
+      <video:title>Cable Face Pull</video:title>
+      <video:description>Pull a high cable toward your face with elbows high to strengthen the rear delts and upper back.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0237.mp4</video:content_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0238.jpg</video:thumbnail_loc>
-      <video:title>Rear Delt Machine Fly</video:title>
-      <video:description>Use the fly machine reversed to isolate rear deltoids with strict form. Full range of motion.</video:description>
+      <video:title>Cable Face Pull</video:title>
+      <video:description>Pull a high cable toward your face with elbows high to strengthen the rear delts and upper back.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0238.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0239.jpg</video:thumbnail_loc>
-      <video:title>DB Bent-Over Reverse Fly</video:title>
-      <video:description>Target rear delts. Upper back simultaneously for improved shoulder balance and aesthetics.</video:description>
+      <video:title>Cable Face Pull</video:title>
+      <video:description>Pull a high cable toward your face with elbows high to strengthen the rear delts and upper back.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0239.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0240.jpg</video:thumbnail_loc>
-      <video:title>Landmine Press</video:title>
-      <video:description>Build shoulder strength. Stability with the landmine press — great for shoulder-friendly pressing.</video:description>
+      <video:title>Single-Arm Cable Lateral Raise</video:title>
+      <video:description>Raise one arm out to the side against cable resistance to isolate the lateral deltoid.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0240.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0241.jpg</video:thumbnail_loc>
-      <video:title>Z-Press — Core &amp; Shoulder Stability</video:title>
-      <video:description>Press from a seated floor position to challenge core stability. Strict shoulder strength.</video:description>
+      <video:title>Single-Arm Cable Lateral Raise</video:title>
+      <video:description>Raise one arm out to the side against cable resistance to isolate the lateral deltoid.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0241.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0244.jpg</video:thumbnail_loc>
-      <video:title>Shoulder Width Superset</video:title>
-      <video:description>Superset lateral raises with overhead press for maximum side delt pump. Width gains.</video:description>
+      <video:title>Single-Arm Cable Lateral Raise</video:title>
+      <video:description>Raise one arm out to the side against cable resistance to isolate the lateral deltoid.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0244.mp4</video:content_loc>
       <video:duration>17</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0245.jpg</video:thumbnail_loc>
-      <video:title>Cable Y-Raise — Lower Trap &amp; Rear Delt</video:title>
-      <video:description>Strengthen lower traps. Rear delts with the Y-raise for improved scapular health and posture.</video:description>
+      <video:title>Single-Arm Cable Lateral Raise</video:title>
+      <video:description>Raise one arm out to the side against cable resistance to isolate the lateral deltoid.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0245.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0246.jpg</video:thumbnail_loc>
-      <video:title>Band Pull-Aparts</video:title>
-      <video:description>Use resistance bands to activate. Strengthen rear delts and rotator cuff muscles efficiently.</video:description>
+      <video:title>Cable Pull-Apart</video:title>
+      <video:description>Hold a cable handle with both hands and pull it apart at chest height to work the rear delts and upper back.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0246.mp4</video:content_loc>
       <video:duration>17</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0252.jpg</video:thumbnail_loc>
-      <video:title>Shoulder Finisher — Drop Set</video:title>
-      <video:description>Finish your shoulder workout with a brutal drop set of lateral raises for maximum muscle fatigue. Growth.</video:description>
+      <video:title>Plate Overhead Raise</video:title>
+      <video:description>Raise a weight plate from waist height to overhead with both hands to work the front delts and traps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0252.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0253.jpg</video:thumbnail_loc>
-      <video:title>Shoulder Stability &amp; Activation</video:title>
-      <video:description>Activation drills. Stability exercises to prepare your shoulders and avoid injury before heavy pressing.</video:description>
+      <video:title>Leg Extension (Machine)</video:title>
+      <video:description>Extend your legs against the pad on the leg extension machine to isolate the quadriceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0253.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0184.jpg</video:thumbnail_loc>
-      <video:title>Close-Grip Bench Press</video:title>
-      <video:description>Overload the triceps with the close-grip bench press — the best compound movement for triceps mass.</video:description>
+      <video:title>Cross-Body Dumbbell Curl</video:title>
+      <video:description>Curl a dumbbell across your body toward the opposite shoulder to target the biceps and brachialis.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/tri-scps/MVI_0184.mp4</video:content_loc>
       <video:duration>14</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0186.jpg</video:thumbnail_loc>
@@ -718,55 +615,51 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0187.jpg</video:thumbnail_loc>
-      <video:title>Skull Crushers (EZ Bar)</video:title>
-      <video:description>Build tricep mass. Strength with skull crushers — a classic mass builder for the tricep long head.</video:description>
+      <video:title>Overhead Tricep Extension</video:title>
+      <video:description>Extend a dumbbell overhead and lower it behind your head to stretch and strengthen the long head of the triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/tri-scps/MVI_0187.mp4</video:content_loc>
       <video:duration>15</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0188.jpg</video:thumbnail_loc>
-      <video:title>Rope Pushdown</video:title>
-      <video:description>Achieve maximum tricep peak contraction with the rope pushdown. Thumbs-down finish position.</video:description>
+      <video:title>Overhead Tricep Extension</video:title>
+      <video:description>Extend a dumbbell overhead and lower it behind your head to stretch and strengthen the long head of the triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/tri-scps/MVI_0188.mp4</video:content_loc>
       <video:duration>12</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0190.jpg</video:thumbnail_loc>
-      <video:title>Kickbacks — Tricep Isolation</video:title>
-      <video:description>Fully contract the tricep at the top of each rep with dumbbell kickbacks for shape. Definition.</video:description>
+      <video:title>Tricep Pushdown — Cable</video:title>
+      <video:description>Push a cable handle down with one arm to fully contract the triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/tri-scps/MVI_0190.mp4</video:content_loc>
       <video:duration>14</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0195.jpg</video:thumbnail_loc>
@@ -778,40 +671,37 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0341.jpg</video:thumbnail_loc>
-      <video:title>Full Body Dynamic Warm-Up</video:title>
-      <video:description>Get your whole body moving with this dynamic warm-up — perfect before any home workout session.</video:description>
+      <video:title>Lateral Lunge Warm-Up</video:title>
+      <video:description>Shift side to side into deep lateral lunges to open the hips and warm up the legs.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0341.mp4</video:content_loc>
       <video:duration>10</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0343.jpg</video:thumbnail_loc>
-      <video:title>Joint Mobility Warm-Up</video:title>
-      <video:description>Lubricate every joint from neck to ankles with this joint circulation warm-up routine.</video:description>
+      <video:title>Mountain Climbers</video:title>
+      <video:description>Drive your knees toward your chest from a plank position to raise your heart rate and work the core.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0343.mp4</video:content_loc>
       <video:duration>10</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0344.jpg</video:thumbnail_loc>
@@ -823,40 +713,37 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0345.jpg</video:thumbnail_loc>
-      <video:title>Hip &amp; Leg Activation</video:title>
-      <video:description>Wake up the glutes, hip flexors. Leg muscles with targeted activation drills before lower body workouts.</video:description>
+      <video:title>Seated Butterfly Stretch</video:title>
+      <video:description>Sit with the soles of your feet together and lean forward to stretch the inner thighs and hips.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0345.mp4</video:content_loc>
       <video:duration>11</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0346.jpg</video:thumbnail_loc>
-      <video:title>Upper Body Warm-Up</video:title>
-      <video:description>Activate shoulders, chest. Arms before upper body workouts with this targeted warm-up sequence.</video:description>
+      <video:title>Elevated Mountain Climbers</video:title>
+      <video:description>Place your feet on a bench and drive your knees toward your chest from a plank to work the core.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0346.mp4</video:content_loc>
       <video:duration>11</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0347.jpg</video:thumbnail_loc>
@@ -868,40 +755,37 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0348.jpg</video:thumbnail_loc>
-      <video:title>5-Minute Quick Warm-Up</video:title>
-      <video:description>Short on time? This 5-minute full body warm-up gets you ready to train fast. Effectively.</video:description>
+      <video:title>Marching in Place Warm-Up</video:title>
+      <video:description>March in place with high knees to gently raise your heart rate before training.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0348.mp4</video:content_loc>
       <video:duration>12</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0313.jpg</video:thumbnail_loc>
-      <video:title>Dumbbell Overhead Tricep Extension</video:title>
-      <video:description>Stretch. Build the long head of the tricep with overhead extensions for complete arm mass.</video:description>
+      <video:title>Reverse Plank</video:title>
+      <video:description>Hold a bent-knee reverse plank (reverse tabletop) with hips raised to work the glutes, core and triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/triceps/MVI_0313.mp4</video:content_loc>
       <video:duration>10</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0315.jpg</video:thumbnail_loc>
@@ -913,29 +797,27 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0317.jpg</video:thumbnail_loc>
-      <video:title>Dumbbell Kickbacks</video:title>
-      <video:description>Fully contract. Define the triceps with dumbbell kickbacks for sharp arm definition at home.</video:description>
+      <video:title>Bench Dips</video:title>
+      <video:description>Dip your body down between your hands on a bench to overload the triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/triceps/MVI_0317.mp4</video:content_loc>
       <video:duration>10</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-58.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0343.jpg</video:thumbnail_loc>
-      <video:title>Joint Mobility Warm-Up</video:title>
+      <video:title>Mountain Climbers</video:title>
       <video:description>High cortisol destroys muscle gains and slows recovery. Learn how stress hormones block muscle repair and discover science-backed strategies to lower cortisol.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0343.mp4</video:content_loc>
       <video:duration>10</video:duration>
@@ -943,14 +825,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-58.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0365.jpg</video:thumbnail_loc>
-      <video:title>IT Band &amp; TFL Release</video:title>
+      <video:title>Seated Wrist Stretch</video:title>
       <video:description>High cortisol destroys muscle gains and slows recovery. Learn how stress hormones block muscle repair and discover science-backed strategies to lower cortisol.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0365.mp4</video:content_loc>
       <video:duration>15</video:duration>
@@ -958,10 +839,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-58.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-15-minute-legs-glutes-burn-no-equipment.jpg</video:thumbnail_loc>
@@ -973,14 +853,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-59.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-flexibility-path.jpg</video:thumbnail_loc>
-      <video:title>Core Flexibility Path</video:title>
+      <video:title>Jump Squat</video:title>
       <video:description>Central nervous system fatigue is the hidden cause of training plateaus. Learn to identify CNS exhaustion signs and use recovery strategies to reset your nervous system.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Core%20Flexibility%20Path.mp4</video:content_loc>
       <video:duration>10</video:duration>
@@ -988,10 +867,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-59.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0344.jpg</video:thumbnail_loc>
@@ -1003,14 +881,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-59.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0346.jpg</video:thumbnail_loc>
-      <video:title>Upper Body Warm-Up</video:title>
+      <video:title>Elevated Mountain Climbers</video:title>
       <video:description>Central nervous system fatigue is the hidden cause of training plateaus. Learn to identify CNS exhaustion signs and use recovery strategies to reset your nervous system.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0346.mp4</video:content_loc>
       <video:duration>11</video:duration>
@@ -1018,14 +895,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-79.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-total-body-mobility-flow.jpg</video:thumbnail_loc>
-      <video:title>Total Body Mobility Flow</video:title>
+      <video:title>Barbell Deadlift Hold</video:title>
       <video:description>Release trigger points and tight muscles with self-massage techniques. Learn lacrosse ball and foam roller protocols for faster recovery between workouts.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4</video:content_loc>
       <video:duration>16</video:duration>
@@ -1033,10 +909,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-79.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-15-minute-legs-glutes-burn-no-equipment.jpg</video:thumbnail_loc>
@@ -1048,10 +923,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-79.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0347.jpg</video:thumbnail_loc>
@@ -1063,14 +937,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-89.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-and-glute-activation.jpg</video:thumbnail_loc>
-      <video:title>Office Worker Stretch Break</video:title>
+      <video:title>Pike Push-Up</video:title>
       <video:description>Rest days are growth days. Learn why taking breaks is essential for muscle repair and how to overcome the mental guilt of resting for better results.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Office%20Worker%20Stretch%20Break.mp4</video:content_loc>
       <video:duration>11</video:duration>
@@ -1078,14 +951,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-89.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-flexibility-path.jpg</video:thumbnail_loc>
-      <video:title>Core Flexibility Path</video:title>
+      <video:title>Jump Squat</video:title>
       <video:description>Rest days are growth days. Learn why taking breaks is essential for muscle repair and how to overcome the mental guilt of resting for better results.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Core%20Flexibility%20Path.mp4</video:content_loc>
       <video:duration>10</video:duration>
@@ -1093,10 +965,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-recovery-part-89.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0347.jpg</video:thumbnail_loc>
@@ -1108,14 +979,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-100.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0252.jpg</video:thumbnail_loc>
-      <video:title>Shoulder Finisher ÃƒÂ¯Ã‚Â¿Ã‚Â½ Drop Set</video:title>
+      <video:title>Plate Overhead Raise</video:title>
       <video:description>Strength is a neurological skill. Learn how your nervous system adapts to heavy lifting, recruits motor units, and drives rapid early strength gains before muscle growth.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0252.mp4</video:content_loc>
       <video:duration>16</video:duration>
@@ -1123,10 +993,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-100.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0225.jpg</video:thumbnail_loc>
@@ -1138,10 +1007,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-100.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-cable-chest-exercises.jpg</video:thumbnail_loc>
@@ -1153,14 +1021,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-14.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0254.jpg</video:thumbnail_loc>
-      <video:title>Barbell Back Squat</video:title>
+      <video:title>Lying Leg Curl</video:title>
       <video:description>Master the squat with proper technique, bracing, and programming. Learn bar position, depth cues, hip hinge mechanics, and how to add 50lbs to your squat safely.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0254.mp4</video:content_loc>
       <video:duration>21</video:duration>
@@ -1168,29 +1035,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
-    <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-14.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0231.jpg</video:thumbnail_loc>
-      <video:title>Cable Front Raise</video:title>
-      <video:description>Master the squat with proper technique, bracing, and programming. Learn bar position, depth cues, hip hinge mechanics, and how to add 50lbs to your squat safely.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0231.mp4</video:content_loc>
-      <video:duration>19</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-14.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0226.jpg</video:thumbnail_loc>
-      <video:title>Cable Lateral Raise</video:title>
+      <video:title>Dumbbell Lateral Raise</video:title>
       <video:description>Master the squat with proper technique, bracing, and programming. Learn bar position, depth cues, hip hinge mechanics, and how to add 50lbs to your squat safely.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0226.mp4</video:content_loc>
       <video:duration>17</video:duration>
@@ -1198,14 +1049,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-25.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0229.jpg</video:thumbnail_loc>
-      <video:title>Plate Front Raise</video:title>
+      <video:title>Dumbbell Front Raise</video:title>
       <video:description>Bench press more weight with perfect technique. Learn grip width, leg drive, bar path, and programming strategies to break through plateaus.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0229.mp4</video:content_loc>
       <video:duration>20</video:duration>
@@ -1213,14 +1063,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-25.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0238.jpg</video:thumbnail_loc>
-      <video:title>Rear Delt Machine Fly</video:title>
+      <video:title>Cable Face Pull</video:title>
       <video:description>Bench press more weight with perfect technique. Learn grip width, leg drive, bar path, and programming strategies to break through plateaus.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0238.mp4</video:content_loc>
       <video:duration>18</video:duration>
@@ -1228,14 +1077,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-25.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0262.jpg</video:thumbnail_loc>
-      <video:title>Standing Calf Raises</video:title>
+      <video:title>Leg Press Machine</video:title>
       <video:description>Bench press more weight with perfect technique. Learn grip width, leg drive, bar path, and programming strategies to break through plateaus.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0262.mp4</video:content_loc>
       <video:duration>13</video:duration>
@@ -1243,10 +1091,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-32.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0225.jpg</video:thumbnail_loc>
@@ -1258,14 +1105,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-32.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0255.jpg</video:thumbnail_loc>
-      <video:title>Romanian Deadlift (RDL)</video:title>
+      <video:title>Leg Press Machine</video:title>
       <video:description>Deadlift heavier with proper setup and technique. Learn conventional vs sumo, hip hinge mechanics, bracing, and how to pull from the floor with raw power.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0255.mp4</video:content_loc>
       <video:duration>19</video:duration>
@@ -1273,14 +1119,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-32.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0234.jpg</video:thumbnail_loc>
-      <video:title>Push Press Ã¯Â¿Â½ Explosive Shoulder Power</video:title>
+      <video:title>Seated Dumbbell Shoulder Press</video:title>
       <video:description>Deadlift heavier with proper setup and technique. Learn conventional vs sumo, hip hinge mechanics, bracing, and how to pull from the floor with raw power.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0234.mp4</video:content_loc>
       <video:duration>20</video:duration>
@@ -1288,14 +1133,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-35.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0228.jpg</video:thumbnail_loc>
-      <video:title>Upright Row</video:title>
+      <video:title>Lat Pulldown</video:title>
       <video:description>Periodize your training for continuous strength gains. Learn linear progression, wave periodization, and how to structure training blocks for maximum results.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0228.mp4</video:content_loc>
       <video:duration>16</video:duration>
@@ -1303,14 +1147,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-35.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0234.jpg</video:thumbnail_loc>
-      <video:title>Push Press Ã¯Â¿Â½ Explosive Shoulder Power</video:title>
+      <video:title>Seated Dumbbell Shoulder Press</video:title>
       <video:description>Periodize your training for continuous strength gains. Learn linear progression, wave periodization, and how to structure training blocks for maximum results.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0234.mp4</video:content_loc>
       <video:duration>20</video:duration>
@@ -1318,10 +1161,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-35.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/building-mid-back-thickness-with-rows.jpg</video:thumbnail_loc>
@@ -1333,10 +1175,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-48.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0246.jpg</video:thumbnail_loc>
@@ -1348,14 +1189,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-48.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0246.jpg</video:thumbnail_loc>
-      <video:title>Band Pull-Aparts</video:title>
+      <video:title>Cable Pull-Apart</video:title>
       <video:description>Master the Valsalva maneuver for safer, heavier lifts. Learn proper core bracing, intra-abdominal pressure, and when this technique should and should not be used.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0246.mp4</video:content_loc>
       <video:duration>17</video:duration>
@@ -1363,14 +1203,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-48.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0227.jpg</video:thumbnail_loc>
-      <video:title>Face Pulls Ã¯Â¿Â½ Rear Delt &amp; Rotator Cuff</video:title>
+      <video:title>Barbell Shrug</video:title>
       <video:description>Master the Valsalva maneuver for safer, heavier lifts. Learn proper core bracing, intra-abdominal pressure, and when this technique should and should not be used.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0227.mp4</video:content_loc>
       <video:duration>18</video:duration>
@@ -1378,10 +1217,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-70.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0240.jpg</video:thumbnail_loc>
@@ -1393,14 +1231,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-70.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0240.jpg</video:thumbnail_loc>
-      <video:title>Landmine Press</video:title>
+      <video:title>Single-Arm Cable Lateral Raise</video:title>
       <video:description>Activate your nervous system before heavy lifting with neural excitation warmups. Learn post-activation potentiation, ramp-up sets, and CNS priming.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0240.mp4</video:content_loc>
       <video:duration>16</video:duration>
@@ -1408,10 +1245,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-70.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0224.jpg</video:thumbnail_loc>
@@ -1423,14 +1259,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-78.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0252.jpg</video:thumbnail_loc>
-      <video:title>Shoulder Finisher Ã¯Â¿Â½ Drop Set</video:title>
+      <video:title>Plate Overhead Raise</video:title>
       <video:description>RPE and Reps in Reserve: The Complete Guide to Auto-Regulation. Exercise demonstrations: Shoulder Finisher Ã¯Â¿Â½ Drop Set, Landmine Press, Push Press Ã¯Â¿Â½ Explosive Shoulder Power.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0252.mp4</video:content_loc>
       <video:duration>16</video:duration>
@@ -1438,14 +1273,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-78.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0240.jpg</video:thumbnail_loc>
-      <video:title>Landmine Press</video:title>
+      <video:title>Single-Arm Cable Lateral Raise</video:title>
       <video:description>RPE and Reps in Reserve: The Complete Guide to Auto-Regulation. Exercise demonstrations: Shoulder Finisher Ã¯Â¿Â½ Drop Set, Landmine Press, Push Press Ã¯Â¿Â½ Explosive Shoulder Power.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0240.mp4</video:content_loc>
       <video:duration>16</video:duration>
@@ -1453,14 +1287,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-78.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0234.jpg</video:thumbnail_loc>
-      <video:title>Push Press Ã¯Â¿Â½ Explosive Shoulder Power</video:title>
+      <video:title>Seated Dumbbell Shoulder Press</video:title>
       <video:description>RPE and Reps in Reserve: The Complete Guide to Auto-Regulation. Exercise demonstrations: Shoulder Finisher Ã¯Â¿Â½ Drop Set, Landmine Press, Push Press Ã¯Â¿Â½ Explosive Shoulder Power.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0234.mp4</video:content_loc>
       <video:duration>20</video:duration>
@@ -1468,14 +1301,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-84.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0222.jpg</video:thumbnail_loc>
-      <video:title>Lateral Raises Ã¯Â¿Â½ Side Delts</video:title>
+      <video:title>Overhead Barbell Press</video:title>
       <video:description>Powerbuilding Training Splits: Best of Both Worlds. Exercise demonstrations: Lateral Raises Ã¯Â¿Â½ Side Delts, T-Bar Rows, Cable Y-Raise Ã¯Â¿Â½ Lower Trap &amp; Rear Delt.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0222.mp4</video:content_loc>
       <video:duration>22</video:duration>
@@ -1483,10 +1315,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-84.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-advanced-back-isolation-exercises.jpg</video:thumbnail_loc>
@@ -1498,14 +1329,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-84.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0245.jpg</video:thumbnail_loc>
-      <video:title>Cable Y-Raise Ã¯Â¿Â½ Lower Trap &amp; Rear Delt</video:title>
+      <video:title>Single-Arm Cable Lateral Raise</video:title>
       <video:description>Powerbuilding Training Splits: Best of Both Worlds. Exercise demonstrations: Lateral Raises Ã¯Â¿Â½ Side Delts, T-Bar Rows, Cable Y-Raise Ã¯Â¿Â½ Lower Trap &amp; Rear Delt.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0245.mp4</video:content_loc>
       <video:duration>18</video:duration>
@@ -1513,10 +1343,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-91.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0224.jpg</video:thumbnail_loc>
@@ -1528,10 +1357,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-91.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-chest-workout-for-beginners.jpg</video:thumbnail_loc>
@@ -1543,14 +1371,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-strength-training-part-91.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0241.jpg</video:thumbnail_loc>
-      <video:title>Z-Press Ã¯Â¿Â½ Core &amp; Shoulder Stability</video:title>
+      <video:title>Single-Arm Cable Lateral Raise</video:title>
       <video:description>Accessory Lift Selection: Diagnose Weak Points &amp; Build a Stronger Total. Exercise demonstrations: Bent-Over Rear Delt Fly, Chest Press Machine, Z-Press Ã¯Â¿Â½ Core &amp; Shoulder Stability.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0241.mp4</video:content_loc>
       <video:duration>18</video:duration>
@@ -1558,14 +1385,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-1.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0351.jpg</video:thumbnail_loc>
-      <video:title>Quad &amp; Hip Flexor Stretch</video:title>
+      <video:title>Standing Chest Stretch</video:title>
       <video:description>The Supplement Hierarchy: What Actually Works for Fitness. Exercise demonstrations: Quad &amp; Hip Flexor Stretch, Hip &amp; Leg Activation, Chest &amp; Shoulder Opener.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0351.mp4</video:content_loc>
       <video:duration>16</video:duration>
@@ -1573,14 +1399,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-1.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0345.jpg</video:thumbnail_loc>
-      <video:title>Hip &amp; Leg Activation</video:title>
+      <video:title>Seated Butterfly Stretch</video:title>
       <video:description>The Supplement Hierarchy: What Actually Works for Fitness. Exercise demonstrations: Quad &amp; Hip Flexor Stretch, Hip &amp; Leg Activation, Chest &amp; Shoulder Opener.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0345.mp4</video:content_loc>
       <video:duration>11</video:duration>
@@ -1588,29 +1413,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
-    <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-1.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0350.jpg</video:thumbnail_loc>
-      <video:title>Chest &amp; Shoulder Opener</video:title>
-      <video:description>The Supplement Hierarchy: What Actually Works for Fitness. Exercise demonstrations: Quad &amp; Hip Flexor Stretch, Hip &amp; Leg Activation, Chest &amp; Shoulder Opener.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0350.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-8.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-office-worker-stretch-break.jpg</video:thumbnail_loc>
-      <video:title>Office Worker Stretch Break</video:title>
+      <video:title>Pike Push-Up</video:title>
       <video:description>Creatine Dosage and Saturation Protocol: Complete Guide. Exercise demonstrations: Office Worker Stretch Break, Spinal Decompression Stretch, Wrist &amp; Forearm Flexibility.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Office%20Worker%20Stretch%20Break.mp4</video:content_loc>
       <video:duration>11</video:duration>
@@ -1618,14 +1427,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-8.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0362.jpg</video:thumbnail_loc>
-      <video:title>Spinal Decompression Stretch</video:title>
+      <video:title>Cobra Stretch</video:title>
       <video:description>Creatine Dosage and Saturation Protocol: Complete Guide. Exercise demonstrations: Office Worker Stretch Break, Spinal Decompression Stretch, Wrist &amp; Forearm Flexibility.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0362.mp4</video:content_loc>
       <video:duration>15</video:duration>
@@ -1633,14 +1441,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-8.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0363.jpg</video:thumbnail_loc>
-      <video:title>Wrist &amp; Forearm Flexibility</video:title>
+      <video:title>Lying Knee-to-Chest Stretch</video:title>
       <video:description>Creatine Dosage and Saturation Protocol: Complete Guide. Exercise demonstrations: Office Worker Stretch Break, Spinal Decompression Stretch, Wrist &amp; Forearm Flexibility.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0363.mp4</video:content_loc>
       <video:duration>14</video:duration>
@@ -1648,14 +1455,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-61.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0349.jpg</video:thumbnail_loc>
-      <video:title>Hamstring &amp; Lower Back Stretch</video:title>
+      <video:title>Donkey Kick — Glute Activation</video:title>
       <video:description>Whey vs Casein vs Plant Protein: Which Is Best?. Exercise demonstrations: Hamstring &amp; Lower Back Stretch, Hip &amp; Leg Activation, Shoulder Capsule Stretch.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0349.mp4</video:content_loc>
       <video:duration>17</video:duration>
@@ -1663,14 +1469,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-61.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0345.jpg</video:thumbnail_loc>
-      <video:title>Hip &amp; Leg Activation</video:title>
+      <video:title>Seated Butterfly Stretch</video:title>
       <video:description>Whey vs Casein vs Plant Protein: Which Is Best?. Exercise demonstrations: Hamstring &amp; Lower Back Stretch, Hip &amp; Leg Activation, Shoulder Capsule Stretch.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0345.mp4</video:content_loc>
       <video:duration>11</video:duration>
@@ -1678,14 +1483,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-61.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0364.jpg</video:thumbnail_loc>
-      <video:title>Shoulder Capsule Stretch</video:title>
+      <video:title>Seated Spinal Twist</video:title>
       <video:description>Whey vs Casein vs Plant Protein: Which Is Best?. Exercise demonstrations: Hamstring &amp; Lower Back Stretch, Hip &amp; Leg Activation, Shoulder Capsule Stretch.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0364.mp4</video:content_loc>
       <video:duration>10</video:duration>
@@ -1693,10 +1497,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-85.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-lower-body-deep-stretch.jpg</video:thumbnail_loc>
@@ -1708,10 +1511,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-85.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-quick-joint-warmup.jpg</video:thumbnail_loc>
@@ -1723,14 +1525,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-85.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0341.jpg</video:thumbnail_loc>
-      <video:title>Full Body Dynamic Warm-Up</video:title>
+      <video:title>Lateral Lunge Warm-Up</video:title>
       <video:description>Caffeine Performance Timing: Optimize Your Pre-Workout. Exercise demonstrations: Lower Body Deep Stretch, Joint Mobility Routine, Full Body Dynamic Warm-Up.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0341.mp4</video:content_loc>
       <video:duration>10</video:duration>
@@ -1738,10 +1539,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-92.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-and-glute-activation.jpg</video:thumbnail_loc>
@@ -1753,14 +1553,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-92.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0356.jpg</video:thumbnail_loc>
-      <video:title>Neck &amp; Trap Release</video:title>
+      <video:title>Forward Lunge</video:title>
       <video:description>Omega-3 for Joint Health and Inflammation: Complete Guide. Exercise demonstrations: Core &amp; Glute Activation, Neck &amp; Trap Release, Core Mobility &amp; Stretch.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0356.mp4</video:content_loc>
       <video:duration>18</video:duration>
@@ -1768,14 +1567,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/ultimate-guide-supplements-part-92.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-mobility-and-stretch.jpg</video:thumbnail_loc>
-      <video:title>Core Mobility &amp; Stretch</video:title>
+      <video:title>Jump Squat</video:title>
       <video:description>Omega-3 for Joint Health and Inflammation: Complete Guide. Exercise demonstrations: Core &amp; Glute Activation, Neck &amp; Trap Release, Core Mobility &amp; Stretch.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4</video:content_loc>
       <video:duration>10</video:duration>
@@ -1783,10 +1581,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/vegetarian-athlete-protein.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-abs-back-balance.jpg</video:thumbnail_loc>
@@ -1798,10 +1595,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/vegetarian-athlete-protein.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-standing-abs-workout.jpg</video:thumbnail_loc>
@@ -1813,10 +1609,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/vegetarian-athlete-protein.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-15-min-core-workout.jpg</video:thumbnail_loc>
@@ -1828,10 +1623,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/yoga-for-weightlifters.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-lower-body-deep-stretch.jpg</video:thumbnail_loc>
@@ -1843,14 +1637,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/yoga-for-weightlifters.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-total-body-mobility-flow.jpg</video:thumbnail_loc>
-      <video:title>Total Body Mobility Flow</video:title>
+      <video:title>Barbell Deadlift Hold</video:title>
       <video:description>Yoga for Weightlifters: Mobility and Recovery Protocols. Exercise demonstrations: Lower Body Deep Stretch, Total Body Mobility Flow, Dynamic Flow Stretching.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4</video:content_loc>
       <video:duration>16</video:duration>
@@ -1858,14 +1651,13 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/yoga-for-weightlifters.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dyanmic-flow-stretching.jpg</video:thumbnail_loc>
-      <video:title>Dynamic Flow Stretching</video:title>
+      <video:title>Barbell Deadlift Hold</video:title>
       <video:description>Yoga for Weightlifters: Mobility and Recovery Protocols. Exercise demonstrations: Lower Body Deep Stretch, Total Body Mobility Flow, Dynamic Flow Stretching.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Dyanmic%20Flow%20Stretching.mp4</video:content_loc>
       <video:duration>16</video:duration>
@@ -1873,10 +1665,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/blog/understanding-doms.html</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-hip-and-ankle-mobility.jpg</video:thumbnail_loc>
@@ -1888,25 +1679,23 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0185.jpg</video:thumbnail_loc>
       <video:title>Dumbbell Bicep Curl</video:title>
-      <video:description>Isolate all three tricep heads with cable pushdowns using strict form and a full range of motion.</video:description>
+      <video:description>Curl a dumbbell with strict form to build the biceps, keeping the upper arm still.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/tri-scps/MVI_0185.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0202.jpg</video:thumbnail_loc>
@@ -1918,10 +1707,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0203.jpg</video:thumbnail_loc>
@@ -1933,10 +1721,9 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0204.jpg</video:thumbnail_loc>
@@ -1948,100 +1735,79 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0256.jpg</video:thumbnail_loc>
       <video:title>Barbell Back Squat</video:title>
-      <video:description>Load up the leg press to target quads with reduced spinal load — perfect for quad isolation and volume.</video:description>
+      <video:description>Squat with a barbell across your upper back to build quad, glute and hamstring strength.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0256.mp4</video:content_loc>
       <video:duration>19</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0258.jpg</video:thumbnail_loc>
       <video:title>Front Squat</video:title>
-      <video:description>Improve single-leg strength, balance and glute activation with weighted walking lunges.</video:description>
+      <video:description>Squat with the barbell in a front rack position to target the quads and core.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0258.mp4</video:content_loc>
       <video:duration>15</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0259.jpg</video:thumbnail_loc>
       <video:title>Dumbbell Walking Lunges</video:title>
-      <video:description>Isolate and develop the hamstrings with controlled leg curls on the machine for balanced leg development.</video:description>
+      <video:description>Step forward into deep lunges with dumbbells at your sides to build single-leg strength and balance.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0259.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0260.jpg</video:thumbnail_loc>
       <video:title>Walking Lunges</video:title>
-      <video:description>Finish off your quads with leg extensions to achieve full quad development and muscle definition.</video:description>
+      <video:description>Walk forward into alternating lunges with dumbbells to work the quads, glutes and hamstrings.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0260.mp4</video:content_loc>
       <video:duration>14</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
-    <loc>https://gymtranning.com/</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0220.jpg</video:thumbnail_loc>
-      <video:title>Overhead Barbell Press</video:title>
-      <video:description>The foundational shoulder movement — press a barbell overhead to build overall shoulder mass and strength.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0220.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0221.jpg</video:thumbnail_loc>
       <video:title>Dead Hang</video:title>
-      <video:description>Build equal shoulder strength and improve stability with dumbbell presses that allow natural joint movement.</video:description>
+      <video:description>Hang from a pull-up bar with straight arms to decompress the shoulders and build grip strength.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0221.mp4</video:content_loc>
       <video:duration>31</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0223.jpg</video:thumbnail_loc>
@@ -2053,70 +1819,65 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0230.jpg</video:thumbnail_loc>
-      <video:title>Machine Shoulder Press</video:title>
-      <video:description>Use the shoulder press machine to safely push through high rep sets for maximum hypertrophy.</video:description>
+      <video:title>Standing Dumbbell Shoulder Press</video:title>
+      <video:description>Press dumbbells overhead from shoulder height while standing to build shoulder strength.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0230.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0251.jpg</video:thumbnail_loc>
-      <video:title>High Pull — Upper Body Power</video:title>
-      <video:description>Develop explosive upper body power and trap thickness with the high pull movement.</video:description>
+      <video:title>One-Arm Dumbbell Row</video:title>
+      <video:description>Row a dumbbell to your torso from a bent-over, bench-supported position to build the lats and upper back.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0251.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-morning-flex-routine.jpg</video:thumbnail_loc>
-      <video:title>Morning Flex Routine</video:title>
-      <video:description>Start your day right with this morning flexibility routine that loosens stiff muscles and energizes your body.</video:description>
+      <video:title>Superman Hold</video:title>
+      <video:description>Lie face down and lift your arms and legs off the floor to strengthen the lower back and glutes.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Morning%20Flex%20Routine.mp4</video:content_loc>
       <video:duration>10</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0189.jpg</video:thumbnail_loc>
       <video:title>Skull Crushers</video:title>
-      <video:description>Use parallel bar dips with upright torso to target the triceps for serious size and pushing strength.</video:description>
+      <video:description>Lie on a bench and lower a barbell toward your forehead, then extend, to build tricep mass.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/tri-scps/MVI_0189.mp4</video:content_loc>
       <video:duration>15</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0191.jpg</video:thumbnail_loc>
@@ -2128,217 +1889,174 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0192.jpg</video:thumbnail_loc>
-      <video:title>Scapular Retraction Drill</video:title>
-      <video:description>Activate and strengthen the scapular stabilizers — essential for healthy shoulders and proper posture.</video:description>
+      <video:title>Single-Arm Cable Tricep Pushdown</video:title>
+      <video:description>Push a cable handle down with one arm to isolate the triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/tri-scps/MVI_0192.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0193.jpg</video:thumbnail_loc>
       <video:title>Overhead Cable Tricep Extension</video:title>
-      <video:description>Build serratus anterior strength and improve scapular winging with targeted push-up variations.</video:description>
+      <video:description>Extend a cable rope overhead to stretch and strengthen the long head of the triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/tri-scps/MVI_0193.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0194.jpg</video:thumbnail_loc>
       <video:title>Overhead Cable Tricep Extension</video:title>
-      <video:description>Combine pushdowns with overhead extensions in a superset for maximum tricep volume and pump.</video:description>
+      <video:description>Extend a cable rope overhead to stretch and strengthen the long head of the triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/gym-workouts/tri-scps/MVI_0194.mp4</video:content_loc>
       <video:duration>14</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0303.jpg</video:thumbnail_loc>
-      <video:title>Forearm Plank</video:title>
-      <video:description>Use your bodyweight as resistance in this push-up variation that directly targets the deltoids.</video:description>
+      <video:title>Forearm Plank with Arm Reach</video:title>
+      <video:description>Hold a forearm plank and alternately reach one arm forward to challenge core stability and shoulder control.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/shoulders/MVI_0303.mp4</video:content_loc>
       <video:duration>11</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0312.jpg</video:thumbnail_loc>
       <video:title>Reverse Plank</video:title>
-      <video:description>Target all three tricep heads with diamond push-ups — the most effective bodyweight tricep exercise.</video:description>
+      <video:description>Hold a reverse plank with hands behind you and legs extended to strengthen the glutes, hamstrings and core.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/triceps/MVI_0312.mp4</video:content_loc>
       <video:duration>14</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
-    <loc>https://gymtranning.com/</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-total-body-mobility-flow.jpg</video:thumbnail_loc>
-      <video:title>Barbell Deadlift Hold</video:title>
-      <video:description>A flowing mobility sequence that moves every joint through its full range — great for active recovery days.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Total%20Body%20Mobility%20Flow.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0298.jpg</video:thumbnail_loc>
       <video:title>Push-Up Variation</video:title>
-      <video:description>Isolate the side deltoids at home with controlled lateral raises for wider, capped shoulders.</video:description>
+      <video:description>Perform a wide-arm push-up to work the chest, shoulders and triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/shoulders/MVI_0298.mp4</video:content_loc>
       <video:duration>11</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0299.jpg</video:thumbnail_loc>
       <video:title>Crunches</video:title>
-      <video:description>Build overall shoulder mass and strength with seated or standing dumbbell shoulder press at home.</video:description>
+      <video:description>Lie on your back with knees bent and curl your torso up to work the abdominals.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/shoulders/MVI_0299.mp4</video:content_loc>
       <video:duration>10</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0300.jpg</video:thumbnail_loc>
       <video:title>Plank with Arm Reach</video:title>
-      <video:description>Target the front deltoid head with dumbbell front raises for complete shoulder development.</video:description>
+      <video:description>Hold a high plank and alternately reach one arm forward to challenge core and shoulder stability.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/shoulders/MVI_0300.mp4</video:content_loc>
       <video:duration>12</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0301.jpg</video:thumbnail_loc>
       <video:title>Pike Push-Up</video:title>
-      <video:description>Hit the rear deltoids at home with bent-over flies for balanced, injury-resistant shoulders.</video:description>
+      <video:description>Press up from a pike position with hips high to target the shoulders and triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/shoulders/MVI_0301.mp4</video:content_loc>
       <video:duration>13</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0304.jpg</video:thumbnail_loc>
       <video:title>Donkey Kicks</video:title>
-      <video:description>Rotate through all three deltoid heads with the Arnold press using dumbbells at home.</video:description>
+      <video:description>Kick one leg up and back from all fours, with the opposite arm reaching forward, to work the glutes and core.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/shoulders/MVI_0304.mp4</video:content_loc>
       <video:duration>12</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0305.jpg</video:thumbnail_loc>
       <video:title>Pike Push-Up</video:title>
-      <video:description>Use a resistance band to strengthen rear delts and improve shoulder health and posture.</video:description>
+      <video:description>Press up from a pike position with hips high to target the shoulders and triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/shoulders/MVI_0305.mp4</video:content_loc>
       <video:duration>11</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
+  </url><url>
     <loc>https://gymtranning.com/</loc>
     <video:video>
       <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0306.jpg</video:thumbnail_loc>
-      <video:title>Shoulder Burnout Superset</video:title>
-      <video:description>Finish your home shoulder workout with a superset burnout — lateral raises + front raise combo.</video:description>
+      <video:title>Incline Push-Up</video:title>
+      <video:description>Place your hands on a bench and lower your chest toward it to work the chest, shoulders and triceps.</video:description>
       <video:content_loc>https://gymtranning.com/downloads/home-workouts/shoulders/MVI_0306.mp4</video:content_loc>
       <video:duration>10</video:duration>
       <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
+      <video:uploader>GymTranning</video:uploader>
     </video:video>
-  </url>
-<url>
-    <loc>https://gymtranning.com/</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-flexibility-path.jpg</video:thumbnail_loc>
-      <video:title>Deep Squat Hold</video:title>
-      <video:description>Stretch your abdominals and lower back to improve posture and reduce stiffness through targeted core flexibility work.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Core%20Flexibility%20Path.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://gymtranning.com/">GymTranning</video:uploader>
-    </video:video>
-  </url>
-</urlset>
+  </url></urlset>

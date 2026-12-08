@@ -980,15 +980,16 @@
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       gtag('js', new Date());
-      gtag('config', 'G-J3YYRQ301T');
-      
       gtag('consent', 'default', {
           'ad_storage': 'denied',
           'analytics_storage': 'denied',
           'wait_for_update': 500
       });
 
-      const consent = localStorage.getItem('cookieConsent');
+      gtag('config', 'G-J3YYRQ301T');
+
+      let consent = null;
+      try { consent = localStorage.getItem('cookieConsent'); } catch (e) { /* private mode */ }
       if (consent === 'accepted') {
           gtag('consent', 'update', {
               'ad_storage': 'granted',
@@ -1511,33 +1512,6 @@
 <footer>
 <div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a></nav></noscript></div>
 </footer>
-<div id="cookie-consent-banner" style="display:none; position:fixed; bottom:0; left:0; width:100%; min-height:80px; background:#111; color:#fff; z-index:9999; padding:20px; text-align:center; flex-wrap:wrap; align-items:center; justify-content:center; gap:20px; box-shadow: 0 -4px 10px rgba(0,0,0,0.3);">
-<p style="margin:0; font-size:14px; max-width:800px; text-align:left;">We use cookies to improve your experience. By clicking "Accept All", you agree to our <a href="/cookie_policy.html" style="color:#00C9A7; text-decoration:underline;">Cookie Policy</a>.</p>
-<div style="display:flex; gap:10px;">
-<button onclick="acceptCookies()" style="background:#0F766E; color:#fff; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-weight:bold;">Accept All</button>
-<button onclick="rejectCookies()" style="background:transparent; color:#bbb; border:1px solid #777; padding:10px 20px; border-radius:5px; cursor:pointer;">Decline</button>
-</div>
-</div>
-<script>
-      document.addEventListener("DOMContentLoaded", function () {
-          const consent = localStorage.getItem('cookieConsent');
-          const banner = document.getElementById('cookie-consent-banner');
-          if (!consent) {
-              banner.style.display = 'flex';
-          } else if (consent === 'accepted' && typeof gtag === 'function') {
-              gtag('consent', 'update', { 'ad_storage': 'granted', 'analytics_storage': 'granted' });
-          }
-      });
-      function acceptCookies() {
-          localStorage.setItem('cookieConsent', 'accepted');
-          document.getElementById('cookie-consent-banner').style.display = 'none';
-          if (typeof gtag === 'function') gtag('consent', 'update', { 'ad_storage': 'granted', 'analytics_storage': 'granted' });
-      }
-      function rejectCookies() {
-          localStorage.setItem('cookieConsent', 'rejected');
-          document.getElementById('cookie-consent-banner').style.display = 'none';
-      }
-  </script>
 <script>
     // Navbar init
     (function () {

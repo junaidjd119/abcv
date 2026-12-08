@@ -66,6 +66,7 @@
 </script>
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://cdnjs.cloudflare.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link as="style" href="css/tailwind.min.css" rel="preload">
 <link href="css/tailwind.min.css" rel="stylesheet">
@@ -103,8 +104,6 @@
 
 <style id="seo-enhancements-style">
     /* Deterministic hero crop (design audit 2026-12-06): explicit height instead of aspect-ratio + max-height */
-    .gt-hero-img{height:430px}
-    @media(max-width:640px){.gt-hero-img{height:200px}}
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
     .skip-link {
         position: absolute !important;
@@ -364,7 +363,7 @@
         </div>
         <div class="critical-warning" role="alert"><strong>Risk estimate is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. Only a healthcare professional can diagnose cancer through appropriate medical tests.</p></div>
         <header class="calculator-header"><div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-intestine"></i></div><h1>Colorectal Cancer Risk Assessment</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Colorectal Cancer Risk Assessment" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center"><p class="calculator-intro">Assess clinical and lifestyle risk markers associated with colorectal cancer to support timely preventive screening conversations. Risk estimate is not a diagnosis.</p></header>
+<img src="thumbnails/video-hip-and-ankle-mobility.jpg" alt="Colorectal Cancer Risk Assessment" width="640" height="360" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Assess clinical and lifestyle risk markers associated with colorectal cancer to support timely preventive screening conversations. Risk estimate is not a diagnosis.</p></header>
         <section class="input-section" aria-labelledby="crc-instructions">
             <div id="crc-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter:</strong> Age, sex, family history, personal polyps, IBD, lifestyle factors.</div>
             <form id="crcForm" novalidate>
@@ -389,7 +388,8 @@
         
         <section class="educational-section" aria-labelledby="what-is-heading">
             <h2 id="what-is-heading"><i aria-hidden="true" class="fas fa-info-circle text-primary"></i> What Is a Colorectal Cancer Risk Assessment?</h2>
-            <p>A Colorectal Cancer Risk Assessment is an educational risk evaluation tool designed to help individuals assess statistical risk factors associated with cancer incidence based on validated epidemiological models. It calculates estimated probabilities from personal factors such as age, lifestyle habits, and family history. This tool is intended solely for personal health education and screening awareness; it does not detect, diagnose, or predict cancer in any individual.</p>
+            <p>Colorectal cancer is one of the most common cancers, but it is also one of the most preventable: most cases develop slowly from polyps — small growths on the bowel lining — over 10 to 15 years, and screening can find and remove polyps before they turn into cancer. This tool weighs your age, personal and family history, and lifestyle factors to estimate your risk category and the screening you should discuss with your doctor.</p>
+            <p>Risk rises with age — most cases are diagnosed after 50 — and with a first-degree relative with colorectal cancer, a personal history of adenomatous polyps, or inflammatory bowel disease (ulcerative colitis or Crohn's disease). Lifestyle matters too: smoking, heavy alcohol use, a diet high in red or processed meat, obesity and little physical activity all raise risk.</p>
 
             <h2><i aria-hidden="true" class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
@@ -402,8 +402,10 @@
             <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
             <p>Evaluates established epidemiological risk factors including age, personal or family history of adenomatous polyps or colorectal adenocarcinoma, inflammatory bowel disease (ulcerative colitis or Crohn's), smoking history, dietary red/processed meat intake, and physical activity.</p>
 
+            <p>Screening is the key point of this assessment: for average-risk adults, screening should begin at age 45. The main options are a colonoscopy every 10 years, a yearly stool test for hidden blood (FIT), or a stool DNA test (FIT-DNA) every 1 to 3 years. People with a first-degree family history or chronic IBD usually need to start earlier and be screened more often.</p>
+
             <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
-            <p>Output categorizes risk into Average, Moderate, or Elevated. Average-risk adults are advised to begin regular colorectal screening at age 45. Individuals with first-degree family history or chronic IBD require earlier and more frequent colonoscopies.</p>
+            <p>Output categorizes risk into Average, Moderate, or Elevated. Average risk means starting regular screening at age 45 and repeating it on schedule. Moderate or Elevated risk — for example, a parent or sibling with colorectal cancer, a personal history of polyps, or ulcerative colitis or Crohn's disease — usually means starting earlier, having colonoscopies more often, and discussing the plan with a gastroenterologist. A higher category is a prompt to screen, not a diagnosis: only a colonoscopy or stool test can detect cancer or precancerous polyps.</p>
 
             <h2><i aria-hidden="true" class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
             <div class="faq-accordion">
@@ -452,7 +454,7 @@
             </div>
 
             <h2>Sources</h2>
-            <p>For colorectal cancer risk factors and screening, see the Centers for Disease Control and Prevention: <a href="https://www.cdc.gov/colorectal-cancer/">Colorectal Cancer — CDC</a>.</p>
+            <p>For colorectal cancer risk factors and screening, see the Centers for Disease Control and Prevention: <a class="text-primary hover:underline" href="https://www.cdc.gov/colorectal-cancer/" rel="nofollow noopener" target="_blank">Colorectal Cancer — CDC</a>. The age-45 start for average-risk screening follows the U.S. Preventive Services Task Force recommendation on screening for colorectal cancer.</p>
 
             <h2><i aria-hidden="true" class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">

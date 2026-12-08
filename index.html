@@ -471,6 +471,30 @@
            passes AA. All 28 uses on this page sit on white/gray-50, so the
            override is safe. Defined in tailwind.min.css; page <style> wins. */
         .text-primary { color: #0F766E; }
+        .faq-accordion {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .faq-item {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid #f3f4f6;
+        }
+        .faq-question {
+            font-weight: 600;
+            color: #111827;
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+        }
+        .faq-answer {
+            color: #4b5563;
+            font-size: 0.925rem;
+            line-height: 1.65;
+            margin-bottom: 0;
+        }
     </style>
 <link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect">
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect">
@@ -573,6 +597,54 @@
     }
 }
 </script>
+<script type="application/ld+json" id="faq-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is GymTranning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GymTranning is a free fitness website with science-based workout plans, nutrition tools and fitness guides for building a stronger, healthier physique."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is GymTranning free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Whether you are a beginner stepping into the gym for the first time or an experienced lifter working past a plateau, you will find what you need here, completely free of charge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What tools can I use on GymTranning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Free tools include the Calorie Calculator, Diet Planner, Workout Planner, BMI Calculator, TDEE Calculator, Macro Calculator, Protein Calculator and Progress Tracker, plus a medicine database, a video library and a fitness blog."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Workout Planner do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Workout Planner generates personalized routines based on your specific goals — muscle building, fat loss, or strength."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does GymTranning have workout videos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The homepage lists gym and home workout videos by muscle group — back, biceps, chest, legs, shoulders, triceps, abs, glutes and calves — and the Video Library collects them by category."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="overflow-x-hidden">
 <a class="skip-link" id="skip-link" href="#main-content" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#2563eb;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
@@ -584,8 +656,7 @@
 <div class="hero-section py-4 md:py-6 px-4">
 <div class="max-w-7xl mx-auto text-center">
 <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">GymTranning: Workout Plans, Nutrition Tools &amp; Fitness Guides</h1>
-<p class="text-xl md:text-2xl text-white mb-4 max-w-3xl mx-auto">Expert workouts, nutrition guides, and
-                training plans to help you achieve your fitness goals</p>
+<p class="text-xl md:text-2xl text-white mb-4 max-w-3xl mx-auto">GymTranning is a free fitness website with science-based workout plans, nutrition tools and fitness guides. Build custom routines, track macros and reach your fitness goals with its calculators, diet planner and workout planner — completely free of charge.</p>
 <!-- Global Search Bar -->
 <div class="mt-2 md:mt-6 flex justify-center px-4 search-container">
 <input aria-label="Search workouts, videos, and articles" class="w-full max-w-2xl px-4 py-3 focus:outline-none" id="search-input" placeholder="Search workouts, videos, articles..." type="text">
@@ -866,8 +937,52 @@
 <li><a class="text-primary hover:underline" href="/blog/macro-counting-101.html">Macro Counting 101</a></li>
 <li><a class="text-primary hover:underline" href="/start-here.html">Start Here — New to GymTranning?</a></li>
 <li><a class="text-primary hover:underline" href="/video-library.html">Video Library — Workout Videos by Muscle Group</a></li>
+<li><a class="text-primary hover:underline" href="/bmi-calculator.html">BMI Calculator — Body Mass Index &amp; Healthy Weight Range</a></li>
+<li><a class="text-primary hover:underline" href="/progress-tracker.html">Progress Tracker — Workout XP, Level &amp; Streaks</a></li>
+<li><a class="text-primary hover:underline" href="/recipes.html">Recipes — 40 Healthy Diet Planner Meals</a></li>
+<li><a class="text-primary hover:underline" href="/protein-calculator.html">Protein Calculator — Optimal Daily Protein for Muscle</a></li>
+<li><a class="text-primary hover:underline" href="/macro-calculator.html">Macro Calculator — Daily Protein, Carbs &amp; Fat Targets</a></li>
+<li><a class="text-primary hover:underline" href="/tdee-calculator.html">TDEE Calculator — Total Daily Energy Expenditure &amp; BMR</a></li>
+<li><a class="text-primary hover:underline" href="/blog/beginner-gym-workout-plan-pakistan.html">Beginner Gym Workout Plan Pakistan: 3-Day Guide</a></li>
+<li><a class="text-primary hover:underline" href="/blog/2000-calorie-diet-plan-pakistan.html">2000 Calorie Diet Plan Pakistan: Full Day Meal Plan</a></li>
+<li><a class="text-primary hover:underline" href="/blog/1500-calorie-diet-plan-pakistan.html">1500 Calorie Diet Plan Pakistan: Full Day Meal Plan</a></li>
+<li><a class="text-primary hover:underline" href="/blog/first-time-gym-guide-pakistan.html">First Time at the Gym in Pakistan: Beginner Guide</a></li>
+<li><a class="text-primary hover:underline" href="/blog/walking-for-weight-loss-pakistan.html">Walking for Weight Loss in Pakistan: 4-Week Plan</a></li>
 </ul>
 </nav>
+</div>
+<!-- FAQ Section -->
+<div class="max-w-7xl mx-auto px-4 py-6">
+<!-- FAQ Section -->
+<section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <h3 class="faq-question">What is GymTranning?</h3>
+                    <p class="faq-answer">GymTranning is a free fitness website with science-based workout plans, nutrition tools and fitness guides for building a stronger, healthier physique.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Is GymTranning free?</h3>
+                    <p class="faq-answer">Yes. Whether you are a beginner stepping into the gym for the first time or an experienced lifter working past a plateau, you will find what you need here, completely free of charge.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">What tools can I use on GymTranning?</h3>
+                    <p class="faq-answer">Free tools include the Calorie Calculator, Diet Planner, Workout Planner, BMI Calculator, TDEE Calculator, Macro Calculator, Protein Calculator and Progress Tracker, plus a medicine database, a video library and a fitness blog.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">What does the Workout Planner do?</h3>
+                    <p class="faq-answer">The Workout Planner generates personalized routines based on your specific goals — muscle building, fat loss, or strength.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Does GymTranning have workout videos?</h3>
+                    <p class="faq-answer">Yes. The homepage lists gym and home workout videos by muscle group — back, biceps, chest, legs, shoulders, triceps, abs, glutes and calves — and the Video Library collects them by category.</p>
+                </div>
+            </div>
+        </section>
 </div>
 </main>
 <div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a> | <a href="/search.html">Search</a></nav></noscript></div>

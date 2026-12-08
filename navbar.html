@@ -41,6 +41,18 @@
             <li class="gn-item">
                 <a href="/blog.html">BLOG</a>
             </li>
+            <li class="gn-item">
+                <a href="/video-library.html">Video Library</a>
+            </li>
+            <li class="gn-item">
+                <a href="/recipes.html">Recipes</a>
+            </li>
+            <li class="gn-item">
+                <a href="/progress-tracker.html">Progress Tracker</a>
+            </li>
+            <li class="gn-item">
+                <a href="/start-here.html">Start Here</a>
+            </li>
             <li class="gn-item gn-item--highlight">
                 <a href="/search.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512" fill="currentColor" style="height:1em;vertical-align:-0.125em;margin-right:6px;"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>Search</a>
             </li>
@@ -261,7 +273,8 @@
         box-shadow: 0 5px 15px rgba(0, 201, 167, 0.2);
     }
 
-    @media (max-width: 1800px) { /* W9 (R073): desktop nav needs ~1774px, container is 1200px; hamburger below 1800px */
+    /* F0-7 (2026-12-08): hamburger at ALL widths. The menu needs ~1774px before the 4 new F1-19 items and ~2450px after them, so no container widening can fit it on a 1920px viewport; the slide-in menu is the only robust fix. */
+ /* W9 (R073): desktop nav needs ~1774px, container is 1200px; hamburger below 1800px */
         .gn-hamburger {
             display: block !important;
         }
@@ -314,7 +327,7 @@
             color: white !important;
             border: none !important;
         }
-    }
+    
 
     /* W9 (R078): visible close button for the slide-in menu (keyboard/touch users). */
     .gn-menu-close-item {

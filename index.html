@@ -13,7 +13,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<link as="image" fetchpriority="high" href="https://gymtranning.com/thumbnails/video-squat-tutorial.jpg" rel="preload">
 <!-- Open Graph / Facebook -->
 <meta content="website" property="og:type">
 <meta content="https://gymtranning.com/" property="og:url">
@@ -111,8 +111,8 @@
 
         .btn-secondary {
             background: white;
-            color: #c92a2a;
-            border: 2px solid #c92a2a;
+            color: #0f766e;
+            border: 2px solid #0d9488;
             border-radius: 8px;
             padding: 12px 24px;
             font-weight: 600;
@@ -120,7 +120,7 @@
         }
 
         .btn-secondary:hover {
-            background: #c92a2a;
+            background: #0d9488;
             color: white;
             transform: translateY(-2px);
         }
@@ -255,10 +255,27 @@
         }
 
         .video-card {
+            position: relative;
             transition: transform 0.2s ease;
             margin-bottom: 1rem;
             border-radius: 12px;
             overflow: hidden;
+        }
+
+        /* F1-14: duration badge overlaid on homepage video cards (top-right of the video). */
+        .video-duration-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.75);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1;
+            padding: 4px 6px;
+            border-radius: 4px;
+            pointer-events: none;
         }
 
         .video-card:hover {
@@ -333,30 +350,6 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
         }
 
-        .footer-links a {
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: #00C9A7;
-            transform: translateX(5px);
-        }
-
-        .footer-links a:after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #00C9A7;
-            transition: width 0.3s ease;
-        }
-
-        .footer-links a:hover:after {
-            width: 100%;
-        }
 
 
 
@@ -464,14 +457,6 @@
             padding: 10px 0;
         }
 
-        /* WS-HOME: deterministic hero crop. The hero image is a 640x640 square whose
-           bottom band carries the "WWW.GYMTRANNING.COM" text; without a fixed height
-           the image renders tall (and the URL band shows as a second strip) whenever
-           aspect-ratio is ignored. Height is capped here and in the inline style. */
-        .gt-hero-img { height: 360px; max-height: 360px; }
-        @media (max-width: 600px) {
-            .gt-hero-img { height: 200px !important; max-height: 200px !important; }
-        }
 
         /* WS-HOME: heading hierarchy. Local Tailwind preflight resets h1-h6 to
            font-size:inherit, so every class-less h2 rendered at 16px body size.
@@ -598,7 +583,7 @@
 <!-- Hero Section -->
 <div class="hero-section py-4 md:py-6 px-4">
 <div class="max-w-7xl mx-auto text-center">
-<h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Science-Based Training &amp; Nutrition for Real Results</h1>
+<h1 class="text-3xl md:text-5xl font-extrabold leading-tight">GymTranning: Workout Plans, Nutrition Tools &amp; Fitness Guides</h1>
 <p class="text-xl md:text-2xl text-white mb-4 max-w-3xl mx-auto">Expert workouts, nutrition guides, and
                 training plans to help you achieve your fitness goals</p>
 <!-- Global Search Bar -->
@@ -609,12 +594,13 @@
 <div class="mt-4 flex flex-wrap justify-center gap-3">
 <a class="btn-primary" href="/caloriecalculator.html" style="text-decoration:none;display:inline-block">Calculate your calories</a>
 <a class="btn-secondary" href="/workoutplanner.html" style="text-decoration:none;display:inline-block">Build my workout plan</a>
+<a class="btn-secondary" href="/start-here.html" style="text-decoration:none;display:inline-block">New here? Start here</a>
 </div>
 </div>
 </div>
 <!-- Hero image (P0 audit fix: homepage had 0 images and only ~7 content links) -->
 <div class="max-w-7xl mx-auto px-4 pt-4">
-<img src="/og-image.jpg" alt="GymTranning — free workout plans, calorie calculator and diet planner" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-lg shadow gt-hero-img" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center">
+<img src="thumbnails/video-squat-tutorial.jpg" alt="Man training in a gym" loading="eager" fetchpriority="high" decoding="async" class="hero-img">
 
 </div>
 <p class="video-credit" style="text-align:center;font-size:0.9rem;color:#4b5563;margin:0.75rem auto;max-width:48rem;">Workout videos on this page are from our YouTube channel: <a href="https://www.youtube.com/@junaidashraf4288" target="_blank" rel="noopener">Gym Workout &amp; Home Workout (@junaidashraf4288)</a>.</p>
@@ -654,93 +640,6 @@
 <h2>Gym Back Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Discover effective back exercises to build strength, improve posture, and avoid injuries.</p>
 </div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-3O7nsvMW3DI-1">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="3O7nsvMW3DI"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Explosive Deadlift Workout for Ultimate Power</p>
-<p class="mt-1 text-xs text-gray-600 px-1">An explosive deadlift session focused on building pulling power through the posterior chain.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-5Pk_CXSYyYY">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="5Pk_CXSYyYY"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Epic Upper Back Workout for Peak Performance</p>
-<p class="mt-1 text-xs text-gray-600 px-1">An upper-back workout built around rows and pulldowns for peak strength and performance.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-yDt7tFpqgXk">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="yDt7tFpqgXk"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Intense Back Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A high-intensity back session built around heavy rows, pulldowns and pull-ups for strength and size.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gk-9pJBkNrU">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="gk-9pJBkNrU"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Mastering the Seated Cable Row for Back Gains</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A seated cable row masterclass covering setup, grip and pulling technique for maximum back gains.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-ZqHQSy0ZZbQ">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="ZqHQSy0ZZbQ"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Effective Seated Cable Row for a Powerful Back</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A seated cable row session that builds a powerful back through controlled, full-range pulling.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-hFftiKF8y5M">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="hFftiKF8y5M"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Perfect Seated Row Technique for Back Strength</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A technique-focused guide to the perfect seated row for building back strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-UcBR4wCgOQQ">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="UcBR4wCgOQQ"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Mastering the Deadlift for Full-Body Strength</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A deadlift masterclass for full-body strength, covering hip-hinge mechanics and a braced, neutral spine.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-w5-nKz7__9A">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="w5-nKz7__9A"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Effective Lat Pulldown Form for a Stronger Back</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A form-focused lat pulldown guide for building a stronger back with proper technique.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-nbaX0hc6UYY">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="nbaX0hc6UYY"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Mastering the Lat Pulldown Exercise for Stronger Back Muscles</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Master the lat pulldown exercise to build stronger back muscles with safe, controlled reps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-7W3wUzde2s8">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="7W3wUzde2s8"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Master the lat pulldown</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Improve your lat engagement with proper technique.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-iCwHLYfZz-0">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="iCwHLYfZz-0"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Lat Pulldown Exercise | Ultimate Back Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">The ultimate back workout built around the lat pulldown for width and strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video--5T8JZsbf38">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="-5T8JZsbf38"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Seated Cable Row for Back Development</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Perfect your seated cable row form to develop a thicker, stronger back.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-j2SxT0H5aM4">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="j2SxT0H5aM4"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Intense back superset workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Combine exercises for maximum effort.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-back-dyanmic-flow-stretching">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/Dyanmic Flow Stretching.mp4" poster="thumbnails/video-dyanmic-flow-stretching.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Barbell Deadlift Hold</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Hold a loaded barbell in the deadlift position to build grip, back and posterior-chain strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-ExHyXKGziRE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="ExHyXKGziRE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Cable Machine Back Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A cable machine back workout that strengthens the lats and mid-back with constant-tension pulling.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-DG0I4XoypGE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="DG0I4XoypGE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Powerful Pull-Up Challenge</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A powerful pull-up challenge to build upper-body pulling strength rep by rep.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-81kfguLwhyo">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="81kfguLwhyo"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Mastering Pull-Ups</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Master the pull-up with proper form, full range of motion and steady progression.</p>
-</div>
-</div>
 <div class="mt-2 md:mt-6">
 <h3>Continue Learning: Back Training Guides</h3>
 <ul>
@@ -752,113 +651,6 @@
 <div class="intro-section">
 <h2>Gym Biceps Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Target your biceps with proven exercises for growth and definition.</p>
-</div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-ij8-6yQa8ZU-1">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="ij8-6yQa8ZU"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Big Arm Workout for Bigger Biceps</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Effective biceps exercises to build serious muscle.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-RwBdezKKcgs">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="RwBdezKKcgs"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Biceps Circuit for Maximum Pump</p>
-<p class="mt-1 text-xs text-gray-600 px-1">High-rep training to get the pump going.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-C4ZPaUUue1I">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="C4ZPaUUue1I"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Full Biceps Routine for Muscle Definition</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Target your arms with a complete biceps workout.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-_EKPamv9G7w">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="_EKPamv9G7w"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">EZ Bar Curl &amp; Dumbbell Combo</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build arms with a mix of barbell and dumbbell exercises.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-sHUDsn78-js">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="sHUDsn78-js"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Intense Bicep Workout with Weight Plates</p>
-<p class="mt-1 text-xs text-gray-600 px-1">An intense biceps workout using weight plates for unconventional curls and serious arm strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-vx_2nqvE0V0">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="vx_2nqvE0V0"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">High Intensity Arm Day</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Push your biceps to the limit with heavy sets.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-7JReHRXr0QA-1">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="7JReHRXr0QA"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Preacher Bench Bicep Curl Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A preacher bench bicep curl workout that isolates the biceps for a stronger peak.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-kEGxtl72FXI">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="kEGxtl72FXI"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Beginner-Friendly Biceps Routine</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Fundamentals of biceps training explained.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video--gza0akkXRY">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="-gza0akkXRY"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Biceps Blast for Bigger Arms</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Advanced curl variations to increase mass.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video--W13N_oFo3c">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="-W13N_oFo3c"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Heavy Biceps Workout for Size Gains</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Focus on volume and heavy curls.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-aa4fHiTvkQY">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="aa4fHiTvkQY"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Intense Bicep Curl Workout in a Modern Gym</p>
-<p class="mt-1 text-xs text-gray-600 px-1">An intense bicep curl workout for building massive arms with heavy, focused curls.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-zjy1xAtvIEI">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="zjy1xAtvIEI"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Killer Biceps Workout | Pull-Up Power</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A killer biceps workout combining curls with pull-up power for bigger, stronger arms.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-2aVxkzFlcVg">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="2aVxkzFlcVg"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Cable Biceps Routine for Peak Contraction</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Use cables to keep constant tension on the muscle.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-_ZdLAh0hL1g">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="_ZdLAh0hL1g"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Ultimate Gym Workout Motivation | Strength Training Session</p>
-<p class="mt-1 text-xs text-gray-600 px-1">An intense gym strength training session to motivate your next workout.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-IvkhaHHn740">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="IvkhaHHn740"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Biceps Curl Strength Variations</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Train using various curl styles and grips.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-o5vDHeqmiVg">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="o5vDHeqmiVg"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Weight Plate Biceps Burnout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Creative biceps workout using only weight plates.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-cjUWrs5njP4">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="cjUWrs5njP4"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dumbbell Curl Drop Set Challenge</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Burnout your biceps using progressive drop sets.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-rf3AdIB-pB4">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="rf3AdIB-pB4"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dumbbell Bicep Curl Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A dumbbell bicep curl workout to boost arm strength with strict, controlled curls.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-P1ikU6r8kLM">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="P1ikU6r8kLM"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Perfecting Preacher Curls</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Master this staple movement for peak biceps growth.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-biceps-mvi-0184">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/tri-scps/MVI_0184.mp4" poster="thumbnails/video-mvi-0184.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Cross-Body Dumbbell Curl</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Curl a dumbbell across your body toward the opposite shoulder to target the biceps and brachialis.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-biceps-mvi-0185">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/tri-scps/MVI_0185.mp4" poster="thumbnails/video-mvi-0185.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dumbbell Bicep Curl</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Curl a dumbbell with strict form to build the biceps, keeping the upper arm still.</p>
-</div>
 </div>
 <div class="mt-2 md:mt-6">
 <h3>Continue Learning: Biceps Training Guides</h3>
@@ -874,98 +666,6 @@
 <h2>Gym Chest Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Build a powerful chest with these curated workout routines.</p>
 </div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-IDiM9dZ1GbY">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="IDiM9dZ1GbY"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Proper Bench Press Technique for Strength Training</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Learn proper bench press technique to build chest strength safely and effectively.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-9DkSZLTXJF0">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="9DkSZLTXJF0"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Ultimate Gym Workout Guide: Strength &amp; Cardio Training</p>
-<p class="mt-1 text-xs text-gray-600 px-1">The ultimate gym workout guide combining strength training and cardio for overall fitness.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-lVYTQRENdbk">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="lVYTQRENdbk"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Hammer Strength Press: Build a Stronger Chest!</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build a stronger chest with the Hammer Strength press for powerful, controlled pressing.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-Btvx1VFgh-0">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="Btvx1VFgh-0"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Incline Dumbbell Press: Power Up Your Chest!</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Power up your chest with the incline dumbbell press for upper-chest strength and size.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-2B-MzTJSVLE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="2B-MzTJSVLE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Incline Bench Press: Sculpt Your Upper Chest!</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sculpt your upper chest with the incline bench press for size and definition.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-PhEvlXB6h50">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="PhEvlXB6h50"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Bench Press Blast</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Blast your chest with the bench press for maximum gains in strength and size.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-AbKfiQawLN8">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="AbKfiQawLN8"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Plate Press Workout: Strengthen Your Chest!</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Strengthen your chest with the plate press for a powerful squeeze and pump.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-SHWSxqnfZ_A">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="SHWSxqnfZ_A"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dumbbell Press Power</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Unleash your potential with the dumbbell press for powerful chest strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-4Dlls6EHlbI">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="4Dlls6EHlbI"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dumbbell Press Mastery: Elevate Your Strength!</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Master the dumbbell press to elevate your chest strength and control.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-Wsykfnn3SRE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="Wsykfnn3SRE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dumbbell Press Challenge</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Take on the dumbbell press challenge to build upper-body power.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-q6d376J6LQE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="q6d376J6LQE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Bench Press Basics</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Learn bench press basics to power up your chest with safe, strong technique.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-Fftsjn4d91s">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="Fftsjn4d91s"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Perfect Push-Up Form: Build Chest Strength!</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Perfect your push-up form to build chest strength with no equipment.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-612DEK7iVoA">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="612DEK7iVoA"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Heavy Bench Press Workout: Gain Maximum Strength!</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A heavy bench press workout for maximum chest strength and size.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-Xg3_hkdPnFQ">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="Xg3_hkdPnFQ"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Bench Press Power: Crush Your Workout Goals!</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build bench press power to crush your workout goals with heavy, focused pressing.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-DDFI8HKDhQk">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="DDFI8HKDhQk"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Intense Push-Up Challenge for Total Body Strength</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Take on an intense push-up challenge to build total-body strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-EhZdRkTqYEI">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="EhZdRkTqYEI"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dynamic Push-Up Workout for Core Strength</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A dynamic push-up workout that builds core strength along with the chest and arms.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-0vuZicj0PxQ">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="0vuZicj0PxQ"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Chest Dip Exercise for Muscle Growth</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build your chest with dips: a powerful bodyweight move for muscle growth.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-Nb9ltr0K6IE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="Nb9ltr0K6IE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Barbell Bench Press Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build chest strength with the barbell bench press, the classic upper-body power lift.</p>
-</div>
-</div>
 <div class="mt-2 md:mt-6">
 <h3>Continue Learning: Chest Training Guides</h3>
 <ul>
@@ -978,115 +678,11 @@
 <h2>Gym Stretching & Mobility Routines</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Improve flexibility, avoid injury. Speed up recovery with these targeted stretching and mobility exercises.</p>
 </div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-core-mobility-and-stretch">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/Core Mobility and Stretch.mp4" poster="thumbnails/video-core-mobility-and-stretch.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Jump Squat</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Drop into a deep squat and jump up explosively to build lower-body power.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-hip-and-ankle-mobility">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/Hip and Ankle Mobility.mp4" poster="thumbnails/video-hip-and-ankle-mobility.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Hip &amp; Ankle Mobility</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Open up tight hips. Improve ankle flexibility — key for squats, deadlifts and athletic performance.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0351">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0351.mp4" poster="thumbnails/video-mvi-0351.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Standing Chest Stretch</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Press your hands against a rack upright and lean forward to stretch the chest and front shoulders.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0352">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0352.mp4" poster="thumbnails/video-mvi-0352.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Seated Forward Fold Stretch</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sit with legs extended and reach toward your toes to stretch the hamstrings and lower back.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0353">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0353.mp4" poster="thumbnails/video-mvi-0353.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Seated Hamstring Stretch</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sit with one leg extended and reach toward its foot to stretch the hamstring and calf.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0355">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0355.mp4" poster="thumbnails/video-mvi-0355.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Standing Quad Stretch</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Stand on one leg and pull the other foot toward your glutes to stretch the quadriceps and hip flexors.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0356">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0356.mp4" poster="thumbnails/video-mvi-0356.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Forward Lunge</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Step forward into a deep lunge to stretch and strengthen the hips, glutes and thighs.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0357">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0357.mp4" poster="thumbnails/video-mvi-0357.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Lat &amp; Side Body Stretch</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Elongate the lats. Stretch the side body for improved pull day recovery and overhead mobility.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0359">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0359.mp4" poster="thumbnails/video-mvi-0359.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Adductor &amp; Groin Stretch</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Open up the inner thighs. Groin — vital for leg day recovery and squat depth.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0361">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0361.mp4" poster="thumbnails/video-mvi-0361.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Wall Calf Stretch</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Face a wall with hands on it and press the back heel down to stretch the calf.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0362">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0362.mp4" poster="thumbnails/video-mvi-0362.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Cobra Stretch</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Lie face down and press up through your hands to arch the spine and stretch the abdominals.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0363">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0363.mp4" poster="thumbnails/video-mvi-0363.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Lying Knee-to-Chest Stretch</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Lie on your back and pull one knee toward your chest to stretch the glutes, hips and lower back.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0364">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0364.mp4" poster="thumbnails/video-mvi-0364.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Seated Spinal Twist</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sit with legs extended and twist your torso to stretch the spine, obliques and hips.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0365">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0365.mp4" poster="thumbnails/video-mvi-0365.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Seated Wrist Stretch</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sit cross-legged and gently pull your fingers back to stretch the wrist flexors and forearms.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0366">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0366.mp4" poster="thumbnails/video-mvi-0366.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Lying Hamstring Stretch</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Lie on your back and hold one leg raised to stretch the hamstring and calf.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-mvi-0368">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0368.mp4" poster="thumbnails/video-mvi-0368.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Jumping Jacks</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Jump your feet out and arms overhead, then back in, for a full-body cardio warm-up.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-stretching-morning-flex-routine">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/Morning Flex Routine.mp4" poster="thumbnails/video-morning-flex-routine.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Superman Hold</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Lie face down and lift your arms and legs off the floor to strengthen the lower back and glutes.</p>
-</div>
-</div>
 </div>
 <div class="hidden p-3 md:p-4 card" id="gym-kalai">
 <div class="intro-section">
 <h2>Gym Kalai (Wrist & Forearm) Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Strengthen your wrists, forearms. Grip with these focused exercises for better performance on every lift.</p>
-</div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-kalai-mvi-0202">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/kalai/MVI_0202.mp4" poster="thumbnails/video-mvi-0202.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Wrist Curls &amp; Reverse Curls</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build wrist flexor. Extensor strength with controlled curls using a barbell or dumbbell.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-kalai-mvi-0203">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/kalai/MVI_0203.mp4" poster="thumbnails/video-mvi-0203.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Forearm Pronation &amp; Supination</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Improve forearm rotation strength. Stability — key for better grip on pulling and pushing movements.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-kalai-mvi-0204">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/kalai/MVI_0204.mp4" poster="thumbnails/video-mvi-0204.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Grip Strength &amp; Wrist Stability</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Develop crushing grip strength and wrist stability for deadlifts, rows. All pulling exercises.</p>
-</div>
 </div>
 </div>
 <div class="hidden p-3 md:p-4 card" id="gym-leg">
@@ -1094,248 +690,17 @@
 <h2>Gym Legs Workout Exercises</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Build powerful. Strong legs with these targeted gym leg exercises covering quads, hamstrings, glutes and calves.</p>
 </div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-leg-mvi-0254">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/leg/MVI_0254.mp4" poster="thumbnails/video-mvi-0254.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Lying Leg Curl</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Curl the pad toward your glutes on the lying leg curl machine to isolate the hamstrings.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-leg-mvi-0255">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/leg/MVI_0255.mp4" poster="thumbnails/video-mvi-0255.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Leg Press Machine</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Press the platform away with your feet on the leg press machine to build the quads and glutes.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-leg-mvi-0256">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/leg/MVI_0256.mp4" poster="thumbnails/video-mvi-0256.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Barbell Back Squat</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Squat with a barbell across your upper back to build quad, glute and hamstring strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-leg-mvi-0258">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/leg/MVI_0258.mp4" poster="thumbnails/video-mvi-0258.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Front Squat</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Squat with the barbell in a front rack position to target the quads and core.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-leg-mvi-0259">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/leg/MVI_0259.mp4" poster="thumbnails/video-mvi-0259.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dumbbell Walking Lunges</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Step forward into deep lunges with dumbbells at your sides to build single-leg strength and balance.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-leg-mvi-0260">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/leg/MVI_0260.mp4" poster="thumbnails/video-mvi-0260.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Walking Lunges</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Walk forward into alternating lunges with dumbbells to work the quads, glutes and hamstrings.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-leg-mvi-0262">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/leg/MVI_0262.mp4" poster="thumbnails/video-mvi-0262.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Leg Press Machine</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Press the platform away with your feet on the leg press machine to build the quads and glutes.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0253">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0253.mp4" poster="thumbnails/video-mvi-0253.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Leg Extension (Machine)</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Extend your legs against the pad on the leg extension machine to isolate the quadriceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-VX8-vgwRoCE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="VX8-vgwRoCE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Calf-Building Squat Workout | Gym Session</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build your calves with this squat workout in a gym session.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-Xk1g6peAvI0">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="Xk1g6peAvI0"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Calf Warm-Up Routine | Gym Leg Prep</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Prep your legs with this calf warm-up routine before training.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-r35_NgK4mkw">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="r35_NgK4mkw"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Calf Focus Lunges | Gym Leg Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build your calves with focused lunges in this gym leg workout.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-0NFhthjIAOo">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="0NFhthjIAOo"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Gains: Effective Butt Workout at the Gym</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build glute gains with this effective butt workout at the gym.</p>
-</div>
-</div>
 </div>
 <div class="hidden p-3 md:p-4 card" id="gym-shoulder">
 <div class="intro-section">
 <h2>Gym Shoulder Workout Exercises</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Build wide, strong. 3D shoulders with these exercises targeting all three deltoid heads — front, side and rear.</p>
 </div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0221">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0221.mp4" poster="thumbnails/video-mvi-0221.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dead Hang</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Hang from a pull-up bar with straight arms to decompress the shoulders and build grip strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0222">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0222.mp4" poster="thumbnails/video-mvi-0222.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Overhead Barbell Press</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Press a barbell overhead from shoulder height to build shoulder mass and pressing strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0223">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0223.mp4" poster="thumbnails/video-mvi-0223.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Barbell Overhead Press</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Target the front (anterior) deltoid for complete shoulder development and pressing strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0224">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0224.mp4" poster="thumbnails/video-mvi-0224.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Bent-Over Rear Delt Fly</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Hit the often-neglected rear deltoids for balanced shoulders and improved posture.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0225">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0225.mp4" poster="thumbnails/video-mvi-0225.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Arnold Press</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Use this classic rotational press to hit all three heads of the deltoid in one powerful movement.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0226">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0226.mp4" poster="thumbnails/video-mvi-0226.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dumbbell Lateral Raise</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Raise dumbbells out to your sides to shoulder height to isolate the lateral deltoids.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0227">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0227.mp4" poster="thumbnails/video-mvi-0227.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Barbell Shrug</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Hold a barbell at thigh level and shrug your shoulders up to build the upper traps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0228">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0228.mp4" poster="thumbnails/video-mvi-0228.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Lat Pulldown</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sit at the cable machine and pull the wide bar down to your chest to work the lats and biceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0229">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0229.mp4" poster="thumbnails/video-mvi-0229.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dumbbell Front Raise</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Raise a dumbbell forward to shoulder height to target the front deltoids.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0230">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0230.mp4" poster="thumbnails/video-mvi-0230.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Standing Dumbbell Shoulder Press</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Press dumbbells overhead from shoulder height while standing to build shoulder strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0233">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0233.mp4" poster="thumbnails/video-mvi-0233.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">One-Arm Dumbbell Row</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Row a dumbbell to your torso from a bent-over position to build the lats and upper back.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0234">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0234.mp4" poster="thumbnails/video-mvi-0234.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Seated Dumbbell Shoulder Press</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Press dumbbells overhead from a seated position to build strict shoulder strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0237">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0237.mp4" poster="thumbnails/video-mvi-0237.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Cable Face Pull</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Pull a high cable toward your face with elbows high to strengthen the rear delts and upper back.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0238">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0238.mp4" poster="thumbnails/video-mvi-0238.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Cable Face Pull</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Pull a high cable toward your face with elbows high to strengthen the rear delts and upper back.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0239">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0239.mp4" poster="thumbnails/video-mvi-0239.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Cable Face Pull</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Pull a high cable toward your face with elbows high to strengthen the rear delts and upper back.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0240">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0240.mp4" poster="thumbnails/video-mvi-0240.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Single-Arm Cable Lateral Raise</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Raise one arm out to the side against cable resistance to isolate the lateral deltoid.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0241">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0241.mp4" poster="thumbnails/video-mvi-0241.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Single-Arm Cable Lateral Raise</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Raise one arm out to the side against cable resistance to isolate the lateral deltoid.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0244">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0244.mp4" poster="thumbnails/video-mvi-0244.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Single-Arm Cable Lateral Raise</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Raise one arm out to the side against cable resistance to isolate the lateral deltoid.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0245">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0245.mp4" poster="thumbnails/video-mvi-0245.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Single-Arm Cable Lateral Raise</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Raise one arm out to the side against cable resistance to isolate the lateral deltoid.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0246">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0246.mp4" poster="thumbnails/video-mvi-0246.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Cable Pull-Apart</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Hold a cable handle with both hands and pull it apart at chest height to work the rear delts and upper back.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0251">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0251.mp4" poster="thumbnails/video-mvi-0251.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">One-Arm Dumbbell Row</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Row a dumbbell to your torso from a bent-over, bench-supported position to build the lats and upper back.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-mvi-0252">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/shoulder/MVI_0252.mp4" poster="thumbnails/video-mvi-0252.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Plate Overhead Raise</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Raise a weight plate from waist height to overhead with both hands to work the front delts and traps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-shoulder-post-workout-cool-down">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/Post-Workout Cool Down.mp4" poster="thumbnails/video-post-workout-cool-down.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Pike Push-Up</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Press up from a pike position with hips high to target the shoulders and triceps.</p>
-</div>
-</div>
 </div>
 <div class="hidden p-3 md:p-4 card" id="gym-tri-scps">
 <div class="intro-section">
-<h2>Gym Triceps & Scapular Workouts</h2>
+<h2>Gym Triceps Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Build massive, defined triceps. Improve scapular stability with these targeted gym exercises for arm size and pressing power.</p>
-</div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-tri-scps-mvi-0186">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/tri-scps/MVI_0186.mp4" poster="thumbnails/video-mvi-0186.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Overhead Tricep Extension</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Stretch. Strengthen the long head of the tricep with overhead extensions for complete arm development.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-tri-scps-mvi-0187">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/tri-scps/MVI_0187.mp4" poster="thumbnails/video-mvi-0187.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Overhead Tricep Extension</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Extend a dumbbell overhead and lower it behind your head to stretch and strengthen the long head of the triceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-tri-scps-mvi-0188">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/tri-scps/MVI_0188.mp4" poster="thumbnails/video-mvi-0188.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Overhead Tricep Extension</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Extend a dumbbell overhead and lower it behind your head to stretch and strengthen the long head of the triceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-tri-scps-mvi-0189">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/tri-scps/MVI_0189.mp4" poster="thumbnails/video-mvi-0189.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Skull Crushers</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Lie on a bench and lower a barbell toward your forehead, then extend, to build tricep mass.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-tri-scps-mvi-0190">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/tri-scps/MVI_0190.mp4" poster="thumbnails/video-mvi-0190.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Tricep Pushdown — Cable</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Push a cable handle down with one arm to fully contract the triceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-tri-scps-mvi-0191">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/tri-scps/MVI_0191.mp4" poster="thumbnails/video-mvi-0191.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Tricep Pushdown — Cable</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Address tricep muscle imbalances. Maximize long head stretch with unilateral overhead extensions.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-tri-scps-mvi-0192">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/tri-scps/MVI_0192.mp4" poster="thumbnails/video-mvi-0192.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Single-Arm Cable Tricep Pushdown</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Push a cable handle down with one arm to isolate the triceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-tri-scps-mvi-0193">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/tri-scps/MVI_0193.mp4" poster="thumbnails/video-mvi-0193.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Overhead Cable Tricep Extension</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Extend a cable rope overhead to stretch and strengthen the long head of the triceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-tri-scps-mvi-0194">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/tri-scps/MVI_0194.mp4" poster="thumbnails/video-mvi-0194.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Overhead Cable Tricep Extension</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Extend a cable rope overhead to stretch and strengthen the long head of the triceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-gym-tri-scps-mvi-0195">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/tri-scps/MVI_0195.mp4" poster="thumbnails/video-mvi-0195.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dumbbell Kickbacks</p>
-<p class="mt-1 text-xs text-gray-600 px-1">End your arm day with a high-rep tricep burnout to fully exhaust the muscle for maximum growth stimulus.</p>
-</div>
 </div>
 </div>
 </section>
@@ -1343,14 +708,14 @@
 <!-- Category Tabs for Home -->
 <div class="category-tabs">
 <button type="button" class="tab-btn" data-target="home-back">Back</button>
-<button type="button" class="tab-btn" data-target="home-abs">ABS</button>
+<button type="button" class="tab-btn" data-target="home-abs">Abs</button>
 <button type="button" class="tab-btn" data-target="home-butt">Glutes</button>
 <button type="button" class="tab-btn" data-target="home-legs">Legs</button>
 <button type="button" class="tab-btn" data-target="home-calve">Calves</button>
 <button type="button" class="tab-btn" data-target="home-shoulder">Shoulder</button>
 <!-- Home Stretching tab hidden: js/dataStore.js "home-stretching" has 0 videos / 0 articles (2026-12-07). Re-show by removing style="display:none" once videos are added. Gym Stretching tab is unaffected. -->
 <button type="button" class="tab-btn" data-target="home-stretching" style="display:none">Stretching</button>
-<button type="button" class="tab-btn" data-target="home-warmup">Warmup</button>
+<button type="button" class="tab-btn" data-target="home-warmup">Warm-Up</button>
 <button type="button" class="tab-btn" data-target="home-triceps">Triceps</button>
 </div>
 <!-- Containers for each Home category -->
@@ -1359,195 +724,11 @@
 <h2>Home Back Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Build a strong back without gym equipment.</p>
 </div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-pA6zQgRpLqQ">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="pA6zQgRpLqQ"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Home Back Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Effective back exercises without equipment.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-yFyhhB5gaTE-2">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="yFyhhB5gaTE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">No Equipment Back Exercises</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Strengthen your back using bodyweight only.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-kmvTbrd8WEY-2">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="kmvTbrd8WEY"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Back &amp; Core Workout with Push-Up Variations</p>
-<p class="mt-1 text-xs text-gray-600 px-1">An intense back and core workout at home using push-up variations for strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-7UK46TnEa5I">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="7UK46TnEa5I"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Core &amp; Lower Back Workout with Leg Raises</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Strengthen your core and lower back with leg raises in this effective home workout.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-ew7n00XzctE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="ew7n00XzctE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Ultimate Back Workout with Pull-Up Bar | Build Strength at Home</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build strength at home with the ultimate back workout using a pull-up bar.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-5KmmIirYk0M">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="5KmmIirYk0M"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Powerful Back Training Session</p>
-<p class="mt-1 text-xs text-gray-600 px-1">A powerful back training session at the gym for strength and size.</p>
-</div>
-</div>
 </div>
 <div class="hidden p-3 md:p-4 card" id="home-abs">
 <div class="intro-section">
-<h2>Home ABS Workouts</h2>
+<h2>Home Abs Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Develop strong core muscles with these effective at-home exercises.</p>
-</div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-5I8dpWoN77w">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="5I8dpWoN77w"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Tone Your Core: Bench Plank Intensity</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Tone your core with bench plank intensity for a strong, stable midsection.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-LpOlLSzNvc4">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="LpOlLSzNvc4"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Build Your Abs: Bench Plank Challenge</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build your abs with the bench plank challenge for core strength and endurance.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-GWRW3DT-0g8">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="GWRW3DT-0g8"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Shape Your Core: Plank Perfection Guide</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Shape your core with this plank perfection guide for flawless form and strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-bWZ52e_0_yw">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="bWZ52e_0_yw"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Forge Your Abs: Plank Precision Drill</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Forge your abs with the plank precision drill for a strong, stable core.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-qdlddaN9Z1A">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="qdlddaN9Z1A"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Strengthen Your Core: Plank Power Session</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Strengthen your core with a plank power session - no equipment needed.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-8n0oUraIt6c">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="8n0oUraIt6c"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Rev Up Your Abs: Leg Raise Intensity</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Rev up your abs with leg raise intensity for a strong lower core.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-LMF8GK1D9Mk">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="LMF8GK1D9Mk"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Weighted Crunch Challenge</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Power up your abs with the weighted crunch challenge for a stronger core.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-pZ4J0SPEZxs">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="pZ4J0SPEZxs"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Cable Crunch Explosion</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Crush your core with the cable crunch explosion for powerful abs.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-N5jfCzN1vEk">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="N5jfCzN1vEk"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Boost Your Core: Dynamic Plank Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Boost your core with a dynamic plank workout for strength and stability.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-02BHAliQQ5I">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="02BHAliQQ5I"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Sit-Up Mastery Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Master the sit-up with proper form for a stronger core.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-ui5BVng3nvk">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="ui5BVng3nvk"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Sculpt Your Abs: Ultimate Core Workout for All Levels</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sculpt your abs with the ultimate core workout for all levels.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-1EGqVCe0CLQ">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="1EGqVCe0CLQ"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Kettlebell Side Bend</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Tone your abs with the kettlebell side bend for strong, defined obliques.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-1f1jU-ffbOM">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="1f1jU-ffbOM"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Decline Sit-Ups: Intense Abs Workout Guide</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build intense abs with decline sit-ups for a powerful core.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-1gFblXbizQ0">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="1gFblXbizQ0"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Hanging Leg Raises: Power Up Your Abs</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Power up your abs with hanging leg raises for serious core strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-cUHqH4d9o5A">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="cUHqH4d9o5A"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Side Plank Challenge: Boost Your Abs Strength</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Boost your abs strength with the side plank challenge for strong obliques.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-7rB5-TgpAeA">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="7rB5-TgpAeA"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Master the Plank: Ultimate ABS Workout Guide</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Master the plank with the ultimate abs workout guide for core strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-9HHa7UJhE30">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="9HHa7UJhE30"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Bicycle Crunches Tutorial</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Learn bicycle crunches with this effective core workout tutorial.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-wsFzJ6H2oEA">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="wsFzJ6H2oEA"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Isometric ABS</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Static hold techniques</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-RgebY9wap6M">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="RgebY9wap6M"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Cable Woodchoppers</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sculpt your abs with cable woodchoppers for rotational core power.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-ZtM16idRBj8">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="ZtM16idRBj8"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Plank Mastery Routine</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Elevate your abs with this plank mastery routine for a stronger core.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-lajrNLZEhcc">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="lajrNLZEhcc"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Push-Ups for Abs</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sculpt your core with push-ups in this intense ab workout.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-abs-mvi-0312">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/triceps/MVI_0312.mp4" poster="thumbnails/video-mvi-0312.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Reverse Plank</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Hold a reverse plank with hands behind you and legs extended to strengthen the glutes, hamstrings and core.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-abs-mvi-0313">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/triceps/MVI_0313.mp4" poster="thumbnails/video-mvi-0313.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Reverse Plank</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Hold a bent-knee reverse plank (reverse tabletop) with hips raised to work the glutes, core and triceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-abs-mvi-0303">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/shoulders/MVI_0303.mp4" poster="thumbnails/video-mvi-0303.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Forearm Plank with Arm Reach</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Hold a forearm plank and alternately reach one arm forward to challenge core stability and shoulder control.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-azSmCHQs3W8-2">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="azSmCHQs3W8"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Pro Plank Technique</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Unleash arm strength with pro plank technique for a powerful core and arms.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-XSPg5xz643Q-2">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="XSPg5xz643Q"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Perfect Plank Variations for Strength</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Unleash your arm power with perfect plank variations for strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-zskB7RcgpBs-2">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="zskB7RcgpBs"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Master the Plank Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Boost your arm power and master the plank workout for a stronger core.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-DkPioTtz1rc-2">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="DkPioTtz1rc"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Dynamic Plank Challenge</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Take on the dynamic plank challenge for explosive arm gains and core strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-1WFUnrdPRw0">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="1WFUnrdPRw0"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Intense Plank Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Power up your arms with an intense plank workout for core and arm strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-lK1CDluBJXE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="lK1CDluBJXE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Perfect Plank Form</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build arm strength with perfect plank form for a strong, stable core.</p>
-</div>
 </div>
 </div>
 <div class="hidden p-3 md:p-4 card" id="home-butt">
@@ -1555,185 +736,11 @@
 <h2>Home Glutes Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Sculpt, lift. Strengthen your glutes right from home with these highly effective bodyweight workouts—no equipment needed!</p>
 </div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-lWSIgkuOLK0">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="lWSIgkuOLK0"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Kickback: Power Up Your Butt Workout!</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Power up your butt workout with glute kickbacks for sculpted, strong glutes.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-dM5j_i9KEZU">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="dM5j_i9KEZU"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Booty Burner: Bodyweight Glutes Challenge</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Feel the burn with this energizing jump-based glute workout for a stronger lower body.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-jNZcfDqW6gs">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="jNZcfDqW6gs"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Side Kick: Sculpt Your Butt with Precision</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sculpt your butt with precision using the glute side kick for the outer glutes.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-qMzOyK2jr2s">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="qMzOyK2jr2s"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Lift: Elevate Your Butt with Leg Raises</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Elevate your butt with leg raises for lifted, sculpted glutes.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-TwqBn6FSqm8">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="TwqBn6FSqm8"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Challenge: Dynamic Plank Butt Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Take on the glute challenge with a dynamic plank butt workout for strength and shape.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-vHRmbXzHk5o">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="vHRmbXzHk5o"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Tone-Up: Perfect Plank Butt Exercise</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Tone up your glutes with the perfect plank butt exercise for shape and strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-LX8UItInqUc-2">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="LX8UItInqUc"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Blast: Squat Your Way to a Stronger Butt</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Blast your glutes by squatting your way to a stronger butt.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-8-EgYv2Q0g0">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="8-EgYv2Q0g0"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Warm-Up: Prep Your Butt for Action</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Get your glutes ready with this effective warm-up butt workout.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-U3gRC4ngrTs">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="U3gRC4ngrTs"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Power: Lunging Butt Workout Guide</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build glute power with this lunging butt workout guide.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-apNNwlqE4PA">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="apNNwlqE4PA"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Builder: Wall Sit Butt Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build your glutes with the wall sit butt workout for strength and endurance.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video--MBf0RCWWI0">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="-MBf0RCWWI0"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Sculpting: High-Energy Butt Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sculpt your glutes with this high-energy butt workout for strength and shape.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-I1IyCZamMgA">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="I1IyCZamMgA"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Focus: Dynamic Butt Workout Moves</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Target your glutes with dynamic butt workout moves for lower-body strength.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-_WoWp9AmNkk">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="_WoWp9AmNkk"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Pump in 15: No Gear Needed</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Pump up your glutes. Fire every muscle in this tight and focused burner.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-BN-WAh_GYRQ">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="BN-WAh_GYRQ"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Low-Impact Booty Builder</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Perfect for beginners or recovery days—gentle on joints, strong on glutes.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-a51VgGmYfZE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="a51VgGmYfZE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Sculpt &amp; Tone: Booty Finisher</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Use this workout as a glute-focused add-on or standalone burn session.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-7AZI9xju3cM">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="7AZI9xju3cM"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glutes &amp; Hamstrings Bodyweight Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Hit two powerhouse muscle groups for strength, shape, and stability.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-zGMsoEGw4bY">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="zGMsoEGw4bY"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Glute Kickback: Power Up Your Butt Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Power up your butt workout with glute kickbacks for strong, sculpted glutes.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-butt-mvi-0349">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/gym-workouts/Stretching/MVI_0349.mp4" poster="thumbnails/video-mvi-0349.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Donkey Kick — Glute Activation</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Kick one leg up and back from all fours to activate and strengthen the glutes.</p>
-</div>
-</div>
 </div>
 <div class="hidden p-3 md:p-4 card" id="home-legs">
 <div class="intro-section">
 <h2>Home Leg Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Strengthen and tone your legs with these highly effective no-equipment home workouts.</p>
-</div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-IoVuIB9yJzA-2">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="IoVuIB9yJzA"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">15-Minute Legs &amp; Glutes Burn | No Equipment</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sculpt your lower body fast with this focused leg and glute burner.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-5DKBLilqVlg">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="5DKBLilqVlg"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">10-Minute Lean Legs Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Quick and efficient workout to target thighs, glutes, and calves.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-_PSW9m2NuWU">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="_PSW9m2NuWU"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Bodyweight Lower Body Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Train your entire lower body using just your bodyweight at home.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-fBBENjUJ4qQ">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="fBBENjUJ4qQ"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Intense Leg and Core Workout | Home Challenge</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Take on an intense leg and core workout at home for strength and stability.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-K_OFzSmOt68">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="K_OFzSmOt68"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Leg Strength Builder (No Equipment)</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Improve leg strength and endurance at home—no gear needed.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-fI9K9ksqsGc">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="fI9K9ksqsGc"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Leg Lift Plank Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build home core strength with the leg lift plank workout.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-0YEyVAgb8gE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="0YEyVAgb8gE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Leg Jump Warm-Up</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Boost your energy with a leg jump warm-up before your workout.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-aobGvtJfRfs">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="aobGvtJfRfs"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Side Leg Raise Workout | Home Flexibility Session</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Improve flexibility and hip strength with the side leg raise workout.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-BVBw6NbveDE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="BVBw6NbveDE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Leg Lift Core Workout | Home Strength Session</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build home strength with the leg lift core workout for abs and legs.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-TKZPnb1L5fE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="TKZPnb1L5fE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Deep Squat Leg Workout | Home Power Session</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Build leg power with the deep squat workout at home.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-LBhrRl12VVI">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="LBhrRl12VVI"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Leg Warm-Up Routine</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Prep your legs with this warm-up routine before your session.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-JClOPZtjc5s">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="JClOPZtjc5s"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Steady Leg Balance Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Perfect for pre-leg-day warmup or standalone glute focus.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-wpyeW5sBCX0">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="wpyeW5sBCX0"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Leg Kick Workout | Home Flexibility Routine</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Improve flexibility with the leg kick workout at home.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-QHsOvFWoteY">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="QHsOvFWoteY"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Leg Shredder At Home</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Push your limits with this intense leg workout challenge.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-zbEq8Ppk7TE">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="zbEq8Ppk7TE"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">High-Intensity Leg Jump Workout | Home Session</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Push your legs with a high-intensity jump workout at home.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-N9aMBpl7YwU">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="N9aMBpl7YwU"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Beginner Lower Body Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Gentle and accessible workout to ease into leg training at home.</p>
-</div>
 </div>
 </div>
 <div class="hidden p-3 md:p-4 card" id="home-calve">
@@ -1741,60 +748,11 @@
 <h2>Home Calves Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Strengthen. Shape your calves with these effective no-equipment exercises you can do anywhere.</p>
 </div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-vmk1OChRqOg">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="vmk1OChRqOg"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Calf Raises at Home – Sculpt and Strengthen</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Master form. Tempo with this high-rep calf raise session for strong, well-defined calves.</p>
-</div>
-</div>
 </div>
 <div class="hidden p-3 md:p-4 card" id="home-shoulder">
 <div class="intro-section">
 <h2>Home Shoulder Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Build strong, wide. Defined shoulders at home with these targeted exercises — no gym needed.</p>
-</div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-shoulder-mvi-0298">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/shoulders/MVI_0298.mp4" poster="thumbnails/video-mvi-0298.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Push-Up Variation</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Perform a wide-arm push-up to work the chest, shoulders and triceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-shoulder-mvi-0299">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/shoulders/MVI_0299.mp4" poster="thumbnails/video-mvi-0299.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Crunches</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Lie on your back with knees bent and curl your torso up to work the abdominals.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-shoulder-mvi-0300">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/shoulders/MVI_0300.mp4" poster="thumbnails/video-mvi-0300.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Plank with Arm Reach</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Hold a high plank and alternately reach one arm forward to challenge core and shoulder stability.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-shoulder-mvi-0301">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/shoulders/MVI_0301.mp4" poster="thumbnails/video-mvi-0301.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Pike Push-Up</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Press up from a pike position with hips high to target the shoulders and triceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-shoulder-mvi-0304">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/shoulders/MVI_0304.mp4" poster="thumbnails/video-mvi-0304.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Donkey Kicks</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Kick one leg up and back from all fours, with the opposite arm reaching forward, to work the glutes and core.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-shoulder-mvi-0305">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/shoulders/MVI_0305.mp4" poster="thumbnails/video-mvi-0305.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Pike Push-Up</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Press up from a pike position with hips high to target the shoulders and triceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-shoulder-mvi-0306">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/shoulders/MVI_0306.mp4" poster="thumbnails/video-mvi-0306.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Incline Push-Up</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Place your hands on a bench and lower your chest toward it to work the chest, shoulders and triceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-shoulder-office-worker-stretch-break">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/Stretching/Office Worker Stretch Break.mp4" poster="thumbnails/video-office-worker-stretch-break.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Pike Push-Up</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Press up from a pike position with hips high to target the shoulders and triceps.</p>
-</div>
 </div>
 </div>
 <div class="hidden p-3 md:p-4 card" id="home-stretching">
@@ -1802,50 +760,11 @@
 <h2>Home Stretching & Flexibility Routines</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Improve flexibility, relieve muscle tension. Boost recovery with these effective home stretching routines.</p>
 </div>
-<div class="video-grid">
-</div>
 </div>
 <div class="hidden p-3 md:p-4 card" id="home-warmup">
 <div class="intro-section">
-<h2>Home Warm-Up Routines</h2>
+<h2>Home Warm-Up Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Prepare your body for any workout with these effective home warm-up routines — activate muscles, raise heart rate. Avoid injury.</p>
-</div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-warmup-mvi-0341">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/warm-up/MVI_0341.mp4" poster="thumbnails/video-mvi-0341.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Lateral Lunge Warm-Up</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Shift side to side into deep lateral lunges to open the hips and warm up the legs.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-warmup-mvi-0343">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/warm-up/MVI_0343.mp4" poster="thumbnails/video-mvi-0343.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Mountain Climbers</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Drive your knees toward your chest from a plank position to raise your heart rate and work the core.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-warmup-mvi-0344">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/warm-up/MVI_0344.mp4" poster="thumbnails/video-mvi-0344.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Cardio Activation Warm-Up</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Raise your heart rate. Body temperature with this light cardio warm-up before high effort training.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-warmup-mvi-0345">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/warm-up/MVI_0345.mp4" poster="thumbnails/video-mvi-0345.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Seated Butterfly Stretch</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Sit with the soles of your feet together and lean forward to stretch the inner thighs and hips.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-warmup-mvi-0346">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/warm-up/MVI_0346.mp4" poster="thumbnails/video-mvi-0346.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Elevated Mountain Climbers</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Place your feet on a bench and drive your knees toward your chest from a plank to work the core.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-warmup-mvi-0347">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/warm-up/MVI_0347.mp4" poster="thumbnails/video-mvi-0347.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Core Activation Warm-Up</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Activate your core. Stabilizer muscles before any workout to improve performance and protect your spine.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-warmup-mvi-0348">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/warm-up/MVI_0348.mp4" poster="thumbnails/video-mvi-0348.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Marching in Place Warm-Up</p>
-<p class="mt-1 text-xs text-gray-600 px-1">March in place with high knees to gently raise your heart rate before training.</p>
-</div>
 </div>
 </div>
 <div class="hidden p-3 md:p-4 card" id="home-triceps">
@@ -1853,25 +772,12 @@
 <h2>Home Triceps Workouts</h2>
 <p class="mb-3 md:mb-4 text-gray-600">Build bigger, stronger. More defined triceps at home with these targeted exercises using bodyweight and dumbbells.</p>
 </div>
-<div class="video-grid">
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-triceps-mvi-0315">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/triceps/MVI_0315.mp4" poster="thumbnails/video-mvi-0315.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Bench Dips — Tricep Overload</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Use a chair or bench for dips that effectively overload the triceps without any gym equipment.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-home-triceps-mvi-0317">
-<video class="w-full aspect-video rounded shadow" controls="" preload="none" src="downloads/home-workouts/triceps/MVI_0317.mp4" poster="thumbnails/video-mvi-0317.jpg"></video>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Bench Dips</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Dip your body down between your hands on a bench to overload the triceps.</p>
-</div>
-<div class="video-card bg-white p-2 rounded-lg shadow" id="video-nTqB25H7JaI">
-<lite-youtube class="w-full aspect-video rounded shadow" params="enablejsapi=1&amp;origin=https://gymtranning.com" playlabel="Play Video" title="YouTube video player" videoid="nTqB25H7JaI"></lite-youtube>
-<p class="mt-2 text-center text-sm font-semibold text-dark">Advanced Dip Workout</p>
-<p class="mt-1 text-xs text-gray-600 px-1">Blast your arms with the advanced dip workout for triceps and chest power.</p>
-</div>
-</div>
 </div>
 </section>
+<!-- F2-38: the full video catalogue lives on video-library.html; the homepage keeps only the tabbed browser above (rendered from dataStore.js). -->
+<div class="text-center mt-4 mb-2">
+<a class="btn-primary" href="/video-library.html" style="text-decoration:none;display:inline-block">Browse the full video library</a>
+</div>
 <!-- Text Content Section -->
 <section class="mt-4 mb-6 md:mb-4 card p-4 md:p-6">
 <div class="max-w-3xl mx-auto">
@@ -1920,11 +826,12 @@
                         diet generator</a>or calculate your daily needs with our<a class="text-primary underline" href="https://gymtranning.com/caloriecalculator.html" rel="noopener noreferrer">calories
                         calculator</a>. Also, don't miss our latest<a class="text-primary underline" href="https://gymtranning.com/blog.html" rel="noopener noreferrer">training blogs</a>for expert advice and routines.</p>
 </div>
+</section>
 <!-- SEO Content Section -->
 <section class="max-w-7xl mx-auto px-4 py-12 md:py-16 text-gray-800 mt-12 mb-8">
 <div class="bg-white rounded-2xl shadow-sm p-8 md:p-12 border border-gray-100">
 <h2>Comprehensive Guide to Online Gym Training Hub</h2>
-<p class="text-lg text-gray-600 mb-8 leading-relaxed">Welcome to GymTranning, your ultimate online destination for building a stronger, healthier, more aesthetic physique. Whether you are a beginner stepping into the gym for the first time or an advanced bodybuilder aiming to shatter plateaus, our platform provides everything you need to succeed—completely free of charge.</p>
+<p class="text-lg text-gray-600 mb-8 leading-relaxed">Welcome to GymTranning — free workout plans, nutrition tools and fitness guides for building a stronger, healthier physique. Whether you are a beginner stepping into the gym for the first time or an experienced lifter working past a plateau, you will find what you need here, completely free of charge.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
 <div>
 <h3>Free Tools for Your Training Plan</h3>
@@ -1937,12 +844,11 @@
 </div>
 <div class="mt-10 bg-gray-50 p-6 rounded-xl border border-gray-200">
 <h3>Your Dream Physique Starts Here</h3>
-<p class="text-gray-600">Your dream physique is built through <a class="text-blue-600 hover:underline" href="blog/ultimate-guide-mindset-part-88.html">routine</a>, the right training plan, and proper nutrition. Browse our extensive library of<a class="text-blue-600 hover:underline" href="/top-7-back-exercises-for-muscle-growth.html">muscle-specific exercises</a>, generate your custom plan, and take the first step towards a better you. Browse 200+ free guides and calculators on GymTranning.</p>
+<p class="text-gray-600">Your dream physique is built on <a class="text-blue-600 hover:underline" href="blog/ultimate-guide-mindset-part-88.html">routine</a>, the right training plan, and proper nutrition. Browse our extensive library of<a class="text-blue-600 hover:underline" href="/top-7-back-exercises-for-muscle-growth.html">muscle-specific exercises</a>, generate your custom plan, and take the first step towards a better you. Browse 200+ free guides and calculators on GymTranning.</p>
 </div>
 </div>
 </section>
-</section></main>
-<!-- Popular Tools & Guides (WS-HOME: moved to end of page per 2026-12-06 user request; was directly under the hero image) -->
+<!-- Popular Tools & Guides (F2-23: inside <main>) -->
 <div class="max-w-7xl mx-auto px-4 py-6">
 <nav aria-label="Popular tools and guides" class="mt-6">
 <h2>Popular Tools &amp; Guides</h2>
@@ -1958,9 +864,12 @@
 <li><a class="text-primary hover:underline" href="/blog/science-based-bicep-growth.html">Science-Based Bicep Growth</a></li>
 <li><a class="text-primary hover:underline" href="/blog/complete-chest-development.html">Complete Chest Development</a></li>
 <li><a class="text-primary hover:underline" href="/blog/macro-counting-101.html">Macro Counting 101</a></li>
+<li><a class="text-primary hover:underline" href="/start-here.html">Start Here — New to GymTranning?</a></li>
+<li><a class="text-primary hover:underline" href="/video-library.html">Video Library — Workout Videos by Muscle Group</a></li>
 </ul>
 </nav>
 </div>
+</main>
 <div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a> | <a href="/search.html">Search</a></nav></noscript></div>
 <!-- JavaScript -->
 <script defer src="/js/dataStore.js"></script>
@@ -2020,6 +929,13 @@
                     lite.setAttribute('params', `enablejsapi=1&origin=${window.location.origin}`);
                     lite.className = 'w-full aspect-video rounded shadow';
                     card.appendChild(lite);
+                }
+
+                if (video.duration) {
+                    const badge = document.createElement('span');
+                    badge.className = 'video-duration-badge';
+                    badge.textContent = video.duration;
+                    card.appendChild(badge);
                 }
 
                 const cap = document.createElement('p'); cap.className = 'mt-2 text-center text-sm font-semibold text-dark'; cap.textContent = video.title; card.appendChild(cap);
@@ -2271,12 +1187,12 @@
     </script>
 <!-- Huzzler badge — required for the free Huzzler listing (publication queue, #317) -->
 <div style="text-align:center; padding:1rem 0 0.5rem;">
-<a href="https://huzzler.so/products/uW3uVNH5cA/gymtranning-com?utm_source=huzzler_product_website&amp;utm_medium=badge&amp;utm_campaign=free_listing" target="_blank" rel="noopener noreferrer"><img alt="Huzzler Embed Badge" src="https://huzzler.so/assets/images/embeddable-badges/featured.png" width="159" height="55" /></a>
+<a href="https://huzzler.so/products/uW3uVNH5cA/gymtranning-com?utm_source=huzzler_product_website&amp;utm_medium=badge&amp;utm_campaign=free_listing" target="_blank" rel="noopener noreferrer"><img alt="Huzzler Embed Badge" src="https://huzzler.so/assets/images/embeddable-badges/featured.png" width="159" height="55" loading="lazy" /></a>
 </div>
 <!-- FoundrList badge — required for the free FoundrList launch (listing #310, launch week Mon 4 Jan 2027) -->
 <div style="text-align:center; padding:0.5rem 0 1rem;">
 <a href="https://foundrlist.com/product/gymtranning?utm_source=badge&amp;utm_medium=embed" target="_blank" rel="noopener">
-<img src="https://foundrlist.com/api/badge/gymtranning" alt="Featured on FoundrList" width="150" height="48" />
+<img src="https://foundrlist.com/api/badge/gymtranning" alt="Featured on FoundrList" width="150" height="48" loading="lazy" />
 </a>
 </div>
 <!-- Footer placeholder -->

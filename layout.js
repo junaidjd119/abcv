@@ -35,13 +35,17 @@
         const container = document.getElementById(containerId);
         if (!container) return;
 
-        fetch(filePath)
-            .then(function (response) {
-                if (!response.ok) throw new Error('Failed to load: ' + filePath);
-                return response.text();
-            })
-            .then(function (html) {
-                container.innerHTML = html;
+        // XMLHttpRequest, NOT fetch(): the arcade page replaces window.fetch
+        // with a postMessage bridge to an embedding parent that does not
+        // exist on the standalone site, so fetch() never resolves there and
+        // the navbar/footer containers stay empty (R012/R013).
+        // XMLHttpRequest is not overridden anywhere on the site.
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', filePath, true);
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4) return;
+            if (xhr.status >= 200 && xhr.status < 300) {
+                container.innerHTML = xhr.responseText;
                 // Execute any scripts inside the loaded HTML
                 const scripts = container.querySelectorAll('script');
                 scripts.forEach(function (oldScript) {
@@ -53,20 +57,27 @@
                     oldScript.parentNode.replaceChild(newScript, oldScript);
                 });
                 if (callback) callback();
-            })
-            .catch(function (err) {
-                console.warn('Layout component error:', err);
-                // P1-6 fallback: if the navbar/footer cannot be fetched
-                // (offline, blocked request, or no JS rendering), show plain
-                // static links so the page still has navigation.
-                var fallbackLinks = {
-                    'navbar-container': '<nav aria-label="Site navigation"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/video-library.html">Video Library</a> | <a href="/recipes.html">Recipes</a> | <a href="/progress-tracker.html">Progress Tracker</a> | <a href="/start-here.html">Start Here</a> | <a href="/links.html">Partner Links</a></nav>',
-                    'footer-container': '<nav aria-label="Footer links"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a> | <a href="/video-library.html">Video Library</a> | <a href="/recipes.html">Recipes</a> | <a href="/progress-tracker.html">Progress Tracker</a> | <a href="/start-here.html">Start Here</a> | <a href="/search.html">Search</a></nav>'
-                };
-                if (fallbackLinks[containerId]) {
-                    container.innerHTML = fallbackLinks[containerId];
-                }
-            });
+            } else {
+                handleLoadError(new Error('Failed to load: ' + filePath + ' (HTTP ' + xhr.status + ')'));
+            }
+        };
+        xhr.onerror = function () {
+            handleLoadError(new Error('Failed to load: ' + filePath + ' (network error)'));
+        };
+        xhr.send();
+        function handleLoadError(err) {
+            console.warn('Layout component error:', err);
+            // P1-6 fallback: if the navbar/footer cannot be fetched
+            // (offline, blocked request, or no JS rendering), show plain
+            // static links so the page still has navigation.
+            var fallbackLinks = {
+                'navbar-container': '<nav aria-label="Site navigation"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/video-library.html">Video Library</a> | <a href="/recipes.html">Recipes</a> | <a href="/progress-tracker.html">Progress Tracker</a> | <a href="/start-here.html">Start Here</a> | <a href="/links.html">Partner Links</a></nav>',
+                'footer-container': '<nav aria-label="Footer links"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a> | <a href="/video-library.html">Video Library</a> | <a href="/recipes.html">Recipes</a> | <a href="/progress-tracker.html">Progress Tracker</a> | <a href="/start-here.html">Start Here</a> | <a href="/search.html">Search</a></nav>'
+            };
+            if (fallbackLinks[containerId]) {
+                container.innerHTML = fallbackLinks[containerId];
+            }
+        }
     }
 
     function initNavbarScripts() {
@@ -74,13 +85,72 @@
         const toggle = document.getElementById('gn-mobile-menu-toggle');
         const menu = document.getElementById('gn-menu');
         const overlay = document.getElementById('gn-mobile-overlay');
+        const navbar = document.querySelector('.gn-navbar');
+        const moreItem = document.querySelector('.gn-item--more');
+        const moreMenu = document.getElementById('gn-more-menu');
+        const moreToggle = document.getElementById('gn-more-toggle');
+        // Secondary links live inside #gn-more-menu in the markup; keep them
+        // in file order so relocation (wide <-> narrow) never reorders them.
+        const secondaryItems = moreMenu
+            ? Array.prototype.slice.call(moreMenu.children).filter(function (el) {
+                return el.classList && el.classList.contains('gn-item');
+            })
+            : [];
+
+        function lockBodyScroll(lock) {
+            document.body.classList.toggle('gn-no-scroll', lock);
+        }
 
         function closeMenu(returnFocus) {
+            if (!menu) return;
             menu.classList.remove('active');
-            overlay.classList.remove('active');
-            toggle.classList.remove('active');
-            toggle.setAttribute('aria-expanded', 'false');
-            if (returnFocus) toggle.focus();
+            if (overlay) overlay.classList.remove('active');
+            if (toggle) {
+                toggle.classList.remove('active');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+            lockBodyScroll(false);
+            if (returnFocus && toggle) toggle.focus();
+        }
+
+        // ---- "More" dropdown (desktop 1024-1599px) ----
+        var moreOpen = false;
+        function setMoreOpen(open) {
+            moreOpen = open;
+            if (moreItem) moreItem.classList.toggle('open', open);
+            if (moreToggle) moreToggle.setAttribute('aria-expanded', String(open));
+        }
+        function closeMoreDropdown(refocusToggle) {
+            if (!moreOpen) return;
+            setMoreOpen(false);
+            if (refocusToggle && moreToggle) moreToggle.focus();
+        }
+
+        // Wide layout (>=1600px): move the secondary items out of the
+        // dropdown into the main menu (before the "More" item) and hide the
+        // "More" button via .gn-wide on the <nav>. Below 1600px move them
+        // back into the dropdown. Listens for breakpoint changes.
+        var wideMQ = window.matchMedia('(min-width: 1600px)');
+        function applyWideLayout(isWide) {
+            if (!menu || !moreItem || !moreMenu) return;
+            closeMoreDropdown(false);
+            if (isWide) {
+                secondaryItems.forEach(function (item) {
+                    menu.insertBefore(item, moreItem);
+                });
+                if (navbar) navbar.classList.add('gn-wide');
+            } else {
+                secondaryItems.forEach(function (item) {
+                    moreMenu.appendChild(item);
+                });
+                if (navbar) navbar.classList.remove('gn-wide');
+            }
+        }
+        applyWideLayout(wideMQ.matches);
+        if (typeof wideMQ.addEventListener === 'function') {
+            wideMQ.addEventListener('change', function (e) { applyWideLayout(e.matches); });
+        } else if (typeof wideMQ.addListener === 'function') {
+            wideMQ.addListener(function (e) { applyWideLayout(e.matches); });
         }
 
         if (toggle && menu && overlay) {
@@ -90,6 +160,7 @@
                 overlay.classList.toggle('active', !isOpen);
                 toggle.classList.toggle('active', !isOpen);
                 toggle.setAttribute('aria-expanded', String(!isOpen));
+                lockBodyScroll(!isOpen);
                 if (!isOpen) {
                     var firstLink = menu.querySelector('.gn-item a:not(.gn-menu-close), .gn-item button:not(.gn-menu-close)');
                     if (firstLink) firstLink.focus();
@@ -107,16 +178,54 @@
                 });
             }
 
+            // Close the drawer when a navigation link is tapped (new: the
+            // drawer previously stayed open over the new page).
+            menu.addEventListener('click', function (e) {
+                var link = e.target && e.target.closest ? e.target.closest('a') : null;
+                if (link && menu.classList.contains('active')) {
+                    closeMenu(false);
+                }
+            });
+
+            // Auto-close the drawer when the viewport grows to desktop.
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 1024 && menu.classList.contains('active')) {
+                    closeMenu(false);
+                }
+            });
+
             document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && menu.classList.contains('active')) {
-                    e.preventDefault();
-                    closeMenu(true);
+                if (e.key === 'Escape') {
+                    if (moreOpen) {
+                        e.preventDefault();
+                        closeMoreDropdown(true);
+                        return;
+                    }
+                    if (menu.classList.contains('active')) {
+                        e.preventDefault();
+                        closeMenu(true);
+                    }
                 }
             });
         }
 
+        // "More" dropdown wiring (desktop only in practice: below 1024px the
+        // toggle is hidden and the items flatten into the drawer).
+        if (moreToggle && moreItem && moreMenu) {
+            moreToggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                setMoreOpen(!moreOpen);
+            });
+            moreMenu.addEventListener('click', function (e) {
+                var link = e.target && e.target.closest ? e.target.closest('a') : null;
+                if (link) setMoreOpen(false);
+            });
+            document.addEventListener('click', function (e) {
+                if (moreOpen && !moreItem.contains(e.target)) setMoreOpen(false);
+            });
+        }
+
         // Sticky scroll effect
-        const navbar = document.querySelector('.gn-navbar');
         if (navbar) {
             window.addEventListener('scroll', function () {
                 if (window.scrollY > 10) {
@@ -127,7 +236,8 @@
             });
         }
 
-        // Highlight active page link
+        // Highlight active page link (also works for relocated items: the
+        // class travels with the <li> when it moves in/out of the dropdown).
         const currentPath = window.location.pathname;
         const links = document.querySelectorAll('.gn-item a');
         links.forEach(function (link) {

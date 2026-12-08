@@ -117,7 +117,11 @@
     </div>
     <script>
         function checkCookieBanner() {
-            const consent = localStorage.getItem('cookieConsent');
+            // F5-footer: guard the storage read — a throw (disabled storage /
+            // some private modes) used to abort this whole script before the
+            // Escape handler and Cookie Settings wiring below ever ran.
+            var consent = null;
+            try { consent = localStorage.getItem('cookieConsent'); } catch (e) { /* private mode */ }
             const banner = document.getElementById('cookie-consent-banner');
             if (!banner) return;
             if (!consent) {
@@ -131,16 +135,13 @@
         } else {
             document.addEventListener('DOMContentLoaded', checkCookieBanner);
         }
-        function acceptCookies() {
-            localStorage.setItem('cookieConsent', 'accepted');
-            document.getElementById('cookie-consent-banner').style.display = 'none';
-            if (typeof gtag === 'function') gtag('consent', 'update', { 'ad_storage': 'granted', 'analytics_storage': 'granted' });
-            
-        }
-        function rejectCookies() {
-            localStorage.setItem('cookieConsent', 'rejected');
-            document.getElementById('cookie-consent-banner').style.display = 'none';
-        }
+        /* F3: the duplicate global acceptCookies()/rejectCookies() that used
+           to live here are DELETED. layout.js owns the only copies
+           (guarded storage, null-checked banner hide, gtag consent update
+           on both accept and reject) and exposes them as
+           window.acceptCookies / window.rejectCookies, so the Escape handler
+           below and any inline onclick still resolve to the guarded copies.
+           F8: no change needed here — see CHANGES.md. */
         /* W9 (2026-12-07, R099/R118): Escape closes the banner (same as Decline - an
            explicit choice, stored so it does not reappear); Cookie Settings re-opens it.
            Runs at script evaluation (layout.js re-executes this block on footer load),
@@ -154,7 +155,13 @@
         if (cookieSettingsBtn) {
             cookieSettingsBtn.addEventListener('click', function () {
                 try { localStorage.removeItem('cookieConsent'); } catch (err) { /* private mode */ }
-                document.getElementById('cookie-consent-banner').style.display = 'flex';
+                // F7: re-opening the banner is a consent reset — tell gtag
+                // 'denied' now, so a previously granted session does not
+                // stay granted while the user re-chooses.
+                if (typeof gtag === 'function') gtag('consent', 'update', { 'ad_storage': 'denied', 'analytics_storage': 'denied' });
+                // F9: null-check the banner before touching .style.
+                var banner = document.getElementById('cookie-consent-banner');
+                if (banner) banner.style.display = 'flex';
             });
         }
     </script>

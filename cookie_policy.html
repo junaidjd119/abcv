@@ -344,15 +344,16 @@
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-        gtag('config', 'G-J3YYRQ301T');
-        
         gtag('consent', 'default', {
             'ad_storage': 'denied',
             'analytics_storage': 'denied',
             'wait_for_update': 500
         });
 
-        const consent = localStorage.getItem('cookieConsent');
+        gtag('config', 'G-J3YYRQ301T');
+
+        let consent = null;
+        try { consent = localStorage.getItem('cookieConsent'); } catch (e) { /* private mode */ }
         if (consent === 'accepted') {
             gtag('consent', 'update', {
                 'ad_storage': 'granted',
@@ -515,16 +516,10 @@
 </thead>
 <tbody>
 <tr>
-<td>session_id</td>
-<td>Maintains user session state across page requests</td>
-<td>Essential</td>
-<td>Session</td>
-</tr>
-<tr>
-<td>cookie_consent</td>
+<td>cookieConsent (localStorage)</td>
 <td>Stores your cookie consent preferences</td>
-<td>Essential</td>
-<td>1 year</td>
+<td>Local storage</td>
+<td>Until cleared or changed</td>
 </tr>
 <tr>
 <td>_ga</td>

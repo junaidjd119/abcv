@@ -204,6 +204,54 @@
     "url": "https://gymtranning.com/medicines.html"
 }
 </script>
+<script type="application/ld+json" id="faq-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many medicines are in the database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The database lists 74,790 medicines — the openFDA NDC Directory plus Pakistani and homeopathic medicines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I search for a medicine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Search by name, generic, company or use, and filter by type — allopathic or homeopathic — or by price range: under Rs 100, Rs 100–500, or over Rs 500."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the medicine data come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Records come from the openFDA NDC Directory, OpenDoc Pakistan, the Pakistan National Essential Medicines List, public-domain homeopathic texts by Cowperthwaite and Boericke, and SBL, Bakson, Dr. Reckeweg and Dr. Willmar Schwabe catalogues. Every record cites its source, and you can check the original source before relying on any entry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the prices shown up to date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prices are shown in PKR for Pakistani records where sourced, and the database was last updated on 6 December 2026. Doses, prices and availability can change and may differ by pharmacy, so please verify them with a pharmacist before buying or taking a medicine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this database medical advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The information in this medicine database is for general education and information only. It is not medical advice, and it is not a substitute for a doctor's or pharmacist's advice, diagnosis, or treatment."
+      }
+    }
+  ]
+}
+</script>
 <style>
         /* Global Styles (copied from index.html inline <style>) */
         body {
@@ -358,6 +406,30 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             margin: 0.75rem 0;
         }
+        .faq-accordion {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .faq-item {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid #f3f4f6;
+        }
+        .faq-question {
+            font-weight: 600;
+            color: #111827;
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+        }
+        .faq-answer {
+            color: #4b5563;
+            font-size: 0.925rem;
+            line-height: 1.65;
+            margin-bottom: 0;
+        }
 </style>
 </head>
 <body class="overflow-x-hidden">
@@ -368,7 +440,7 @@
 <div class="hero-section py-4 md:py-6 px-4">
 <div class="max-w-7xl mx-auto text-center">
 <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Medicine Database Pakistan</h1>
-<p class="text-xl md:text-2xl text-white mb-4 max-w-3xl mx-auto">Search medicines by name, generic, company or use — allopathic and homeopathic, in one place.</p>
+<p class="text-xl md:text-2xl text-white mb-4 max-w-3xl mx-auto">The GymTranning medicine database lists 74,790 medicines — allopathic and homeopathic — with uses, doses, prices and sources. Search by name, generic, company or use, and always confirm with a doctor or pharmacist before taking any medicine.</p>
 <p class="text-base md:text-lg text-white/90 max-w-3xl mx-auto" style="margin-top:-0.5rem;">74,790 medicines in the database</p>
 <!-- Search Bar (pattern: blog.html search input, widened to the homepage max-w-2xl) -->
 <div class="mt-2 md:mt-6 flex justify-center px-4">
@@ -448,23 +520,6 @@
 <span id="medicine-count" class="text-sm text-slate-500 self-center" aria-live="polite"></span>
 </div>
 
-<!-- PENDING USER APPROVAL — DO NOT PUBLISH (staged 2026-12-07).
-     Proposed replacement wording for the Medical Disclaimer box below,
-     from ~/workspace/gymtranning-audit/pending-triage/ws-drafts/MEDICINE-DISCLAIMER-DRAFT.md.
-     The live wording stays until the user approves this text. It is NOT
-     a pharmacist/doctor review and claims no such review.
-     --- proposed text (~157 words) ---
-     Medical disclaimer — please read before using this database. The information in this medicine
-     database is for general education and information only. It is not medical advice, and it is not
-     a substitute for a doctor's or pharmacist's advice, diagnosis, or treatment. Do not start, stop,
-     or change the dose of any medicine because of something you read here — always check first with
-     your doctor or pharmacist, especially if you are pregnant, nursing, elderly, or have another
-     health condition. Doses, prices, and availability can change and may differ by pharmacy, so please
-     verify them with a pharmacist before buying or taking a medicine. Homeopathic entries are listed
-     for information only; no claim is made that they cure, treat, or prevent any disease. Every record
-     cites its source, and you can check the original source before relying on any entry. If you have a
-     medical emergency, seek urgent medical care. For the full disclaimer, see our Medical Disclaimer page.
--->
 <!-- Medical Disclaimer (markup + styling copied verbatim from caloriecalculator.html lines 1294-1324; wording from medical_disclaimer.html — see DESIGN-BRIEF.md §(e)) -->
 <div class="medical-disclaimer" role="region" aria-labelledby="medical-disclaimer-title" style="
     background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
@@ -492,7 +547,7 @@
     </div>
     <div class="content" style="flex: 1; min-width: 250px;">
         <strong id="medical-disclaimer-title" style="color: #7a5c00; display: block; margin-bottom: 0.35rem; font-size: 0.95rem;">Medical Disclaimer</strong>
-        <p style="font-size: 0.875rem; color: #6b5b00; margin: 0;">The information provided on GymTranning.com is for general educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Do not start, stop, or change any medicine based on this database — always confirm with a doctor or pharmacist. Read our <a class="text-primary hover:underline" href="medical_disclaimer.html">Medical Disclaimer</a>, <a class="text-primary hover:underline" href="editorial-policy.html">Editorial Policy</a> and <a class="text-primary hover:underline" href="medical-review-policy.html">Medical Review Policy</a> for more information.</p>
+        <p style="font-size: 0.875rem; color: #6b5b00; margin: 0;">Medical disclaimer — please read before using this database. The information in this medicine database is for general education and information only. It is not medical advice, and it is not a substitute for a doctor's or pharmacist's advice, diagnosis, or treatment. Do not start, stop, or change the dose of any medicine because of something you read here — always check first with your doctor or pharmacist, especially if you are pregnant, nursing, elderly, or have another health condition. Doses, prices, and availability can change and may differ by pharmacy, so please verify them with a pharmacist before buying or taking a medicine. Homeopathic entries are listed for information only; no claim is made that they cure, treat, or prevent any disease. Every record cites its source, and you can check the original source before relying on any entry. If you have a medical emergency, seek urgent medical care. For the full disclaimer, see our <a class="text-primary hover:underline" href="medical_disclaimer.html">Medical Disclaimer</a>, <a class="text-primary hover:underline" href="editorial-policy.html">Editorial Policy</a> and <a class="text-primary hover:underline" href="medical-review-policy.html">Medical Review Policy</a> for more information.</p>
     </div>
 </div>
 
@@ -630,6 +685,36 @@
 <li><a href="blog/top-10-supplements.html" style="color:#0f766e; font-weight:bold; text-decoration:none;"><i class="fas fa-pills" aria-hidden="true" style="margin-right:6px;"></i>Top 10 Science-Backed Supplements</a></li>
 </ul>
 </section>
+<!-- FAQ Section -->
+<section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <h3 class="faq-question">How many medicines are in the database?</h3>
+                    <p class="faq-answer">The database lists 74,790 medicines — the openFDA NDC Directory plus Pakistani and homeopathic medicines.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">How can I search for a medicine?</h3>
+                    <p class="faq-answer">Search by name, generic, company or use, and filter by type — allopathic or homeopathic — or by price range: under Rs 100, Rs 100–500, or over Rs 500.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Where does the medicine data come from?</h3>
+                    <p class="faq-answer">Records come from the openFDA NDC Directory, OpenDoc Pakistan, the Pakistan National Essential Medicines List, public-domain homeopathic texts by Cowperthwaite and Boericke, and SBL, Bakson, Dr. Reckeweg and Dr. Willmar Schwabe catalogues. Every record cites its source, and you can check the original source before relying on any entry.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Are the prices shown up to date?</h3>
+                    <p class="faq-answer">Prices are shown in PKR for Pakistani records where sourced, and the database was last updated on 6 December 2026. Doses, prices and availability can change and may differ by pharmacy, so please verify them with a pharmacist before buying or taking a medicine.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Is this database medical advice?</h3>
+                    <p class="faq-answer">No. The information in this medicine database is for general education and information only. It is not medical advice, and it is not a substitute for a doctor's or pharmacist's advice, diagnosis, or treatment.</p>
+                </div>
+            </div>
+        </section>
 </main>
 <!-- Footer placeholder (pattern: index.html line 2130; real footer is loaded from footer.html by layout.js) -->
 <footer>

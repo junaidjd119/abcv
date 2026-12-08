@@ -1,5 +1,5 @@
 // Service Worker for GymTranning - Offline Caching
-const CACHE_NAME = 'gymtranning-v3';  // bumped: old v2 cache is evicted on activate
+const CACHE_NAME = 'gymtranning-v4';  // bumped: arcade rebuild (Three.js vendor + new shell); old v3 cache is evicted on activate
 const STATIC_ASSETS = [
   '/',
   '/index.html',

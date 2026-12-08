@@ -354,15 +354,16 @@
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-        gtag('config', 'G-J3YYRQ301T');
-        
         gtag('consent', 'default', {
             'ad_storage': 'denied',
             'analytics_storage': 'denied',
             'wait_for_update': 500
         });
 
-        const consent = localStorage.getItem('cookieConsent');
+        gtag('config', 'G-J3YYRQ301T');
+
+        let consent = null;
+        try { consent = localStorage.getItem('cookieConsent'); } catch (e) { /* private mode */ }
         if (consent === 'accepted') {
             gtag('consent', 'update', {
                 'ad_storage': 'granted',

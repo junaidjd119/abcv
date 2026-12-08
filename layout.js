@@ -70,12 +70,27 @@
             // P1-6 fallback: if the navbar/footer cannot be fetched
             // (offline, blocked request, or no JS rendering), show plain
             // static links so the page still has navigation.
+            // F6: the footer fallback also carries the consent banner (same
+            // markup/ids as footer.html:106-117) plus a Cookie Settings
+            // button, so a failed footer fetch no longer leaves the page
+            // with no way to set/withdraw consent. The navbar fallback is
+            // unchanged (links only — no consent UI belongs in the navbar).
+            var footerFallback = '<nav aria-label="Footer links"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a> | <a href="/video-library.html">Video Library</a> | <a href="/recipes.html">Recipes</a> | <a href="/progress-tracker.html">Progress Tracker</a> | <a href="/start-here.html">Start Here</a> | <a href="/search.html">Search</a></nav>'
+                + '<div id="cookie-consent-banner" role="region" aria-label="Cookie consent" aria-live="polite" aria-describedby="cookie-consent-text" style="display:none; position:fixed; bottom:0; left:0; width:100%; min-height:80px; background:#111; color:#fff; z-index:9999; padding:20px; text-align:center; flex-wrap:wrap; align-items:center; justify-content:center; gap:20px; box-shadow: 0 -4px 10px rgba(0,0,0,0.3);"><p id="cookie-consent-text" style="margin:0; font-size:14px; max-width:800px; text-align:left;">We use cookies to improve your experience. By clicking "Accept All", you agree to our <a href="/cookie_policy.html" style="color:#00C9A7; text-decoration:underline;">Cookie Policy</a>.</p><div style="display:flex; gap:10px;"><button id="cookie-accept-btn" style="background:#0F766E; color:#fff; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-weight:bold;">Accept All</button><button id="cookie-decline-btn" style="background:transparent; color:#bbb; border:1px solid #777; padding:10px 20px; border-radius:5px; cursor:pointer;">Decline</button></div></div>'
+                + '<button type="button" id="cookie-settings-btn">Cookie Settings</button>';
             var fallbackLinks = {
                 'navbar-container': '<nav aria-label="Site navigation"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/video-library.html">Video Library</a> | <a href="/recipes.html">Recipes</a> | <a href="/progress-tracker.html">Progress Tracker</a> | <a href="/start-here.html">Start Here</a> | <a href="/links.html">Partner Links</a></nav>',
-                'footer-container': '<nav aria-label="Footer links"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a> | <a href="/video-library.html">Video Library</a> | <a href="/recipes.html">Recipes</a> | <a href="/progress-tracker.html">Progress Tracker</a> | <a href="/start-here.html">Start Here</a> | <a href="/search.html">Search</a></nav>'
+                'footer-container': footerFallback
             };
             if (fallbackLinks[containerId]) {
                 container.innerHTML = fallbackLinks[containerId];
+                if (containerId === 'footer-container') {
+                    // The footer inline script never ran (fetch failed), so
+                    // wire the fallback banner here, exactly as the success
+                    // path does via the loadComponent callback below.
+                    initCookieBanner();
+                    wireCookieSettingsButton();
+                }
             }
         }
     }
@@ -261,6 +276,9 @@
     function setStoredConsent(value) {
         try { localStorage.setItem('cookieConsent', value); } catch (e) { /* private mode */ }
     }
+    function clearStoredConsent() {
+        try { localStorage.removeItem('cookieConsent'); } catch (e) { /* private mode */ }
+    }
     function updateConsent(granted) {
         if (typeof window.gtag === 'function') {
             window.gtag('consent', 'update', {
@@ -294,25 +312,39 @@
         }
     }
     function initCookieBanner() {
-        // Wire the banner buttons without inline onclick (R125). The buttons
-        // have no ids in footer.html, so bind by order: Accept first, Decline
-        // second (verified: footer.html:100 Accept, :103 Decline). If both
-        // the onclick attribute (until the footer.html spec is applied) and
-        // this listener fire, the result is identical: same value stored,
-        // same consent update, banner hidden twice.
-        var banner = document.getElementById('cookie-consent-banner');
-        if (banner) {
-            var buttons = banner.querySelectorAll('button');
-            if (buttons.length >= 2) {
-                buttons[0].addEventListener('click', acceptCookies);
-                buttons[1].addEventListener('click', rejectCookies);
-            }
-        }
+        // Wire the banner buttons by id (R125, F11). The buttons DO have
+        // ids in footer.html — cookie-accept-btn at footer.html:111 and
+        // cookie-decline-btn at footer.html:114 — so bind by id instead of
+        // by DOM order: order-based binding would silently mis-wire if the
+        // banner ever gained a third button or reordered them. (The old
+        // comment here wrongly claimed the buttons have no ids and cited
+        // footer.html:100 Accept, :103 Decline.) addEventListener with the
+        // same function reference is idempotent, so a second
+        // initCookieBanner() call cannot double-wire a button.
+        var acceptBtn = document.getElementById('cookie-accept-btn');
+        if (acceptBtn) acceptBtn.addEventListener('click', acceptCookies);
+        var declineBtn = document.getElementById('cookie-decline-btn');
+        if (declineBtn) declineBtn.addEventListener('click', rejectCookies);
         if (document.readyState !== 'loading') {
             checkCookieBanner();
         } else {
             document.addEventListener('DOMContentLoaded', checkCookieBanner);
         }
+    }
+    // Re-open the banner (Cookie Settings): clear the stored choice, revoke
+    // consent in GA, and show the banner again. Single implementation used
+    // by the XHR-failure fallback wiring below (F6); the success path uses
+    // the equivalent wiring in footer.html's inline script, which
+    // re-executes on injection and cannot call these IIFE-local helpers.
+    function reopenCookieBanner() {
+        clearStoredConsent();
+        updateConsent(false);
+        var banner = document.getElementById('cookie-consent-banner');
+        if (banner) banner.style.display = 'flex';
+    }
+    function wireCookieSettingsButton() {
+        var btn = document.getElementById('cookie-settings-btn');
+        if (btn) btn.addEventListener('click', reopenCookieBanner);
     }
 
     // ---- Service worker (R087) ----

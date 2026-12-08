@@ -37,6 +37,7 @@
 <!-- Preconnect & Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
 <!-- Tailwind CSS -->
 <link as="style" href="css/tailwind.min.css" rel="preload">
@@ -116,7 +117,7 @@
             background: transparent;
             min-width: 0;
         }
-        .search-box input::placeholder { color: #A0AEC0; }
+        .search-box input::placeholder { color: #64748b; }
         .search-box .fa-search { color: #0F766E; font-size: 1.1rem; }
         .search-clear {
             border: none;
@@ -181,6 +182,29 @@
         }
         .byline { color: #4a5568; font-size: 0.85rem; }
 </style>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Search | GymTranning",
+    "description": "Search GymTranning for free workout plans, calorie and BMI calculators, diet planners, nutrition guides, blog articles and medicines.",
+    "url": "https://gymtranning.com/search.html"
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {"@type": "Question", "name": "What can I search for on GymTranning?",
+         "acceptedAnswer": {"@type": "Answer", "text": "You can search workouts, calculators, diet plans, blog articles and medicines. Try a calculator name such as BMI, an exercise such as deadlift, a food or nutrient such as protein, or a medicine such as Panadol."}},
+        {"@type": "Question", "name": "Why do I see no results for my search?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Check the spelling, try a shorter or more general word, for example protein instead of protein powder for weight gain, or browse the most popular pages listed on the search page."}},
+        {"@type": "Question", "name": "What are the most popular pages on GymTranning?",
+         "acceptedAnswer": {"@type": "Answer", "text": "The most visited tools are the Calorie Calculator, the BMI Calculator, the Workout Planner, the Diet Planner and the Fitness Blog."}}
+    ]
+}
+</script>
 </head>
 <body class="overflow-x-hidden">
 <a class="skip-link" href="#main-content" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#2563eb;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
@@ -202,6 +226,7 @@
 </div>
 </form>
 <p class="search-status" id="search-status" aria-live="polite">Type to search workouts, calculators, diets and more.</p>
+<p class="search-guidance" style="color:#4a5568;font-size:0.95rem;margin:0.75rem 0 0;">Search across workouts, calculators, diet plans, blog articles and medicines &mdash; try &ldquo;BMI&rdquo;, &ldquo;deadlift&rdquo;, &ldquo;protein&rdquo; or &ldquo;Panadol&rdquo;.</p>
 <div id="search-results"></div>
 <div id="search-no-results" class="no-results-box" hidden>
 <h2>No results found</h2>

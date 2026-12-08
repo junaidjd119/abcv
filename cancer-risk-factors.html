@@ -66,6 +66,7 @@
 </script>
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://cdnjs.cloudflare.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link as="style" href="css/tailwind.min.css" rel="preload">
 <link href="css/tailwind.min.css" rel="stylesheet">
@@ -105,8 +106,6 @@
 
 <style id="seo-enhancements-style">
     /* Deterministic hero crop (design audit 2026-12-06): explicit height instead of aspect-ratio + max-height */
-    .gt-hero-img{height:430px}
-    @media(max-width:640px){.gt-hero-img{height:200px}}
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
     .skip-link {
         position: absolute !important;
@@ -366,7 +365,7 @@
         </div>
         <div class="critical-warning" role="alert"><strong>Risk estimate is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. Only a healthcare professional can diagnose cancer through appropriate medical tests.</p></div>
         <header class="calculator-header"><div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-clipboard-check"></i></div><h1>Comprehensive Cancer Risk Factor Assessment</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Comprehensive Cancer Risk Factor Assessment" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center"><p class="calculator-intro">Evaluate major modifiable lifestyle and environmental risk factors identified by global oncology research that influence overall cancer incidence. Risk estimate is not a diagnosis.</p></header>
+<img src="thumbnails/video-lower-body-deep-stretch.jpg" alt="Comprehensive Cancer Risk Factor Assessment" width="640" height="360" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Evaluate major modifiable lifestyle and environmental risk factors identified by global oncology research that influence overall cancer incidence. Risk estimate is not a diagnosis.</p></header>
         <form id="riskForm" novalidate>
             <div class="risk-category category-modifiable">
                 <h2><i class="fas fa-user-edit" aria-hidden="true" style="margin-right:0.5rem;color:#f59e0b"></i>Modifiable Risk Factors (Can Be Changed)</h2>
@@ -409,7 +408,8 @@
         
         <section class="educational-section" aria-labelledby="what-is-heading">
             <h2 id="what-is-heading"><i aria-hidden="true" class="fas fa-info-circle text-primary"></i> What Is a Comprehensive Cancer Risk Factor Assessment?</h2>
-            <p>A Comprehensive Cancer Risk Factor Assessment is an educational risk evaluation tool designed to help individuals assess statistical risk factors associated with cancer incidence based on validated epidemiological models. It calculates estimated probabilities from personal factors such as age, lifestyle habits, and family history. This tool is intended solely for personal health education and screening awareness; it does not detect, diagnose, or predict cancer in any individual.</p>
+            <p>Cancer is a leading cause of death worldwide — nearly 10 million deaths in 2024, or nearly one in six deaths (World Health Organization). Yet a large share is preventable: the WHO estimates about 38% of cancers can currently be prevented by avoiding risk factors and using existing evidence-based prevention strategies. This tool counts the risk factors that apply to you — the ones you can change and the ones you cannot — and shows where action will help most.</p>
+            <p>The single biggest factor is tobacco: it causes about 22% of all cancer deaths worldwide and about 70% of lung cancer deaths. Next come alcohol, unhealthy diet, physical inactivity and excess weight — together with tobacco, these account for nearly a quarter of all cancer deaths. About 10% of cancers are caused by infections, including HPV, hepatitis B and C, H. pylori and Epstein-Barr virus — several of which are preventable by vaccination.</p>
 
             <h2><i aria-hidden="true" class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
@@ -421,8 +421,10 @@
             <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
             <p>Synthesizes evidence-based epidemiological risk factors established by the World Health Organization (WHO) and American Association for Cancer Research (AACR): tobacco use, alcohol intake, body mass index (BMI), physical inactivity, ultra-processed diet, sun/UV exposure, and occupational exposures.</p>
 
+            <p>The checklist on this page is the working part of the tool: each factor you tick adds to your count, split into modifiable factors (tobacco, alcohol, diet, inactivity, weight, UV, infections, workplace exposures, radiation) and non-modifiable factors (age, sex, family history, inherited mutations, ancestry, previous cancer, immunosuppression). The result is a count of factors, not a probability of getting cancer — it shows which parts of your risk you can act on.</p>
+
             <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
-            <p>Generates an evidence-based modifiable risk score highlighting positive protective habits and identifying lifestyle areas where actionable interventions can substantially lower long-term oncologic risk.</p>
+            <p>Generates an evidence-based modifiable risk score highlighting positive protective habits and identifying lifestyle areas where actionable interventions can substantially lower long-term oncologic risk. A higher count of modifiable factors means more room to reduce risk: stopping smoking is the single most powerful step, followed by limiting alcohol, keeping a healthy weight, being physically active, eating more fruit, vegetables and fibre and less processed meat, and protecting your skin from UV. Non-modifiable factors cannot be changed, but they matter for screening — a strong family history or an inherited mutation such as BRCA1/2 or Lynch syndrome is a reason to talk to your doctor about earlier or more frequent screening and genetic counselling.</p>
 
             <h2><i aria-hidden="true" class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
             <div class="faq-accordion">
@@ -469,6 +471,9 @@
             <div class="category-back-wrapper">
                 <a href="/cancer-risk-calculators.html" class="category-back-link"><i aria-hidden="true" class="fas fa-arrow-left"></i> Explore all Cancer Risk Assessment Calculators</a>
             </div>
+
+            <h2><i aria-hidden="true" class="fas fa-book-open text-primary"></i> Sources</h2>
+            <p>Risk-factor figures on this page follow the World Health Organization: <a class="text-primary hover:underline" href="https://www.who.int/news-room/fact-sheets/detail/cancer" rel="nofollow noopener" target="_blank">Cancer — WHO</a> (nearly 10 million deaths in 2024; about 38% of cancers preventable; tobacco the single most important risk factor). The factor list synthesizes evidence from the WHO and the American Association for Cancer Research (AACR), and carcinogen classifications from the International Agency for Research on Cancer (IARC).</p>
 
             <h2><i aria-hidden="true" class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">

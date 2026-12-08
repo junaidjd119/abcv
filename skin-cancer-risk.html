@@ -66,6 +66,7 @@
 </script>
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://cdnjs.cloudflare.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link as="style" href="css/tailwind.min.css" rel="preload">
 <link href="css/tailwind.min.css" rel="stylesheet">
@@ -103,8 +104,6 @@
 
 <style id="seo-enhancements-style">
     /* Deterministic hero crop (design audit 2026-12-06): explicit height instead of aspect-ratio + max-height */
-    .gt-hero-img{height:430px}
-    @media(max-width:640px){.gt-hero-img{height:200px}}
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
     .skip-link {
         position: absolute !important;
@@ -364,7 +363,7 @@
         </div>
         <div class="critical-warning" role="alert"><strong>Risk estimate is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. Only a healthcare professional can diagnose cancer through appropriate medical tests.</p></div>
         <header class="calculator-header"><div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-sun"></i></div><h1>Skin Cancer & Melanoma Risk Assessment</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Skin Cancer &amp; Melanoma Risk Assessment" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center"><p class="calculator-intro">Evaluate clinical risk markers for melanoma and non-melanoma skin cancers and learn the life-saving dermatological ABCDE mole evaluation guide. Risk estimate is not a diagnosis.</p></header>
+<img src="thumbnails/video-office-worker-stretch-break.jpg" alt="Skin Cancer &amp; Melanoma Risk Assessment" width="640" height="360" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Evaluate clinical risk markers for melanoma and non-melanoma skin cancers and learn the life-saving dermatological ABCDE mole evaluation guide. Risk estimate is not a diagnosis.</p></header>
         <section class="input-section" aria-labelledby="skin-instructions">
             <div id="skin-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Check all that apply:</strong> Each factor increases skin cancer risk. Not diagnostic — awareness tool only.</div>
             <form id="skinForm" novalidate>
@@ -391,7 +390,8 @@
         
         <section class="educational-section" aria-labelledby="what-is-heading">
             <h2 id="what-is-heading"><i aria-hidden="true" class="fas fa-info-circle text-primary"></i> What Is a Skin Cancer & Melanoma Risk Assessment?</h2>
-            <p>A Skin Cancer & Melanoma Risk Assessment is an educational risk evaluation tool designed to help individuals assess statistical risk factors associated with cancer incidence based on validated epidemiological models. It calculates estimated probabilities from personal factors such as age, lifestyle habits, and family history. This tool is intended solely for personal health education and screening awareness; it does not detect, diagnose, or predict cancer in any individual.</p>
+            <p>Ultraviolet (UV) radiation from sunlight is the main cause of skin cancer, and indoor tanning beds are classified as carcinogenic to humans by the International Agency for Research on Cancer. This tool weighs your skin type, sunburn history, tanning bed use, mole count and family history to estimate your risk and to teach the ABCDE mole check.</p>
+            <p>There are three main types. Basal cell and squamous cell carcinomas are the most common and are usually curable when found early. Melanoma is less common but the most serious — it can spread quickly, which is why spotting a changing mole early matters. People with fair skin that burns easily, many moles (more than 50), atypical moles, or a family history of melanoma are at higher risk.</p>
 
             <h2><i aria-hidden="true" class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
@@ -404,8 +404,10 @@
             <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
             <p>Analyzes key dermatological risk factors: Fitzpatrick phototype (skin sensitivity to UV radiation), history of blistering sunburns during childhood/adolescence, indoor tanning bed use, total mole count ($>50$ moles), atypical dysplastic nevi, and immunosuppression.</p>
 
+            <p>Your Fitzpatrick phototype — how easily your skin burns versus tans — sets your baseline sensitivity to UV. A history of blistering sunburns in childhood or adolescence raises melanoma risk later in life, and each tanning bed session adds to lifetime UV exposure. The ABCDE rule in your results is the standard dermatology guide for deciding which moles to have checked.</p>
+
             <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
-            <p>Outputs your dermatological risk level along with the clinical ABCDE rule: Asymmetry, Border irregularity, Color variegation, Diameter $>6\text{ mm}$, and Evolving size/shape/color. Higher risk individuals should schedule annual professional full-body dermatologic examinations.</p>
+            <p>Outputs your dermatological risk level along with the clinical ABCDE rule: Asymmetry, Border irregularity, Color variegation, Diameter &gt;6 mm, and Evolving size/shape/color. Higher risk individuals should schedule annual professional full-body dermatologic examinations and check their own skin monthly. Any new, changing, itching or bleeding mole should be seen by a dermatologist promptly, whatever your risk level — early melanoma is highly treatable, while late melanoma is not.</p>
 
             <h2><i aria-hidden="true" class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
             <div class="faq-accordion">
@@ -454,7 +456,7 @@
             </div>
 
             <h2>Sources</h2>
-            <p>For skin cancer risk factors and sun protection, see the Centers for Disease Control and Prevention: <a href="https://www.cdc.gov/skin-cancer/">Skin Cancer — CDC</a>.</p>
+            <p>For skin cancer risk factors and sun protection, see the Centers for Disease Control and Prevention: <a class="text-primary hover:underline" href="https://www.cdc.gov/skin-cancer/" rel="nofollow noopener" target="_blank">Skin Cancer — CDC</a>. Tanning beds are classified as carcinogenic to humans (Group 1) by the International Agency for Research on Cancer (IARC), part of the World Health Organization.</p>
 
             <h2><i aria-hidden="true" class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">

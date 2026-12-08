@@ -56,7 +56,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
+<link as="image" fetchpriority="high" href="thumbnails/video-total-body-mobility-flow.jpg" rel="preload">
 <!-- Open Graph / Facebook -->
 <meta content="website" property="og:type">
 <meta content="https://gymtranning.com/caloriecalculator.html" property="og:url">
@@ -885,38 +885,7 @@
             border: 3px solid white;
         }
 
-        .hero-section {
-            background: linear-gradient(135deg, #1D4ED8 0%, #00796B 100%);
-            color: white;
-            width: 100%;
-            padding: 40px 20px;
-            text-align: center;
-            margin-bottom: 20px;
-            border-radius: 15px;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero-title {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            font-weight: 700;
-        }
-
-        .hero-subtitle {
-            font-size: 1.2rem;
-            margin-bottom: 25px;
-            opacity: 0.9;
-        }
-
-        @media(max-width:600px) {
-            .hero-section { padding: 24px 16px !important }
-            .hero-section h1 { font-size: 1.5rem }
-            .hero-section img.gt-hero-img { max-height: 240px !important }
-        }
+        /* Hero: shared system in css/tailwind.min.css (.hero-section/.hero-content/.hero-img) — F1-18/F2-35. */
 
         .search-container {
             display: flex;
@@ -935,7 +904,7 @@
 
         #search-btn {
             padding: 12px 30px;
-            background: #c92a2a;
+            background: #0f766e;
             color: white;
             border: none;
             border-radius: 0 50px 50px 0;
@@ -946,7 +915,7 @@
         }
 
         #search-btn:hover {
-            background: #c92a2a;
+            background: #0d9488;
             transform: translateY(-2px);
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
         }
@@ -991,9 +960,7 @@
 
 
 <style id="seo-enhancements-style">
-    /* Deterministic hero crop (design audit 2026-12-06): explicit height instead of aspect-ratio + max-height */
-    .gt-hero-img{height:430px}
-    @media(max-width:640px){.gt-hero-img{height:200px}}
+    /* Hero sizing now lives in the shared system: css/tailwind.min.css (.hero-img, 360px / 200px mobile) — F1-18/F2-35. */
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
     .skip-link {
         position: absolute !important;
@@ -1291,7 +1258,7 @@
 <div class="hero-content">
 <h1>Free Calorie & Daily Energy Calculator</h1>
 <p class="gt-byline" style="font-size:0.875rem;color:#64748b;margin:0.5rem 0 1rem;">By <a href="https://gymtranning.com/blog/author-gymtranning-editorial-team.html" style="color:#2563eb;font-weight:600;">Ashraf Junaid</a>, founder and editor of GymTranning, based in Lahore, Pakistan &middot; <a href="https://www.facebook.com/people/gymtranning/61591330648204/" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:600;">Follow us on Facebook</a></p>
-<img src="images/heroes/hero-calorie-calculator.svg" alt="Free Calorie &amp; Daily Energy Calculator" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center">
+<img src="thumbnails/video-total-body-mobility-flow.jpg" alt="Man doing a barbell workout in the gym" width="640" height="360" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6">
 <p class="hero-subtitle">Calculate your daily calorie needs estimated using the Mifflin-St Jeor equation. Find your BMR, TDEE. Best calories for <a href="blog/1500-calorie-diet-plan-pakistan.html">weight loss</a>, normal levels, or <a href="blog/weight-gain-diet-plan-pakistan.html">muscle gain</a>.</p>
 </div>
 </section>

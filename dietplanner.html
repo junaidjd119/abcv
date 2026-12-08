@@ -29,6 +29,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -117,7 +118,7 @@
        matches this; the <=600px rule below caps it on mobile. The
        rounded-xl / mb-6 classes on the img belong to a framework that is
        not loaded on this page, so radius + margin are set here instead. */
-    .gt-hero-img {
+    .hero-img {
       border-radius: 12px;
       margin-bottom: 24px
     }
@@ -843,7 +844,7 @@
     @media(max-width:600px) {
       .hero-section { padding: 24px 16px !important }
       .hero-section h1 { font-size: 1.5rem }
-      .hero-section img.gt-hero-img { max-height: 240px !important; height: 200px !important }
+      .hero-section img.hero-img { max-height: 240px !important; height: 200px !important }
       .sum-bar { grid-template-columns: repeat(2, 1fr); padding: 12px; gap: 8px; }
       .sum-stat { padding: 5px; }
       .meal-hdr { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -863,6 +864,10 @@
       .input-row { grid-template-columns: 1fr }
       .input-row-3 { grid-template-columns: 1fr 1fr }
       .sum-bar { grid-template-columns: 1fr 1fr }
+    }
+    @media (max-width: 480px) {
+      .input-row-3 { grid-template-columns: 1fr; }
+      .sum-bar { grid-template-columns: 1fr; }
     }
 
     /* SEO Content Styles (Preserving design system) */
@@ -1053,8 +1058,9 @@
 <div class="hero-content" style="max-width: 800px; margin: 0 auto">
 <h1>Free Diet Planner</h1>
 <p class="gt-byline" style="font-size:0.875rem;color:#64748b;margin:0.5rem 0 1rem;">By <a href="https://gymtranning.com/blog/author-gymtranning-editorial-team.html" style="color:#2563eb;font-weight:600;">Ashraf Junaid</a>, founder and editor of GymTranning, based in Lahore, Pakistan &middot; <a href="https://www.facebook.com/people/gymtranning/61591330648204/" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:600;">Follow us on Facebook</a></p>
-<img src="images/heroes/hero-diet-planner.svg" alt="Free Diet Planner" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:360px;max-height:430px;aspect-ratio:16/9;object-fit:cover;object-position:center">
+<img src="images/heroes/hero-diet-planner.svg" alt="Free Diet Planner" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="hero-img">
 <p class="hero-subtitle" style="font-size: 1.1rem; margin-bottom: 0; opacity: .9">Generate smart, personalized meal plans for muscle gain, weight loss, normal levels. Contest prep—complete with macro tracking and grocery lists.</p>
+<p style="font-size:1rem;margin-top:0.75rem;">Looking for ready-made meals instead? Browse <a href="/recipes.html" style="color:#2563eb;font-weight:600;">Recipes</a> for planned meals with full macros.</p>
 </div>
 </div>
 <div class="app-wrap">

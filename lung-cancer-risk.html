@@ -66,6 +66,7 @@
 </script>
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://cdnjs.cloudflare.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link as="style" href="css/tailwind.min.css" rel="preload">
 <link href="css/tailwind.min.css" rel="stylesheet">
@@ -103,8 +104,6 @@
 
 <style id="seo-enhancements-style">
     /* Deterministic hero crop (design audit 2026-12-06): explicit height instead of aspect-ratio + max-height */
-    .gt-hero-img{height:430px}
-    @media(max-width:640px){.gt-hero-img{height:200px}}
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
     .skip-link {
         position: absolute !important;
@@ -364,7 +363,7 @@
         </div>
         <div class="critical-warning" role="alert"><strong>Risk estimate is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. Only a healthcare professional can diagnose cancer through appropriate medical tests.</p></div>
         <header class="calculator-header"><div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-lungs"></i></div><h1>Lung Cancer Risk & Screening Assessment</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Lung Cancer Risk &amp; Screening Assessment" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center"><p class="calculator-intro">Calculate your cumulative cigarette smoking pack-years and assess your eligibility for annual low-dose computed tomography (LDCT) lung screening. Risk estimate is not a diagnosis.</p></header>
+<img src="thumbnails/video-dynamic-back-stretches-for-flexibility.jpg" alt="Lung Cancer Risk &amp; Screening Assessment" width="640" height="360" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Calculate your cumulative cigarette smoking pack-years and assess your eligibility for annual low-dose computed tomography (LDCT) lung screening. Risk estimate is not a diagnosis.</p></header>
         <section class="input-section" aria-labelledby="lung-instructions">
             <div id="lung-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter:</strong> Age, smoking status, pack-years, COPD history, education level.</div>
             <form id="lungForm" novalidate>
@@ -388,7 +387,8 @@
         
         <section class="educational-section" aria-labelledby="what-is-heading">
             <h2 id="what-is-heading"><i aria-hidden="true" class="fas fa-info-circle text-primary"></i> What Is a Lung Cancer Risk & Screening Assessment?</h2>
-            <p>A Lung Cancer Risk & Screening Assessment is an educational risk evaluation tool designed to help individuals assess statistical risk factors associated with cancer incidence. It gives a simple risk estimate based on the factors you enter — not a clinical prediction. This tool is intended solely for personal health education and screening awareness; it does not detect, diagnose, or predict cancer in any individual.</p>
+            <p>Smoking is the main cause of lung cancer — tobacco causes about 70% of lung cancer deaths worldwide (World Health Organization) — and the second leading cause is radon, a naturally occurring gas that can build up indoors. This tool turns your smoking history into pack-years and checks whether you meet the screening criteria for annual low-dose CT (LDCT) scans, which can catch lung cancer early, when it is most treatable.</p>
+            <p>One pack-year means smoking one pack (20 cigarettes) a day for one year. So 20 cigarettes a day for 20 years is 20 pack-years, and so is 40 cigarettes a day for 10 years. Secondhand smoke also raises risk, as do workplace exposures such as asbestos and diesel exhaust, and a family history of lung cancer.</p>
 
             <h2><i aria-hidden="true" class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
@@ -401,8 +401,10 @@
             <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
             <p>Applies the USPSTF 2021 clinical criteria: $\text{Pack-Years} = \frac{\text{Cigarettes per day}}{20} \times \text{Years smoked}$. Annual LDCT screening is recommended for adults aged 50–80 who have a $\ge 20$ pack-year smoking history and currently smoke or have quit within the past 15 years.</p>
 
+            <p>Screening should stop once a person has not smoked for 15 years, or develops a health problem that substantially limits life expectancy or the ability to have curative lung surgery. In the National Lung Screening Trial, annual LDCT reduced lung cancer deaths by about 20% compared with chest X-ray.</p>
+
             <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
-            <p>The calculator outputs your total pack-years and indicates whether you meet USPSTF eligibility criteria for annual low-dose CT chest screening, which significantly reduces lung cancer mortality through early-stage detection.</p>
+            <p>The calculator outputs your total pack-years and indicates whether you meet USPSTF eligibility criteria for annual low-dose CT chest screening. If you are eligible, talk to your doctor about a shared decision on screening: LDCT finds tiny nodules and early-stage tumours, and finding lung cancer early significantly reduces the chance of dying from it. If you are not eligible — for example, you smoked fewer than 20 pack-years, or you quit more than 15 years ago — routine LDCT screening is not recommended, but a new persistent cough, coughing blood or breathlessness still needs prompt medical attention.</p>
 
             <h2><i aria-hidden="true" class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
             <div class="faq-accordion">
@@ -451,7 +453,7 @@
             </div>
 
             <h2>Sources</h2>
-            <p>For lung cancer risk factors and prevention, see the National Cancer Institute: <a href="https://www.cancer.gov/types/lung/patient/lung-prevention-pdq">Lung Cancer Prevention (PDQ) — National Cancer Institute</a>.</p>
+            <p>For lung cancer risk factors and prevention, see the National Cancer Institute: <a class="text-primary hover:underline" href="https://www.cancer.gov/types/lung/patient/lung-prevention-pdq" rel="nofollow noopener" target="_blank">Lung Cancer Prevention (PDQ) — National Cancer Institute</a>. Screening criteria follow the U.S. Preventive Services Task Force final recommendation (March 2021): <a class="text-primary hover:underline" href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening" rel="nofollow noopener" target="_blank">Lung Cancer: Screening</a> — annual LDCT for adults aged 50 to 80 with a 20 pack-year history who currently smoke or quit within the past 15 years.</p>
 
             <h2><i aria-hidden="true" class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">

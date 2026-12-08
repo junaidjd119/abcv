@@ -77,33 +77,7 @@
       min-height: 100vh;
     justify-content: flex-start; }
 
-    /* ===== Hero Section (identical to privacy page) ===== */
-    .hero-section {
-      background: linear-gradient(135deg, #1D4ED8 0%, #00796B 100%);
-      color: white;
-      width: 100%;
-      padding: 60px 20px;
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .hero-content {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .hero-title {
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      font-weight: 700;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1rem, 3vw, 1.3rem);
-      opacity: 0.95;
-      font-weight: 300;
-    }
+    /* Hero: shared system in css/tailwind.min.css (.hero-section/.hero-img) — F1-18/F2-35. */
 
     /* ===== Main Content Container ===== */
     .main-content {
@@ -351,10 +325,6 @@
 
     /* ===== Responsive Tweaks ===== */
     @media (max-width: 768px) {
-      .hero-section {
-        padding: 40px 15px;
-      }
-
       .video-header {
         padding: 15px 20px;
       }
@@ -535,7 +505,7 @@
 <div class="hero-section">
 <div class="hero-content">
 <h1 class="hero-title">Contact Us</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="Contact Us" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:clamp(200px,40vw,430px);object-fit:cover;object-position:center">
+<!-- No hero photo on Contact (F1-11): og-image.jpg is the social fallback only, never a visible hero. -->
 <p class="hero-subtitle">We're here to help — reach out anytime</p>
 </div>
 </div>
@@ -546,11 +516,11 @@
 <div class="video-card">
 <div class="video-header">
 <span class="video-number"><i aria-hidden="true" class="fas fa-envelope"></i></span>
-<h2 class="video-title">Send Us a Message</h2>
+<h2 class="video-title">Contact Information</h2>
 </div>
 <div class="video-body">
 <div class="workout-details" style="border-left-color: var(--secondary);">
-<h3 class="detail-title"><i aria-hidden="true" class="fas fa-paper-plane"></i> Contact Information</h3>
+<h3 class="detail-title"><i aria-hidden="true" class="fas fa-paper-plane"></i> Email &amp; Website</h3>
 <div class="contact-info-grid">
 <div class="contact-row">
 <span class="contact-label">Email</span>

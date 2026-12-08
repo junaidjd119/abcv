@@ -434,7 +434,7 @@
     "url": "https://gymtranning.com/accessibility.html",
     "description": "Learn about Gymtranning's commitment to web accessibility and inclusive fitness for all users including those with disabilities.",
     "inLanguage": "en-US",
-    "dateModified": "2025-11-03T00:00:00+00:00"
+    "dateModified": "2026-12-08T00:00:00+00:00"
 }
 </script>
 </head>
@@ -470,7 +470,7 @@
 </div>
 <div class="card">
 <h2 class="text-2xl font-bold mb-4">Accessibility Statement</h2>
-<p class="meta">GymTranning.com &bull; <strong>Last Updated: December 7, 2026</strong></p>
+<p class="meta">GymTranning.com &bull; <strong>Last Updated: December 8, 2026</strong></p>
 <p class="lead">At GymTranning.com, we believe that fitness should be accessible to
                     everyone. We are committed to ensuring digital accessibility for people with disabilities. We are
                     continually improving the user feel for everyone. Applying the relevant accessibility
@@ -494,7 +494,7 @@
 <div class="level-card partial">
 <h3>Level AA</h3>
 <p><strong>Partially Conformant</strong></p>
-<p>Core features do not yet meet WCAG 2.1 AA — see Known Limitations below (audit of 7 December 2026)</p>
+<p>Most features checked live on 8 December 2026 meet WCAG 2.1 AA; see Known Limitations below for the remaining gaps (live verification 8 December 2026)</p>
 </div>
 <div class="level-card planned">
 <h3>Level AAA</h3>
@@ -514,7 +514,7 @@
 <div class="accessibility-grid">
 <div class="feature-card">
 <h3><i aria-hidden="true" class="fas fa-keyboard feature-icon"></i> Keyboard Navigation</h3>
-<p>Most functionality is keyboard accessible; the mobile menu cannot yet be closed with Escape and calculator results are not announced — see Known Limitations
+<p>Most functionality is keyboard accessible; the mobile menu closes with Escape (verified live on the homepage, 8 December 2026) and has a "Close menu" item. Calculator results are not announced — see Known Limitations
                             </p>
 </div>
 <div class="feature-card">
@@ -527,7 +527,7 @@
 </div>
 <div class="feature-card">
 <h3><i aria-hidden="true" class="fas fa-palette feature-icon"></i> Color Contrast</h3>
-<p>Link and muted text contrast is being fixed to meet 4.5:1 — some text is still below the minimum, see Known Limitations</p>
+<p>Link, muted and button text now meet the 4.5:1 minimum (verified live 8 December 2026), and the four low-contrast hero texts found in the same check were fixed in this release — see Known Limitations</p>
 </div>
 <div class="feature-card">
 <h3><i aria-hidden="true" class="fas fa-closed-captioning feature-icon"></i> Alternative Text</h3>
@@ -573,9 +573,9 @@
 <td>Ongoing content audit and update process</td>
 </tr>
 <tr>
-<td>Link text contrast (7 Dec 2026 audit)</td>
-<td>Brand teal #00C9A7 used for link text measures 2.12:1 on white (WCAG AA needs 4.5:1); secondary-button text #ff6b6b is 2.78:1; muted grey text is 3.8–4.0:1</td>
-<td>Link text is being changed to #0f766e (5.47:1), buttons to #c92a2a (5.46:1), muted text to #4a5568 (7.53:1) — fixes staged 7 December 2026</td>
+<td>Link text contrast (7 Dec 2026 audit; fixed 8 Dec 2026)</td>
+<td>Brand teal #00C9A7 used for link text measured 2.12:1 on white (WCAG AA needs 4.5:1); secondary-button text #ff6b6b was 2.78:1; muted grey text was 3.8–4.0:1</td>
+<td>Fixed and live — verified 8 December 2026: link text #0f766e (5.47:1), buttons #c92a2a (5.46:1, pixel-checked), muted text #4a5568 (7.53:1)</td>
 </tr>
 <tr>
 <td>Dark-card text (7 Dec 2026 audit)</td>
@@ -588,14 +588,24 @@
 <td>Live regions, ARIA tabs and the corrected button name are being added — fixes staged 7 December 2026</td>
 </tr>
 <tr>
-<td>Blog link names (7 Dec 2026 audit)</td>
-<td>“Read Full Article” is repeated 151 times on the blog hub, each pointing at a different article</td>
-<td>Each link will get a unique accessible name (“Read full article: &lt;Title&gt;”) — fix specified 7 December 2026</td>
+<td>Blog link names (7 Dec 2026 audit; fixed 8 Dec 2026)</td>
+<td>“Read Full Article” was repeated 151 times on the blog hub, each pointing at a different article</td>
+<td>Fixed and live — each link now carries a unique accessible name (“Read full article: &lt;Title&gt;”), verified in main 8 December 2026</td>
 </tr>
 <tr>
-<td>Mobile menu keyboard (7 Dec 2026 audit)</td>
-<td>The mobile menu cannot be closed with Escape and focus does not move into it on open</td>
-<td>Escape-to-close, a close button and focus management are being added — fix specified 7 December 2026</td>
+<td>Mobile menu keyboard (7 Dec 2026 audit; fixed 8 Dec 2026)</td>
+<td>The mobile menu could not be closed with Escape and focus did not move into it on open</td>
+<td>Escape-to-close verified live on the homepage and a “Close menu” item is present (8 December 2026); the navbar redesign in this release adds a slide-in drawer with focus management and hides the hamburger on desktop widths</td>
+</tr>
+<tr>
+<td>Hero text contrast (8 Dec 2026 live check; fixed 8 Dec 2026)</td>
+<td>Four hero texts were below 4.5:1: the diet planner byline, the category-cardio “Follow us on Facebook” link, the Panadol H1, and the About hero subtitle (plus the About H1 in the same hero)</td>
+<td>Fixed in the 8 December 2026 release — high-contrast white text on the gradient heroes; re-check live after deploy</td>
+</tr>
+<tr>
+<td>Blog result count (8 Dec 2026 live check; fixed 8 Dec 2026)</td>
+<td>The “Showing X of Y” count line disappeared when a filter or search returned fewer than 24 articles</td>
+<td>Fixed in the 8 December 2026 release — the count line is now always rendered and updated for every filter/search state; re-check live after deploy</td>
 </tr>
 <tr>
 <td>Focus indicator (7 Dec 2026 audit)</td>

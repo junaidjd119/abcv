@@ -113,12 +113,15 @@
       margin: 0 auto
     }
 
-    /* Hero image: explicit height so the crop is deterministic even where
-       aspect-ratio is ignored (old browsers). The inline height on the img
-       matches this; the <=600px rule below caps it on mobile. The
-       rounded-xl / mb-6 classes on the img belong to a framework that is
-       not loaded on this page, so radius + margin are set here instead. */
+    /* Hero image: sizing matches the shared site hero rule (360px desktop,
+       200px on mobile with object-fit cover); radius + margin are set here
+       because this page does not load the shared stylesheet. */
     .hero-img {
+      display: block;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      object-position: center;
       border-radius: 12px;
       margin-bottom: 24px
     }
@@ -844,7 +847,7 @@
     @media(max-width:600px) {
       .hero-section { padding: 24px 16px !important }
       .hero-section h1 { font-size: 1.5rem }
-      .hero-section img.hero-img { max-height: 240px !important; height: 200px !important }
+      .hero-section img.hero-img { max-height: 240px !important; height: 200px !important; object-fit: cover }
       .sum-bar { grid-template-columns: repeat(2, 1fr); padding: 12px; gap: 8px; }
       .sum-stat { padding: 5px; }
       .meal-hdr { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -1186,7 +1189,7 @@
 <div class="hero-content" style="max-width: 800px; margin: 0 auto">
 <h1>Free Diet Planner</h1>
 <p class="gt-byline" style="font-size:0.875rem;color:#ffffff;margin:0.5rem 0 1rem;">By <a href="https://gymtranning.com/blog/author-gymtranning-editorial-team.html" style="color:#ffffff;font-weight:600;text-decoration:underline;">Ashraf Junaid</a>, founder and editor of GymTranning &middot; <a href="https://www.facebook.com/people/gymtranning/61591330648204/" target="_blank" rel="noopener noreferrer" style="color:#ffffff;font-weight:600;text-decoration:underline;">Follow us on Facebook</a> &middot; Published 29 June 2026 &middot; Updated 8 December 2026</p>
-<img src="images/heroes/hero-diet-planner.svg" alt="Free Diet Planner" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="hero-img">
+<img src="images/heroes/hero-v3-diet-planner.jpg" alt="Free Diet Planner" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" class="hero-img">
 <p class="hero-subtitle" style="font-size: 1.1rem; margin-bottom: 0; opacity: .9">The GymTranning Diet Planner is a free tool that generates personalized meal plans for muscle gain, weight loss or maintenance, complete with macros and grocery lists. It calculates your TDEE with scientific formulas, lets you swap meals, and supports vegetarian, vegan and health-condition filters.</p>
 <p style="font-size:1rem;margin-top:0.75rem;">Looking for ready-made meals instead? Browse <a href="/recipes.html" style="color:#ffffff;font-weight:600;text-decoration:underline;">Recipes</a> for planned meals with full macros.</p>
 </div>

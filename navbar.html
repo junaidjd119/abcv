@@ -447,7 +447,18 @@
             display: contents;
         }
 
-        .gn-more-toggle {
+        /* Hide the "More" toggle in the drawer. This MUST use the .gn-menu
+           ancestor: the base rule ".gn-item button { display: block; }"
+           has specificity (0,1,1), which beats a bare ".gn-more-toggle"
+           (0,1,0) — so the toggle leaked into the drawer as a visible row.
+           Worse, as a direct flex item of the scrollable drawer (its parent
+           <li> is display:contents) with overflow:hidden, its automatic
+           minimum size is 0, so the drawer's flex-shrink collapsed it to
+           ~34px (siblings: 62px) and its own overflow:hidden clipped the
+           "More" text to the top half. ".gn-menu .gn-more-toggle" (0,2,0)
+           wins, the toggle stays hidden, and the 7 secondary links flow as
+           flat drawer items as designed. No layout.js change needed. */
+        .gn-menu .gn-more-toggle {
             display: none;
         }
 

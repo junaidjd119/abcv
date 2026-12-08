@@ -224,6 +224,9 @@
         .hover\:text-primary:hover { color: #0F766E; }
         /* R051: lazy "load more" pagination (24 cards per page). */
         .blog-load-more-wrap { text-align: center; padding: 0.5rem 0 2.5rem 0; }
+        /* R026 (2026-12-08): the count line lives in its own wrap so hiding the
+           Load more button never hides the count. */
+        .blog-count-wrap { text-align: center; padding: 0.5rem 0; }
         .blog-count { color: #64748b; font-size: 0.9rem; margin-bottom: 1rem; }
         .blog-load-more-btn {
             padding: 12px 32px;
@@ -2713,8 +2716,8 @@
 </div>
 </article>
 </div>
+<div class="blog-count-wrap"><p class="blog-count" id="blog-count" aria-live="polite"></p></div>
 <div class="blog-load-more-wrap" id="blog-load-more-wrap">
-<p class="blog-count" id="blog-count" aria-live="polite"></p>
 <button class="blog-load-more-btn" id="blog-load-more" type="button">Load more articles</button>
 </div>
 </main>

@@ -26,6 +26,9 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="">
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin="">
+    <link rel="preconnect" href="https://unpkg.com" crossorigin="">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="https://fonts.googleapis.com">
     <link rel="dns-prefetch" href="https://fonts.gstatic.com">
@@ -2457,7 +2460,7 @@
                     <span class="text-slate-500">|</span>
                     <span class="text-slate-400">Power: <span id="global-muscle-points" class="font-bold text-emerald-400 font-mono">0</span> <i class="fas fa-bolt text-yellow-400" aria-hidden="true"></i></span>
                     <span class="text-slate-500">|</span>
-                    <span class="text-slate-400"><span id="global-equipped-emoji" class="text-xs"><i class="fas fa-user-ninja text-emerald-400" aria-hidden="true"></i></span> <span id="global-equipped-name" class="font-semibold text-sky-400">Bobby</span></span>
+                    <span class="text-slate-400"><span id="global-equipped-icon" class="text-xs"><i class="fas fa-person-running text-emerald-400" aria-hidden="true"></i></span> <span id="global-equipped-name" class="font-semibold text-sky-400">Bobby</span></span>
                 </div>
                 <div id="session-challenge-badge" class="hidden flex items-center gap-1 text-amber-400">
                     <span><i class="fas fa-trophy text-amber-400" aria-hidden="true"></i></span>
@@ -2907,17 +2910,17 @@
         let sessionBonusApplied = false;
 
         const SKINS_LIST = [
-            { id: 'default', name: 'Skinny Bobby', emoji: '🏋️', cost: 0, mult: 1.0,
+            { id: 'default', name: 'Skinny Bobby', icon: 'fa-person-running', cost: 0, mult: 1.0,
             desc: 'Your standard default training avatar. He is ready to grind!' },
-            { id: 'gorilla', name: 'Gorilla Beast', emoji: '🏋️', cost: 2500, mult: 2.2,
+            { id: 'gorilla', name: 'Gorilla Beast', icon: 'fa-paw', cost: 2500, mult: 2.2,
             desc: 'Absolute primal mass! Bobby unleashes the giant ape within. (+120% points boost)' },
-            { id: 'fit', name: 'Fit Athlete', emoji: '🏋️', cost: 200, mult: 1.3,
+            { id: 'fit', name: 'Fit Athlete', icon: 'fa-heart-pulse', cost: 200, mult: 1.3,
             desc: 'Bobby after high-intensity cardio treadmill runs! (+30% points boost)' },
-            { id: 'buff', name: 'Buff Champion', emoji: '🏋️', cost: 800, mult: 1.7,
+            { id: 'buff', name: 'Buff Champion', icon: 'fa-dumbbell', cost: 800, mult: 1.7,
             desc: 'Getting sturdy! Bobby stacks on beefy lifting weights. (+70% points boost)' },
-            { id: 'god', name: 'Golden Gym God', emoji: '🏋️', cost: 6000, mult: 3.0,
+            { id: 'god', name: 'Golden Gym God', icon: 'fa-crown', cost: 6000, mult: 3.0,
             desc: 'Radiating golden god vibes. Pure limit-breaker performance! (+200% points boost)' },
-            { id: 'mecha', name: 'Cybernetic Mecha', emoji: '🏋️', cost: 15000, mult: 4.5,
+            { id: 'mecha', name: 'Cybernetic Mecha', icon: 'fa-robot', cost: 15000, mult: 4.5,
             desc: 'Optimized synthetic titanium hydraulics. Unlimited cyber output! (+350% points boost)' }
         ];
 
@@ -4870,7 +4873,7 @@
         function updateGlobalDashboard() {
             document.getElementById('global-muscle-points').textContent = STATE.musclePoints.toLocaleString();
             var equipped = getEquippedSkinObject();
-            document.getElementById('global-equipped-emoji').textContent = equipped.emoji;
+            document.getElementById('global-equipped-icon').innerHTML = '<i class="fas ' + equipped.icon + ' text-emerald-400" aria-hidden="true"></i>';
             document.getElementById('global-equipped-name').textContent = equipped.name;
             updateSessionChallenge();
         }

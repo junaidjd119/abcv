@@ -63,42 +63,7 @@
         h2 { font-size: 1.6rem; font-weight: 700; line-height: 1.3; }
         h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
 
-        .hero-section {
-            background: linear-gradient(135deg, #1A202C 0%, #2D3748 100%);
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
-            opacity: 0.1;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 10;
-        }
-
-        .hero-title {
-            font-size: clamp(2.5rem, 5vw, 3.5rem);
-            font-weight: 800;
-            margin-bottom: 20px;
-            background: linear-gradient(90deg, #0F766E, #1D4ED8);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+        /* Hero: shared system in css/tailwind.min.css (.hero-section/.hero-content/.hero-img) — F1-18/F2-35. */
 
         .content-section {
             max-width: 1000px;
@@ -297,7 +262,7 @@
 <header class="hero-section">
 <div class="hero-content">
 <h1>About GymTranning — Evidence-Based Fitness for Everyone</h1>
-<img src="https://gymtranning.com/og-image.jpg" alt="About GymTranning — Evidence-Based Fitness for Everyone" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;height:clamp(200px,40vw,430px);object-fit:cover;object-position:center">
+<img src="thumbnails/video-leg-day-power-session.jpg" alt="Man training in a gym with weight machines around him" width="640" height="360" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6">
 <p class="text-xl text-gray-300 font-light">Elevating human performance through science, strategy, and
                 sweat.</p>
 </div>
@@ -319,10 +284,11 @@
                         and calculators are checked against the tables printed on the same page.</p>
 </div>
 <div class="md:w-1/2">
-<div aria-label="Garage Gym Beginnings" class="bg-gradient-to-br from-primary/20 to-accent/20 rounded-lg flex items-center justify-center p-8 min-h-[200px]" role="img"><span class="text-4xl font-bold text-primary/40">GYM</span></div>
+<img src="thumbnails/ultimate-back-training-beginners.jpg" alt="Man doing a back-extension exercise on a mat in the gym" width="800" height="450" loading="lazy" decoding="async" class="w-full rounded-lg object-cover">
 </div>
 </div>
 <!-- Who Runs GymTranning -->
+<!-- Founder photo slot (F2-25): images/founder-ashraf-junaid.jpg — user-side asset, not yet supplied. No stand-in photo used. -->
 <div class="mb-20">
 <h2>Who Runs GymTranning</h2>
 <p class="text-lg text-gray-600"><a href="/blog/author-gymtranning-editorial-team.html">Ashraf Junaid</a> is the founder and editor of GymTranning, based in Lahore, Pakistan. He runs GymTranning, a free fitness site with workout plans, calculators and diet guides. He is the person accountable for the content on this site. Questions and corrections can be sent to <a href="mailto:gymtranning@gmail.com">gymtranning@gmail.com</a> or through our <a href="/contact.html">Contact page</a>.</p>

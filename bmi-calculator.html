@@ -102,9 +102,7 @@
 </style>
 
 <style id="seo-enhancements-style">
-    /* Deterministic hero crop (design audit 2026-12-06): explicit height instead of aspect-ratio + max-height */
-    .gt-hero-img{height:430px}
-    @media(max-width:640px){.gt-hero-img{height:200px}}
+    /* Hero sizing now lives in the shared system: css/tailwind.min.css (.hero-img, 360px / 200px mobile) — F1-18/F2-35. */
     /* Accessible Skip Link: Hidden offscreen by default, visible only on keyboard focus */
     .skip-link {
         position: absolute !important;
@@ -371,7 +369,7 @@
             <div class="icon"><i aria-hidden="true" class="fas fa-weight-scale"></i></div>
             <h1>Body Mass Index (BMI) Calculator</h1>
 <p class="gt-byline" style="font-size:0.875rem;color:#64748b;margin:0.5rem 0 1rem;">By <a href="https://gymtranning.com/blog/author-gymtranning-editorial-team.html" style="color:#2563eb;font-weight:600;">Ashraf Junaid</a>, founder and editor of GymTranning, based in Lahore, Pakistan &middot; <a href="https://www.facebook.com/people/gymtranning/61591330648204/" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:600;">Follow us on Facebook</a></p>
-<img src="https://gymtranning.com/og-image.jpg" alt="BMI Calculator - Body Mass Index and healthy weight range" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" class="w-full object-cover rounded-xl mb-6 gt-hero-img" style="display:block;width:100%;object-fit:cover;object-position:center">
+<img src="thumbnails/video-yoga-for-core-strength.jpg" alt="Man doing a core exercise in the gym" width="640" height="360" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6">
             <p>Determine your body mass index, weight category, and healthy target weight range based on World Health Organization standards.</p>
         </div>
 

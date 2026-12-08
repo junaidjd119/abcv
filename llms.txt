@@ -183,7 +183,7 @@
 ## Optional
 
 
-- [Sitemap](https://gymtranning.com/sitemap.xml) (287 URLs)
+- [Sitemap](https://gymtranning.com/sitemap.xml) (281 URLs)
 
 - [Video sitemap](https://gymtranning.com/video-sitemap.xml) (544 exercise videos)
 

@@ -66,6 +66,54 @@
     ]
 }
 </script>
+<script type="application/ld+json" id="faq-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is my progress stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Workout Planner saves your progress in this browser (localStorage). It is not sent to GymTranning, not synced to other devices, and it disappears if you clear your browser data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I earn XP and level up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When you finish a workout session in the planner and press End, you earn 10 XP per completed set. Every 100 XP is one level."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many recent plans are kept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The planner keeps only your last 5 plans. A plan is recorded here when you generate it in the Workout Planner — not when you finish it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are streaks counted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The streak counts consecutive days on which you generated a plan, using the dates stored with your last 5 plans. Because only 5 plans are kept, longer streaks cannot be shown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I clear my progress data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — use the 'Clear my progress data' button on this page to delete the progress stored in your browser."
+      }
+    }
+  ]
+}
+</script>
 <!-- Preconnect & Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
@@ -313,6 +361,30 @@
             color: #475569;
             margin-bottom: 8px;
         }
+        .faq-accordion {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .faq-item {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid #f3f4f6;
+        }
+        .faq-question {
+            font-weight: 600;
+            color: #111827;
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+        }
+        .faq-answer {
+            color: #4b5563;
+            font-size: 0.925rem;
+            line-height: 1.65;
+            margin-bottom: 0;
+        }
     </style>
 <script defer="" src="layout.js"></script>
 <style>
@@ -332,7 +404,7 @@
 <div class="hero-content">
 <h1>Progress Tracker</h1>
 <img class="hero-img" src="thumbnails/video-squat-tutorial.jpg" alt="Man in a gym during a squat workout" width="640" height="360" loading="eager" fetchpriority="high" decoding="async">
-<p class="text-xl text-gray-300 font-light">Your workout progress from the GymTranning Workout Planner — XP, level, recent plans and streaks, saved in this browser.</p>
+<p class="text-xl text-gray-300 font-light">The GymTranning Progress Tracker shows your workout progress from the Workout Planner — total XP, level, recent workout plans and streaks, saved in this browser. You earn 10 XP per completed set, and every 100 XP is one level; your progress is stored only on this device, in this browser.</p>
 </div>
 </header>
 <main class="content-section" id="main-content">
@@ -408,6 +480,37 @@
 <li><strong>Dates are shown exactly as stored.</strong> Plan dates are saved in your browser's own date format, so they are displayed unchanged.</li>
 </ul>
 </section>
+
+<!-- FAQ Section -->
+<section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <h3 class="faq-question">How is my progress stored?</h3>
+                    <p class="faq-answer">The Workout Planner saves your progress in this browser (localStorage). It is not sent to GymTranning, not synced to other devices, and it disappears if you clear your browser data.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">How do I earn XP and level up?</h3>
+                    <p class="faq-answer">When you finish a workout session in the planner and press End, you earn 10 XP per completed set. Every 100 XP is one level.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">How many recent plans are kept?</h3>
+                    <p class="faq-answer">The planner keeps only your last 5 plans. A plan is recorded here when you generate it in the Workout Planner — not when you finish it.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">How are streaks counted?</h3>
+                    <p class="faq-answer">The streak counts consecutive days on which you generated a plan, using the dates stored with your last 5 plans. Because only 5 plans are kept, longer streaks cannot be shown.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Can I clear my progress data?</h3>
+                    <p class="faq-answer">Yes — use the 'Clear my progress data' button on this page to delete the progress stored in your browser.</p>
+                </div>
+            </div>
+        </section>
 
 <nav class="library-nav" aria-label="Tracker links" style="margin-top:40px;text-align:center;">
 <p><a href="/">Back to home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/sitemap.html">All Pages</a></p>

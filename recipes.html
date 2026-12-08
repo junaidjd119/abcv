@@ -41,6 +41,54 @@
   "isPartOf": { "@type": "WebSite", "name": "GymTranning", "url": "https://gymtranning.com/" }
 }
 </script>
+<script type="application/ld+json" id="faq-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many recipes are on this page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "40 healthy meals from the GymTranning diet planner — 10 breakfasts, 10 lunches, 10 dinners and 10 snacks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What information does each recipe include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each meal lists calories, macros, ingredients and directions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I filter the recipes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — filter by meal type (breakfast, lunch, dinner or snacks), by calories, and by preparation (Easy Prep or Cooking Required)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the calories shown the same as in my diet plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Calories, protein, carbs and fat shown here are the base values for each meal exactly as listed in the diet planner's meal database. When you generate a plan in the Diet Planner, portions are scaled up or down to fit your daily calorie target."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use a recipe in the Diet Planner?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — each meal card has a 'Use this meal in the Diet Planner' link."
+      }
+    }
+  ]
+}
+</script>
 <!-- Preconnect & Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
@@ -237,6 +285,30 @@
             .category-index { columns: 1; }
             #filter-count { margin-left: 0; }
         }
+        .faq-accordion {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .faq-item {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid #f3f4f6;
+        }
+        .faq-question {
+            font-weight: 600;
+            color: #111827;
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+        }
+        .faq-answer {
+            color: #4b5563;
+            font-size: 0.925rem;
+            line-height: 1.65;
+            margin-bottom: 0;
+        }
     </style>
 <script defer="" src="layout.js"></script>
 <style>
@@ -261,7 +333,7 @@
      non-food photo. When a food photo is supplied, replace this comment with:
      <img class="hero-img" src="thumbnails/<file>.jpg" alt="..." width="640"
      height="360" loading="eager" fetchpriority="high" decoding="async"> -->
-<p class="text-xl text-gray-300 font-light">Browse all 40 meals from the GymTranning diet planner — 10 breakfasts, 10 lunches, 10 dinners and 10 snacks — with calories, macros, ingredients and directions.</p>
+<p class="text-xl text-gray-300 font-light">The GymTranning Recipes page lists all 40 healthy meals from the diet planner — 10 breakfasts, 10 lunches, 10 dinners and 10 snacks — with calories, macros, ingredients and directions. The values shown are the base values from the diet planner's meal database, and portions are scaled up or down to fit your daily calorie target when you generate a plan in the Diet Planner.</p>
 </div>
 </header>
 <main class="content-section" id="main-content">
@@ -1206,6 +1278,36 @@
     </article>
 </div>
 </section>
+<!-- FAQ Section -->
+<section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <h3 class="faq-question">How many recipes are on this page?</h3>
+                    <p class="faq-answer">40 healthy meals from the GymTranning diet planner — 10 breakfasts, 10 lunches, 10 dinners and 10 snacks.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">What information does each recipe include?</h3>
+                    <p class="faq-answer">Each meal lists calories, macros, ingredients and directions.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Can I filter the recipes?</h3>
+                    <p class="faq-answer">Yes — filter by meal type (breakfast, lunch, dinner or snacks), by calories, and by preparation (Easy Prep or Cooking Required).</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Are the calories shown the same as in my diet plan?</h3>
+                    <p class="faq-answer">Calories, protein, carbs and fat shown here are the base values for each meal exactly as listed in the diet planner's meal database. When you generate a plan in the Diet Planner, portions are scaled up or down to fit your daily calorie target.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Can I use a recipe in the Diet Planner?</h3>
+                    <p class="faq-answer">Yes — each meal card has a 'Use this meal in the Diet Planner' link.</p>
+                </div>
+            </div>
+        </section>
 <nav class="library-nav" aria-label="Library links">
 <p><a href="/">Back to home</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/sitemap.html">All Pages</a></p>
 </nav>

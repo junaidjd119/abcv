@@ -2,15 +2,15 @@
 <meta charset="utf-8">
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <link href="https://gymtranning.com/progress-tracker.html" rel="canonical">
-<title>Progress Tracker — GymTranning</title>
+<title>Progress Tracker: Track Workouts, Weight &amp; Strength</title>
 <link href="/favicon.ico" rel="icon" type="image/x-icon">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="description" content="See your GymTranning workout progress saved in this browser — total XP, level, recent workout plans and streaks from the Workout Planner.">
+<meta name="description" content="Progress Tracker: see your GymTranning workout progress saved in this browser — total XP, level, recent workout plans and streaks from the Workout Planner.">
 <!-- SEO Meta Tags -->
 <meta content="GymTranning" name="author">
 <meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://www.googletagmanager.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link href="/manifest.json" rel="manifest">
@@ -18,8 +18,8 @@
 <meta content="website" property="og:type">
 <meta content="https://gymtranning.com/progress-tracker.html" property="og:url">
 <meta content="GymTranning" property="og:site_name">
-<meta content="Progress Tracker — GymTranning" property="og:title">
-<meta content="See your GymTranning workout progress saved in this browser — total XP, level, recent workout plans and streaks from the Workout Planner." property="og:description">
+<meta content="Progress Tracker: Track Workouts, Weight &amp; Strength" property="og:title">
+<meta content="Progress Tracker: see your GymTranning workout progress saved in this browser — total XP, level, recent workout plans and streaks from the Workout Planner." property="og:description">
 <meta content="https://gymtranning.com/og-image.jpg" property="og:image">
 <meta content="640" property="og:image:width">
 <meta content="640" property="og:image:height">
@@ -27,8 +27,8 @@
 <!-- Twitter Card -->
 <meta content="summary_large_image" name="twitter:card">
 <meta content="https://gymtranning.com/progress-tracker.html" name="twitter:url">
-<meta content="Progress Tracker — GymTranning" name="twitter:title">
-<meta content="See your GymTranning workout progress saved in this browser — total XP, level, recent workout plans and streaks from the Workout Planner." name="twitter:description">
+<meta content="Progress Tracker: Track Workouts, Weight &amp; Strength" name="twitter:title">
+<meta content="Progress Tracker: see your GymTranning workout progress saved in this browser — total XP, level, recent workout plans and streaks from the Workout Planner." name="twitter:description">
 <meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
 <!-- Schema.org -->
 <script type="application/ld+json">
@@ -403,20 +403,22 @@
 <header class="hero-section">
 <div class="hero-content">
 <h1>Progress Tracker</h1>
+<p class="gt-dates" style="font-size:0.875rem;color:#64748b;margin:0.5rem 0 1rem;">Published 7 December 2026 &middot; Updated 8 December 2026</p>
 <img class="hero-img" src="thumbnails/video-squat-tutorial.jpg" alt="Man in a gym during a squat workout" width="640" height="360" loading="eager" fetchpriority="high" decoding="async">
 <p class="text-xl text-gray-300 font-light">The GymTranning Progress Tracker shows your workout progress from the Workout Planner — total XP, level, recent workout plans and streaks, saved in this browser. You earn 10 XP per completed set, and every 100 XP is one level; your progress is stored only on this device, in this browser.</p>
 </div>
 </header>
 <main class="content-section" id="main-content">
+<p class="section-sub">Here is how this page works. Generate a workout plan in the Workout Planner and it appears here, under Recent plans, newest first — a plan is recorded when you generate it, not when you finish it, and only your last 5 plans are kept. Finish a workout session in the planner and press End, and you earn 10 XP per completed set; every 100 XP is one level, and the bar above your level shows how far you are to the next one. Your day streak counts consecutive days on which you generated a plan, using the dates stored with those last 5 plans, so a longer streak cannot be shown once older plans drop off. Your saved routine — the routine currently saved by the Workout Planner — is shown with its set count. Everything here lives only in this browser: if you want to start over, the 'Clear my progress data' button on this page deletes it.</p>
 
 <!-- Empty state: shown when the Workout Planner has not stored any progress
      yet in this browser. This is the default visible state (also the
      no-JavaScript state); the script below hides it when stored data exists. -->
 <section id="empty-state" aria-labelledby="empty-heading">
-<h2 id="empty-heading">No progress saved yet</h2>
+<p id="empty-heading">No progress saved yet</p>
 <p class="section-sub">You have not generated a workout plan or earned XP in this browser yet. Your progress is stored only on this device, in this browser — nothing has been recorded here so far.</p>
 <div class="cta-box">
-<h2 style="color:#fff;">Start your first workout</h2>
+<p style="color:#fff;">Start your first workout</p>
 <p>Build a free custom plan in the Workout Planner. As soon as you generate a plan, it appears here — and every set you complete earns XP.</p>
 <a class="btn-white" href="/workoutplanner.html">Open Workout Planner</a>
 </div>

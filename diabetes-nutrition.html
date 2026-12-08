@@ -39,7 +39,7 @@
 <meta name="description" content="Plan a type 2 diabetes diet with balanced mealtime carbs, fiber targets and macros for steady blood sugar control, plus practical meal ideas.">
 <meta content="GymTranning Editorial Team" name="author">
 <meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://ui-avatars.com https://www.googletagmanager.com https://www.transparenttextures.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://www.googletagmanager.com https://www.transparenttextures.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
 <meta content="website" property="og:type">
 <meta content="https://gymtranning.com/diabetes-nutrition.html" property="og:url">
 <meta content="GymTranning" property="og:site_name">
@@ -361,7 +361,7 @@
 </script>
 </head><body> 
 <a href="#main-content" class="skip-link">Skip to main content</a>
-<div id="navbar-container"></div>
+<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a></nav></noscript></div>
 <main id="main-content" class="center-page">
     <div class="container">
 
@@ -375,9 +375,10 @@
         </div>
         <div style="max-width: 800px; margin: 0 auto;">
             <header class="calculator-header"><div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-utensils"></i></div><h1>Diabetes Diet for Type 2 — Carb & Nutrition Guide</h1>
+<p class="gt-dates" style="font-size:0.875rem;color:#64748b;margin:0.5rem 0 1rem;">Published 4 September 2026 &middot; Updated 8 December 2026</p>
 <p class="calculator-intro">This guide plans a type 2 diabetes diet by carbohydrate counting — balancing energy requirements with insulin sensitivity and distributing daily carbohydrates evenly across meals to steady blood glucose — following ADA medical nutrition therapy recommendations. It also sets fiber targets and protein-fat distributions, pairing complex carbohydrates with fiber, lean protein, and healthy fats to slow digestion and moderate blood sugar spikes.</p>
 <p class="gt-follow" style="font-size:0.875rem;margin:0.5rem 0 1rem;"><a href="https://www.facebook.com/people/gymtranning/61591330648204/" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:600;">Follow us on Facebook</a></p>
-<img src="thumbnails/video-dyanmic-flow-stretching.jpg" alt="Diabetic Carbohydrate &amp; Nutrition Guide" width="640" height="360" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Plan a diabetes diet for type 2 with balanced mealtime carbohydrate allocations, fiber targets, and protein-fat distributions for steady blood glucose management.</p></header>
+<img src="images/heroes/hero-nutrition.svg" alt="Diabetic Carbohydrate &amp; Nutrition Guide" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Plan a diabetes diet for type 2 with balanced mealtime carbohydrate allocations, fiber targets, and protein-fat distributions for steady blood glucose management.</p></header>
 
             <div class="calc-card">
                 <form id="dNutForm" onsubmit="calcDiabetesNut(event)">
@@ -413,37 +414,42 @@
                     </div>
                     <button type="submit" class="btn-calculate"><i aria-hidden="true" class="fas fa-calculator mr-2"></i> Calculate Daily Nutrition Plan</button>
                 </form>
+                <p class="text-sm text-slate-500" style="margin-top:0.75rem;">How this tool estimates your needs: it first calculates your basal metabolic rate with the Mifflin-St Jeor equation, then multiplies it by a fixed activity factor of 1.35 (lightly active). It does not ask for your activity level, so if you are much more or less active than that, treat the result as a starting point and check it with your doctor or dietitian.</p>
                 <div id="dnResult" class="result-box text-left">
                     <div class="text-center mb-4">
                         <span class="text-xs font-bold text-teal-700 uppercase tracking-wider block">Target Energy Intake</span>
-                        <strong id="dnTotalKcal" class="text-2xl font-bold text-slate-800">1,800 kcal/day</strong>
+                        <strong id="dnTotalKcal" class="text-2xl font-bold text-slate-800">1,760 kcal/day</strong>
                     </div>
                     <div class="grid grid-cols-3 gap-3 text-center mb-4">
                         <div class="p-3 bg-white rounded-lg border border-slate-200">
                             <span class="text-xs text-slate-500 block uppercase font-bold">Carbs (40%)</span>
-                            <strong id="dnCarbTotal" class="text-lg text-teal-700">180g</strong>
-                            <span class="text-xs text-slate-500 block">720 kcal</span>
+                            <strong id="dnCarbTotal" class="text-lg text-teal-700">176g</strong>
+                            <span class="text-xs text-slate-500 block">704 kcal</span>
                         </div>
                         <div class="p-3 bg-white rounded-lg border border-slate-200">
                             <span class="text-xs text-slate-500 block uppercase font-bold">Protein (25%)</span>
-                            <strong id="dnProteinTotal" class="text-lg text-sky-600">112g</strong>
-                            <span class="text-xs text-slate-500 block">450 kcal</span>
+                            <strong id="dnProteinTotal" class="text-lg text-sky-600">110g</strong>
+                            <span class="text-xs text-slate-500 block">440 kcal</span>
                         </div>
                         <div class="p-3 bg-white rounded-lg border border-slate-200">
                             <span class="text-xs text-slate-500 block uppercase font-bold">Fats (35%)</span>
-                            <strong id="dnFatTotal" class="text-lg text-amber-600">70g</strong>
-                            <span class="text-xs text-slate-500 block">630 kcal</span>
+                            <strong id="dnFatTotal" class="text-lg text-amber-600">68g</strong>
+                            <span class="text-xs text-slate-500 block">616 kcal</span>
                         </div>
                     </div>
                     <div class="p-3.5 bg-white rounded-xl border border-slate-200">
                         <strong class="text-slate-800 text-sm block mb-1">Per-Meal Carbohydrate Budget (3 Meals + 1 Snack):</strong>
-                        <span id="dnMealCarbs" class="text-sm text-slate-600">Breakfast: 45g | Lunch: 50g | Dinner: 55g | Snack: 30g</span>
+                        <span id="dnMealCarbs" class="text-sm text-slate-600">Breakfast: 49g | Lunch: 50g | Dinner: 49g | Snack: 28g</span>
                     </div>
                 </div>
             </div>
 
             <div class="limitations-box">
-                <h2><i aria-hidden="true" class="fas fa-carrot text-teal-500"></i> ADA Medical Nutrition Therapy Principles</h2>
+                <h2 id="what-is-heading"><i aria-hidden="true" class="fas fa-info-circle text-primary"></i> What Is a Diabetes Carbohydrate &amp; Nutrition Guide?</h2>
+            <p>A Diabetic Carbohydrate & Nutrition Guide is a nutrition planner for people living with diabetes: it builds a day of eating around a carbohydrate target, shows how the carbs, protein and fat in each meal add up, and helps you plan portions that keep blood sugar steadier through the day. It is designed strictly for educational awareness and lifestyle planning; it does not provide medical diagnosis or calculate insulin or pharmaceutical dosages.</p>
+
+            
+<h2><i aria-hidden="true" class="fas fa-carrot text-teal-500"></i> ADA Medical Nutrition Therapy Principles</h2>
                 <ul>
                     <li>Prioritize high-fiber, low-glycemic carbs: vegetables, legumes, whole grains, and berries.</li>
                     <li>Avoid sugar-sweetened beverages and ultra-processed refined carbohydrates.</li>
@@ -454,9 +460,6 @@
         </div>    
 
         <section class="educational-section" aria-labelledby="what-is-heading">
-            <h2 id="what-is-heading"><i aria-hidden="true" class="fas fa-info-circle text-primary"></i> What Is a Diabetic Carbohydrate & Nutrition Guide?</h2>
-            <p>A Diabetic Carbohydrate & Nutrition Guide is a nutrition planner for people living with diabetes: it builds a day of eating around a carbohydrate target, shows how the carbs, protein and fat in each meal add up, and helps you plan portions that keep blood sugar steadier through the day. It is designed strictly for educational awareness and lifestyle planning; it does not provide medical diagnosis or calculate insulin or pharmaceutical dosages.</p>
-
             <h2><i aria-hidden="true" class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
             <ol>
                 <li>Enter your daily target calorie intake.</li>
@@ -522,8 +525,10 @@
             </div>
         </section>
     </div>
+
+<p class="batch-c-see-also">See also: <a href="dietplanner.html">Build your day in the diet planner</a>.</p>
 </main>
-<div id="footer-container"></div>
+<div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a> | <a href="/search.html">Search</a></nav></noscript></div>
 <script defer src="layout.js"></script>
 <script>
 function calcDiabetesNut(e) {
@@ -552,6 +557,8 @@ function calcDiabetesNut(e) {
 
     const mealCarb = Math.round(carbGrams * 0.28);
     const snackCarb = Math.round(carbGrams * 0.16);
+    // Lunch absorbs the rounding remainder so the four parts sum exactly to carbGrams.
+    const lunchCarb = carbGrams - mealCarb * 2 - snackCarb;
 
     const res = document.getElementById('dnResult');
     res.style.display = 'block';
@@ -559,7 +566,7 @@ function calcDiabetesNut(e) {
     document.getElementById('dnCarbTotal').textContent = carbGrams + 'g';
     document.getElementById('dnProteinTotal').textContent = proteinGrams + 'g';
     document.getElementById('dnFatTotal').textContent = fatGrams + 'g';
-    document.getElementById('dnMealCarbs').textContent = 'Breakfast: ' + mealCarb + 'g | Lunch: ' + (mealCarb + 5) + 'g | Dinner: ' + (mealCarb + 5) + 'g | Snack: ' + snackCarb + 'g';
+    document.getElementById('dnMealCarbs').textContent = 'Breakfast: ' + mealCarb + 'g | Lunch: ' + lunchCarb + 'g | Dinner: ' + mealCarb + 'g | Snack: ' + snackCarb + 'g';
     res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 </script>

@@ -5,7 +5,7 @@
 // Pure canvas drawing, so it runs headlessly under a stub ctx too.
 //
 // API (exact, DESIGN.md §3):
-//   import { drawAthlete } from './athlete2d.js?v=12';
+//   import { drawAthlete } from './athlete2d.js?v=14';
 //   drawAthlete(ctx, { x, y, s, pose, phase, palette, facing, flex, breathe })
 //     x, y     ground centre (feet) in canvas px
 //     s        scale, px per body unit; the figure is ~1.9 units tall,
@@ -140,7 +140,13 @@ function poseAngles(pose, phase, breathe) {
     a.shL = -0.30 - 0.25 * rep; a.shR = -0.30 - 0.25 * rep;
     a.lean = 0.04 * rep; a.hipY = 0.95 + 0.01 * rep;
   } else if (pose === 'squat') {
-    const d = Math.sin(Math.PI * p);
+    // Deep-crouch hold: the depth NEVER drops to standing (v13 used a
+    // pure sine, so half the cycle the figure stood upright with its
+    // arms forward and read as a jumping jack in a still frame). The
+    // squat is always at least 65% deep: hips low, thighs near
+    // horizontal, arms reaching forward for balance — a silhouette no
+    // other move has.
+    const d = 0.65 + 0.35 * Math.sin(Math.PI * p);
     a.hipL = 1.50 * d; a.hipR = 1.50 * d;
     a.kneeL = 1.55 * d; a.kneeR = 1.55 * d;
     a.shL = 0.85 * d; a.shR = 0.85 * d;
@@ -196,8 +202,12 @@ function poseAngles(pose, phase, breathe) {
     a.kneeR = frontLeft ? 0.30 : -0.40;
   } else if (pose === 'jack') {
     // Jumping jack (Move Master): arms sweep overhead and legs split
-    // wide, symmetric, grounded. s goes 0 -> 1 -> 0 across the cycle.
-    const s = Math.sin(Math.PI * p);
+    // wide, symmetric, grounded. The spread NEVER closes to standing
+    // (v13 used a pure sine, so at the cycle ends the figure stood
+    // with arms down and read as idle/squat). Arms stay at least 45%
+    // raised and legs at least 45% split, so the jack reads at any
+    // sampled phase — upright, arms overhead, legs split.
+    const s = 0.45 + 0.55 * Math.sin(Math.PI * p);
     a.shL = -2.75 * s; a.shR = -2.75 * s;
     a.elL = 0.15; a.elR = 0.15;
     a.hipL = 0.75 * s; a.hipR = -0.75 * s;

@@ -28,8 +28,8 @@
 // stays quiet and the move just plays: do NOT tap (tapping = Miss).
 // Round: 60 seconds OR 3 misses. BPM 90 -> 130 across levels.
 
-import { drawAthlete } from './athlete2d.js?v=13';
-import { addCoins, getCoins } from './economy.js?v=13';
+import { drawAthlete } from './athlete2d.js?v=14';
+import { addCoins, getCoins } from './economy.js?v=14';
 
 const SAVE_KEY = 'ge_gym_move';
 const BEST_KEY = 'ge_gym_best';
@@ -75,12 +75,17 @@ const MOVES = {
 };
 const MOVE_IDS = ['jack', 'squat', 'march', 'knees', 'punch', 'star'];
 
-// One new idea at a time (staircase): L1 three moves at a slow beat,
-// L2 +high knees, L3 +punch, L4 Coach Says rounds, L5 +star jump, faster.
+// One new idea at a time (staircase): L1 four simple moves at a slow
+// beat, L2 +punch and Coach Says, L5 +star jump, faster. Every level
+// pool has at least 4 moves: the 4 answer buttons must always show 4
+// DISTINCT moves (a 3-move pool duplicated the first button — the v13
+// live test showed a doubled "Jumping Jack" and no Punch button).
+// Coach Says starts at L2 so a new player meets it in their second
+// round (v13 gated it to L4, where no first-session tester ever saw it).
 const LEVELS = [
-  { level: 1, moves: ['jack', 'squat', 'march'], bpm: 90, coach: false },
-  { level: 2, moves: ['jack', 'squat', 'march', 'knees'], bpm: 100, coach: false },
-  { level: 3, moves: ['jack', 'squat', 'march', 'knees', 'punch'], bpm: 110, coach: false },
+  { level: 1, moves: ['jack', 'squat', 'march', 'knees'], bpm: 90, coach: false },
+  { level: 2, moves: ['jack', 'squat', 'march', 'knees', 'punch'], bpm: 100, coach: true },
+  { level: 3, moves: ['jack', 'squat', 'march', 'knees', 'punch'], bpm: 110, coach: true },
   { level: 4, moves: ['jack', 'squat', 'march', 'knees', 'punch'], bpm: 120, coach: true },
   { level: 5, moves: ['jack', 'squat', 'march', 'knees', 'punch', 'star'], bpm: 130, coach: true },
 ];
@@ -221,6 +226,7 @@ export class MoveMasterGame {
     this._coachMove = null;
     this._trapTapped = false;
     this._options = [];
+    this._buttonMoves = []; // the 4 moves on the buttons, stable per round
     this._movesSeen = [];
     this._elapsed = 0;
     this._flourishT = 0;
@@ -356,7 +362,7 @@ export class MoveMasterGame {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'mm-move-btn';
-      btn.setAttribute('style', 'flex:1;min-height:56px;padding:4px 2px;font-size:15px;font-weight:700;border-radius:12px;border:2px solid #334155;background:#1e293b;color:#f8fafc;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;');
+      btn.setAttribute('style', 'flex:1;min-height:56px;padding:4px 2px;font-size:15px;font-weight:700;border-radius:12px;border:2px solid #334155;background:#1e293b;color:#f8fafc;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation;');
       const mini = document.createElement('canvas');
       mini.width = 48; mini.height = 48;
       mini.setAttribute('style', 'width:44px;height:44px;');
@@ -417,16 +423,24 @@ export class MoveMasterGame {
     return x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
   }
 
-  // The 4 buttons always show the current move + 3 other pool moves,
-  // shuffled, so the answer is always among them but never in the same
-  // place twice running. Keys 1-4 map to button positions.
+  // The 4 buttons show the round's stable move set (_buttonMoves,
+  // built once per round in _nextBeat). Buttons are created once in
+  // _buildControls and only their labels/state change here — the row
+  // is never rebuilt, so mouse clicks can never hit a stale element,
+  // and keys 1-4 keep their meaning for the whole round.
   _refreshButtons() {
     const pool = this._cfg.moves;
-    const opts = this._options.length ? this._options.slice() : pool.slice(0, 4);
+    let opts = this._options.length ? this._options.slice() : pool.slice(0, 4);
+    // Guard: never show a duplicated move. The stable set is always 4
+    // distinct moves; this only fires if a future level pool shrinks.
+    for (const id of MOVE_IDS) {
+      if (opts.length >= 4) break;
+      if (opts.indexOf(id) < 0) opts.push(id);
+    }
     const playing = this._state === 'playing';
     for (let i = 0; i < this._buttons.length; i++) {
       const b = this._buttons[i];
-      const id = opts[i] || pool[i % pool.length];
+      const id = opts[i] || MOVE_IDS[i];
       b.moveId = id;
       const mv = MOVES[id];
       try {
@@ -504,11 +518,34 @@ export class MoveMasterGame {
       this._currentMove = mv;
       this._prevMove = mv;
     }
+    // The beat that just ended, for the stable button set (below).
+    const prevMove = this._currentMove;
     if (this._movesSeen.indexOf(this._currentMove) < 0) this._movesSeen.push(this._currentMove);
-    // Options: current move + 3 other pool moves, shuffled.
-    const others = pickOther(Math.random, pool, this._currentMove, 3);
-    this._options = shuffle([this._currentMove].concat(others), Math.random);
-    while (this._options.length < 4) this._options.push(pool[0]);
+    // Options: the 4 buttons keep a STABLE set of moves for the whole
+    // round, so keys 1-4 (and the button positions) never change
+    // meaning mid-round — the v13 live test showed the order
+    // reshuffling every beat, so a key press hit a different move than
+    // the one the player had just read. First beat of the round: the
+    // current move + 3 others, shuffled once. Later beats: if the new
+    // current move is not among the 4, swap out the previous beat's
+    // move for it — only one button ever changes at a time, and the
+    // answer is always among the 4.
+    if (!this._buttonMoves.length) {
+      const others = pickOther(Math.random, pool, this._currentMove, 3);
+      const set = [this._currentMove].concat(others);
+      // Safety net: never leave a button duplicated. A level pool is
+      // always >= 4 now, so this only fires if a pool shrinks later.
+      for (const id of MOVE_IDS) {
+        if (set.length >= 4) break;
+        if (set.indexOf(id) < 0) set.push(id);
+      }
+      this._buttonMoves = shuffle(set, Math.random);
+    } else if (this._buttonMoves.indexOf(this._currentMove) < 0) {
+      let slot = this._buttonMoves.indexOf(prevMove);
+      if (slot < 0) slot = 0;
+      this._buttonMoves[slot] = this._currentMove;
+    }
+    this._options = this._buttonMoves.slice();
     this._refreshButtons();
     if (!first) this._playSound('rep'); // beat tick
   }
@@ -874,11 +911,15 @@ export class MoveMasterGame {
     let stars = '';
     for (let i = 0; i < 3; i++) stars += i < this._stars ? '★' : '☆';
     this._text(ctx, stars, W * 0.5, H * 0.10 + 36, 30, '#fbbf24');
-    // Celebrating athlete for 2+ stars, idle otherwise.
-    const s = Math.min(W * 0.36, H * 0.24);
+    // Celebrating athlete for 2+ stars, idle otherwise. Small and low:
+    // v13 drew it at y 0.52H with s up to 0.24H, so its head (figure is
+    // ~1.8s tall above the feet) reached the title/stars row. Now the
+    // head stays below the stars (stars bottom ~0.10H + 51 px) and the
+    // feet stay above the score lines (0.58H).
+    const s = Math.min(W * 0.30, H * 0.17);
     try {
       drawAthlete(ctx, {
-        x: W / 2, y: H * 0.52, s: s,
+        x: W / 2, y: H * 0.56, s: s,
         pose: this._stars >= 2 ? 'victory' : 'idle',
         phase: (this._idleT % 2) / 2, palette: 'gym-lime', facing: 1,
       });

@@ -92,29 +92,29 @@
 
     <!-- Local Tailwind v4.3.3 + arcade styles (no CDN CSS) -->
     <link rel="stylesheet" href="css/tailwind.min.css">
-    <link rel="stylesheet" href="arcade/css/arcade.css?v=13">
-    <link rel="stylesheet" href="arcade/css/games.css?v=13">
+    <link rel="stylesheet" href="arcade/css/arcade.css?v=14">
+    <link rel="stylesheet" href="arcade/css/games.css?v=14">
     <script type="importmap">
     {
         "imports": {
-            "./arcade/js/arcade-shell.js": "./arcade/js/arcade-shell.js?v=13",
-            "./arcade/js/plate-rush.js": "./arcade/js/plate-rush.js?v=13",
-            "./arcade/js/move-master.js": "./arcade/js/move-master.js?v=13",
-            "./arcade/js/economy.js": "./arcade/js/economy.js?v=13",
-            "./arcade/js/audio-synth.js": "./arcade/js/audio-synth.js?v=13",
-            "./arcade/js/athlete2d.js": "./arcade/js/athlete2d.js?v=13"
+            "./arcade/js/arcade-shell.js": "./arcade/js/arcade-shell.js?v=14",
+            "./arcade/js/plate-rush.js": "./arcade/js/plate-rush.js?v=14",
+            "./arcade/js/move-master.js": "./arcade/js/move-master.js?v=14",
+            "./arcade/js/economy.js": "./arcade/js/economy.js?v=14",
+            "./arcade/js/audio-synth.js": "./arcade/js/audio-synth.js?v=14",
+            "./arcade/js/athlete2d.js": "./arcade/js/athlete2d.js?v=14"
         }
     }
     </script>
     <!-- NOTE (new-games rebuild, 2026-12-09): the import-map entries above
-         version every arcade module (?v=13). The service worker is
+         version every arcade module (?v=14). The service worker is
          cache-first, and unversioned module URLs let a new HTML page run
          stale JS indefinitely after a deploy (seen live after PR #98).
-         A new deploy bumps ?v=13 in this map, the script/CSS links below
+         A new deploy bumps ?v=14 in this map, the script/CSS links below
          and sw.js together, so old and new code can never mix. The old
          4 games, character.js / glb-character.js and the Three.js vendor
          entries are gone with them — the new arcade is 2D Canvas only. -->
-    <script type="module" src="arcade/js/arcade-shell.js?v=13"></script>
+    <script type="module" src="arcade/js/arcade-shell.js?v=14"></script>
 
 <script type="application/ld+json">
 {

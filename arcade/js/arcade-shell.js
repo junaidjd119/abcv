@@ -149,10 +149,13 @@ function webglAvailable() {
 
 const audio = new AudioSynth();
 const settings = Object.assign(
-  { muted: false, quality: 'medium', fpsMeter: false },
+  { muted: false, quality: 'medium', fpsMeter: false, volume: 100 },
   readSettings()
 );
 if (settings.muted) audio.setMuted(true);
+if (typeof settings.volume === 'number' && typeof audio.setVolume === 'function') {
+  try { audio.setVolume(Math.max(0, Math.min(100, settings.volume)) / 100); } catch (_e) { /* best-effort */ }
+}
 
 let game = null; // active game instance (any of the 4 games)
 let Ctors = {}; // game id -> constructor (lazy-loaded, cached)
@@ -162,12 +165,14 @@ let paused = false;
 let wasPlayingBeforeSettings = false;
 let exercising = false;
 let lastGymRepCount = -1; // rep count of the last onExercise pop (pop only on a new rep)
+let breatherTimer = null; // re-enables #btn-rep when a stamina breather ends
 let gymInstructionsShownThisSession = false; // Gym overlay: first boot only
 let settingsReturnFocus = null; // element to re-focus when settings closes
 let totalCoins = 0;
 let lastCoinsShown = -1;
 let lastLevelShown = -1;
 let fpsTimer = null;
+let musicTimer = null; // 1 s music-pill refresh while a game is playing
 let toastTimer = null;
 let achievementTimer = null;
 let pointerLockHintShown = false;
@@ -382,6 +387,177 @@ function renderGymShop() {
   }
 }
 
+// AAA redesign 2026-12-09: immersive mode — while a game runs, the
+// shell adds ge-playing to #game-root (CSS hides the game cards) and to
+// <body> (CSS hides the missions / progress / About sections, which live
+// outside #game-root). Header controls + pause stay reachable.
+function setPlayingClass(on) {
+  const root = $('game-root');
+  if (root) root.classList.toggle('ge-playing', on);
+  try { document.body.classList.toggle('ge-playing', on); } catch (_e) { /* ignore */ }
+}
+
+/* ---------- stage sidebar + card bests (AAA redesign 2026-12-09) ---------- */
+
+const STAGE_SIDE_INFO = {
+  'gym-simulator': {
+    title: 'Gym Simulator',
+    objectives: ['Move with WASD, the arrow keys or the joystick', 'Walk up to a machine and press Interact', 'Finish a set of 10 reps', 'Run on the treadmill', 'Finish a daily challenge'],
+    controls: 'WASD / arrows to move, E to interact, Space to jump or rep, Esc to pause, F for fullscreen.',
+  },
+  'bodybuilding': {
+    title: 'Bodybuilding Champion',
+    objectives: ['Pick a muscle group (keys 1–5)', 'Stop the marker in the green zone for Perfect (+3)', 'Finish a 10-rep set to earn coins', 'Train 3+ muscle groups to enter the competition', 'Score 150+ to win the trophy'],
+    controls: 'Keys 1–5 pick a muscle, Space or REP to stop the marker, Esc to pause.',
+  },
+  'workout-challenge': {
+    title: 'Extreme Workout Challenge',
+    objectives: ['Hit the green zone for a Perfect rep (+2)', 'Build a 10-combo for +5 bonus points', 'Reach combo 10 for POWER mode (next 5 reps pay double)', 'Finish the round to earn coins', 'Survive the HIIT rounds every 3rd round'],
+    controls: 'Space or REP in time with the marker, Esc to pause.',
+  },
+  'fitness-adventure': {
+    title: 'Fitness Adventure',
+    objectives: ['Jump the cones, hurdles, benches, puddles, racks and kettlebells', 'Grab coins (+1) and shakes (+5)', 'Grab a power-up disc after 200 m', '3 hits ends the run — beat your best distance', 'Every 250 m the course changes and speeds up'],
+    controls: 'Space / Up / W to jump, tap JUMP or the game area on mobile, Esc to pause.',
+  },
+};
+
+function stageSideProgressText(id) {
+  try {
+    if (id === 'gym-simulator') {
+      const sim = readJson('ge_gym_sim_settings', {});
+      return 'Total reps: ' + (sim.totalReps || 0) + ' · Coins: ' + loadCoins();
+    }
+    if (id === 'bodybuilding') {
+      const bb = readJson('ge_gym_bodybuilding', {});
+      return 'Best score: ' + (bb.bestScore || 0) + ' · Competitions won: ' + (bb.compWins || 0);
+    }
+    if (id === 'workout-challenge') {
+      const wc = readJson('ge_gym_challenge', {});
+      return 'Best round: ' + (wc.bestRound || 0) + ' pts · Day streak: ' + (wc.streak || 0);
+    }
+    if (id === 'fitness-adventure') {
+      const adv = readJson('ge_gym_adventure', {});
+      return 'Best distance: ' + (adv.best || 0) + ' m · Total runs: ' + (adv.totalRuns || 0);
+    }
+  } catch (_e) { /* fall through */ }
+  return 'No progress yet — play to earn coins.';
+}
+
+function updateStageSide() {
+  const info = STAGE_SIDE_INFO[activeGame];
+  if (!info) return;
+  const title = $('stage-side-title');
+  if (title) title.textContent = info.title;
+  const status = $('stage-side-status');
+  if (status) {
+    status.textContent = running
+      ? info.title + ' is running — good luck!'
+      : 'Pick a game card above, then press Play.';
+  }
+  const list = $('stage-side-objectives');
+  if (list) {
+    list.textContent = '';
+    info.objectives.forEach(function (text) {
+      const li = document.createElement('li');
+      li.textContent = text;
+      list.appendChild(li);
+    });
+  }
+  const prog = $('stage-side-progress');
+  if (prog) prog.textContent = stageSideProgressText(activeGame);
+  const controls = $('stage-side-controls');
+  if (controls) controls.textContent = info.controls;
+}
+
+// Best/progress line on each game card (filled from the saves; read-only).
+function updateCardBests() {
+  const set = function (gameId, text) {
+    try {
+      const el = document.querySelector('[data-best-for="' + gameId + '"]');
+      if (el) el.textContent = text;
+    } catch (_e) { /* ignore */ }
+  };
+  try {
+    const sim = readJson('ge_gym_sim_settings', {});
+    set('gym-simulator', (sim.totalReps || 0) ? (sim.totalReps + ' total reps') : 'No sets yet');
+    const bb = readJson('ge_gym_bodybuilding', {});
+    set('bodybuilding', 'Best ' + (bb.bestScore || 0));
+    const wc = readJson('ge_gym_challenge', {});
+    set('workout-challenge', 'Best ' + (wc.bestRound || 0) + ' pts');
+    const adv = readJson('ge_gym_adventure', {});
+    set('fitness-adventure', 'Best ' + (adv.best || 0) + ' m');
+  } catch (_e) { /* best lines stay at their defaults */ }
+}
+
+/* Gym character picker (AAA redesign 2026-12-09, worker C API).
+   The gym game exposes getCharacterOptions()/selectCharacter(id) — this
+   renders the picker in the stage sidebar from the live game instance.
+   Fully guarded: if the game does not expose the API yet (worker C runs
+   in parallel), the picker stays empty and nothing breaks. Called on
+   every gym boot and on every coin change while the gym is active. */
+let gymCharSignature = '';
+function renderGymCharacterPicker() {
+  const list = $('ge-character-list');
+  if (!list) return;
+  if (
+    !game ||
+    activeGame !== 'gym-simulator' ||
+    typeof game.getCharacterOptions !== 'function'
+  ) {
+    if (gymCharSignature !== '') {
+      list.textContent = '';
+      gymCharSignature = '';
+      const note = $('ge-character-note');
+      if (note) note.textContent = '';
+    }
+    return;
+  }
+  let options = null;
+  try {
+    options = game.getCharacterOptions();
+  } catch (_e) {
+    return;
+  }
+  if (!options || !Array.isArray(options)) return;
+  const sig = options
+    .map(function (c) {
+      return c.id + ':' + (c.unlocked ? 1 : 0) + ':' + (c.selected ? 1 : 0);
+    })
+    .join('|');
+  if (sig === gymCharSignature) return;
+  gymCharSignature = sig;
+  list.textContent = '';
+  options.forEach(function (c) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className =
+      'ge-character-btn' +
+      (c.selected ? ' ge-character-selected' : '') +
+      (c.unlocked ? '' : ' ge-character-locked');
+    b.setAttribute('aria-pressed', c.selected ? 'true' : 'false');
+    b.disabled = !c.unlocked;
+    b.textContent = c.unlocked ? c.name : c.name + ' (' + (c.unlock || 'locked') + ')';
+    b.addEventListener('click', function () {
+      if (
+        game &&
+        typeof game.selectCharacter === 'function' &&
+        game.selectCharacter(c.id)
+      ) {
+        renderGymCharacterPicker();
+      }
+    });
+    list.appendChild(b);
+  });
+  const note = $('ge-character-note');
+  if (note) {
+    const locked = options.filter(function (c) { return !c.unlocked; });
+    note.textContent = locked.length
+      ? 'Next athlete: ' + locked[0].name + ' — ' + (locked[0].unlock || 'keep playing to unlock') + '.'
+      : 'All athletes unlocked!';
+  }
+}
+
 // Enhancement (Worker A): subtle "♪ Music" pill in the HUD, visible
 // only while a background music loop is actually playing and not muted.
 // Called from updateHudCoins (runs on every coin change and on init) and
@@ -416,15 +592,10 @@ function updateHudCoins(total) {
     lastCoinsShown = total;
   }
   let level = levelFromCoins(total);
-  // Prefer the game's own level if it exposes one via getState().
-  try {
-    if (game && typeof game.getState === 'function') {
-      const st = game.getState();
-      if (st && typeof st.level === 'number' && st.level >= 1) level = st.level;
-    }
-  } catch (_e) {
-    /* fall back to coin thresholds */
-  }
+  // AAA redesign 2026-12-09: the HUD level is ALWAYS the coin-based
+  // level (LEVEL_THRESHOLDS [0,250,750,2000]). Fitness Adventure's
+  // getState().level is best-distance-based and used to override it on
+  // the FA tab, so the same wallet showed a different level per tab.
   if (level !== lastLevelShown) {
     const el = $('hud-level');
     if (el) el.textContent = 'Level ' + level;
@@ -433,6 +604,8 @@ function updateHudCoins(total) {
   // Coins feed the "earn 20 coins" mission and the progress bests.
   renderMissions();
   renderProgress();
+  updateCardBests();
+  updateStageSide();
   updateMusicIndicator();
 }
 
@@ -544,6 +717,9 @@ const ACHIEVEMENT_LABELS = {
   'daily-goal': 'Daily goal smashed',
   'first-500': 'First 500 m run',
   'club-1000': '1,000 m club',
+  'first-powerup': 'First power-up grabbed',
+  'shield-save': 'Shield saved a run',
+  'club-2000': '2,000 m club',
   'shakes-10': '10 shakes in one run',
 };
 
@@ -907,7 +1083,10 @@ function makeHooks() {
       // picker (signature-guarded, so mid-run coin collects are no-ops).
       if (activeGame === 'fitness-adventure') renderFaCharacters();
       // Coin changes also re-price the Gym Shop buttons.
-      if (activeGame === 'gym-simulator') renderGymShop();
+      if (activeGame === 'gym-simulator') {
+        renderGymShop();
+        renderGymCharacterPicker();
+      }
     },
     onToast: function (msg) {
       if (msg) showToast(msg, 2500);
@@ -940,6 +1119,8 @@ function makeHooks() {
       if (!state) {
         exercising = false;
         lastGymRepCount = -1;
+        const rb = $('btn-rep');
+        if (rb) rb.disabled = false;
         hide(panel);
         hide($('rep-timing'));
         hide($('challenge-countdown'));
@@ -987,6 +1168,24 @@ function makeHooks() {
           feedback.textContent = 'Halfway there!';
         } else {
           feedback.textContent = '';
+        }
+      }
+      // AAA redesign (integration): disable the Rep button during a
+      // stamina breather (game ignores presses regardless). The timeout
+      // re-enables it when the breather ends even if no further
+      // onExercise push arrives in the meantime.
+      const repBtn = $('btn-rep');
+      if (repBtn) {
+        const breather = typeof state.breatherMs === 'number' ? state.breatherMs : 0;
+        if (breather > 0) {
+          repBtn.disabled = true;
+          if (breatherTimer) clearTimeout(breatherTimer);
+          breatherTimer = setTimeout(function () {
+            const b = $('btn-rep');
+            if (b) b.disabled = false;
+          }, breather);
+        } else {
+          repBtn.disabled = false;
         }
       }
       updateGymObjectives();
@@ -1148,16 +1347,37 @@ function hideInstructions(id) {
 
 // Called once the active game has started (from any path — the shell's
 // Play button or the game's own Play button): the shell is now "playing".
+// AAA redesign 2026-12-09: refresh the music pill on a 1 s interval
+// while a game is playing. Games can stop the music themselves (FA stops
+// it on game-over, WC on pause) without telling the shell, so a pill
+// refreshed only on coin changes / play / pause goes stale.
+function startMusicTimer() {
+  stopMusicTimer();
+  musicTimer = setInterval(function () {
+    if (!running || paused) return;
+    updateMusicIndicator();
+  }, 1000);
+}
+function stopMusicTimer() {
+  if (musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+}
+
 function markPlaying() {
   running = true;
   paused = false;
   hide($('pause-overlay'));
   show($('hud'));
+  setPlayingClass(true);
+  updateStageSide();
   // Round 2 (X1): background music starts with the game, on the same
   // gesture path. startMusic is a no-op without an AudioContext.
   audio.ensure();
   audio.startMusic(activeGame);
   updateMusicIndicator();
+  startMusicTimer();
   if (settings.fpsMeter) startFpsMeter();
 }
 
@@ -1170,6 +1390,7 @@ function syncPausedFromGame() {
     paused = true;
     show($('pause-overlay'));
     stopFpsMeter();
+    stopMusicTimer();
     // WC's own Pause button: mirror pauseGame() — stop the music.
     audio.stopMusic();
     updateMusicIndicator();
@@ -1180,6 +1401,7 @@ function syncPausedFromGame() {
     audio.ensure();
     audio.startMusic(activeGame);
     updateMusicIndicator();
+    startMusicTimer();
     if (settings.fpsMeter) startFpsMeter();
   }
 }
@@ -1312,6 +1534,7 @@ async function bootGym() {
   updateGymObjectives();
   bindGymChallenges();
   renderGymShop();
+  renderGymCharacterPicker();
 }
 
 // Boot any game on first visit to its tab. Games 2-4 carry their own
@@ -1401,6 +1624,7 @@ function pauseGame() {
   // the player steps away and back.
   hide($('exercise-panel'));
   stopFpsMeter();
+  stopMusicTimer();
   if (document.pointerLockElement) {
     try {
       document.exitPointerLock();
@@ -1428,6 +1652,7 @@ function resumeGame() {
   audio.ensure();
   audio.startMusic(activeGame);
   updateMusicIndicator();
+  startMusicTimer();
   if (settings.fpsMeter) startFpsMeter();
 }
 
@@ -1473,6 +1698,8 @@ async function restartGame() {
 function stopGameInstance() {
   bootToken++;
   stopFpsMeter();
+  stopMusicTimer();
+  setPlayingClass(false);
   // Round 2 (X1): tab switch / quit / restart stops the music too.
   audio.stopMusic();
   updateMusicIndicator();
@@ -1551,6 +1778,8 @@ function switchTab(target, opts) {
   updateHudCoins(loadCoins());
   renderMissions();
   renderProgress();
+  updateStageSide();
+  updateCardBests();
   if (opts && opts.focus) {
     const tab = $('tab-' + target);
     if (tab && typeof tab.focus === 'function') tab.focus();
@@ -1560,13 +1789,30 @@ function switchTab(target, opts) {
 
 /* ---------- FPS meter (500 ms, never per-frame DOM writes) ---------- */
 
+// AAA redesign 2026-12-09: the FPS meter floated over the Fitness
+// Adventure "Run over!" screen. A game-over overlay is visible when the
+// FA overlay is shown (fa-hidden removed) while the game is no longer
+// running — hide the meter then, and keep it hidden until the next run.
+function gameOverOverlayVisible() {
+  try {
+    const go = $('fa-overlay-gameover');
+    if (go && !go.classList.contains('fa-hidden') && !gameIsRunning()) return true;
+  } catch (_e) { /* ignore */ }
+  return false;
+}
+
 function startFpsMeter() {
   const meter = $('fps-meter');
   if (!meter) return;
+  if (gameOverOverlayVisible()) return;
   show(meter);
   if (fpsTimer) return;
   fpsTimer = setInterval(function () {
     if (!game || !running || paused) return;
+    if (gameOverOverlayVisible()) {
+      hide(meter);
+      return;
+    }
     if (!gameIsRunning()) return;
     let stats = null;
     try {
@@ -1601,7 +1847,8 @@ function stopFpsMeter() {
 function refreshMuteUI() {
   const btn = $('btn-mute');
   if (btn) {
-    btn.textContent = audio.muted ? '🔇 Muted' : '🔊 Sound';
+    // Text label, no emoji (AAA redesign: no random emojis in the HUD).
+    btn.textContent = audio.muted ? 'Muted' : 'Sound';
     btn.setAttribute('aria-pressed', String(audio.muted));
   }
   const toggle = $('mute-toggle');
@@ -1656,6 +1903,14 @@ function openSettings() {
   if (quality) quality.value = settings.quality || 'medium';
   const fpsToggle = $('fps-toggle');
   if (fpsToggle) fpsToggle.checked = Boolean(settings.fpsMeter);
+  // AAA redesign 2026-12-09: volume slider (worker A adds setVolume in
+  // parallel — guarded, so the slider is inert until the API exists).
+  const volumeSlider = $('volume-slider');
+  if (volumeSlider) {
+    volumeSlider.value = String(
+      typeof settings.volume === 'number' ? settings.volume : 100
+    );
+  }
   refreshMuteUI();
   show(panel);
 }
@@ -1848,6 +2103,22 @@ function bindUI() {
       writeSettings({ fpsMeter: settings.fpsMeter });
       if (settings.fpsMeter && running && !paused) startFpsMeter();
       else stopFpsMeter();
+    });
+  }
+  // Volume slider (AAA redesign 2026-12-09): call audio.setVolume only
+  // if worker A has added it; persist the 0-100 value in ge_gym_settings.
+  const volumeSlider = $('volume-slider');
+  if (volumeSlider) {
+    volumeSlider.value = String(
+      typeof settings.volume === 'number' ? settings.volume : 100
+    );
+    volumeSlider.addEventListener('input', function () {
+      const v = Math.max(0, Math.min(100, parseInt(volumeSlider.value, 10) || 0));
+      settings.volume = v;
+      writeSettings({ volume: v });
+      if (typeof audio.setVolume === 'function') {
+        try { audio.setVolume(v / 100); } catch (_e) { /* best-effort */ }
+      }
     });
   }
 
@@ -2201,6 +2472,8 @@ function boot() {
     bindStorageSync();
     renderMissions();
     renderProgress();
+    updateStageSide();
+    updateCardBests();
     // Games 2-4 are Canvas 2D and do not need WebGL: if WebGL is missing
     // the gym tab shows the fallback and Fitness Adventure opens instead;
     // the other tabs still boot.

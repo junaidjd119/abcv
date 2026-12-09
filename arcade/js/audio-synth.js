@@ -2,13 +2,15 @@
  * audio-synth.js — GymTranning Arcade, Game 1 (Gym Simulator)
  * Procedural WebAudio sound effects. Zero audio files, zero external URLs.
  *
- * Sounds: click, coin, rep, thud, success, fail, good, perfect, hurt, jump.
+ * Sounds: click, coin, rep, thud, success, fail, good, perfect, hurt, jump,
+ * halfway, victory, failsting.
  * play(name, opts): opts.pitch multiplies the rep tone (the Gym rhythm
- * streak rises in pitch as it builds). Lazy AudioContext: created only
- * on first user gesture via ensure().
- * Mute state persists in localStorage key `ge_gym_settings`
- * (JSON { muted, quality, fpsMeter }) — this module reads/writes only
- * that one key and never touches any other storage key.
+ * streak rises in pitch as it builds). Unknown names are a silent no-op.
+ * Lazy AudioContext: created only on first user gesture via ensure().
+ * Mute + volume persist in localStorage key `ge_gym_settings`
+ * (JSON { muted, volume, quality, fpsMeter }) — this module reads/writes only
+ * that one key and never touches any other storage key. Volume (0..1,
+ * default 1) scales the master gain (base 0.5); volume 0 is silent.
  */
 
 const SETTINGS_KEY = 'ge_gym_settings';
@@ -19,7 +21,9 @@ const SETTINGS_KEY = 'ge_gym_settings';
    lookahead timer. Volume sits low (music bus 0.12) under the SFX, and
    everything routes through the master gain, so the mute toggle silences
    music + SFX together. Steps are 8th notes; `notes` holds a frequency
-   per step, or null for a rest. */
+   per step, or null for a rest. Each tune also carries `notes2`, a second
+   8-step pattern in the same key/BPM that alternates with `notes` every
+   2 loops, so the music is less repetitive. */
 function _notes(base, semis) {
   return semis.map(function (s) {
     return s === null ? null : base * Math.pow(2, s / 12);
@@ -30,21 +34,25 @@ const MUSIC_TUNES = {
   'gym-simulator': {
     bpm: 100, type: 'triangle', base: 220,
     notes: _notes(220, [0, 4, 7, 12, null, 7, 4, 2]),
+    notes2: _notes(220, [0, 4, 12, 7, null, 2, 4, 7]),
   },
   // Bodybuilding Champion: 90 BPM, G minor, slow sine.
   bodybuilding: {
     bpm: 90, type: 'sine', base: 196,
     notes: _notes(196, [0, 3, 7, 10, 7, 3, 5, null]),
+    notes2: _notes(196, [0, 7, 10, 12, 10, 7, 3, 5]),
   },
   // Extreme Workout Challenge: 128 BPM, driving square, root-heavy.
   'workout-challenge': {
     bpm: 128, type: 'square', base: 220,
     notes: _notes(220, [0, 0, 7, 0, 10, 0, 7, 12]),
+    notes2: _notes(220, [0, 7, 0, 10, 12, 10, 7, 0]),
   },
   // Fitness Adventure: 132 BPM, C major, upbeat triangle.
   'fitness-adventure': {
     bpm: 132, type: 'triangle', base: 262,
     notes: _notes(262, [0, 4, 7, 9, 12, 9, 7, 4]),
+    notes2: _notes(262, [0, 7, 12, 9, 7, 4, 2, 7]),
   },
 };
 
@@ -73,8 +81,17 @@ export class AudioSynth {
     this._ctx = null;
     this._master = null;
     this._noiseBuffer = null;
-    this._muted = Boolean(readSettings().muted);
-    this._music = null; // { gameId, tune, gain, timer, step, nextTime, stepDur }
+    const settings = readSettings();
+    this._muted = Boolean(settings.muted);
+    this._volume = Number.isFinite(settings.volume)
+      ? Math.min(1, Math.max(0, settings.volume))
+      : 1;
+    this._music = null; // { gameId, tune, gain, timer, step, loop, nextTime, stepDur }
+  }
+
+  /** Effective master-gain level: 0 when muted (or volume 0), else 0.5 * volume. */
+  _effectiveGain() {
+    return this._muted ? 0 : 0.5 * this._volume;
   }
 
   /** Create (or resume) the AudioContext. Call from a user gesture only. */
@@ -84,7 +101,7 @@ export class AudioSynth {
       if (!AC) return false;
       this._ctx = new AC();
       this._master = this._ctx.createGain();
-      this._master.gain.value = this._muted ? 0 : 0.5;
+      this._master.gain.value = this._effectiveGain();
       this._master.connect(this._ctx.destination);
     }
     if (this._ctx.state === 'suspended') {
@@ -103,11 +120,32 @@ export class AudioSynth {
     writeSettings({ muted: this._muted });
     if (this._master && this._ctx) {
       this._master.gain.setTargetAtTime(
-        this._muted ? 0 : 0.5,
+        this._effectiveGain(),
         this._ctx.currentTime,
         0.01
       );
     }
+  }
+
+  /** Volume 0..1 (clamped, persisted to ge_gym_settings.volume).
+      Applies to the master gain alongside mute; 0 is silent, same as muted.
+      Safe to call before ensure() — the level is applied when the
+      AudioContext is created. */
+  setVolume(v) {
+    const n = Number(v);
+    this._volume = Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 1;
+    writeSettings({ volume: this._volume });
+    if (this._master && this._ctx) {
+      this._master.gain.setTargetAtTime(
+        this._effectiveGain(),
+        this._ctx.currentTime,
+        0.01
+      );
+    }
+  }
+
+  getVolume() {
+    return this._volume;
   }
 
   /** Start the per-game background loop. No-op (false) when there is no
@@ -131,6 +169,7 @@ export class AudioSynth {
       tune: tune,
       gain: gain,
       step: 0,
+      loop: 0, // completed 8-step cycles; pattern swaps every 2 loops
       nextTime: this._ctx.currentTime + 0.05,
       stepDur: stepDur,
       timer: null,
@@ -170,17 +209,23 @@ export class AudioSynth {
     return this._music ? this._music.gameId : null;
   }
 
-  /** Schedule every step that falls inside the 0.12 s lookahead window. */
+  /** Schedule every step that falls inside the 0.12 s lookahead window.
+      The pattern alternates every 2 loops (loops 0-1: notes, 2-3: notes2,
+      4-5: notes, ...) so the loop is less repetitive. */
   _scheduleMusic() {
     const m = this._music;
     if (!m || !this._ctx) return;
     while (m.nextTime < this._ctx.currentTime + 0.12) {
-      const freq = m.tune.notes[m.step];
+      const pattern = (Math.floor(m.loop / 2) % 2 === 0)
+        ? m.tune.notes
+        : (m.tune.notes2 || m.tune.notes);
+      const freq = pattern[m.step];
       if (freq) {
         this._musicNote(freq, m.nextTime, m.stepDur, m.tune.type, m.gain);
       }
       m.nextTime += m.stepDur;
       m.step = (m.step + 1) % 8;
+      if (m.step === 0) m.loop++;
     }
   }
 
@@ -276,6 +321,13 @@ export class AudioSynth {
         this._tone({ type: 'sine', freq: 988, dur: 0.09, vol: 0.4 });
         this._tone({ type: 'sine', freq: 1319, at: 0.08, dur: 0.16, vol: 0.4 });
         break;
+      case 'halfway':
+        // Workout Challenge half-time cue: a soft triangle major-third
+        // (E5 -> G#5), deliberately unlike the sine 'coin' chime so a
+        // half-time cue is never mistaken for earning coins.
+        this._tone({ type: 'triangle', freq: 659, dur: 0.18, vol: 0.35 });
+        this._tone({ type: 'triangle', freq: 831, at: 0.12, dur: 0.22, vol: 0.35 });
+        break;
       case 'rep':
         // Short effort "pop": triangle sweep up + a soft noise puff. No grunts.
         this._tone({ type: 'triangle', freq: 180 * pitch, freqEnd: 320 * pitch, dur: 0.12, vol: 0.45 });
@@ -292,6 +344,19 @@ export class AudioSynth {
         break;
       case 'fail':
         this._tone({ type: 'square', freq: 300, freqEnd: 140, dur: 0.3, vol: 0.22 });
+        break;
+      case 'victory':
+        // Result-screen win sting: short 3-note ascending triangle,
+        // distinct from the 4-note sine 'success' arpeggio.
+        [523, 659, 784].forEach(function (f, i) {
+          this._tone({ type: 'triangle', freq: f, at: i * 0.1, dur: 0.2, vol: 0.4 });
+        }, this);
+        break;
+      case 'failsting':
+        // Result-screen loss sting: two discrete descending sine notes,
+        // distinct from the single square sweep of 'fail'.
+        this._tone({ type: 'sine', freq: 392, dur: 0.18, vol: 0.35 });
+        this._tone({ type: 'sine', freq: 311, at: 0.12, dur: 0.22, vol: 0.35 });
         break;
       case 'good':
         // Bodybuilding Good rep: a soft mid blip, distinct from the

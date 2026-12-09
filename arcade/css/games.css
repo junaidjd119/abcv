@@ -8,7 +8,7 @@
 /* panel.css — Game 2: Bodybuilding Champion (Worker G2)
    All custom classes are bb- prefixed. Shared classes (.overlay,
    .overlay-hidden, .btn-primary, .game-panel) come from arcade.css.
-   Navy (#0a1628) + teal (#14b8a6) to match the arcade style. */
+   Charcoal + lime to match the arcade style. */
 
 /* ---------- game frame / canvas ---------- */
 .bb-frame {
@@ -17,8 +17,8 @@
   aspect-ratio: 16 / 10;
   max-width: 960px;
   margin: 0 auto;
-  background: #050b14;
-  border: 1px solid #1e3a5f;
+  background: var(--bg0);
+  border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
   touch-action: none;
@@ -57,27 +57,27 @@
   min-height: 48px;
   min-width: 64px;
   padding: 10px 14px;
-  border: 1px solid #1e3a5f;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #0f2240;
-  color: #e2e8f0;
+  background: var(--navy-2);
+  color: var(--text);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
 .bb-muscle-btn:hover {
-  background: #12294d;
-  border-color: #0d9488;
+  background: var(--navy-3);
+  border-color: var(--lime);
 }
 .bb-muscle-btn:focus-visible {
-  outline: 2px solid #14b8a6;
+  outline: 2px solid var(--lime);
   outline-offset: 2px;
 }
 .bb-muscle-btn.bb-active,
 .bb-muscle-btn[aria-pressed="true"] {
-  background: #14b8a6;
-  border-color: #14b8a6;
-  color: #04211d;
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--lime-ink);
 }
 .bb-key {
   display: inline-block;
@@ -103,17 +103,17 @@
   padding: 16px 32px;
   border: none;
   border-radius: 999px;
-  background: #14b8a6;
-  color: #04211d;
+  background: var(--lime);
+  color: var(--lime-ink);
   font-size: 20px;
   font-weight: 800;
   cursor: pointer;
   touch-action: manipulation;
 }
-.bb-rep-btn:hover { background: #5eead4; }
+.bb-rep-btn:hover { background: var(--lime-soft); }
 .bb-rep-btn:active { transform: scale(0.96); }
 .bb-rep-btn:focus-visible {
-  outline: 2px solid #5eead4;
+  outline: 2px solid var(--lime-soft);
   outline-offset: 2px;
 }
 .bb-compete-btn {
@@ -130,10 +130,10 @@
 .bb-stats {
   margin-top: 12px;
   padding: 12px 16px;
-  background: #0f2240;
-  border: 1px solid #1e3a5f;
+  background: var(--navy-2);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  color: #e2e8f0;
+  color: var(--text);
 }
 .bb-stat-row {
   display: grid;
@@ -145,12 +145,12 @@
 .bb-stat-label {
   font-size: 14px;
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--text);
 }
 .bb-bar {
   display: block;
   height: 10px;
-  background: #1e3a5f;
+  background: var(--line);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -158,7 +158,7 @@
   display: block;
   height: 100%;
   width: 0;
-  background: #14b8a6;
+  background: var(--lime);
   border-radius: 999px;
   transition: width 0.25s ease;
 }
@@ -166,7 +166,7 @@
   font-size: 14px;
   font-weight: 700;
   text-align: right;
-  color: #5eead4;
+  color: var(--lime-soft);
 }
 .bb-summary {
   display: flex;
@@ -174,13 +174,13 @@
   gap: 6px 16px;
   margin: 10px 0 0;
   padding-top: 10px;
-  border-top: 1px solid #1e3a5f;
+  border-top: 1px solid var(--line);
   font-size: 15px;
   font-weight: 700;
-  color: #e2e8f0;
+  color: var(--text);
 }
-.bb-summary #bb-best { color: #fbbf24; }
-.bb-summary #bb-combo { color: #fbbf24; }
+.bb-summary #bb-best { color: var(--gold); }
+.bb-summary #bb-combo { color: var(--gold); }
 
 /* ---------- responsive (390px phones) ---------- */
 @media (max-width: 600px) {
@@ -197,7 +197,7 @@
 
 /* ===== Game 3: Extreme Workout Challenge (worker-g3/panel.css, verbatim) ===== */
 /* panel.css — Workout Challenge (Game 3) panel styles.
-   All classes are wc- prefixed. Navy (#0a1628) + teal (#14b8a6) to match
+   All classes are wc- prefixed. Charcoal + lime to match
    arcade.css. The shell's .game-panel / .game-frame / .overlay /
    .overlay-hidden / .btn-primary classes are reused, not redefined. */
 
@@ -233,18 +233,18 @@
   padding: 5px 10px;
   border-radius: 999px;
   background: rgba(10, 22, 40, 0.82);
-  border: 1px solid #33507a;
-  color: #e2e8f0;
+  border: 1px solid var(--line);
+  color: var(--text);
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.wc-score { color: #fbbf24; }
-.wc-combo { color: #2dd4bf; }
-.wc-timer { color: #5eead4; }
-.wc-round { color: #e2e8f0; }
-.wc-streak { color: #fbbf24; }
+.wc-score { color: var(--gold); }
+.wc-combo { color: var(--cyan); }
+.wc-timer { color: var(--cyan-soft); }
+.wc-round { color: var(--text); }
+.wc-streak { color: var(--gold); }
 
 /* ---------- status / hint / rep lines (bottom, above controls) ---------- */
 .wc-status,
@@ -258,8 +258,8 @@
   padding: 6px 14px;
   border-radius: 999px;
   background: rgba(10, 22, 40, 0.88);
-  border: 1px solid #1e3a5f;
-  color: #e2e8f0;
+  border: 1px solid var(--line);
+  color: var(--text);
   font-size: 14px;
   font-weight: 600;
   text-align: center;
@@ -278,7 +278,7 @@
 .wc-status { white-space: normal; line-height: 1.35; border-radius: 12px; }
 
 .wc-hint:empty { display: none; }
-.wc-reps { color: #94a3b8; font-size: 13px; }
+.wc-reps { color: var(--muted); font-size: 13px; }
 
 /* Exercise name is drawn on the canvas; keep the DOM copy for
    screen readers / tests but out of the visual flow. */
@@ -309,17 +309,17 @@
   min-height: 48px;
   padding: 10px 18px;
   border-radius: 999px;
-  border: 1px solid #33507a;
+  border: 1px solid var(--line);
   background: rgba(10, 22, 40, 0.85);
-  color: #e2e8f0;
+  color: var(--text);
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
 }
 
-.wc-btn:hover { border-color: #14b8a6; color: #5eead4; }
-.wc-btn:focus-visible { outline: 2px solid #14b8a6; outline-offset: 2px; }
+.wc-btn:hover { border-color: var(--lime); color: var(--lime-soft); }
+.wc-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 .wc-btn:disabled { opacity: 0.45; cursor: default; }
 
 .wc-btn-rep {
@@ -327,14 +327,14 @@
   min-height: 64px;
   padding: 14px 28px;
   border: none;
-  background: #14b8a6;
-  color: #04211d;
+  background: var(--lime);
+  color: var(--lime-ink);
   font-size: 22px;
   font-weight: 800;
   letter-spacing: 0.04em;
 }
 
-.wc-btn-rep:hover { background: #5eead4; color: #04211d; }
+.wc-btn-rep:hover { background: var(--lime-soft); color: var(--lime-ink); }
 .wc-btn-rep:active { transform: scale(0.96); }
 
 .wc-btn-start,
@@ -357,19 +357,19 @@
 .wc-overlay h2 {
   margin: 0;
   font-size: 24px;
-  color: #5eead4;
+  color: var(--lime-soft);
 }
 
 .wc-overlay p {
   margin: 0;
   max-width: 560px;
   line-height: 1.6;
-  color: #e2e8f0;
+  color: var(--text);
   font-size: 15px;
 }
 
 .wc-best-line {
-  color: #fbbf24;
+  color: var(--gold);
   font-weight: 700;
 }
 
@@ -377,16 +377,16 @@
 .wc-howto {
   margin-top: 12px;
   padding: 14px 16px;
-  background: #0f2240;
-  border: 1px solid #1e3a5f;
+  background: var(--navy-2);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  color: #94a3b8;
+  color: var(--muted);
   font-size: 15px;
   line-height: 1.6;
 }
 
 .wc-howto summary {
-  color: #e2e8f0;
+  color: var(--text);
   font-weight: 700;
   cursor: pointer;
 }
@@ -404,9 +404,9 @@
 }
 .wc-mode-row label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #cbd5e1; }
 .wc-mode-row select {
-  background: #0f2240;
-  color: #e2e8f0;
-  border: 1px solid #1e3a5f;
+  background: var(--navy-2);
+  color: var(--text);
+  border: 1px solid var(--line);
   border-radius: 8px;
   /* Rebuild 2026-12-09: 44 px tall (was ~31 px) — the difficulty and
      practice-speed selects now meet the same touch target as every
@@ -453,9 +453,9 @@
 
 /* ===== Game 4: Fitness Adventure (worker-g4/panel.css, verbatim) ===== */
 /* panel.css — Fitness Adventure (Game 4) panel styles.
-   All classes prefixed fa-. Navy/teal GymTranning style, matching arcade.css.
+   All classes prefixed fa-. Charcoal/lime GymTranning style, matching arcade.css.
    The integrator inlines this into gym-empire-arcade.html alongside the panel
-   fragment. Uses the page's :root vars (--teal, --navy-2, --gold, --text,
+   fragment. Uses the page's :root vars (--lime, --navy-2, --gold, --text,
    --muted, --danger) with fallbacks so it also stands alone. */
 
 .fa-frame {
@@ -464,8 +464,8 @@
   aspect-ratio: 16 / 9;
   max-width: 960px;
   margin: 0 auto;
-  background: #050b14;
-  border: 1px solid #1e3a5f;
+  background: var(--bg0);
+  border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
   touch-action: none;
@@ -498,16 +498,16 @@
   padding: 6px 12px;
   border-radius: 999px;
   background: rgba(10, 22, 40, 0.8);
-  border: 1px solid #33507a;
+  border: 1px solid var(--line);
   font-weight: 700;
   font-size: 15px;
   white-space: nowrap;
-  color: #e2e8f0;
+  color: var(--text);
 }
-.fa-coins-pill { color: #fbbf24; }
-.fa-distance-pill { color: #5eead4; }
-.fa-hearts-pill { color: #f87171; letter-spacing: 1px; }
-.fa-theme-pill { color: #94a3b8; font-weight: 600; }
+.fa-coins-pill { color: var(--gold); }
+.fa-distance-pill { color: var(--cyan-soft); }
+.fa-hearts-pill { color: var(--danger); letter-spacing: 1px; }
+.fa-theme-pill { color: var(--muted); font-weight: 600; }
 
 /* ---------- hint ---------- */
 .fa-hint {
@@ -519,8 +519,8 @@
   padding: 9px 16px;
   border-radius: 999px;
   background: rgba(10, 22, 40, 0.88);
-  border: 1px solid #14b8a6;
-  color: #e2e8f0;
+  border: 1px solid var(--lime);
+  color: var(--text);
   font-size: 15px;
   font-weight: 600;
   text-align: center;
@@ -547,7 +547,7 @@
   gap: 12px;
   padding: 20px;
   background: rgba(5, 11, 20, 0.82);
-  color: #e2e8f0;
+  color: var(--text);
   text-align: center;
   z-index: 30;
   overflow-y: auto;
@@ -555,17 +555,17 @@
 .fa-overlay h2 {
   margin: 0;
   font-size: 24px;
-  color: #5eead4;
+  color: var(--lime-soft);
 }
 .fa-overlay p {
   margin: 0;
   max-width: 520px;
   line-height: 1.6;
 }
-.fa-howto-note { color: #94a3b8; font-size: 14px; }
+.fa-howto-note { color: var(--muted); font-size: 14px; }
 .fa-go-stats { font-size: 17px; line-height: 1.9; }
 .fa-new-best {
-  color: #fbbf24;
+  color: var(--gold);
   font-weight: 700;
   font-size: 17px;
 }
@@ -575,16 +575,16 @@
   padding: 12px 28px;
   border: none;
   border-radius: 999px;
-  background: #14b8a6;
-  color: #04211d;
+  background: var(--lime);
+  color: var(--lime-ink);
   font-size: 17px;
   font-weight: 700;
   cursor: pointer;
 }
-.fa-btn-primary:hover { background: #5eead4; }
+.fa-btn-primary:hover { background: var(--lime-soft); }
 .fa-btn-primary:focus-visible,
 .fa-jump-btn:focus-visible {
-  outline: 2px solid #5eead4;
+  outline: 2px solid var(--lime-soft);
   outline-offset: 2px;
 }
 
@@ -600,15 +600,28 @@
   min-width: 64px;
   min-height: 64px;
   border-radius: 50%;
-  border: 2px solid #14b8a6;
+  border: 2px solid var(--lime);
   background: rgba(10, 22, 40, 0.8);
-  color: #5eead4;
+  color: var(--lime-soft);
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
   touch-action: none;
 }
-.fa-jump-btn:active { transform: scale(0.94); background: rgba(20, 184, 166, 0.4); }
+.fa-jump-btn:active { transform: scale(0.94); background: rgba(183, 243, 74, 0.4); }
+
+/* SLIDE: same pattern as JUMP, 56 px, left of JUMP with a gap, vertically
+   centred on it (AAA redesign, worker F — was inline style, now a class).
+   Base geometry is for the 76 px JUMP (right 16 + 76 + 8 gap = 100). */
+.fa-slide-btn {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  right: 100px;
+  bottom: 26px;
+  font-size: 12px;
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 480px) {
@@ -628,6 +641,10 @@
   .fa-overlay h2 { font-size: 20px; }
   .fa-overlay p { font-size: 14px; }
   .fa-jump-btn { width: 68px; height: 68px; right: 12px; bottom: 12px; }
+  /* SLIDE at ≤480 px: JUMP is 68 px at right 12 (left edge 80 px from
+     right); 8 px gap puts SLIDE's right edge at 88 px, centred on JUMP
+     (12 + 34 − 28 = 18 px from the bottom). */
+  .fa-slide-btn { right: 88px; bottom: 18px; }
   .fa-go-stats { font-size: 15px; }
   .fa-go-leaderboard { font-size: 13px; line-height: 1.6; }
 }
@@ -663,14 +680,14 @@
 .bb-coins-pill,
 .wc-coins,
 .fa-wallet-pill {
-  color: #fbbf24;
+  color: var(--gold);
   font-weight: 700;
 }
 .bb-coins-pill {
   padding: 6px 12px;
   border-radius: 999px;
   background: rgba(10, 22, 40, 0.8);
-  border: 1px solid #33507a;
+  border: 1px solid var(--line);
   font-size: 15px;
   white-space: nowrap;
 }
@@ -694,12 +711,12 @@
    on it the moment the game-over overlay appears. */
 #btn-fa-restart {
   animation: fa-retry-pulse 1.2s ease-in-out infinite;
-  box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.55);
+  box-shadow: 0 0 0 0 rgba(183, 243, 74, 0.55);
 }
 @keyframes fa-retry-pulse {
-  0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.55); }
-  50%  { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(20, 184, 166, 0); }
-  100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+  0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(183, 243, 74, 0.55); }
+  50%  { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(183, 243, 74, 0); }
+  100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(183, 243, 74, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   #btn-fa-restart { animation: none; }
@@ -714,6 +731,13 @@
     right: max(16px, env(safe-area-inset-right));
     bottom: max(16px, env(safe-area-inset-bottom));
     font-size: 16px;
+  }
+  /* SLIDE on coarse pointers: JUMP is 88 px, so SLIDE sits 12 px left of
+     its left edge (max(16, safe) + 88 + 12) and vertically centred on it
+     (max(16, safe) + 44 − 28). */
+  .fa-slide-btn {
+    right: calc(max(16px, env(safe-area-inset-right, 0px)) + 100px);
+    bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 16px);
   }
 }
 
@@ -738,26 +762,24 @@
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid #334155;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--bg1);
+  color: var(--text);
   cursor: pointer;
   font-size: 14px;
 }
-.fa-character-btn:hover:not(:disabled) { border-color: #14b8a6; }
-.fa-character-selected { border-color: #14b8a6; background: #134e4a; font-weight: 700; }
+.fa-character-btn:hover:not(:disabled) { border-color: var(--lime); }
+.fa-character-selected { border-color: var(--lime); background: rgba(183, 243, 74, 0.14); font-weight: 700; }
 .fa-character-locked { opacity: 0.6; cursor: not-allowed; }
-.fa-characters-note { font-size: 13px; color: #94a3b8; margin: 0; }
+.fa-characters-note { font-size: 13px; color: var(--muted); margin: 0; }
 
 /* ===== Bodybuilding Champion additions (per-game upgrade 2026-12-09) ===== */
-   MERGE INTO arcade/css/games.css (parent merges; do not edit games.css here).
-   Only bb- prefixed classes + the JS-created .bb-extra-row. No other game
-   is touched. The two extra buttons (Difficulty / Look) are created by
-   bodybuilding.js itself (_buildExtraControls) — the HTML panel is unchanged.
-   Mobile rule: at <=480px every control is at least 52px tall, full-width
-   where it matters, with gaps — no overlap between REP / Compete / muscle
-   buttons. (The existing <=600px block in games.css already makes the REP
-   and Compete buttons full-width; this adds the extra row + taller targets.)
-*/
+/* Only bb- prefixed classes + the JS-created .bb-extra-row. The two extra
+   buttons (Difficulty / Look) are created by bodybuilding.js itself
+   (_buildExtraControls) — the HTML panel is unchanged. Mobile rule: at
+   <=480px every control is at least 52px tall, full-width where it
+   matters, with gaps — no overlap between REP / Compete / muscle buttons.
+   (The existing <=600px block already makes the REP and Compete buttons
+   full-width; this adds the extra row + taller targets.) */
 
 .bb-extra-row {
   display: flex;
@@ -811,8 +833,7 @@
 }
 
 /* ===== Extreme Workout Challenge additions (per-game upgrade 2026-12-09) ===== */
-   MERGE into arcade/css/games.css (parent merges; do not edit games.css here).
-   The ≤480px REP-button rule from PR #98 is UNCHANGED.
+/* The ≤480px REP-button rule from PR #98 is UNCHANGED.
    workout-challenge.js is the ONLY file that draws on the canvas; the
    rules below only move DOM elements the game measures (see _layout /
    _measureReserve in the game file — the canvas reserves exactly the
@@ -872,30 +893,30 @@
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid #334155;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--bg1);
+  color: var(--text);
   cursor: pointer;
   font-size: 14px;
 }
-.gym-shop-btn:hover:not(:disabled) { border-color: #14b8a6; }
-.gym-shop-owned { border-color: #14b8a6; background: #134e4a; font-weight: 700; }
+.gym-shop-btn:hover:not(:disabled) { border-color: var(--lime); }
+.gym-shop-owned { border-color: var(--lime); background: rgba(183, 243, 74, 0.14); font-weight: 700; }
 .gym-shop-poor { opacity: 0.6; }
-.gym-shop-note { font-size: 13px; color: #94a3b8; margin: 0; }
+.gym-shop-note { font-size: 13px; color: var(--muted); margin: 0; }
 
 /* ===== Round 2 cross-game additions (2026-12-09) ===== */
 
 /* X3 — pulsing highlight ring for onboarding-through-play: the game
    adds this class to its main button until the first successful action,
-   then removes it. Teal to match the arcade theme; the ring expands and
+   then removes it. Lime to match the arcade theme; the ring expands and
    fades so it reads on both the dark frames and the light page. */
 @keyframes pulse-hint {
-  0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7); }
-  70% { box-shadow: 0 0 0 12px rgba(20, 184, 166, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(183, 243, 74, 0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(183, 243, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(183, 243, 74, 0); }
 }
 .pulse-hint {
   animation: pulse-hint 1.2s ease-out infinite;
-  outline: 2px solid #14b8a6;
+  outline: 2px solid var(--lime);
   outline-offset: 2px;
 }
 
@@ -909,13 +930,13 @@
   text-align: left;
   font-size: 15px;
   line-height: 1.8;
-  color: #e2e8f0;
+  color: var(--text);
 }
-.fa-go-leaderboard li::marker { color: #fbbf24; font-weight: 700; }
-.fa-go-leaderboard li:first-child { color: #fbbf24; font-weight: 700; }
+.fa-go-leaderboard li::marker { color: var(--gold); font-weight: 700; }
+.fa-go-leaderboard li:first-child { color: var(--gold); font-weight: 700; }
 .fa-go-leaderboard:empty::before {
   content: 'No runs yet — finish a run to set a best distance.';
-  color: #94a3b8;
+  color: var(--muted);
   font-size: 14px;
 }
 
@@ -928,14 +949,14 @@
 #bb-last-rep {
   margin: 8px 0 0;
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--muted);
   text-align: center;
   min-height: 16px;
 }
 .bb-goals {
   margin: 12px 0 0;
   padding: 10px 12px;
-  border: 1px solid #1e3a5f;
+  border: 1px solid var(--line);
   border-radius: 10px;
   background: rgba(10, 22, 40, 0.6);
 }
@@ -943,7 +964,7 @@
   margin: 0 0 6px;
   font-size: 13px;
   font-weight: 700;
-  color: #5eead4;
+  color: var(--lime-soft);
 }
 .bb-goals-list {
   list-style: none;
@@ -954,6 +975,12 @@
   color: #cbd5e1;
 }
 .bb-goals-list:last-child { margin-bottom: 0; }
+
+/* AAA redesign: the competition result tally (built by bodybuilding.js
+   _buildTallyPanel, reuses .bb-goals). Gold title + gold total line so the
+   result reads as a reward, distinct from the goals panel above it. */
+.bb-result-tally p { margin: 4px 0; }
+.bb-result-tally p:first-child { color: var(--gold); font-weight: 700; }
 
 /* ===== Enhancement round (2026-12-09, Worker C): game-feel juice ===== */
 

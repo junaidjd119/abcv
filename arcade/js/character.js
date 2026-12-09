@@ -7,7 +7,9 @@
 
 const DEG = Math.PI / 180;
 
-// Rep durations (seconds per full rep / cycle).
+// Rep durations (seconds per full rep / cycle). The four AAA clips
+// (run/treadmill/victory/fail) use IDENTICAL durations in glb-character.js
+// — keep the two tables in sync; the gym game switches clips by name.
 const DURATIONS = {
   idle: 2.4,
   walk: 0.9,
@@ -15,6 +17,10 @@ const DURATIONS = {
   bench: 1.5,
   squat: 1.5,
   jump: 1.0,
+  run: 1.0,
+  treadmill: 0.9,
+  victory: 1.6,
+  fail: 1.2,
 };
 
 const JOINT_NAMES = [
@@ -24,6 +30,102 @@ const JOINT_NAMES = [
   'hipL', 'kneeL', 'ankleL',
   'hipR', 'kneeR', 'ankleR',
 ];
+
+// ---- Character variants (AAA redesign, worker C) ----
+// Skin tones (4), hairstyles (3, procedural meshes), outfits (3: shirt +
+// shorts colours). Outfit 3 unlocks at 100 total reps (read from
+// ge_gym_sim_settings.totalReps); cosmetics never gate gameplay.
+// The choice persists in ge_gym_sim_settings.character as a sub-object;
+// no other key in that record is touched.
+export const CHARACTER_SKINS = [
+  { id: 'skin-1', label: 'Light', css: '#f1c27d' },
+  { id: 'skin-2', label: 'Tan', css: '#e0ac69' },
+  { id: 'skin-3', label: 'Brown', css: '#c98d5f' },
+  { id: 'skin-4', label: 'Deep', css: '#8d5524' },
+];
+export const CHARACTER_HAIRSTYLES = [
+  { id: 'short', label: 'Short' },
+  { id: 'buzz', label: 'Buzz' },
+  { id: 'tied-back', label: 'Tied back' },
+];
+export const CHARACTER_OUTFITS = [
+  { id: 'lime', label: 'Lime / Charcoal', shirt: '#b7f34a', shorts: '#232c3d', unlockReps: 0 },
+  { id: 'navy', label: 'Navy / Cyan', shirt: '#1e3a8a', shorts: '#22d3ee', unlockReps: 0 },
+  { id: 'gold', label: 'Gold / Charcoal', shirt: '#fbbf24', shorts: '#232c3d', unlockReps: 100 },
+];
+export const CHARACTER_VARIANT_UNLOCK_REPS = 100;
+export const DEFAULT_CHARACTER_VARIANT = { skin: 'skin-1', hair: 'short', outfit: 'lime' };
+
+const CHARACTER_SETTINGS_KEY = 'ge_gym_sim_settings';
+
+function readSimSettings() {
+  try {
+    if (typeof localStorage === 'undefined') return null;
+    const raw = localStorage.getItem(CHARACTER_SETTINGS_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+function readTotalReps() {
+  const s = readSimSettings();
+  return s && typeof s.totalReps === 'number' ? s.totalReps : 0;
+}
+
+function readSavedVariant() {
+  const s = readSimSettings();
+  return s && s.character && typeof s.character === 'object' ? s.character : null;
+}
+
+// Write ONLY the .character sub-object back, preserving every other key
+// in ge_gym_sim_settings. Returns false when storage is unavailable.
+function saveVariant(variant) {
+  try {
+    if (typeof localStorage === 'undefined') return false;
+    const raw = localStorage.getItem(CHARACTER_SETTINGS_KEY);
+    const s = raw ? JSON.parse(raw) : {};
+    s.character = { skin: variant.skin, hair: variant.hair, outfit: variant.outfit };
+    localStorage.setItem(CHARACTER_SETTINGS_KEY, JSON.stringify(s));
+    return true;
+  } catch (e) { return false; }
+}
+
+// Normalise any partial/unknown variant input to a valid triple.
+// skin accepts an id ('skin-2') or a css hex ('#e0ac69'); unknown values
+// fall back to the default instead of throwing.
+export function normalizeCharacterVariant(v) {
+  const src = v && typeof v === 'object' ? v : {};
+  let skin = DEFAULT_CHARACTER_VARIANT.skin;
+  if (typeof src.skin === 'string') {
+    const byId = CHARACTER_SKINS.find((s) => s.id === src.skin);
+    if (byId) skin = byId.id;
+    else if (/^#[0-9a-fA-F]{6}$/.test(src.skin)) skin = src.skin;
+  }
+  const hair = CHARACTER_HAIRSTYLES.some((h) => h.id === src.hair) ? src.hair : DEFAULT_CHARACTER_VARIANT.hair;
+  const outfit = CHARACTER_OUTFITS.some((o) => o.id === src.outfit) ? src.outfit : DEFAULT_CHARACTER_VARIANT.outfit;
+  return { skin, hair, outfit };
+}
+
+export function skinCss(skin) {
+  const found = CHARACTER_SKINS.find((s) => s.id === skin);
+  if (found) return found.css;
+  return /^#[0-9a-fA-F]{6}$/.test(skin || '') ? skin : CHARACTER_SKINS[0].css;
+}
+
+function outfitById(id) {
+  return CHARACTER_OUTFITS.find((o) => o.id === id) || CHARACTER_OUTFITS[0];
+}
+
+// Picker options: one entry per outfit. totalReps may be passed in (the
+// game knows it) or read from ge_gym_sim_settings.totalReps.
+export function getCharacterOptions(totalReps) {
+  const reps = typeof totalReps === 'number' ? totalReps : readTotalReps();
+  return CHARACTER_OUTFITS.map((o) => ({
+    id: o.id,
+    label: o.label,
+    locked: reps < o.unlockReps,
+    unlockRule: o.unlockReps === 0 ? 'Free' : 'Unlocks at ' + o.unlockReps + ' total reps',
+  }));
+}
 
 // A pose is a map joint -> [rx, ry, rz] plus special keys:
 //   _bodyY  vertical offset of the body group (squat dip, walk bob)
@@ -77,6 +179,69 @@ function clipPose(name, phase, out) {
     setJ(p, 'elbowR', -0.35, 0, 0);
     setJ(p, 'spine', 0.06, 0, 0.03 * sw);
     p._bodyY = 0.03 * Math.abs(Math.cos(a));
+  } else if (name === 'run') {
+    // Faster, bigger walk: high knees, pumping arms, slight forward lean.
+    const a = phase * TAU;
+    const sw = Math.sin(a);
+    setJ(p, 'hipL', -0.75 * sw, 0, 0);
+    setJ(p, 'hipR', 0.75 * sw, 0, 0);
+    setJ(p, 'kneeL', 1.10 * Math.max(0, -sw), 0, 0);
+    setJ(p, 'kneeR', 1.10 * Math.max(0, sw), 0, 0);
+    setJ(p, 'ankleL', 0.30 * Math.max(0, sw), 0, 0);
+    setJ(p, 'ankleR', 0.30 * Math.max(0, -sw), 0, 0);
+    setJ(p, 'shoulderL', 0.85 * sw, 0, 0.06);
+    setJ(p, 'shoulderR', -0.85 * sw, 0, -0.06);
+    setJ(p, 'elbowL', -1.00, 0, 0);
+    setJ(p, 'elbowR', -1.00, 0, 0);
+    setJ(p, 'spine', 0.15, 0, 0.03 * sw);
+    p._bodyY = 0.05 * Math.abs(Math.cos(a));
+  } else if (name === 'treadmill') {
+    // Running in place: same cycle as run but a faster arm pump and a
+    // deeper forward lean, with a smaller leg swing (the belt moves, not
+    // the runner). Duration 0.9 s vs run 1.0 s, so it reads quicker even
+    // at rate 1. (Replaces the old walk-at-1.8x treadmill reuse.)
+    const a = phase * TAU;
+    const sw = Math.sin(a);
+    setJ(p, 'hipL', -0.60 * sw, 0, 0);
+    setJ(p, 'hipR', 0.60 * sw, 0, 0);
+    setJ(p, 'kneeL', 1.00 * Math.max(0, -sw), 0, 0);
+    setJ(p, 'kneeR', 1.00 * Math.max(0, sw), 0, 0);
+    setJ(p, 'ankleL', 0.30 * Math.max(0, sw), 0, 0);
+    setJ(p, 'ankleR', 0.30 * Math.max(0, -sw), 0, 0);
+    setJ(p, 'shoulderL', 1.00 * sw, 0, 0.06);
+    setJ(p, 'shoulderR', -1.00 * sw, 0, -0.06);
+    setJ(p, 'elbowL', -1.10, 0, 0);
+    setJ(p, 'elbowR', -1.10, 0, 0);
+    setJ(p, 'spine', 0.20, 0, 0.03 * sw);
+    p._bodyY = 0.04 * Math.abs(Math.cos(a));
+  } else if (name === 'victory') {
+    // Arms raised high with a small celebratory bounce; the raise holds
+    // through most of the 1.6 s cycle, then settles.
+    const raise = phase < 0.25 ? phase / 0.25 : 1 - 0.5 * Math.max(0, (phase - 0.75) / 0.25);
+    const wave = 0.15 * Math.sin(phase * TAU * 2) * raise;
+    setJ(p, 'shoulderL', -2.55 * raise + wave, 0, 0.25);
+    setJ(p, 'shoulderR', -2.55 * raise - wave, 0, -0.25);
+    setJ(p, 'elbowL', -0.25 * raise, 0, 0);
+    setJ(p, 'elbowR', -0.25 * raise, 0, 0);
+    setJ(p, 'spine', -0.06 * raise, 0, 0);
+    setJ(p, 'hipL', -0.10 * raise, 0, 0.04);
+    setJ(p, 'hipR', -0.10 * raise, 0, -0.04);
+    p._bodyY = 0.05 * Math.abs(Math.sin(phase * TAU)) * raise;
+  } else if (name === 'fail') {
+    // Slumped: head bowed, shoulders drooped, arms hanging, slight sway.
+    const sway = Math.sin(phase * TAU);
+    setJ(p, 'spine', 0.35, 0, 0.03 * sway);
+    setJ(p, 'neck', 0.35, 0, 0);
+    setJ(p, 'head', 0.15, 0, 0);
+    setJ(p, 'shoulderL', 0.30, 0, 0.12);
+    setJ(p, 'shoulderR', 0.30, 0, -0.12);
+    setJ(p, 'elbowL', -0.15, 0, 0);
+    setJ(p, 'elbowR', -0.15, 0, 0);
+    setJ(p, 'hipL', -0.12, 0, 0);
+    setJ(p, 'hipR', -0.12, 0, 0);
+    setJ(p, 'kneeL', 0.18, 0, 0);
+    setJ(p, 'kneeR', 0.18, 0, 0);
+    p._bodyY = -0.06 + 0.008 * sway;
   } else if (name === 'curl') {
     // One rep: BOTH elbows flex 0 -> 130 deg -> 0, a dumbbell in each
     // hand. (Rebuild 2026-12-09: the old one-armed curl left the staged
@@ -150,7 +315,10 @@ function clipPose(name, phase, out) {
   return p;
 }
 
-export function buildCharacter(THREE) {
+export function buildCharacter(THREE, opts) {
+  // opts: optional { skin, hair, outfit } variant (see CHARACTER_* tables
+  // above). Without opts, the saved ge_gym_sim_settings.character choice
+  // is used, else DEFAULT_CHARACTER_VARIANT.
   // ---- Materials (flat colours, GymTranning navy/teal) ----
   const skinMat = new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: 0.75 });
   const shirtMat = new THREE.MeshStandardMaterial({ color: 0x14264a, roughness: 0.85 });
@@ -221,6 +389,9 @@ export function buildCharacter(THREE) {
   mesh(new THREE.SphereGeometry(0.115, 12, 10), skinMat, 0, 0.10, 0, headG);
   const hairMesh = mesh(new THREE.SphereGeometry(0.118, 12, 8), hairMat, 0, 0.125, -0.015, headG);
   hairMesh.scale.set(1, 0.75, 1);
+  // Tied-back bun (hidden unless the 'tied-back' hairstyle is selected).
+  const bunMesh = mesh(new THREE.SphereGeometry(0.055, 8, 8), hairMat, 0, 0.16, -0.11, headG);
+  bunMesh.visible = false;
 
   // ---- Arms ----
   function buildArm(side) {
@@ -300,8 +471,9 @@ export function buildCharacter(THREE) {
   // caused by the player's press (three.js webgl_animation_keyframes
   // pattern: a clip plays when triggered, it does not loop by itself).
   let paused = false;
-  // Phase-rate multiplier: >1 runs the clip faster (the treadmill run
-  // reuses the walk clip at 1.8x so it reads as running, not strolling).
+  // Phase-rate multiplier: >1 runs the clip faster (e.g. the gym game
+  // can run the walk clip faster for a hurry-up; the treadmill has its
+  // own dedicated 'treadmill' clip now, no walk reuse).
   let rate = 1;
   // Displayed (smoothed) pose; lerped toward the target pose every frame.
   const displayed = basePose();
@@ -377,5 +549,67 @@ export function buildCharacter(THREE) {
     applyPose(displayed);
   }
 
-  return { group, joints, setLevel, setClip, setPhase, setPaused, setRate, update };
+  // ---- Character variants (AAA redesign) ----
+  // Procedural fallback: full variants — skin tone tints every skin
+  // mesh, hairstyle swaps the hair meshes, outfit tints shirt + shorts
+  // (shoe accent follows the shirt colour).
+  let variant = normalizeCharacterVariant(opts || readSavedVariant() || DEFAULT_CHARACTER_VARIANT);
+
+  function applyVariantInternal(v) {
+    const outfit = outfitById(v.outfit);
+    skinMat.color.set(skinCss(v.skin));
+    shirtMat.color.set(outfit.shirt);
+    shortsMat.color.set(outfit.shorts);
+    shoeAccentMat.color.set(outfit.shirt);
+    if (v.hair === 'buzz') {
+      hairMesh.scale.set(0.98, 0.45, 0.98);
+      bunMesh.visible = false;
+    } else if (v.hair === 'tied-back') {
+      hairMesh.scale.set(1, 0.75, 1);
+      bunMesh.visible = true;
+    } else { // 'short'
+      hairMesh.scale.set(1, 0.75, 1);
+      bunMesh.visible = false;
+    }
+    variant = { skin: v.skin, hair: v.hair, outfit: v.outfit };
+  }
+
+  // Apply a full { skin, hair, outfit } variant and persist it in
+  // ge_gym_sim_settings.character. Returns the applied variant.
+  function applyCharacterVariant(v) {
+    const next = normalizeCharacterVariant(v);
+    applyVariantInternal(next);
+    saveVariant(next);
+    return { ...next };
+  }
+
+  // Outfit picker: one entry per outfit ({ id, label, locked, unlockRule }).
+  // A locked outfit is NOT applied and selectCharacter returns false.
+  function getCharacterOptionsLocal(totalReps) {
+    return getCharacterOptions(totalReps);
+  }
+
+  // Select one outfit by id ('lime' | 'navy' | 'gold'; 'outfit-<id>'
+  // accepted too). Keeps the current skin + hair. Returns false for an
+  // unknown or locked id.
+  function selectCharacter(id) {
+    const clean = typeof id === 'string' ? id.replace(/^outfit-/, '') : '';
+    const outfit = CHARACTER_OUTFITS.find((o) => o.id === clean);
+    if (!outfit) return false;
+    if (readTotalReps() < outfit.unlockReps) return false;
+    applyCharacterVariant({ skin: variant.skin, hair: variant.hair, outfit: outfit.id });
+    return true;
+  }
+
+  function getVariant() {
+    return { ...variant };
+  }
+
+  function getVariantSupport() {
+    return { skin: true, hairStyle: true, hairTint: true, outfit: true };
+  }
+
+  applyVariantInternal(variant);
+
+  return { group, joints, setLevel, setClip, setPhase, setPaused, setRate, update, getVariant, getCharacterOptions: getCharacterOptionsLocal, selectCharacter, applyCharacterVariant, getVariantSupport };
 }

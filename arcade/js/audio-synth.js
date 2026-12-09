@@ -11,6 +11,41 @@
 
 const SETTINGS_KEY = 'ge_gym_settings';
 
+/* ---------- background music (round 2, X1) ----------
+   One tiny 8-step loop per game, precomputed at load: no per-frame
+   allocation, one oscillator per sounded step, scheduled with a 25 ms
+   lookahead timer. Volume sits low (music bus 0.12) under the SFX, and
+   everything routes through the master gain, so the mute toggle silences
+   music + SFX together. Steps are 8th notes; `notes` holds a frequency
+   per step, or null for a rest. */
+function _notes(base, semis) {
+  return semis.map(function (s) {
+    return s === null ? null : base * Math.pow(2, s / 12);
+  });
+}
+const MUSIC_TUNES = {
+  // Gym Simulator: 100 BPM, A major, warm triangle.
+  'gym-simulator': {
+    bpm: 100, type: 'triangle', base: 220,
+    notes: _notes(220, [0, 4, 7, 12, null, 7, 4, 2]),
+  },
+  // Bodybuilding Champion: 90 BPM, G minor, slow sine.
+  bodybuilding: {
+    bpm: 90, type: 'sine', base: 196,
+    notes: _notes(196, [0, 3, 7, 10, 7, 3, 5, null]),
+  },
+  // Extreme Workout Challenge: 128 BPM, driving square, root-heavy.
+  'workout-challenge': {
+    bpm: 128, type: 'square', base: 220,
+    notes: _notes(220, [0, 0, 7, 0, 10, 0, 7, 12]),
+  },
+  // Fitness Adventure: 132 BPM, C major, upbeat triangle.
+  'fitness-adventure': {
+    bpm: 132, type: 'triangle', base: 262,
+    notes: _notes(262, [0, 4, 7, 9, 12, 9, 7, 4]),
+  },
+};
+
 function readSettings() {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
@@ -37,6 +72,7 @@ export class AudioSynth {
     this._master = null;
     this._noiseBuffer = null;
     this._muted = Boolean(readSettings().muted);
+    this._music = null; // { gameId, tune, gain, timer, step, nextTime, stepDur }
   }
 
   /** Create (or resume) the AudioContext. Call from a user gesture only. */
@@ -70,6 +106,96 @@ export class AudioSynth {
         0.01
       );
     }
+  }
+
+  /** Start the per-game background loop. No-op (false) when there is no
+      AudioContext yet — the shell calls ensure() from a user gesture
+      before starting a game — or when the game has no tune. */
+  startMusic(gameId) {
+    const tune = MUSIC_TUNES[gameId];
+    if (!tune) return false;
+    this.stopMusic();
+    if (!this._ctx) return false;
+    if (this._ctx.state === 'suspended') {
+      const p = this._ctx.resume();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+    const gain = this._ctx.createGain();
+    gain.gain.value = 0.12;
+    gain.connect(this._master);
+    const stepDur = 60 / tune.bpm / 2; // 8th notes
+    this._music = {
+      gameId: gameId,
+      tune: tune,
+      gain: gain,
+      step: 0,
+      nextTime: this._ctx.currentTime + 0.05,
+      stepDur: stepDur,
+      timer: null,
+    };
+    this._music.timer = setInterval(
+      function () { this._scheduleMusic(); }.bind(this),
+      25
+    );
+    this._scheduleMusic();
+    return true;
+  }
+
+  /** Stop the loop and fade its bus out. Safe to call when idle. */
+  stopMusic() {
+    if (!this._music) return;
+    const m = this._music;
+    this._music = null;
+    if (m.timer) clearInterval(m.timer);
+    try {
+      if (this._ctx) {
+        m.gain.gain.setTargetAtTime(0, this._ctx.currentTime, 0.02);
+      }
+    } catch (_e) {
+      /* fade is best-effort */
+    }
+    const gain = m.gain;
+    setTimeout(function () {
+      try { gain.disconnect(); } catch (_e) { /* already gone */ }
+    }, 200);
+  }
+
+  isMusicPlaying() {
+    return Boolean(this._music);
+  }
+
+  getMusicGame() {
+    return this._music ? this._music.gameId : null;
+  }
+
+  /** Schedule every step that falls inside the 0.12 s lookahead window. */
+  _scheduleMusic() {
+    const m = this._music;
+    if (!m || !this._ctx) return;
+    while (m.nextTime < this._ctx.currentTime + 0.12) {
+      const freq = m.tune.notes[m.step];
+      if (freq) {
+        this._musicNote(freq, m.nextTime, m.stepDur, m.tune.type, m.gain);
+      }
+      m.nextTime += m.stepDur;
+      m.step = (m.step + 1) % 8;
+    }
+  }
+
+  /** One oscillator per sounded step, short envelope, into the music bus. */
+  _musicNote(freq, t0, dur, type, musicGain) {
+    const ctx = this._ctx;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || 'triangle';
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(1, t0 + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.max(0.05, dur * 0.9));
+    osc.connect(gain);
+    gain.connect(musicGain);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.05);
   }
 
   /** One shared ~2 s white-noise buffer, built lazily for noise sounds. */

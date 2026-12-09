@@ -847,3 +847,114 @@
 .gym-shop-owned { border-color: #14b8a6; background: #134e4a; font-weight: 700; }
 .gym-shop-poor { opacity: 0.6; }
 .gym-shop-note { font-size: 13px; color: #94a3b8; margin: 0; }
+
+/* ===== Round 2 cross-game additions (2026-12-09) ===== */
+
+/* X3 — pulsing highlight ring for onboarding-through-play: the game
+   adds this class to its main button until the first successful action,
+   then removes it. Teal to match the arcade theme; the ring expands and
+   fades so it reads on both the dark frames and the light page. */
+@keyframes pulse-hint {
+  0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(20, 184, 166, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+}
+.pulse-hint {
+  animation: pulse-hint 1.2s ease-out infinite;
+  outline: 2px solid #14b8a6;
+  outline-offset: 2px;
+}
+
+/* F1 — Fitness Adventure power-up timer chips. Same pill pattern as the
+   .fa-pill HUD (dark translucent, bold text); the shake POWER timer is
+   drawn on the canvas, these DOM chips mirror its look for the shield /
+   magnet / double-coins timers. The game creates and updates them. */
+.fa-power-chips {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  z-index: 20;
+  pointer-events: none;
+}
+.fa-power-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 22, 40, 0.85);
+  border: 1px solid #33507a;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #e2e8f0;
+}
+.fa-power-chip-shield { border-color: #60a5fa; color: #93c5fd; }
+.fa-power-chip-magnet { border-color: #14b8a6; color: #5eead4; }
+.fa-power-chip-double { border-color: #fbbf24; color: #fbbf24; }
+
+/* F3 — Fitness Adventure game-over leaderboard (filled by the game from
+   its top-5 runs save). Gold marker + first row, like the New-best line. */
+.fa-go-leaderboard {
+  list-style: decimal inside;
+  margin: 4px 0 0;
+  padding: 0;
+  max-width: 340px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #e2e8f0;
+}
+.fa-go-leaderboard li::marker { color: #fbbf24; font-weight: 700; }
+.fa-go-leaderboard li:first-child { color: #fbbf24; font-weight: 700; }
+.fa-go-leaderboard:empty::before {
+  content: 'No runs yet — finish a run to set a best distance.';
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* B2 — Bodybuilding judges panel + per-pose tally table. The game draws
+   the judges on the canvas during competition; the result tally is a DOM
+   table above the total (same navy/teal palette as the BB panel). */
+.bb-judges {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin: 8px 0;
+}
+.bb-judge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1e3a5f;
+  border: 2px solid #33507a;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+.bb-judge-player { border-color: #14b8a6; background: #134e4a; color: #5eead4; }
+.bb-judge-rival { border-color: #fbbf24; background: #451a03; color: #fbbf24; }
+.bb-tally-table {
+  width: 100%;
+  max-width: 420px;
+  margin: 8px auto;
+  border-collapse: collapse;
+  font-size: 15px;
+  color: #e2e8f0;
+}
+.bb-tally-table th,
+.bb-tally-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #1e3a5f;
+  text-align: center;
+}
+.bb-tally-table th { color: #94a3b8; font-weight: 600; }
+.bb-tally-table td:first-child,
+.bb-tally-table th:first-child { text-align: left; }
+.bb-tally-table tr:last-child td { border-bottom: none; }
+.bb-tally-table .bb-tally-you { color: #5eead4; font-weight: 700; }
+.bb-tally-table .bb-tally-rival { color: #fbbf24; font-weight: 700; }

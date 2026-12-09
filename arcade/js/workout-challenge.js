@@ -10,13 +10,19 @@
 // exercise is shown at a time with an animated 2D figure demonstrating it.
 // A marker sweeps across a timing bar; press Space or tap REP while the
 // marker is in the green (perfect) or teal (good) zone. Perfect = +2,
-// good = +1, outside = miss (combo resets). HIIT rounds pay double.
+// good = +1, outside = miss (combo resets). A narrow red BONUS ×2 zone
+// (random side each round, never overlapping perfect) pays +4. HIIT
+// rounds pay double. Combo 10 starts POWER mode: the next 5 scoring
+// reps pay double (a miss ends it; it never stacks/refreshes mid-mode).
 // 3 misses in a row ends the round early ("gassed out") — 4 on easy,
 // 3 on normal, 2 on hard. Every 3rd round is a HIIT round: 20 s,
 // double points, faster sweep, narrower zones. Every 10-combo = +5
 // bonus points. A finished round pays coins: floor(round points / 10)
 // + 5. Practice mode has no timer, no gas-out and no coins, and its
-// marker speed is adjustable (0.5x–1.5x).
+// marker speed is adjustable (0.5x–1.5x). The exercise order is
+// reshuffled every round. Kit colours (Teal/Gold/Crimson) are bought
+// with coins and colour the figure. A brand-new player's first scoring
+// rep pays a one-time +5 coin bonus (old saves skip onboarding).
 //
 // Scoring is DELIBERATELY unchanged from PR #98: perfect +2 (not +3 —
 // the +3 figure in the per-game brief is wrong; the code, the overlay
@@ -32,6 +38,28 @@
 import { loadCoins, addCoins } from './economy.js';
 
 const SAVE_KEY = 'ge_gym_challenge';
+
+// W1 bonus zone: width ~40% of the perfect zone, placed at a random side
+// each round with a gap from the perfect zone (never overlapping it).
+// The gap is deliberately 0.05 in marker units: it keeps the bonus zone
+// clear of the good-zone probe points the PR #99 harness uses (0.60/0.62)
+// while staying inside the bar at every difficulty/round.
+const BONUS_WIDTH_FRACTION = 0.4; // of the perfect zone's width
+const BONUS_GAP = 0.05; // marker units between the bonus and perfect zones
+const BONUS_POINTS = 4; // double perfect (+2), before the HIIT multiplier
+// W2 power mode: at combo 10 (then 20, 30, …) the next 5 scoring reps pay
+// double. It never stacks or refreshes mid-mode; a miss ends it at once.
+const POWER_TRIGGER_COMBO = 10;
+const POWER_REPS = 5;
+// X3 onboarding: one-time bonus for a brand-new player's first scoring rep.
+const FIRST_REP_BONUS_COINS = 5;
+// X5 kit unlockables: Teal is the default; Gold/Crimson are bought with
+// shared wallet coins (prices are the spec's, not invented here).
+const KITS = [
+  { id: 'teal', label: 'Teal', color: '#14b8a6', price: 0 },
+  { id: 'gold', label: 'Gold', color: '#f59e0b', price: 300 },
+  { id: 'crimson', label: 'Crimson', color: '#dc2626', price: 500 },
+];
 
 const EXERCISES = [
   { id: 'jumping-jacks', name: 'Jumping Jacks', short: 'Jumping Jacks', color: '#5eead4' },
@@ -146,6 +174,18 @@ export class WorkoutChallengeGame {
     this.todayPoints = 0;
     this.dailyTarget = dailyTargetFor();
 
+    // Round-2 redesign (§3): bonus zone, power mode, kits, onboarding.
+    this.bonusCount = 0; // bonus-zone reps this round
+    this._bonusCenter = 0.5; // marker position of the bonus zone centre
+    this._bonusHalf = 0.032; // half-width of the bonus zone (marker units)
+    this._bonusSide = 'right'; // 'left' | 'right' — re-rolled every round
+    this._powerLeft = 0; // scoring reps left in POWER mode (0 = off)
+    this.kit = 'teal'; // equipped kit colour id
+    this.kitsOwned = ['teal'];
+    this.onboarded = false; // fresh players only — old saves skip (see _loadSave)
+    this._halfCueFired = false; // W3 halfway cue fired this round
+    this._lastFinalSecond = 0; // W3 final-5s cue: last second already clicked
+
     // Session / round state.
     // phase: 'idle' | 'playing' | 'rest'
     this.phase = 'idle';
@@ -173,8 +213,9 @@ export class WorkoutChallengeGame {
     this.practice = false;
     this.practiceSpeed = 1; // marker speed multiplier, practice only
     this.difficulty = 'normal';
-    this._exerciseOrder = null; // shuffled per session
-    this._orderCycle = 0; // reshuffled every 5-round cycle
+    this._exerciseOrder = null; // shuffled per round (W4)
+    this._orderRound = 0; // round the current _exerciseOrder was rolled for
+    this._lastRolledId = null; // exercise id of the last roll (no-repeat guard)
 
     // Timing-bar sweep. The marker is derived from the WALL CLOCK:
     // _sweepPhase = (now - _sweepT0) / 1000 * _sweepRate (traversals),
@@ -218,6 +259,8 @@ export class WorkoutChallengeGame {
     this._reserveWH = ''; // w/h the cached reserve was measured at
     this._speedLabel = null; // practice-speed <label> (created dynamically)
     this._speedSelect = null;
+    this._kitBtns = null; // {kitId: button} — game-built kit buttons (X5)
+    this._kitRow = null; // container div for the kit buttons
     this._bound = []; // {el, ev, fn} for dispose()
     this._hudLast = 0;
     this._hudCache = {};
@@ -249,6 +292,18 @@ export class WorkoutChallengeGame {
       }
       if (typeof s.todayDate === 'string') this.todayDate = s.todayDate;
       if (typeof s.todayPoints === 'number') this.todayPoints = Math.max(0, s.todayPoints);
+      // Round-2 fields (additive; old saves lack them and fall back).
+      if (typeof s.kit === 'string' && KITS.some((k) => k.id === s.kit)) this.kit = s.kit;
+      if (Array.isArray(s.kitsOwned)) {
+        this.kitsOwned = s.kitsOwned.filter((id) => KITS.some((k) => k.id === id));
+      }
+      if (this.kitsOwned.indexOf('teal') === -1) this.kitsOwned.unshift('teal');
+      if (this.kitsOwned.indexOf(this.kit) === -1) this.kit = 'teal';
+      // X3 onboarding: a save that exists but has no 'onboarded' key is an
+      // OLD save — skip onboarding for it. A brand-new player has no save
+      // at all, so this block never runs and onboarded stays false.
+      if (typeof s.onboarded === 'boolean') this.onboarded = s.onboarded;
+      else this.onboarded = true;
     }
     // New day → today's progress resets (target is date-derived).
     this.dailyTarget = dailyTargetFor();
@@ -274,6 +329,9 @@ export class WorkoutChallengeGame {
       practiceSpeed: this.practiceSpeed,
       todayDate: this.todayDate,
       todayPoints: this.todayPoints,
+      kit: this.kit,
+      kitsOwned: this.kitsOwned.slice(),
+      onboarded: this.onboarded,
     });
   }
 
@@ -351,18 +409,51 @@ export class WorkoutChallengeGame {
     return h;
   }
 
+  // W1 bonus zone: half-width is 40% of the perfect zone's half-width,
+  // so the zone itself is ~40% as wide as the perfect zone.
+  // (Named _bonusHalfWidth — _bonusHalf is the stored half-width value.)
+  _bonusHalfWidth(round) {
+    return this._perfectHalf(round) * BONUS_WIDTH_FRACTION;
+  }
+
+  // Roll the bonus zone for a round: random side, a BONUS_GAP gap from
+  // the perfect zone (never overlapping it), always inside the bar.
+  _rollBonusZone(round) {
+    const ph = this._perfectHalf(round);
+    const bh = this._bonusHalfWidth(round);
+    const side = Math.random() < 0.5 ? -1 : 1;
+    this._bonusSide = side < 0 ? 'left' : 'right';
+    this._bonusCenter = 0.5 + side * (ph + BONUS_GAP + bh);
+    this._bonusHalf = bh;
+  }
+
   _exerciseForRound(round) {
-    const cycle = Math.floor((round - 1) / EXERCISES.length);
-    if (!this._exerciseOrder || this._orderCycle !== cycle) {
-      // Fresh shuffle every 5-round cycle, so rounds 6-10 do not just
-      // replay rounds 1-5 in the same order.
-      const order = EXERCISES.slice();
-      for (let i = order.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    if (!this._exerciseOrder || this._orderRound !== round) {
+      // W4: reshuffled at the start of EVERY round (not every 5-round
+      // cycle), so no two rounds share an exercise order. Called for a
+      // round the HUD is previewing during rest too — same round number
+      // reuses the rolled order, a new round number re-rolls it.
+      // Round-2 guard: the rolled pick must differ from the previous
+      // roll's pick (tracked in _lastRolledId, which in real play is the
+      // previous round's exercise — the preview roll and the round start
+      // share it). Guarding on the last ROLL rather than this.exercise
+      // keeps the guarantee when _exerciseForRound is called directly
+      // (harness / preview) without a round starting in between.
+      // Bounded re-rolls; no previous roll yet means unconstrained.
+      const prevId = this._lastRolledId || null;
+      let order = null;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const cand = EXERCISES.slice();
+        for (let i = cand.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = cand[i]; cand[i] = cand[j]; cand[j] = tmp;
+        }
+        order = cand;
+        if (!prevId || order[(round - 1) % order.length].id !== prevId) break;
       }
       this._exerciseOrder = order;
-      this._orderCycle = cycle;
+      this._lastRolledId = order[(round - 1) % order.length].id;
+      this._orderRound = round;
     }
     return this._exerciseOrder[(round - 1) % this._exerciseOrder.length];
   }
@@ -446,6 +537,93 @@ export class WorkoutChallengeGame {
     });
   }
 
+  // X5 kits: colour of the demonstrating figure (kit colour replaces
+  // the per-exercise colour — the kit IS the figure's look).
+  _kitColor() {
+    for (const k of KITS) if (k.id === this.kit) return k.color;
+    return KITS[0].color;
+  }
+
+  // Kit buttons: game-built (like BB's own buttons) and appended to the
+  // existing .wc-mode-row under the canvas — no shell/HTML change.
+  _buildKitButtons() {
+    if (this._kitRow) return;
+    if (typeof document === 'undefined' || !document.createElement) return;
+    const practiceBtn = this._els['wc-btn-practice'];
+    const row = practiceBtn && practiceBtn.parentElement;
+    if (!row || typeof row.appendChild !== 'function') return;
+    const div = document.createElement('div');
+    div.className = 'wc-kit-row';
+    this._kitBtns = {};
+    for (const kit of KITS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'wc-kit-' + kit.id;
+      b.className = 'wc-btn wc-kit-btn';
+      const self = this;
+      this._on(b, 'click', function () { self._onKitButton(kit.id); });
+      div.appendChild(b);
+      this._kitBtns[kit.id] = b;
+    }
+    row.appendChild(div);
+    this._kitRow = div;
+    this._refreshKitButtons();
+  }
+
+  _refreshKitButtons() {
+    if (!this._kitBtns) return;
+    for (const kit of KITS) {
+      const b = this._kitBtns[kit.id];
+      if (!b) continue;
+      const owned = this.kitsOwned.indexOf(kit.id) !== -1;
+      const equipped = this.kit === kit.id;
+      b.textContent = 'Kit: ' + kit.label +
+        (equipped ? ' ✓' : owned ? '' : ' — ' + kit.price + ' coins');
+      if (typeof b.setAttribute === 'function') {
+        b.setAttribute('aria-pressed', String(equipped));
+      }
+    }
+  }
+
+  _onKitButton(id) {
+    let kit = null;
+    for (const k of KITS) if (k.id === id) kit = k;
+    if (!kit) return;
+    this._ensureAudio();
+    this._sfx('click');
+    if (this.kitsOwned.indexOf(id) === -1) {
+      const coins = loadCoins();
+      if (coins < kit.price) {
+        // Unaffordable: the toast shows the price (spec X5).
+        this.hooks.onToast(kit.label + ' kit costs ' + kit.price +
+          ' coins — you have ' + coins + '.');
+        return;
+      }
+      const total = addCoins(-kit.price);
+      this.kitsOwned.push(id);
+      this.kit = id;
+      this._save();
+      this.hooks.onCoins(total);
+      this.hooks.onToast(kit.label + ' kit unlocked! −' + kit.price + ' coins.');
+      this._sfx('success');
+    } else if (this.kit !== id) {
+      this.kit = id;
+      this._save();
+      this.hooks.onToast('Kit equipped: ' + kit.label + '.');
+    } else {
+      this.hooks.onToast('Kit already equipped: ' + kit.label + '.');
+    }
+    this._refreshKitButtons();
+  }
+
+  // X3 onboarding: pulse the REP button until the first scoring rep.
+  _applyOnboardingPulse() {
+    const b = this._els['wc-btn-rep'];
+    if (!b || !b.classList) return;
+    if (this.onboarded) b.classList.remove('pulse-hint');
+    else b.classList.add('pulse-hint');
+  }
+
   _bindPanel() {
     const ids = [
       'btn-play-workout-challenge', 'wc-btn-rep', 'wc-btn-start-round',
@@ -512,6 +690,8 @@ export class WorkoutChallengeGame {
       });
     }
     this._buildSpeedControl();
+    this._buildKitButtons();
+    this._applyOnboardingPulse();
     this._refreshPracticeUI();
     // Tapping the canvas itself is also a rep (thumb play on mobile).
     this._on(this.canvas, 'pointerdown', () => { this.doRep(); });
@@ -681,15 +861,9 @@ export class WorkoutChallengeGame {
   startSession() {
     this.totalScore = 0;
     this.bestCombo = 0;
-    // Fresh exercise order each session, so rounds do not repeat the
-    // same fixed rotation.
-    const order = EXERCISES.slice();
-    for (let i = order.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
-    }
-    this._exerciseOrder = order;
-    this._orderCycle = 0;
+    // Fresh exercise order each session; W4 re-rolls it every round.
+    this._exerciseOrder = null;
+    this._orderRound = 0;
     this._showOverlay(false);
     this._startRound(1);
     this.start(); // starts the RAF loop if not already running
@@ -707,7 +881,12 @@ export class WorkoutChallengeGame {
     this.perfectCount = 0;
     this.goodCount = 0;
     this.missCount = 0;
+    this.bonusCount = 0;
     this._missStreak = 0;
+    this._rollBonusZone(round); // W1: new random side every round
+    this._powerLeft = 0; // W2: power never carries across rounds
+    this._halfCueFired = false; // W3 cues reset for the new round
+    this._lastFinalSecond = 0;
     // The marker starts at the LEFT EDGE (0), not dead centre: starting
     // at 0.5 used to hand the player a free perfect on the first tap.
     this._marker = 0;
@@ -729,6 +908,9 @@ export class WorkoutChallengeGame {
       (hiit ? 'HIIT Round ' + round + ' — ' : 'Round ' + round + ' — ') +
       this.exercise.name + ' • ' + this._patternLabel(round)
     );
+    // W3 round-start cue: "Go!" toast + 'success' chirp.
+    this.hooks.onToast('Go!');
+    this._sfx('success');
     this._sfx('click');
     this._refreshHint();
     this._updateStartButton();
@@ -813,8 +995,10 @@ export class WorkoutChallengeGame {
   // Exactly one rep per call; callers (button, canvas tap, Space) each
   // produce one call, onKeyDown dedupes held keys, and a 60 ms debounce
   // drops any second call from a double-fired tap. Scoring (unchanged
-  // from PR #98): perfect +2, good +1, miss 0, HIIT doubles the points,
-  // every 10-combo +5. A finished round pays floor(score/10) + 5 coins.
+  // from PR #98 except the round-2 bonus zone): perfect +2, good +1,
+  // bonus zone +4, miss 0, HIIT doubles the points, every 10-combo +5,
+  // POWER mode (from combo 10) doubles the next 5 scoring reps. A
+  // finished round pays floor(score/10) + 5 coins.
   doRep() {
     if (this.phase !== 'playing' || this._paused) return null;
     const now = this._clock || this._now();
@@ -832,7 +1016,15 @@ export class WorkoutChallengeGame {
 
     let kind;
     let gained = 0;
-    if (d <= perfectHalf) {
+    // W1: the bonus zone is checked FIRST — it sits inside the good zone
+    // (and never overlaps perfect), so without this it would score as good.
+    if (Math.abs(this._marker - this._bonusCenter) <= this._bonusHalf) {
+      kind = 'bonus';
+      gained = BONUS_POINTS * mult;
+      this.bonusCount += 1;
+      this.combo += 1;
+      this._missStreak = 0;
+    } else if (d <= perfectHalf) {
       kind = 'perfect';
       gained = 2 * mult;
       this.perfectCount += 1;
@@ -849,8 +1041,23 @@ export class WorkoutChallengeGame {
       this.missCount += 1;
       this.combo = 0;
       this._missStreak += 1;
+      // W2: a miss ends POWER mode immediately.
+      if (this._powerLeft > 0) {
+        this._powerLeft = 0;
+        this.hooks.onToast('Power mode ended — miss!');
+      }
     }
     this._repFlashKind = kind;
+    // W2: POWER mode doubles this scoring rep (perfect 2→4, good 1→2,
+    // bonus 4→8; HIIT doubles again on top: perfect 4→8, bonus 4→16).
+    // The rep that TRIGGERS power (combo 10) is not itself doubled —
+    // power pays on the NEXT 5 scoring reps.
+    let powerDoubled = false;
+    if (kind !== 'miss' && this._powerLeft > 0) {
+      gained *= 2;
+      this._powerLeft -= 1;
+      powerDoubled = true;
+    }
     this.score += gained;
     if (this.combo > this.bestCombo) this.bestCombo = this.combo;
 
@@ -863,6 +1070,7 @@ export class WorkoutChallengeGame {
       color: kind === 'perfect' ? '#2dd4bf' : kind === 'good' ? '#5eead4' : '#ef4444',
     });
     if (kind === 'perfect') this._burst(mx, my, 6, '#2dd4bf');
+    if (kind === 'bonus') this._burst(mx, my, 10, '#ef4444');
 
     // Combo bonus: every 10-combo = +5 points + celebration.
     let bonus = 0;
@@ -875,7 +1083,21 @@ export class WorkoutChallengeGame {
       this.hooks.onToast('COMBO x' + this.combo + '! +' + bonus + ' bonus points');
       this._sfx('success');
     }
-    if (kind === 'perfect') this._addPopup('PERFECT +' + gained, '#2dd4bf');
+    // W2 trigger: combo hits a multiple of 10 with no miss since, and no
+    // power mode running — the NEXT 5 scoring reps pay double. The
+    // _powerLeft === 0 guard is what stops stacking/refreshing mid-mode.
+    // Combined math: the trigger rep pays base + 5 (combo bonus, never
+    // doubled); power reps pay base × 2 (HIIT: base × 2 × 2); the +5
+    // combo bonus can never land on a power rep (power reps are combos
+    // 11–15, 21–25, … — never a multiple of 10), so the two never overlap.
+    if (kind !== 'miss' && this.combo > 0 && this.combo % POWER_TRIGGER_COMBO === 0 && this._powerLeft === 0) {
+      this._powerLeft = POWER_REPS;
+      this._addPopup('POWER ×2 — next 5 reps double!', '#fbbf24');
+      this.hooks.onToast('POWER ×2 — next 5 reps pay double!');
+      this._sfx('success');
+    }
+    if (kind === 'bonus') this._addPopup('BONUS ×2 +' + gained, '#ef4444');
+    else if (kind === 'perfect') this._addPopup('PERFECT +' + gained, '#2dd4bf');
     else if (kind === 'good') this._addPopup('Good +' + gained, '#5eead4');
     else this._addPopup('Miss', '#ef4444');
 
@@ -883,16 +1105,29 @@ export class WorkoutChallengeGame {
     this.hooks.onExercise({ equipment: this.exercise.id, reps: this.reps, total: 0 });
     if (this.combo >= 20) this._checkAchievement('combo-20', 'Combo x20');
     if (this.combo >= 10) this._checkAchievement('combo-10', 'Combo x10');
+    // X3 onboarding: a brand-new player's first scoring rep in a real
+    // (never-practice) round pays a one-time +5 coin bonus via economy.
+    // Practice reps never pay it — the practice-coin exploit stays closed
+    // (a first rep in practice leaves onboarded false, so the bonus is
+    // still owed on the first real scoring rep).
+    if (!this.onboarded && kind !== 'miss' && !this.practice && !this._roundHadPractice) {
+      this.onboarded = true;
+      this._applyOnboardingPulse();
+      const total = addCoins(FIRST_REP_BONUS_COINS);
+      this.hooks.onCoins(total);
+      this.hooks.onToast('First rep! +5 coins');
+      this._sfx('coin');
+    }
     this._refreshHint();
     this._updateHud(true);
 
     if (!this.practice && this._missStreak >= this._gasOutLimit()) {
       this._save();
       this._endRound(false, 'gassed');
-      return { kind: kind, gained: gained, bonus: bonus, combo: 0, score: this.score };
+      return { kind: kind, gained: gained, bonus: bonus, combo: 0, score: this.score, powerLeft: this._powerLeft, powerDoubled: powerDoubled };
     }
     this._save();
-    return { kind: kind, gained: gained, bonus: bonus, combo: this.combo, score: this.score };
+    return { kind: kind, gained: gained, bonus: bonus, combo: this.combo, score: this.score, powerLeft: this._powerLeft, powerDoubled: powerDoubled };
   }
 
   _checkAchievement(id, text) {
@@ -930,7 +1165,7 @@ export class WorkoutChallengeGame {
     let hint = '';
     if (!this._hintsSeen.timing && this.phase === 'playing') {
       hint = 'Hit SPACE in the green zone!';
-      if (this.perfectCount > 0) { this._hintsSeen.timing = true; this._save(); hint = ''; }
+      if (this.perfectCount > 0 || this.bonusCount > 0) { this._hintsSeen.timing = true; this._save(); hint = ''; }
     }
     if (!hint && !this._hintsSeen.combo && this.phase === 'playing' && this.combo >= 3) {
       hint = 'Perfect reps build your combo — keep it going!';
@@ -962,7 +1197,10 @@ export class WorkoutChallengeGame {
         ? Math.max(0, Math.ceil((this._restEndsAt - now) / 1000))
         : 0;
     this._setText('wc-score', 'Score: ' + this.score + '  •  Total: ' + this.totalScore);
-    this._setText('wc-combo', this.combo > 1 ? 'Combo x' + this.combo : 'Combo —');
+    // W2: the combo pill becomes the POWER meter while power is running.
+    this._setText('wc-combo', this._powerLeft > 0
+      ? 'POWER ×2 — ' + this._powerLeft + ' left'
+      : this.combo > 1 ? 'Combo x' + this.combo : 'Combo —');
     this._setText('wc-timer', this.phase === 'playing'
       ? (this.practice ? 'Practice' : (this._isHiit(this.round) ? 'HIIT ' : '') + remaining + 's')
       : this.phase === 'rest' ? 'Rest: ' + remaining + 's' : '—');
@@ -992,6 +1230,8 @@ export class WorkoutChallengeGame {
           '  •  +' + this._roundCoins + ' coins  •  Next: ' +
           this._exerciseForRound(this._nextRound).name;
     }
+    // W1: the bonus zone is labelled in the HUD status while playing.
+    if (this.phase === 'playing') status += ' Red BONUS ×2 zone pays +4.';
     this._setText('wc-status', status);
     this._updateStartButton();
   }
@@ -1028,6 +1268,23 @@ export class WorkoutChallengeGame {
       this._marker = cyc <= 1 ? cyc : 2 - cyc;
       this._figPhase += dt * (this._isHiit(this.round) ? 2.2 : 1.6);
       if (this._repFlash > 0) this._repFlash = Math.max(0, this._repFlash - dt * 2.5);
+      // W3 beat cues (timed rounds only — practice has no timer).
+      // Halfway (15 s of 30 s, 10 s of 20 s HIIT): "Half time!" + click.
+      // Final 5 s: one short click per second.
+      if (!this.practice) {
+        const totalMs = this._roundSeconds(this.round) * 1000;
+        const remainMs = this._roundEndsAt - now;
+        if (!this._halfCueFired && remainMs <= totalMs / 2) {
+          this._halfCueFired = true;
+          this.hooks.onToast('Half time!');
+          this._sfx('click');
+        }
+        const remainSec = Math.ceil(remainMs / 1000);
+        if (remainSec >= 1 && remainSec <= 5 && remainSec !== this._lastFinalSecond) {
+          this._lastFinalSecond = remainSec;
+          this._sfx('click');
+        }
+      }
       // Round timer (practice mode has no timer — the round never ends).
       if (!this.practice && now >= this._roundEndsAt) {
         this._endRound(true, 'complete');
@@ -1210,17 +1467,23 @@ export class WorkoutChallengeGame {
     this._drawCalls += 2;
 
     // Combo progress row: label, bar to the next +5 bonus, countdown.
+    // W2: while POWER mode runs this row becomes the gold POWER meter
+    // ("POWER ×2 — N reps left", bar = reps left / 5).
+    const powerOn = this._powerLeft > 0;
     const toBonus = this.combo > 0 ? COMBO_BONUS_EVERY - (this.combo % COMBO_BONUS_EVERY) : COMBO_BONUS_EVERY;
-    const comboFrac = this.combo > 0 ? (this.combo % COMBO_BONUS_EVERY) / COMBO_BONUS_EVERY : 0;
+    const comboFrac = powerOn ? this._powerLeft / POWER_REPS
+      : this.combo > 0 ? (this.combo % COMBO_BONUS_EVERY) / COMBO_BONUS_EVERY : 0;
     g.textAlign = 'left';
     g.font = '700 11px system-ui, sans-serif';
-    g.fillStyle = this.combo > 1 ? '#2dd4bf' : '#94a3b8';
-    const comboLabel = this.combo > 1 ? 'Combo x' + this.combo : 'Combo —';
+    g.fillStyle = powerOn ? '#fbbf24' : this.combo > 1 ? '#2dd4bf' : '#94a3b8';
+    const comboLabel = powerOn ? 'POWER ×2 — ' + this._powerLeft + ' left'
+      : this.combo > 1 ? 'Combo x' + this.combo : 'Combo —';
     const labelW = g.measureText(comboLabel).width;
     g.fillText(comboLabel, 16, L.comboRowY + 11);
-    const rightText = toBonus === COMBO_BONUS_EVERY && this.combo === 0
-      ? '10 reps to +5'
-      : toBonus + ' to +5';
+    const rightText = powerOn ? 'double points!'
+      : toBonus === COMBO_BONUS_EVERY && this.combo === 0
+        ? '10 reps to +5'
+        : toBonus + ' to +5';
     const rightW = g.measureText(rightText).width;
     g.textAlign = 'right';
     g.fillStyle = '#94a3b8';
@@ -1245,7 +1508,8 @@ export class WorkoutChallengeGame {
         : this._repFlashKind === 'good' ? '#5eead4' : '#ef4444';
       g.fillText(
         this._repFlashKind === 'perfect' ? 'PERFECT!'
-          : this._repFlashKind === 'good' ? 'Good!' : 'MISS',
+          : this._repFlashKind === 'good' ? 'Good!'
+          : this._repFlashKind === 'bonus' ? 'BONUS!' : 'MISS',
         w / 2, L.figCy
       );
       g.globalAlpha = 1;
@@ -1291,6 +1555,12 @@ export class WorkoutChallengeGame {
     }
     g.globalAlpha = this.phase === 'playing' ? 1 : 0.45;
     this._drawCalls += 3;
+    // W1: the narrow red BONUS ×2 zone, drawn over the good zone (it
+    // sits inside it by construction) but never over the perfect zone.
+    g.fillStyle = '#dc2626';
+    g.fillRect(bar.x + (this._bonusCenter - this._bonusHalf) * bar.w, bar.y,
+      this._bonusHalf * 2 * bar.w, bar.h);
+    this._drawCalls++;
     // Marker.
     const mx = bar.x + this._marker * bar.w;
     g.fillStyle = '#ffffff';
@@ -1310,8 +1580,8 @@ export class WorkoutChallengeGame {
     g.font = '600 12px system-ui, sans-serif';
     g.fillStyle = '#94a3b8';
     g.fillText(
-      hiit ? 'HIIT — double points! Tap REP (or SPACE) in the green zone'
-        : 'Tap REP (or SPACE) when the marker is in the green zone',
+      hiit ? 'HIIT — double points! Tap REP (or SPACE) in the green zone — red BONUS ×2 pays +4'
+        : 'Tap REP (or SPACE) when the marker is in the green zone — red BONUS ×2 pays +4',
       w / 2, L.labelY
     );
     this._drawCalls++;
@@ -1371,7 +1641,7 @@ export class WorkoutChallengeGame {
   // slightly (scale 1 + flash*0.06).
   _drawFigure(g, cx, cy, s, t) {
     const ex = this.exercise.id;
-    const color = this.exercise.color || '#5eead4';
+    const color = this._kitColor(); // X5: the equipped kit colours the figure
     const pump = 1 + this._repFlash * 0.06;
     s = s * pump;
     const u = s / 100; // unit

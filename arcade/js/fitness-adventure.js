@@ -5,7 +5,8 @@
 // Sound comes from the AudioSynth instance passed in as hooks.audio.
 // Coins go through the shared wallet ONLY via economy.js.
 // Own save (best distance, achievements, hints, quality, characters)
-// lives under localStorage key 'ge_gym_adventure' and nothing else.
+// lives under localStorage key 'ge_gym_adventure'; the top-5 leaderboard
+// lives under the additive key 'ge_gym_fa_leaderboard' (round 2, F3).
 //
 // Jump physics (time-based, NOT speed-based — speed changes never break
 // the jump): GRAVITY 2400 px/s^2, JUMP_VELOCITY 880 px/s, so air time is
@@ -20,6 +21,15 @@
 import { loadCoins, addCoins } from './economy.js';
 
 const SAVE_KEY = 'ge_gym_adventure';
+const LEADERBOARD_KEY = 'ge_gym_fa_leaderboard'; // top 5 runs (additive, round 2)
+const LEADERBOARD_MAX = 5;
+const POWERUP_AFTER_M = 300; // power-ups only after 300 m
+const POWERUP_CHANCE = 0.125; // ~1 in 8 coin-arc spawns
+const MAGNET_MS = 8000;
+const DOUBLE_MS = 10000;
+const MAGNET_RADIUS_PX = 150; // CSS px (× layout scale) around the runner
+const MAGNET_PULL_PX_S = 420;
+const ONBOARDING_BONUS = 5; // one-time first-jump/first-coin bonus (round 2, X3)
 const PX_PER_METRE = 50; // world pixels per metre of distance
 const MAX_HEARTS = 3;
 const BASE_SPEED = 270; // px/s at the start (before scale)
@@ -81,7 +91,11 @@ const CHARACTERS = [
 ];
 const CHARACTER_IDS = CHARACTERS.map((c) => c.id);
 
-// Obstacles: different height/width each, so jumps must be timed.
+// Round 2 power-ups (F1): kind 'powerup', type shield | magnet | double.
+// Shield absorbs one hit; magnet pulls coins; double pays ×2 per coin.
+const POWERUP_TYPES = ['shield', 'magnet', 'double'];
+const POWERUP_ICON = { shield: '🛡', magnet: '🧲', double: '×2' };
+const POWERUP_COLOR = { shield: '#38bdf8', magnet: '#f43f5e', double: '#f59e0b' };
 // `inset` is the fraction of width/height trimmed from the collision box
 // so the box matches the VISIBLE shape (a puddle is an ellipse, a hurdle
 // is two thin posts + a bar — their corners are empty air).
@@ -139,6 +153,7 @@ export class FitnessAdventureGame {
       best: 0, totalRuns: 0, totalCoinsEarned: 0,
       achievements: [], hintsSeen: {}, quality: 'medium', lastRun: null,
       unlockedCharacters: ['rookie'], selectedCharacter: 'rookie',
+      onboarded: false, // round 2 (X3): true once the first-jump/first-coin bonus is paid
     };
 
     // Run state
@@ -174,6 +189,11 @@ export class FitnessAdventureGame {
     this._runResolved = false; // this run's results already saved (once only)
     this._lastRunWasBest = false;
     this._disposed = false;
+    // Round 2 (F1): power-up run state. Shield persists until it absorbs
+    // a hit; magnet/double are timed (timestamps, same clock as the shake).
+    this._shield = false;
+    this._magnetUntil = 0;
+    this._doubleUntil = 0;
 
     // Reused scratch boxes — no per-frame allocation in the hot loop.
     this._pbox = { x: 0, y: 0, w: 0, h: 0 };
@@ -225,6 +245,11 @@ export class FitnessAdventureGame {
       if (typeof st.selectedCharacter === 'string' && CHARACTER_IDS.indexOf(st.selectedCharacter) >= 0) {
         this.save.selectedCharacter = st.selectedCharacter;
       }
+      // Round 2 (X3): old saves have no 'onboarded' field — they skip the
+      // onboarding (returning players are not first-timers). A fresh save
+      // (no record at all) keeps the default false, so onboarding runs.
+      if (typeof st.onboarded === 'boolean') this.save.onboarded = st.onboarded;
+      else this.save.onboarded = true;
     }
     if (this.save.unlockedCharacters.indexOf('rookie') < 0) this.save.unlockedCharacters.unshift('rookie');
     if (this.save.unlockedCharacters.indexOf(this.save.selectedCharacter) < 0) {
@@ -240,6 +265,82 @@ export class FitnessAdventureGame {
     this.save.achievements = Array.from(this._achieved);
     this.save.quality = this.quality;
     saveJSON(SAVE_KEY, this.save);
+  }
+
+  // ---------- leaderboard (round 2, F3) ----------
+  // Top 5 runs, additive key 'ge_gym_fa_leaderboard', sorted by distance
+  // desc (coins desc on a tie), capped at 5. Old saves start empty.
+
+  _loadLeaderboard() {
+    const raw = loadJSON(LEADERBOARD_KEY, null);
+    if (!Array.isArray(raw)) return [];
+    return raw.filter((e) => e && typeof e === 'object' &&
+      Number.isFinite(e.distance) && Number.isFinite(e.coins) &&
+      typeof e.date === 'string');
+  }
+
+  _saveLeaderboard(list) {
+    saveJSON(LEADERBOARD_KEY, list.slice(0, LEADERBOARD_MAX));
+  }
+
+  getLeaderboard() {
+    return this._loadLeaderboard().map((e) => ({
+      distance: e.distance, coins: e.coins, date: e.date,
+    }));
+  }
+
+  _recordLeaderboard(distance, coins) {
+    const list = this._loadLeaderboard();
+    list.push({ distance: Math.floor(distance), coins: Math.floor(coins), date: todayStr() });
+    list.sort((a, b) => (b.distance - a.distance) || (b.coins - a.coins));
+    this._saveLeaderboard(list.slice(0, LEADERBOARD_MAX));
+  }
+
+  // Fill <ol id="fa-go-leaderboard"> in the game-over overlay (added by
+  // the cross-game agent; guard for its absence so stub-DOM tests pass).
+  // Empty state: plain text, no list items.
+  _fillLeaderboard() {
+    const el = this._els['fa-go-leaderboard'];
+    if (!el) return;
+    const list = this._loadLeaderboard();
+    if (list.length === 0) {
+      el.innerHTML = '';
+      el.textContent = 'No runs yet — finish a run to set your best!';
+      return;
+    }
+    el.textContent = '';
+    el.innerHTML = list.map((e, i) =>
+      '<li>#' + (i + 1) + ' — ' + e.distance + ' m · ' + e.coins +
+      (e.coins === 1 ? ' coin' : ' coins') + ' · ' + e.date + '</li>').join('');
+  }
+
+  // ---------- onboarding (round 2, X3) ----------
+  // Pulse the JUMP button until the first jump over an obstacle or the
+  // first coin; that first success pays a one-time +5 via the economy.
+  // Old saves skip it (see _loadSave).
+
+  _updateOnboardingPulse() {
+    const btn = this._els['btn-fa-jump'];
+    if (!btn || !btn.classList) return;
+    if (this.save.onboarded) btn.classList.remove('pulse-hint');
+    else btn.classList.add('pulse-hint');
+  }
+
+  _onboardingSuccess(kind) {
+    if (this.save.onboarded) return false;
+    this.save.onboarded = true;
+    this._updateOnboardingPulse();
+    this.coinsRun += ONBOARDING_BONUS;
+    this.save.totalCoinsEarned += ONBOARDING_BONUS;
+    const total = addCoins(ONBOARDING_BONUS);
+    this.hooks.onCoins(total);
+    this._sfx('success');
+    this._toast(kind === 'jump'
+      ? 'First jump cleared! +' + ONBOARDING_BONUS + ' coins'
+      : 'First coin! +' + ONBOARDING_BONUS + ' coins');
+    this._saveAll();
+    this._updateHud(true);
+    return true;
   }
 
   // ---------- characters (cosmetic unlocks) ----------
@@ -322,7 +423,7 @@ export class FitnessAdventureGame {
       'btn-play-fitness-adventure', 'btn-fa-jump', 'btn-fa-restart',
       'fa-overlay-instructions', 'fa-overlay-gameover',
       'fa-distance', 'fa-milestone', 'fa-coins', 'fa-hearts', 'fa-theme', 'fa-hint',
-      'fa-go-distance', 'fa-go-coins', 'fa-go-best', 'fa-new-best',
+      'fa-go-distance', 'fa-go-coins', 'fa-go-best', 'fa-new-best', 'fa-go-leaderboard',
     ];
     for (const id of ids) this._els[id] = this._el(id);
 
@@ -341,6 +442,7 @@ export class FitnessAdventureGame {
     });
     // Keyboard focus + Enter/Space on the button also jumps (click fallback).
     bind(this._els['btn-fa-jump'], 'click', () => { this.jump(); });
+    this._updateOnboardingPulse();
   }
 
   _showInstructions() {
@@ -365,6 +467,7 @@ export class FitnessAdventureGame {
       const isNew = this._lastRunWasBest;
       this._els['fa-new-best'].classList.toggle('fa-hidden', !isNew);
     }
+    this._fillLeaderboard();
   }
 
   _setHint(text) {
@@ -391,6 +494,7 @@ export class FitnessAdventureGame {
       this._hintJumpActive = true;
       this._setHint('SPACE / TAP to jump!');
     }
+    this._updateOnboardingPulse();
     this._updateHud(true);
     this._startLoop();
   }
@@ -470,6 +574,9 @@ export class FitnessAdventureGame {
     this._landAt = -10000;
     this._lastRunWasBest = false;
     this._runResolved = false;
+    this._shield = false;
+    this._magnetUntil = 0;
+    this._doubleUntil = 0;
     this.player.x = Math.max(56 * s, w * 0.18);
     this.player.w = 40 * s;
     this.player.h = 58 * s;
@@ -499,6 +606,9 @@ export class FitnessAdventureGame {
     if (this._lastRunWasBest) this.save.best = d;
     // Last run, for the daily "run 250 m" mission.
     this.save.lastRun = { distance: d, date: todayStr() };
+    // Round 2 (F3): this run joins the top-5 leaderboard (finished and
+    // abandoned runs alike, same as best/totalRuns above).
+    this._recordLeaderboard(d, this.coinsRun);
     this._saveAll();
     // Character unlocks from the new best (announced only for a finished
     // run; an abandoned run still unlocks silently via the save).
@@ -631,10 +741,18 @@ export class FitnessAdventureGame {
         // always within jump reach (apex 161 px, pickup box passes
         // through it on the way up and down at every speed).
         const top = Math.max(this._groundY - def.h * s - 96 * s, this._groundY - 150 * s);
-        for (let i = 0; i < 5; i++) {
-          const cx = x + def.w * s / 2 + (i - 2) * 34 * s;
-          const cy = top + Math.abs(i - 2) * 16 * s;
-          this._addCoin(cx, cy);
+        // Round 2 (F1): ~1 in 8 coin arcs is a power-up instead, only
+        // after 300 m, never two on screen at once. It sits at the arc
+        // centre, so the same reachability rules apply as for coins.
+        if (this.distance >= POWERUP_AFTER_M && !this._powerUpOnScreen() &&
+            Math.random() < POWERUP_CHANCE) {
+          this._addPowerUp(pick(POWERUP_TYPES), x + def.w * s / 2, top);
+        } else {
+          for (let i = 0; i < 5; i++) {
+            const cx = x + def.w * s / 2 + (i - 2) * 34 * s;
+            const cy = top + Math.abs(i - 2) * 16 * s;
+            this._addCoin(cx, cy);
+          }
         }
       }
     } else if (roll < 0.78) {
@@ -701,6 +819,15 @@ export class FitnessAdventureGame {
     this._entities.push({ kind: 'heart', x: x, y: y, w: 28 * s, h: 26 * s, taken: false });
   }
 
+  _powerUpOnScreen() {
+    return this._entities.some((e) => e.kind === 'powerup' && !e.taken);
+  }
+
+  _addPowerUp(type, x, y) {
+    const s = this._s;
+    this._entities.push({ kind: 'powerup', type: type, x: x, y: y, w: 32 * s, h: 32 * s, taken: false });
+  }
+
   // ---------- update ----------
 
   _tick(t) {
@@ -743,11 +870,23 @@ export class FitnessAdventureGame {
     }
 
     // Milestones: theme shift + banner + confetti + toast every 250 m.
+    // Round 2 (F2): every 500 m (every second 250 m milestone) also pays
+    // +10 coins, with the banner sub naming the bonus. The 250 m steps
+    // keep the banner/confetti only — no coins.
     while (this.distance >= this._nextMilestone) {
       const m = this._nextMilestone;
       this._nextMilestone += MILESTONE_EVERY;
       this._themeIndex = (this._themeIndex + 1) % THEMES.length;
-      this._banner = { text: m + ' m!', sub: THEMES[this._themeIndex].name + ' · ' + STAGES[this.stageIndex].name, until: now + 1600 };
+      let sub = THEMES[this._themeIndex].name + ' · ' + STAGES[this.stageIndex].name;
+      if (m % 500 === 0) {
+        this.coinsRun += 10;
+        this.save.totalCoinsEarned += 10;
+        const total = addCoins(10);
+        this.hooks.onCoins(total);
+        this._sfx('coin');
+        sub = 'Milestone bonus +10 coins';
+      }
+      this._banner = { text: m + ' m!', sub: sub, until: now + 1600 };
       this._confetti();
       this._toast(m + ' m!');
       if (this._els['fa-theme']) this._els['fa-theme'].textContent = THEMES[this._themeIndex].name;
@@ -759,6 +898,17 @@ export class FitnessAdventureGame {
     if (this._nextSpawn <= 0) this._spawnPattern();
     for (const e of this._entities) e.x -= dx;
     this._entities = this._entities.filter((e) => e.x + e.w > -80);
+
+    // Round 2 (F1): coin magnet pulls coins within 150 px toward the
+    // runner while active. Round 2 (X3): an obstacle whose right edge
+    // passes the runner while the runner is airborne was jumped over.
+    if (now < this._magnetUntil) this._magnetPull(dt);
+    for (const e of this._entities) {
+      if (e.kind === 'obstacle' && !e.hit && !e.cleared && e.x + e.w < this.player.x) {
+        e.cleared = true;
+        if (!this.player.grounded) this._onboardingSuccess('jump');
+      }
+    }
 
     // Player physics. Jump is time-based (fixed velocity + gravity), so
     // speed changes never alter the jump arc — only how far the world
@@ -780,6 +930,29 @@ export class FitnessAdventureGame {
     this._checkCollisions(now);
     this._updateParticles(dt);
     this._updateHud(false);
+  }
+
+  // Round 2 (F1): pull every coin within MAGNET_RADIUS_PX of the runner
+  // toward the runner's centre. Coins outside the radius are untouched.
+  _magnetPull(dt) {
+    const s = this._s;
+    const pcx = this.player.x + this.player.w / 2;
+    const pcy = this.player.y + this.player.h / 2;
+    const R = MAGNET_RADIUS_PX * s;
+    const step = MAGNET_PULL_PX_S * s * dt;
+    for (const e of this._entities) {
+      if (e.kind !== 'coin' || e.taken) continue;
+      const ecx = e.x + e.w / 2;
+      const ecy = e.y + e.h / 2;
+      const dx = pcx - ecx;
+      const dy = pcy - ecy;
+      const d = Math.hypot(dx, dy);
+      if (d > 0 && d <= R) {
+        const pull = Math.min(d, step);
+        e.x += (dx / d) * pull;
+        e.y += (dy / d) * pull;
+      }
+    }
   }
 
   // Forgiving hitbox, written into the reused scratch box: shrink a
@@ -830,8 +1003,9 @@ export class FitnessAdventureGame {
           cy > box.y - 6 && cy < box.y + box.h + 6;
         if (near) {
           e.taken = true;
-          if (e.kind === 'coin') this._collectCoin(e);
+          if (e.kind === 'coin') this._collectCoin(e, now);
           else if (e.kind === 'heart') this._collectHeart(e);
+          else if (e.kind === 'powerup') this._collectPowerUp(e, now);
           else this._collectShake(e, now);
         }
       }
@@ -840,6 +1014,18 @@ export class FitnessAdventureGame {
   }
 
   _hitObstacle(now) {
+    // Round 2 (F1): a shield absorbs exactly one hit — no heart lost —
+    // then breaks. Invulnerability still applies so the same obstacle
+    // cannot hit twice.
+    if (this._shield) {
+      this._shield = false;
+      this._invulnUntil = now + INVULN_MS;
+      this._sfx('thud');
+      this._burst(this.player.x + this.player.w / 2, this.player.y + this.player.h / 2, '#38bdf8', 12);
+      this._toast('Shield absorbed the hit!');
+      this._updateHud(true);
+      return;
+    }
     this.hearts -= 1;
     this._invulnUntil = now + INVULN_MS;
     this._sfx('thud');
@@ -849,14 +1035,43 @@ export class FitnessAdventureGame {
     if (this.hearts <= 0) this._gameOver();
   }
 
-  _collectCoin(e) {
-    this.coinsRun += 1;
-    this.save.totalCoinsEarned += 1;
-    const total = addCoins(1); // shared wallet, live HUD update
+  _collectCoin(e, now) {
+    // Round 2 (F1): double-coins pays ×2 per coin while active (+2).
+    // Shakes stay +5 (they are not coin pickups).
+    const value = (typeof now === 'number' && now < this._doubleUntil) ? 2 : 1;
+    this.coinsRun += value;
+    this.save.totalCoinsEarned += value;
+    const total = addCoins(value); // shared wallet, live HUD update
     this.hooks.onCoins(total);
     this._sfx('coin');
     this._burst(e.x + e.w / 2, e.y + e.h / 2, '#fbbf24', 8);
     this._ring(e.x + e.w / 2, e.y + e.h / 2, '#fbbf24');
+    // Round 2 (X3): the first coin completes onboarding (+5, once).
+    this._onboardingSuccess('coin');
+    this._updateHud(true);
+  }
+
+  // Round 2 (F1): shield / magnet / double-coins pickup.
+  _collectPowerUp(e, now) {
+    if (e.type === 'shield') {
+      this._shield = true;
+      this._sfx('success');
+      this._burst(e.x + e.w / 2, e.y + e.h / 2, '#38bdf8', 12);
+      this._ring(e.x + e.w / 2, e.y + e.h / 2, '#38bdf8');
+      this._toast('Shield up — absorbs one hit!');
+    } else if (e.type === 'magnet') {
+      this._magnetUntil = now + MAGNET_MS;
+      this._sfx('success');
+      this._burst(e.x + e.w / 2, e.y + e.h / 2, '#f43f5e', 12);
+      this._ring(e.x + e.w / 2, e.y + e.h / 2, '#f43f5e');
+      this._toast('Coin magnet — 8 s!');
+    } else { // 'double'
+      this._doubleUntil = now + DOUBLE_MS;
+      this._sfx('success');
+      this._burst(e.x + e.w / 2, e.y + e.h / 2, '#f59e0b', 12);
+      this._ring(e.x + e.w / 2, e.y + e.h / 2, '#f59e0b');
+      this._toast('Double coins — 10 s!');
+    }
     this._updateHud(true);
   }
 
@@ -1028,6 +1243,7 @@ export class FitnessAdventureGame {
     this._drawBackground(ctx, this.distance * PX_PER_METRE);
     this._drawEntities(ctx);
     this._drawPlayer(ctx, this._now, false);
+    this._drawPowerTimers(ctx);
     this._drawParticles(ctx);
     if (this._banner) this._drawBanner(ctx, w);
     if (this.speed > 420 * this._s && this.quality !== 'low') this._drawSpeedLines(ctx, w, h);
@@ -1245,6 +1461,26 @@ export class FitnessAdventureGame {
         ctx.textBaseline = 'middle';
         ctx.fillText('PRO', x + e.w / 2, y + e.h * 0.59);
         this._calls += 4;
+      } else if (e.kind === 'powerup') {
+        // Round 2 (F1): coloured disc + icon so the power-up reads at a
+        // glance (shield blue, magnet red, double gold).
+        const bob = Math.sin((this._now || 0) / 200 + e.x * 0.01) * 4 * s;
+        const cx = e.x + e.w / 2;
+        const cy = e.y + e.h / 2 + bob;
+        ctx.fillStyle = POWERUP_COLOR[e.type] || '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(cx, cy, e.w * 0.62, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(cx, cy, e.w * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = POWERUP_COLOR[e.type] || '#f59e0b';
+        ctx.font = 'bold ' + Math.round(e.type === 'double' ? 12 * s : 15 * s) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(POWERUP_ICON[e.type] || '×2', cx, cy + 1);
+        this._calls += 3;
       } else if (e.kind === 'heart') {
         const bob = Math.sin((this._now || 0) / 200 + e.x * 0.01) * 4 * s;
         const x = e.x + e.w / 2;
@@ -1407,6 +1643,16 @@ export class FitnessAdventureGame {
       this._calls += 3;
     }
 
+    // Round 2 (F1): shield ring around the runner while a shield is held.
+    if (this._shield) {
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 3 * s;
+      ctx.beginPath();
+      ctx.arc(x + w / 2, y + h / 2, h * 0.78, 0, Math.PI * 2);
+      ctx.stroke();
+      this._calls++;
+    }
+
     // Blob shadow (shrinks + fades with jump height).
     const airH = p.grounded ? 0 : this._groundY - (p.y + p.h);
     const shScale = clamp(1 - airH / (JUMP_HEIGHT * s * 2), 0.5, 1);
@@ -1480,6 +1726,37 @@ export class FitnessAdventureGame {
     ctx.fillRect(shoulderX + 2 * s - w * 0.17, headY - h * 0.05, w * 0.34, 3 * s);
     this._calls += 3;
     if (ghost) ctx.globalAlpha = 1;
+  }
+
+  // Round 2 (F1): HUD timer chips for the timed power-ups, same pattern
+  // as the shake POWER Ns timer (canvas-drawn, top-left). Shield has no
+  // timer — its ring on the runner is the indicator.
+  _drawPowerTimers(ctx) {
+    const s = this._s;
+    const now = this._now || 0;
+    const chips = [];
+    if (now < this._magnetUntil) {
+      chips.push({ label: '🧲 ' + Math.ceil((this._magnetUntil - now) / 1000) + 's', color: '#f43f5e' });
+    }
+    if (now < this._doubleUntil) {
+      chips.push({ label: '✖2 ' + Math.ceil((this._doubleUntil - now) / 1000) + 's', color: '#f59e0b' });
+    }
+    let cx = 10 * s;
+    const cy = 10 * s;
+    for (const chip of chips) {
+      const w = (chip.label.length * 8 + 16) * s;
+      const h = 24 * s;
+      ctx.fillStyle = 'rgba(10,22,40,0.85)';
+      this._rr(ctx, cx, cy, w, h, 8 * s);
+      ctx.fill();
+      ctx.fillStyle = chip.color;
+      ctx.font = 'bold ' + Math.round(12 * s) + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(chip.label, cx + w / 2, cy + h / 2 + 1);
+      this._calls += 2;
+      cx += w + 8 * s;
+    }
   }
 
   _drawParticles(ctx) {

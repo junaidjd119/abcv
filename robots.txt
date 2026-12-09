@@ -47,3 +47,5 @@ Allow: /
 
 Sitemap: https://gymtranning.com/sitemap.xml
 Sitemap: https://gymtranning.com/video-sitemap.xml
+
+# IndexNow key file: /d29e82144550396112e0b6ba77cc6cfc.txt (Bing/Yandex fast indexing; no Google impact).

@@ -1,7 +1,8 @@
 // fitness-adventure.js — GymTranning Fitness Adventure (Game 4)
-// Side-scrolling auto-runner: run through a park / gym street / track,
-// jump obstacles, grab coins and protein shakes. Canvas 2D, no WebGL,
-// no image assets, no external URLs, no fetches.
+// Side-scrolling auto-runner: run through a park / gym street / track /
+// city, jump obstacles, slide under barriers, grab coins and protein
+// shakes. Canvas 2D, no WebGL, no image assets, no external URLs,
+// no fetches.
 // Sound comes from the AudioSynth instance passed in as hooks.audio.
 // Coins go through the shared wallet ONLY via economy.js.
 // Own save (best distance, achievements, hints, quality, characters)
@@ -13,6 +14,12 @@
 // 2*880/2400 = 0.733 s and apex is 880^2/(2*2400) = 161 px at scale 1.
 // Jump range = speed * 0.733 s: 198 px at BASE_SPEED, 396 px at MAX_SPEED.
 // Single jump only — no double jump (enforced in jump()).
+// Slide (AAA redesign, 2026-12-09): Down/S or the SLIDE button crouches
+// for 0.5 s (SLIDE_MS) with a low hitbox. The 'barrier' obstacle is
+// SLIDE-ONLY: its collision band spans the full jump arc (apex 161 px
+// + player 58 px, see _obstacleBox), so jumping into it always collides
+// — only sliding under the 40 px gap clears it. Standing into it also
+// collides (the gap is shorter than the standing hitbox).
 // All spawn gaps are derived from the jump range, so no obstacle
 // combination is ever impossible: a double pair always leaves a landing
 // gap of (jump range + 60 px) between the two obstacles, and consecutive
@@ -48,9 +55,18 @@ const DOUBLE_LANDING_MARGIN = 60; // px of landing room beyond the jump range
 const JUMP_BUFFER_MS = 120; // a jump pressed this long before landing still fires on touchdown
 const COYOTE_MS = 80; // (reserved — the runner never leaves the ground except by jumping, so the buffer covers the real case)
 const MIN_SPAWN_INTERVAL_S = 0.75; // seconds of travel between spawns, min
+// AAA redesign (2026-12-09): slide crouch duration, and the clear gap
+// under a barrier's bar (px at scale 1). The standing hitbox is
+// 58*s - 6*s = 52*s tall; the sliding hitbox is ~26*s tall, so a 40 px
+// gap clears a slide with ~12 px to spare and blocks a stand.
+const SLIDE_MS = 500;
+const BARRIER_GAP_PX = 40;
+// AAA redesign (2026-12-09): power-up disc diameter (was 32*s — too
+// small to read at a glance, see AUDIT.md §5).
+const POWERUP_DISC_PX = 44;
 const ENDGAME_AT_M = 2000; // past here the spawn interval tightens one more step (see _nextSpawnDelay)
 
-// Course themes, cycled every 250 m: park -> gym street -> track.
+// Course themes, cycled every 250 m: park -> gym street -> track -> city.
 const THEMES = [
   {
     name: 'Park',
@@ -69,6 +85,17 @@ const THEMES = [
     skyTop: '#7cc7f0', skyBottom: '#e8f6ff',
     sun: '#fff3a3', far: '#94a3b8', near: '#64748b',
     ground: '#b45309', groundTop: '#d97706', line: '#ffffff',
+  },
+  {
+    // AAA redesign (2026-12-09): 4th theme — dusk city. Indigo sky over
+    // a warm horizon, dark skyline silhouettes with lit windows (far
+    // layer), street + lamps (near layer), asphalt ground with amber
+    // centre dashes. Same cycle: every 250 m, Park -> Gym Street ->
+    // Track -> City -> Park ...
+    name: 'City',
+    skyTop: '#1e2a4a', skyBottom: '#f7b267',
+    sun: '#ffd166', far: '#232f4d', near: '#121826',
+    ground: '#2b3242', groundTop: '#3d465c', line: '#fbbf24',
   },
 ];
 
@@ -89,15 +116,17 @@ const STAGES = [
 
 // Unlockable runners — cosmetic only (no speed/stat advantage, so a
 // new player is never at a disadvantage). Persisted in the save.
+// skinDark + hair feed the athlete2d palette (DESIGN.md §3); the old
+// five fields are unchanged.
 const CHARACTERS = [
   { id: 'rookie', name: 'Rookie', unlock: 0,
-    shirt: '#14b8a6', shorts: '#1e3a5f', skin: '#f1c27d', band: '#14b8a6', shoes: '#f8fafc' },
+    shirt: '#14b8a6', shorts: '#1e3a5f', skin: '#f1c27d', skinDark: '#d9a05b', hair: '#0f172a', band: '#14b8a6', shoes: '#f8fafc' },
   { id: 'sprinter', name: 'Blaze', unlock: 500,
-    shirt: '#f43f5e', shorts: '#111827', skin: '#e8b07d', band: '#fbbf24', shoes: '#fde68a' },
+    shirt: '#f43f5e', shorts: '#111827', skin: '#e8b07d', skinDark: '#c98d5f', hair: '#1f2937', band: '#fbbf24', shoes: '#fde68a' },
   { id: 'trail', name: 'Summit', unlock: 1000,
-    shirt: '#8b5cf6', shorts: '#1e293b', skin: '#c98d64', band: '#a78bfa', shoes: '#ede9fe' },
+    shirt: '#8b5cf6', shorts: '#1e293b', skin: '#c98d64', skinDark: '#a06b45', hair: '#111827', band: '#a78bfa', shoes: '#ede9fe' },
   { id: 'iron', name: 'Iron', unlock: 2000,
-    shirt: '#f59e0b', shorts: '#78350f', skin: '#8d5a3b', band: '#fbbf24', shoes: '#fef3c7' },
+    shirt: '#f59e0b', shorts: '#78350f', skin: '#8d5a3b', skinDark: '#6b4226', hair: '#000000', band: '#fbbf24', shoes: '#fef3c7' },
 ];
 const CHARACTER_IDS = CHARACTERS.map((c) => c.id);
 
@@ -112,6 +141,13 @@ const POWERUP_LABEL = { shield: 'SHIELD', magnet: 'MAGNET', double: '×2' };
 // `inset` is the fraction of width/height trimmed from the collision box
 // so the box matches the VISIBLE shape (a puddle is an ellipse, a hurdle
 // is two thin posts + a bar — their corners are empty air).
+// 'barrier' (AAA redesign, 2026-12-09) is slide-only: a tall thin gantry
+// whose bar hangs BARRIER_GAP_PX above the ground. Its hitbox is NOT the
+// inset rect — _obstacleBox special-cases it into a band spanning the
+// full jump arc (top of the bar down to the gap), so jumping into it
+// always collides and only a slide clears it. h = 230 px at scale 1:
+// jump apex 161 px + player 58 px = 219 px, plus margin, so no point of
+// the jump arc ever clears the band.
 const OBSTACLE_TYPES = {
   cone:     { w: 46, h: 36, label: 'Traffic cone', insetX: 0.08, insetY: 0.05 },
   bench:    { w: 78, h: 50, label: 'Bench', insetX: 0.03, insetY: 0.05 },
@@ -119,9 +155,10 @@ const OBSTACLE_TYPES = {
   rack:     { w: 66, h: 66, label: 'Dumbbell rack', insetX: 0.05, insetY: 0.03 },
   hurdle:   { w: 30, h: 78, label: 'Hurdle', insetX: 0.10, insetY: 0.02 },
   kettlebell: { w: 54, h: 30, label: 'Kettlebell', insetX: 0.08, insetY: 0.08 },
+  barrier:  { w: 34, h: 230, label: 'Slide barrier', insetX: 0.15, insetY: 0.03 },
 };
-const OBSTACLE_KEYS = ['cone', 'bench', 'puddle', 'rack', 'hurdle', 'kettlebell'];
-const HARD_TYPES = ['hurdle', 'rack']; // only appear from stage 1 up
+const OBSTACLE_KEYS = ['cone', 'bench', 'puddle', 'rack', 'hurdle', 'kettlebell', 'barrier'];
+const HARD_TYPES = ['hurdle', 'rack', 'barrier']; // only appear from stage 1 up
 
 function todayStr() {
   const d = new Date();
@@ -216,6 +253,16 @@ export class FitnessAdventureGame {
     // last jump press, fired on landing if it arrived within
     // JUMP_BUFFER_MS. 0 = no press buffered.
     this._jumpBufferAt = 0;
+    // AAA redesign (2026-12-09): slide state — timestamp the slide ends
+    // (0 = not sliding). _isSliding() also requires grounded, so a jump
+    // started mid-slide cancels the crouch (see _doJump).
+    this._slideUntil = 0;
+    // AAA redesign (2026-12-09): shared athlete2d draw function, loaded
+    // lazily by _loadAthlete2d() (worker C's module). null until it
+    // loads — _drawPlayer uses the local fallback meanwhile, so the
+    // game never blocks on worker C.
+    this._athlete2dDraw = null;
+    this._athlete2dTried = false;
     // Rebuild 2026-12-09 (F-10): set when a shield absorbs a hit — the
     // 'shield-save' achievement reads it at run end.
     this._shieldSaved = false;
@@ -439,6 +486,7 @@ export class FitnessAdventureGame {
   async init() {
     this._loadSave();
     this._bindPanel();
+    this._loadAthlete2d();
     this._onResize();
     window.addEventListener('resize', this._onResize);
     if (this.canvas) this.canvas.addEventListener('pointerdown', this._onCanvasPointer);
@@ -446,6 +494,27 @@ export class FitnessAdventureGame {
     this._updateHud(true);
     this._drawIdle();
     return this;
+  }
+
+  // AAA redesign (2026-12-09): try the shared athlete2d module (worker C,
+  // DESIGN.md §3 API: drawAthlete(ctx, {x, y, s, pose, phase, palette,
+  // facing, flex, breathe})). It may not exist yet — the dynamic import
+  // rejects and the local _drawAthleteFallback keeps drawing the runner,
+  // so init never blocks on worker C. Fire-and-forget: the first frame
+  // that finds _athlete2dDraw set uses the shared athlete from then on.
+  // The import map (worker S) maps './athlete2d.js' to the ?v=12 URL;
+  // without the entry the plain relative URL still fetches fine.
+  _loadAthlete2d() {
+    if (this._athlete2dTried) return;
+    this._athlete2dTried = true;
+    try {
+      const p = import('./athlete2d.js');
+      if (p && typeof p.then === 'function') {
+        p.then((m) => {
+          if (m && typeof m.drawAthlete === 'function') this._athlete2dDraw = m.drawAthlete;
+        }).catch(() => { /* shared athlete unavailable: local fallback stays */ });
+      }
+    } catch (e) { /* dynamic import unavailable: local fallback stays */ }
   }
 
   _el(id) {
@@ -477,7 +546,47 @@ export class FitnessAdventureGame {
     });
     // Keyboard focus + Enter/Space on the button also jumps (click fallback).
     bind(this._els['btn-fa-jump'], 'click', () => { this.jump(); });
+    // AAA redesign (2026-12-09): game-built SLIDE button (HTML/CSS are
+    // worker S's files — see _buildSlideButton).
+    this._buildSlideButton();
     this._updateOnboardingPulse();
+  }
+
+  // AAA redesign (2026-12-09): SLIDE button, created here because the
+  // HTML file belongs to worker S. Same .fa-jump-btn pattern as JUMP
+  // (round, 56 px, mobile-only so fine-pointer desktops never see it),
+  // placed left of JUMP with an 8 px gap, vertically centred on it.
+  // Positioned by the .fa-slide-btn class in games.css (integration).
+  // Removed again in dispose() so a re-init after Restart/Quit never
+  // leaves a duplicate behind.
+  _buildSlideButton() {
+    if (typeof document === 'undefined' || !document.createElement) return;
+    const jumpBtn = this._els['btn-fa-jump'];
+    const parent = jumpBtn && jumpBtn.parentElement;
+    if (!parent) return;
+    const old = document.getElementById ? document.getElementById('btn-fa-slide') : null;
+    if (old && old.parentElement) old.parentElement.removeChild(old);
+    const btn = document.createElement('button');
+    btn.id = 'btn-fa-slide';
+    btn.type = 'button';
+    btn.className = 'fa-jump-btn mobile-only fa-slide-btn';
+    btn.setAttribute('aria-label', 'Slide under barriers');
+    btn.textContent = 'SLIDE';
+    parent.appendChild(btn);
+    this._els['btn-fa-slide'] = btn;
+    const bind = (el, evt, fn) => {
+      if (el && typeof el.addEventListener === 'function') {
+        el.addEventListener(evt, fn);
+        this._btnHandlers.push({ el: el, evt: evt, fn: fn });
+      }
+    };
+    // pointerdown (not click) so the slide fires the instant the finger lands.
+    bind(btn, 'pointerdown', (e) => {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      this.slide();
+    });
+    // Keyboard focus + Enter/Space on the button also slides (click fallback).
+    bind(btn, 'click', () => { this.slide(); });
   }
 
   _showInstructions() {
@@ -530,7 +639,7 @@ export class FitnessAdventureGame {
     if (this._els['fa-overlay-gameover']) this._els['fa-overlay-gameover'].classList.add('fa-hidden');
     if (!this.save.hintsSeen.jump) {
       this._hintJumpActive = true;
-      this._setHint('SPACE / TAP to jump!');
+      this._setHint('SPACE / TAP to jump · ↓ / S to slide!');
     }
     this._updateOnboardingPulse();
     this._updateHud(true);
@@ -579,6 +688,13 @@ export class FitnessAdventureGame {
       } catch (e) { /* ignore */ }
     }
     this._btnHandlers = [];
+    // AAA redesign (2026-12-09): remove the game-built SLIDE button so
+    // a later instance's _buildSlideButton starts from a clean frame.
+    const slideBtn = this._els['btn-fa-slide'];
+    if (slideBtn && slideBtn.parentElement) {
+      try { slideBtn.parentElement.removeChild(slideBtn); } catch (e) { /* ignore */ }
+    }
+    this._els['btn-fa-slide'] = null;
   }
 
   _startLoop() {
@@ -617,6 +733,7 @@ export class FitnessAdventureGame {
     this._doubleUntil = 0;
     this._powerUpGiven = false; // round 2 enhancement: first power-up of the run not yet given
     this._jumpBufferAt = 0; // rebuild 2026-12-09 (F-01): no press buffered at run start
+    this._slideUntil = 0; // AAA redesign (2026-12-09): not sliding at run start
     this._shieldSaved = false; // rebuild 2026-12-09 (F-10): no shield save yet this run
     this._bgGrad = null; // rebuild 2026-12-09 (D-05): gradient cache reset with the run
     this._bgGradKey = '';
@@ -683,8 +800,10 @@ export class FitnessAdventureGame {
 
   // The actual jump, shared by the immediate press and the buffered
   // landing fire. Returns false if the run ended between press and fire.
+  // A jump cancels an active slide (the crouch cannot continue airborne).
   _doJump() {
     if (this.state !== 'running' || this.paused) return false;
+    this._slideUntil = 0;
     this.player.vy = -JUMP_VELOCITY * this._s;
     this.player.grounded = false;
     this._jumpBufferAt = 0;
@@ -701,9 +820,34 @@ export class FitnessAdventureGame {
 
   onKeyDown(code) {
     if (code === 'Space' || code === 'ArrowUp' || code === 'KeyW') this.jump();
+    // AAA redesign (2026-12-09): Down arrow / S slides. The shell is
+    // the single keyboard owner and forwards every code while running
+    // (it also preventDefaults Arrow keys, so the page never scrolls).
+    if (code === 'ArrowDown' || code === 'KeyS') this.slide();
   }
 
   onKeyUp(_code) { /* nothing held in an auto-runner */ }
+
+  // AAA redesign (2026-12-09): slide — a 0.5 s crouch with a low hitbox
+  // (see _playerBox). Grounded only: sliding is a ground move, and a
+  // re-press while already sliding does not extend it (fixed duration,
+  // so the player must time it). No SFX yet — the audio worker owns new
+  // sounds; a slide must not reuse the jump/hurt cues.
+  slide() {
+    if (this.state !== 'running' || this.paused) return false;
+    if (!this.player.grounded) return false;
+    const now = this._now || 0;
+    if (now < this._slideUntil) return false; // already sliding
+    this._slideUntil = now + SLIDE_MS;
+    return true;
+  }
+
+  // True while the crouch is active. Grounded is part of the test so a
+  // jump started mid-slide (which clears _slideUntil in _doJump) can
+  // never leave a shrunken airborne hitbox behind.
+  _isSliding(now) {
+    return this.player.grounded && now < this._slideUntil;
+  }
 
   setMoveVector(_x, _y) { /* auto-runner: no joystick movement */ }
 
@@ -808,7 +952,15 @@ export class FitnessAdventureGame {
       const type = this._pickObstacleType(stage);
       const def = OBSTACLE_TYPES[type];
       this._addObstacle(type, x);
-      if (Math.random() < 0.65) {
+      // AAA redesign (2026-12-09): a barrier is slide-only — a coin arc
+      // or power-up above it would be a trap (jumping for it always
+      // collides). Instead the slide path under the bar pays: a low
+      // line of 3 coins the crouch collects on the way through.
+      if (type === 'barrier') {
+        for (let i = 0; i < 3; i++) {
+          this._addCoin(x + def.w * s / 2 + (i - 1) * 34 * s, this._groundY - 30 * s);
+        }
+      } else if (Math.random() < 0.65) {
         // Coin arc: centre coin sits at most 150 px above the ground —
         // always within jump reach (apex 161 px, pickup box passes
         // through it on the way up and down at every speed).
@@ -870,7 +1022,13 @@ export class FitnessAdventureGame {
 
   _pickObstacleType(stage) {
     const pool = stage.hardTypes ? OBSTACLE_KEYS : OBSTACLE_KEYS.filter((k) => HARD_TYPES.indexOf(k) < 0);
-    return pick(pool);
+    const type = pick(pool);
+    // AAA redesign (2026-12-09): from stage 1, half the 'rack' spawns
+    // become slide-only 'barrier' spawns instead, so the slide mechanic
+    // is exercised without adding a new spawn roll. Barriers never
+    // appear in stage 0 (rack is a hard type) or in doubles (jump-only).
+    if (type === 'rack' && stage.hardTypes && Math.random() < 0.5) return 'barrier';
+    return type;
   }
 
   _addObstacle(type, x) {
@@ -904,7 +1062,11 @@ export class FitnessAdventureGame {
 
   _addPowerUp(type, x, y) {
     const s = this._s;
-    this._entities.push({ kind: 'powerup', type: type, x: x, y: y, w: 32 * s, h: 32 * s, taken: false });
+    // AAA redesign (2026-12-09): disc 32*s -> 44*s (was ~28 px across,
+    // unreadable at a glance) + a spawn toast naming the type, so the
+    // player sees it coming instead of discovering it mid-jump.
+    this._entities.push({ kind: 'powerup', type: type, x: x, y: y, w: POWERUP_DISC_PX * s, h: POWERUP_DISC_PX * s, taken: false });
+    this._toast('Power-up ahead: ' + (POWERUP_LABEL[type] || '×2') + '!');
   }
 
   // ---------- update ----------
@@ -1054,22 +1216,47 @@ export class FitnessAdventureGame {
 
   // Forgiving hitbox, written into the reused scratch box: shrink a
   // little so near-misses feel fair.
+  // AAA redesign (2026-12-09): while sliding the box crouches to the
+  // bottom ~55% of the body (52*s tall standing -> ~26*s sliding), so
+  // it fits under a barrier's 40 px gap with ~12 px to spare.
   _playerBox() {
     const p = this.player;
     const b = this._pbox;
-    b.x = p.x + 6 * this._s;
-    b.y = p.y + 4 * this._s;
-    b.w = p.w - 12 * this._s;
-    b.h = p.h - 6 * this._s;
+    if (this._isSliding(this._now || 0)) {
+      const slideH = p.h * 0.55;
+      b.x = p.x + 6 * this._s;
+      b.y = p.y + p.h - slideH + 4 * this._s;
+      b.w = p.w - 12 * this._s;
+      b.h = slideH - 6 * this._s;
+    } else {
+      b.x = p.x + 6 * this._s;
+      b.y = p.y + 4 * this._s;
+      b.w = p.w - 12 * this._s;
+      b.h = p.h - 6 * this._s;
+    }
     return b;
   }
 
   // Collision box for one obstacle, matching its VISIBLE shape via the
   // per-type inset (a puddle's ellipse corners and a hurdle's empty
   // middle are not solid). Written into the reused scratch box.
+  // AAA redesign (2026-12-09): the barrier's box is the hanging bar
+  // itself — from just under the top of the gantry down to the gap
+  // (BARRIER_GAP_PX above the ground). It spans the full jump arc:
+  // at jump apex the player's feet are 161*s up and the box top is
+  // 219*s up, still inside the band, so no jump ever clears it; only
+  // the sliding box (top ~28*s up) passes under the gap.
   _obstacleBox(e) {
     const def = OBSTACLE_TYPES[e.type] || { insetX: 0, insetY: 0 };
     const b = this._obox;
+    if (e.type === 'barrier') {
+      const ix = e.w * (def.insetX || 0);
+      b.x = e.x + ix;
+      b.y = e.y + 6 * this._s;
+      b.w = e.w - ix * 2;
+      b.h = e.h - BARRIER_GAP_PX * this._s - 6 * this._s;
+      return b;
+    }
     const ix = e.w * (def.insetX || 0);
     const iy = e.h * (def.insetY || 0);
     b.x = e.x + ix;
@@ -1482,7 +1669,7 @@ export class FitnessAdventureGame {
           ctx.fillText('GYM', bx + 60 * s, this._groundY - bh - 8 * s);
         }
         ctx.fillStyle = theme.far;
-      } else {
+      } else if (this._themeIndex === 2) {
         // Stadium stand: stepped block + flag pole.
         const bh = 84 * s;
         ctx.fillRect(bx, this._groundY - bh, 150 * s, bh);
@@ -1499,6 +1686,33 @@ export class FitnessAdventureGame {
         ctx.lineTo(bx + 153 * s, this._groundY - 104 * s);
         ctx.closePath();
         ctx.fill();
+      } else {
+        // AAA redesign (2026-12-09): City skyline — two towers per slot
+        // with varied heights, a rooftop antenna + beacon on the taller
+        // one, and warm lit windows (some dark, for variety).
+        const bh1 = 150 * s;
+        const bh2 = 105 * s;
+        ctx.fillRect(bx, this._groundY - bh1, 86 * s, bh1);
+        ctx.fillRect(bx + 100 * s, this._groundY - bh2, 70 * s, bh2);
+        ctx.fillRect(bx + 40 * s, this._groundY - bh1 - 18 * s, 3 * s, 18 * s);
+        ctx.fillStyle = '#ff5d5d';
+        ctx.beginPath();
+        ctx.arc(bx + 41.5 * s, this._groundY - bh1 - 20 * s, 3 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,209,102,0.85)';
+        for (let wy = 0; wy < 5; wy++) {
+          for (let wx = 0; wx < 3; wx++) {
+            if ((wx * 7 + wy * 3 + i) % 3 === 0) continue; // some windows dark
+            ctx.fillRect(bx + (12 + wx * 24) * s, this._groundY - bh1 + (14 + wy * 26) * s, 10 * s, 12 * s);
+          }
+        }
+        for (let wy = 0; wy < 3; wy++) {
+          for (let wx = 0; wx < 2; wx++) {
+            if ((wx + wy + i) % 2 === 0) continue;
+            ctx.fillRect(bx + 100 * s + (12 + wx * 26) * s, this._groundY - bh2 + (14 + wy * 26) * s, 10 * s, 12 * s);
+          }
+        }
+        ctx.fillStyle = theme.far;
       }
       this._calls++;
     }
@@ -1508,8 +1722,8 @@ export class FitnessAdventureGame {
     ctx.fillStyle = theme.near;
     for (let i = -1; i < w / (160 * s) + 1; i++) {
       const bx = i * 160 * s - nearOff;
-      if (this._themeIndex === 1) {
-        // Street lamp: pole + glowing head.
+      if (this._themeIndex === 1 || this._themeIndex === 3) {
+        // Street lamp: pole + glowing head (Gym Street and City alike).
         ctx.fillRect(bx + 38 * s, this._groundY - 74 * s, 4 * s, 74 * s);
         ctx.fillStyle = '#fde68a';
         ctx.beginPath();
@@ -1633,12 +1847,21 @@ export class FitnessAdventureGame {
         // Round 2 enhancement: label under the disc, in the power-up's
         // colour — placed below the disc edge so it cannot overlap the
         // runner (the disc sits up to 150 px above the ground).
-        ctx.fillStyle = POWERUP_COLOR[e.type] || '#f59e0b';
-        ctx.font = 'bold ' + Math.round(10 * s) + 'px sans-serif';
+        // AAA redesign (2026-12-09): 10 -> 12 px bold, WITH a dark
+        // outline (strokeText) so it reads against any sky, including
+        // the bright Track sky and the dusk City gradient.
+        const label = POWERUP_LABEL[e.type] || '×2';
+        const labelY = cy + e.h * 0.62 + 4 * s;
+        ctx.font = 'bold ' + Math.round(12 * s) + 'px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillText(POWERUP_LABEL[e.type] || '×2', cx, cy + e.h * 0.62 + 4 * s);
-        this._calls += 4;
+        ctx.strokeStyle = 'rgba(10,22,40,0.9)';
+        ctx.lineWidth = 3 * s;
+        ctx.lineJoin = 'round';
+        ctx.strokeText(label, cx, labelY);
+        ctx.fillStyle = POWERUP_COLOR[e.type] || '#f59e0b';
+        ctx.fillText(label, cx, labelY);
+        this._calls += 5;
       } else if (e.kind === 'heart') {
         const bob = Math.sin((this._now || 0) / 200 + e.x * 0.01) * 4 * s;
         const x = e.x + e.w / 2;
@@ -1734,6 +1957,30 @@ export class FitnessAdventureGame {
       ctx.beginPath();
       ctx.arc(e.x + e.w / 2, e.y + e.h * 0.55, e.w * 0.2, 0, Math.PI * 2);
       ctx.fill();
+    } else if (e.type === 'barrier') {
+      // AAA redesign (2026-12-09): slide-only gantry. Two thin side
+      // posts run to the ground (outside the collision box — the box
+      // insets trim them off), and a striped hanging bar fills the
+      // collision band: its bottom edge is the 40 px gap the slide
+      // passes under. A "SLIDE ▼" label on the bar teaches the move.
+      // The bar spans the full jump arc on purpose (see _obstacleBox).
+      const barTop = e.y + 6 * s;
+      const barBottom = e.y + e.h - BARRIER_GAP_PX * s;
+      ctx.fillStyle = '#1f2937';
+      ctx.fillRect(e.x + 2 * s, e.y, 4 * s, e.h);
+      ctx.fillRect(e.x + e.w - 6 * s, e.y, 4 * s, e.h);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(e.x, barTop, e.w, barBottom - barTop);
+      ctx.fillStyle = '#111827';
+      const stripeH = (barBottom - barTop) / 6;
+      for (let i = 0; i < 6; i += 2) {
+        ctx.fillRect(e.x, barTop + i * stripeH, e.w, stripeH);
+      }
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold ' + Math.round(11 * s) + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SLIDE ▼', e.x + e.w / 2, (barTop + barBottom) / 2);
     }
     // Red flash on the obstacle that just hit the player.
     if (e.hit && typeof e.hitAt === 'number' && (this._now || 0) - e.hitAt < 300) {
@@ -1771,15 +2018,11 @@ export class FitnessAdventureGame {
     const y = p.y;
     const w = p.w;
     const h = p.h;
-    const lean = idle ? 0 : 2 * s + (this.speed / MAX_SPEED) * 4 * s; // forward lean grows with speed
     // Landing squash: 140 ms of compressed height after touchdown.
     const squashT = clamp(1 - (now - this._landAt) / 140, 0, 1);
     const squash = 1 - 0.16 * squashT;
     const stretch = p.grounded ? 1 : 1.06; // slight stretch while airborne
     const topY = this._groundY - h * squash * stretch;
-    const hipY = topY + h * 0.55 * squash * stretch;
-    const shoulderY = topY + h * 0.36 * squash * stretch;
-    const headY = topY + h * 0.14 * squash * stretch;
 
     // Shake glow aura + visible shake timer ring (labelled SHAKE Ns,
     // not POWER — the protein shake is not a power-up).
@@ -1817,79 +2060,173 @@ export class FitnessAdventureGame {
       this._calls++;
     }
 
-    // Blob shadow (shrinks + fades with jump height).
-    const airH = p.grounded ? 0 : this._groundY - (p.y + p.h);
-    const shScale = clamp(1 - airH / (JUMP_HEIGHT * s * 2), 0.5, 1);
-    ctx.fillStyle = 'rgba(0,0,0,' + (0.25 * shScale).toFixed(2) + ')';
-    ctx.beginPath();
-    ctx.ellipse(x + w / 2, this._groundY + 6 * s, w * 0.55 * shScale, 5 * s * shScale, 0, 0, Math.PI * 2);
-    ctx.fill();
-    this._calls++;
+    // Blob shadow (shrinks + fades with jump height). Skipped when the
+    // shared athlete is active — drawAthlete draws its own shadow, and
+    // two overlapping shadows would read as one dark blob.
+    if (!this._athlete2dDraw) {
+      const airH = p.grounded ? 0 : this._groundY - (p.y + p.h);
+      const shScale = clamp(1 - airH / (JUMP_HEIGHT * s * 2), 0.5, 1);
+      ctx.fillStyle = 'rgba(0,0,0,' + (0.25 * shScale).toFixed(2) + ')';
+      ctx.beginPath();
+      ctx.ellipse(x + w / 2, this._groundY + 6 * s, w * 0.55 * shScale, 5 * s * shScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+      this._calls++;
+    }
 
-    const hipX = x + w * 0.5 + lean * 0.4;
-    const shoulderX = x + w * 0.5 + lean;
-    // Feet: running — alternating swing; airborne — tucked under the body.
-    let f1x, f1y, f2x, f2y, b1, b2;
-    if (p.grounded && !idle) {
-      const sw = Math.sin(phase);
-      const sw2 = Math.sin(phase + Math.PI);
-      f1x = hipX + sw * 13 * s; f1y = this._groundY;
-      f2x = hipX + sw2 * 13 * s; f2y = this._groundY - Math.max(0, Math.cos(phase)) * 7 * s;
-      b1 = Math.cos(phase) * 6 * s;
-      b2 = Math.cos(phase + Math.PI) * 6 * s;
-    } else if (!p.grounded) {
-      f1x = hipX + 9 * s; f1y = hipY + h * 0.32;
-      f2x = hipX - 7 * s; f2y = hipY + h * 0.38;
-      b1 = 8 * s; b2 = -6 * s;
+    // AAA redesign (2026-12-09): the runner is drawn through the shared
+    // athlete2d API (DESIGN.md §3) when worker C's module has loaded,
+    // else through the local _drawAthleteFallback below (same call shape,
+    // same proportions). x/y = feet centre. SCALE NOTE: DESIGN.md §3
+    // says "s ~1 = ~90 px tall", but athlete2d.js implements s as px
+    // per body unit with the figure ~1.9 units tall (its own header:
+    // "s ≈ 47 draws a ~90 px athlete") — the call below follows the
+    // IMPLEMENTATION (s = height/1.9), not the §3 shorthand; the doc
+    // needs a one-line fix (see worker-F report). Poses: 'run' (phase =
+    // run cycle), 'jump' (phase = fraction of air time: 0 takeoff, 0.5
+    // apex, 1 touchdown — the module's jump pose is staged that way),
+    // 'land' (0.15 s after touchdown), 'slide' (during the crouch),
+    // 'idle' on the menu.
+    const sliding = !idle && this._isSliding(now);
+    let pose = 'idle';
+    let posePhase = 0;
+    if (!idle) {
+      if (sliding) {
+        pose = 'slide';
+        posePhase = clamp((now - (this._slideUntil - SLIDE_MS)) / SLIDE_MS, 0, 1);
+      } else if (!p.grounded) {
+        pose = 'jump';
+        // Air-time fraction from vertical velocity: vy goes -880*s at
+        // takeoff to +880*s at touchdown, so (vy + 880*s) / 1760*s is
+        // 0 at takeoff, 0.5 at the apex, 1 at touchdown.
+        posePhase = clamp((p.vy + JUMP_VELOCITY * s) / (JUMP_VELOCITY * 2 * s), 0, 1);
+      } else if (now - this._landAt < 150) {
+        pose = 'land';
+        posePhase = clamp((now - this._landAt) / 150, 0, 1);
+      } else {
+        pose = 'run';
+        posePhase = (((phase % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI * 2);
+      }
+    }
+    const athleteOpts = {
+      x: x + w / 2, y: p.y + p.h,
+      s: (h * squash * stretch) / 1.9,
+      pose: pose, phase: posePhase,
+      palette: {
+        skin: ch.skin, skinDark: ch.skinDark || ch.skin, hair: ch.hair || '#0f172a',
+        shirt: ch.shirt, shorts: ch.shorts, shoes: ch.shoes, band: ch.band,
+      },
+      facing: 1, flex: 0, breathe: idle ? (now / 2400) % 1 : 0,
+    };
+    if (this._athlete2dDraw) {
+      try { this._athlete2dDraw(ctx, athleteOpts); } catch (e) { this._drawAthleteFallback(ctx, athleteOpts); }
     } else {
-      f1x = hipX - 5 * s; f1y = this._groundY;
-      f2x = hipX + 5 * s; f2y = this._groundY;
-      b1 = 0; b2 = 0;
+      this._drawAthleteFallback(ctx, athleteOpts);
+    }
+    if (ghost) ctx.globalAlpha = 1;
+  }
+
+  // AAA redesign (2026-12-09): local fallback for the shared athlete2d
+  // API (DESIGN.md §3) — used until arcade/js/athlete2d.js exists and
+  // loads (worker C). Same call shape as drawAthlete(ctx, {x, y, s,
+  // pose, phase, palette, facing, flex, breathe}): x/y = feet centre,
+  // s = px per body unit, figure ~1.9 units tall (same convention as
+  // athlete2d.js — see the SCALE NOTE in _drawPlayer). Layered, not a
+  // stick figure: capsule limbs with joint bends (via _limb), filled
+  // torso, head + hair + band. Poses are parametric from phase. Delete
+  // this once athlete2d.js is live and verified — the swap is the
+  // single call site above.
+  _drawAthleteFallback(ctx, o) {
+    const s = o.s || 1;
+    const pal = o.palette || {};
+    const bodyH = 1.9 * s;
+    const feetX = o.x;
+    const feetY = o.y;
+    const facing = o.facing === -1 ? -1 : 1;
+    const pose = o.pose || 'run';
+    const phase = o.phase || 0;
+    const twoPi = Math.PI * 2;
+    // Crouch for the slide: the whole body compresses toward the feet
+    // (0.55 ≈ the slide hitbox fraction in _playerBox); 'land' dips a
+    // little for the touchdown squash.
+    const crouch = pose === 'slide' ? 0.55 : pose === 'land' ? 0.88 : 1;
+    const effH = bodyH * crouch;
+    const lean = pose === 'run' ? (2 + (this.speed / MAX_SPEED) * 4) * this._s : 0;
+    const hipY = feetY - effH * 0.45;
+    const shoulderY = feetY - effH * 0.64 + (pose === 'slide' ? effH * 0.10 : 0);
+    const headY = feetY - effH * 0.86 + (pose === 'slide' ? effH * 0.16 : 0);
+    const hipX = feetX + lean * 0.4;
+    const shoulderX = feetX + lean + (pose === 'slide' ? facing * effH * 0.22 : 0);
+    const w = bodyH * 0.69; // ≈ player.w (40*s layout)
+    // Feet: running — alternating swing; airborne — tucked under the body;
+    // slide — one leg folded forward, one trailing, both near the ground.
+    let f1x, f1y, f2x, f2y, b1, b2;
+    if (pose === 'run') {
+      const sw = Math.sin(phase * twoPi);
+      const sw2 = Math.sin(phase * twoPi + Math.PI);
+      f1x = hipX + sw * bodyH * 0.22; f1y = feetY;
+      f2x = hipX + sw2 * bodyH * 0.22; f2y = feetY - Math.max(0, Math.cos(phase * twoPi)) * bodyH * 0.12;
+      b1 = Math.cos(phase * twoPi) * bodyH * 0.10;
+      b2 = Math.cos(phase * twoPi + Math.PI) * bodyH * 0.10;
+    } else if (pose === 'jump') {
+      f1x = hipX + bodyH * 0.15; f1y = hipY + bodyH * 0.32;
+      f2x = hipX - bodyH * 0.12; f2y = hipY + bodyH * 0.38;
+      b1 = bodyH * 0.13; b2 = -bodyH * 0.10;
+    } else if (pose === 'slide') {
+      f1x = hipX + bodyH * 0.28; f1y = feetY - bodyH * 0.02;
+      f2x = hipX - bodyH * 0.22; f2y = feetY;
+      b1 = bodyH * 0.05; b2 = -bodyH * 0.04;
+    } else {
+      // idle / land: feet planted, slight bend on land.
+      const bend = pose === 'land' ? bodyH * 0.06 : 0;
+      f1x = hipX - bodyH * 0.08; f1y = feetY;
+      f2x = hipX + bodyH * 0.08; f2y = feetY;
+      b1 = bend; b2 = bend;
     }
     // Legs (shorts colour, two segments with a knee bend).
-    ctx.strokeStyle = ch.shorts;
-    ctx.lineWidth = 7 * s;
+    ctx.strokeStyle = pal.shorts || '#1e3a5f';
+    ctx.lineWidth = bodyH * 0.12;
     ctx.lineCap = 'round';
-    this._limb(ctx, hipX - 3 * s, hipY, f1x, f1y, b1);
-    this._limb(ctx, hipX + 3 * s, hipY, f2x, f2y, b2);
+    this._limb(ctx, hipX - bodyH * 0.05, hipY, f1x, f1y, b1);
+    this._limb(ctx, hipX + bodyH * 0.05, hipY, f2x, f2y, b2);
     // Shoes.
-    ctx.fillStyle = ch.shoes;
-    ctx.fillRect(f1x - 4 * s, f1y - 4 * s, 9 * s, 4 * s);
-    ctx.fillRect(f2x - 4 * s, f2y - 4 * s, 9 * s, 4 * s);
-    this._calls++;
-
+    ctx.fillStyle = pal.shoes || '#f8fafc';
+    ctx.fillRect(f1x - bodyH * 0.07, f1y - bodyH * 0.07, bodyH * 0.15, bodyH * 0.07);
+    ctx.fillRect(f2x - bodyH * 0.07, f2y - bodyH * 0.07, bodyH * 0.15, bodyH * 0.07);
     // Torso (character shirt), leaning forward with speed.
-    ctx.fillStyle = ch.shirt;
-    this._rr(ctx, shoulderX - w * 0.28, shoulderY, w * 0.56, h * 0.3 * squash * stretch, 6 * s);
+    ctx.fillStyle = pal.shirt || '#14b8a6';
+    this._rr(ctx, shoulderX - w * 0.28, shoulderY, w * 0.56, effH * 0.30, bodyH * 0.10);
     ctx.fill();
-    this._calls++;
-
     // Arms: bent at the elbow, swinging opposite to the legs.
-    const armSw = p.grounded && !idle ? Math.sin(phase + Math.PI) * 8 * s : 6 * s;
-    const armSw2 = p.grounded && !idle ? Math.sin(phase) * 8 * s : -5 * s;
-    ctx.strokeStyle = ch.skin;
-    ctx.lineWidth = 5 * s;
-    this._limb(ctx, shoulderX - w * 0.18, shoulderY + 2 * s,
-      shoulderX - w * 0.18 + armSw, shoulderY + h * 0.2, -4 * s);
-    this._limb(ctx, shoulderX + w * 0.18, shoulderY + 2 * s,
-      shoulderX + w * 0.18 + armSw2, shoulderY + h * 0.2, 4 * s);
-    this._calls++;
-
+    const armSw = pose === 'run' ? Math.sin(phase * twoPi + Math.PI) * bodyH * 0.14 : bodyH * 0.10;
+    const armSw2 = pose === 'run' ? Math.sin(phase * twoPi) * bodyH * 0.14 : -bodyH * 0.08;
+    ctx.strokeStyle = pal.skin || '#f1c27d';
+    ctx.lineWidth = bodyH * 0.085;
+    if (pose === 'slide') {
+      // Arms swept back low, out of the bar's way.
+      this._limb(ctx, shoulderX - w * 0.18, shoulderY + bodyH * 0.03,
+        shoulderX - w * 0.18 - bodyH * 0.22, shoulderY + bodyH * 0.22, -bodyH * 0.06);
+      this._limb(ctx, shoulderX + w * 0.18, shoulderY + bodyH * 0.03,
+        shoulderX + w * 0.18 - bodyH * 0.18, shoulderY + bodyH * 0.24, bodyH * 0.06);
+    } else {
+      this._limb(ctx, shoulderX - w * 0.18, shoulderY + bodyH * 0.03,
+        shoulderX - w * 0.18 + armSw, shoulderY + bodyH * 0.20, -bodyH * 0.07);
+      this._limb(ctx, shoulderX + w * 0.18, shoulderY + bodyH * 0.03,
+        shoulderX + w * 0.18 + armSw2, shoulderY + bodyH * 0.20, bodyH * 0.07);
+    }
     // Head.
-    ctx.fillStyle = ch.skin;
+    ctx.fillStyle = pal.skin || '#f1c27d';
     ctx.beginPath();
-    ctx.arc(shoulderX + 2 * s, headY, h * 0.15, 0, Math.PI * 2);
+    ctx.arc(shoulderX + facing * bodyH * 0.03, headY, bodyH * 0.15, 0, Math.PI * 2);
     ctx.fill();
     // Hair.
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = pal.hair || '#0f172a';
     ctx.beginPath();
-    ctx.arc(shoulderX + 2 * s, headY - 2 * s, h * 0.15, Math.PI, 0);
+    ctx.arc(shoulderX + facing * bodyH * 0.03, headY - bodyH * 0.03, bodyH * 0.15, Math.PI, 0);
     ctx.fill();
     // Headband in the character's colour.
-    ctx.fillStyle = ch.band;
-    ctx.fillRect(shoulderX + 2 * s - w * 0.17, headY - h * 0.05, w * 0.34, 3 * s);
-    this._calls += 3;
-    if (ghost) ctx.globalAlpha = 1;
+    ctx.fillStyle = pal.band || '#14b8a6';
+    ctx.fillRect(shoulderX + facing * bodyH * 0.03 - w * 0.17, headY - bodyH * 0.05, w * 0.34, bodyH * 0.05);
+    this._calls += 4;
   }
 
   // Round 2 (F1): HUD timer chips for the timed power-ups, same pattern
@@ -1901,8 +2238,13 @@ export class FitnessAdventureGame {
   // runner used to be the only indicator). The dead DOM .fa-power-chips
   // rules in games.css were deleted with this change — the canvas chips
   // are the one implementation.
+  // AAA redesign (2026-12-09): chips move to the TOP-RIGHT below the
+  // HUD (right-aligned against the canvas edge, so they never sit under
+  // the HUD pills or the milestone banner on the left) and the font
+  // grows 12*s -> 14*s (chip height 24*s -> 28*s to match).
   _drawPowerTimers(ctx) {
     const s = this._s;
+    const w = this._cssW();
     const now = this._now || 0;
     const chips = [];
     if (this._shield) {
@@ -1914,21 +2256,25 @@ export class FitnessAdventureGame {
     if (now < this._doubleUntil) {
       chips.push({ label: '✖2 ' + Math.ceil((this._doubleUntil - now) / 1000) + 's', color: '#f59e0b' });
     }
-    let cx = 10 * s;
+    if (chips.length === 0) return;
+    const h = 28 * s;
     const cy = 56 * s;
-    for (const chip of chips) {
-      const w = (chip.label.length * 8 + 16) * s;
-      const h = 24 * s;
+    const widths = chips.map((chip) => (chip.label.length * 9 + 18) * s);
+    const totalW = widths.reduce((a, b) => a + b, 0) + 8 * s * (chips.length - 1);
+    let cx = w - 10 * s - totalW; // right-aligned, 10*s margin
+    for (let i = 0; i < chips.length; i++) {
+      const chip = chips[i];
+      const cw = widths[i];
       ctx.fillStyle = 'rgba(10,22,40,0.85)';
-      this._rr(ctx, cx, cy, w, h, 8 * s);
+      this._rr(ctx, cx, cy, cw, h, 8 * s);
       ctx.fill();
       ctx.fillStyle = chip.color;
-      ctx.font = 'bold ' + Math.round(12 * s) + 'px sans-serif';
+      ctx.font = 'bold ' + Math.round(14 * s) + 'px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(chip.label, cx + w / 2, cy + h / 2 + 1);
+      ctx.fillText(chip.label, cx + cw / 2, cy + h / 2 + 1);
       this._calls += 2;
-      cx += w + 8 * s;
+      cx += cw + 8 * s;
     }
   }
 

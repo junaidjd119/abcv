@@ -51,10 +51,30 @@ const CLIP_DUR = { curl: 1.2, bench: 1.5, squat: 1.5 };
 const UPGRADE_PRICES = { dumbbell: [100, 250], bench: [200], squat: [200] };
 const UNLOCK_PRICES = { cardio: 500, posing: 1000 };
 
+// AAA redesign (worker G) — stamina + end-clip + treadmill-goal constants.
+// Stamina rule (documented, one rule, no frustration): energy 0-100,
+// -8 per counted rep regardless of weight; +2/s regen while not
+// exercising; at 0 the player takes a forced 3 s breather (Rep ignored,
+// 'Catch your breath…' note) — never blocks starting a set. During the
+// breather regen is +8/s, so the pause restores ~24 energy (3 reps) and
+// the player is never stuck at 0 after a breather. Heavy weights do NOT
+// drain more; they slow the rep animation to 0.9x rate instead.
+const STAMINA_MAX = 100;
+const STAMINA_PER_REP = 8;
+const STAMINA_REGEN_PER_S = 2;
+const STAMINA_BREATHER_REGEN_PER_S = 8;
+const BREATHER_MS = 3000;
+const HEAVY_REP_RATE = 0.9; // heavy-weight rep animation rate (rep takes ~11% longer)
+const VICTORY_CLIP_MS = 1600; // 'victory' clip duration (DESIGN §3)
+const FAIL_CLIP_MS = 1200; // 'fail' clip duration (DESIGN §3)
+const TM_GOAL_M = 100; // gym-side daily treadmill goal (metres)
+const DUST_COUNT = 40; // floating dust particles (cheap InstancedMesh)
+
 const CHALLENGES = {
   1: { id: 'curl-30', equipment: 'dumbbell', clip: 'curl', seconds: 30, label: '10 curls in 30 s', goTo: 'dumbbell rack' },
   2: { id: 'bench-25', equipment: 'bench', clip: 'bench', seconds: 25, label: '10 bench presses in 25 s', goTo: 'bench' },
   3: { id: 'squat-25', equipment: 'squat', clip: 'squat', seconds: 25, label: '10 squats in 25 s', goTo: 'squat rack' },
+  4: { id: 'treadmill-30', equipment: 'treadmill', seconds: 30, label: 'Run 100 m in 30 s', goTo: 'treadmill' },
 };
 
 const EQUIPMENT_LABEL = { bench: 'Bench Press', dumbbell: 'Dumbbell Curl', squat: 'Barbell Squat' };
@@ -154,7 +174,7 @@ export class GymSimulator {
     this._activeAnchor = null; // anchor of the set in progress (bench 1 vs 2)
     this._repAnimUntil = 0; // end of the one rep cycle a Rep press starts
     this._tmSprintUntil = 0; // end of the treadmill sprint-burst rate
-    this._tmRate = 0; // current treadmill clip rate (1.8 run / 2.6 sprint)
+    this._tmRate = 0; // current treadmill clip rate (1.0 run / 1.8 sprint burst)
     this._lastRepGapMs = 0; // gap before the last rep (rhythm window UI)
     this._challengeRemainingShown = -1;
     this._lastEmptyInteractAt = 0; // throttle for the E-in-empty-space hint
@@ -236,6 +256,23 @@ export class GymSimulator {
     this._lastPX = 0;
     this._lastPY = 0;
 
+    // ---- AAA redesign (worker G) ----
+    this._stamina = STAMINA_MAX; // 0..100; -8 per counted rep, +2/s regen (session-only, not saved)
+    this._breatherUntil = 0; // performance.now() deadline of a forced 3 s breather (0 = none)
+    this._pendingEnd = null; // { until, clip } — victory/fail window before _endExercise runs
+    this._charBarbellProp = null; // cached character prop-barbell group (duplicate-barbell fix)
+    this._charBarbellSearched = false;
+    this._staminaBar = null; // { fill, value, note, wrap } — exercise-panel stamina row
+    this._staminaShown = -1;
+    this._breatherShown = null;
+    this._sprintBtnEl = null; // game-built 56 px SPRINT button (removed in stop())
+    this._dust = null; // floating-dust InstancedMesh
+    this._dustParts = [];
+    this._dustM4 = null;
+    this._dustQ = null;
+    this._dustPos = null;
+    this._dustScale = null;
+
     this._onPointerDown = this._onPointerDown.bind(this);
     this._onPointerMove = this._onPointerMove.bind(this);
     this._onPointerUp = this._onPointerUp.bind(this);
@@ -273,6 +310,9 @@ export class GymSimulator {
       // save) loads as 0 for today, never as an error.
       if (st.calToday && typeof st.calToday === 'object') this.settings.calToday = st.calToday;
       if (st.setsToday && typeof st.setsToday === 'object') this.settings.setsToday = st.setsToday;
+      // AAA redesign: treadmill daily goal is an additive dated field
+      // like calToday/setsToday (old saves load as 0 for today).
+      if (st.tmToday && typeof st.tmToday === 'object') this.settings.tmToday = st.tmToday;
       // G6: a settings record with no tutorialDone field means the
       // player never finished the intro (not that they skipped it) —
       // run the guided intro. It completes in seconds by playing
@@ -360,12 +400,21 @@ export class GymSimulator {
     } else if (typeof sets.n !== 'number' || !Number.isFinite(sets.n)) {
       this.settings.setsToday = { date: today, n: 0 };
     }
+    // AAA redesign: gym-side 'Treadmill 100 m' daily goal (best distance
+    // run today). Same dated-field pattern as the calorie/sets goals.
+    const tm = this.settings.tmToday;
+    if (!tm || typeof tm !== 'object' || tm.date !== today) {
+      this.settings.tmToday = { date: today, m: 0 };
+    } else if (typeof tm.m !== 'number' || !Number.isFinite(tm.m)) {
+      this.settings.tmToday = { date: today, m: 0 };
+    }
   }
 
   getGoals() {
     this._rolloverGoals();
     const kcal = this.settings.calToday.kcal || 0;
     const n = this.settings.setsToday.n || 0;
+    const tmM = (this.settings.tmToday && this.settings.tmToday.m) || 0;
     return {
       calKcal: Math.round(kcal * 10) / 10,
       calGoal: CAL_GOAL_KCAL,
@@ -373,6 +422,9 @@ export class GymSimulator {
       setsToday: n,
       setsGoal: SETS_GOAL_N,
       setsPct: Math.min(100, Math.round((n / SETS_GOAL_N) * 100)),
+      tmM: tmM,
+      tmGoal: TM_GOAL_M,
+      tmPct: Math.min(100, Math.round((tmM / TM_GOAL_M) * 100)),
     };
   }
 
@@ -389,6 +441,19 @@ export class GymSimulator {
     this._updateGoalRows();
   }
 
+  // AAA redesign: gym-side 'Treadmill 100 m' daily goal — best distance
+  // run today (not the shell's run-250 mission, which is untouched).
+  // Called live during a run (in-memory + row update only when the best
+  // improves) and at run completion; the caller's _saveAll persists it.
+  _recordTreadmillToday(distance) {
+    this._rolloverGoals();
+    const tm = this.settings.tmToday;
+    if (distance > (tm.m || 0)) {
+      tm.m = Math.floor(distance);
+      this._updateGoalRows();
+    }
+  }
+
   // Two HUD goal rows (G3): one set inside the exercise panel, one set in
   // the instructions overlay's objectives list. The game builds them from
   // its own DOM lookups so no shell/HTML change is needed; the rows are
@@ -396,7 +461,7 @@ export class GymSimulator {
   // for the shell to render if it prefers. Bars are plain divs with an
   // inline width — no CSS dependency.
   _buildGoalRows() {
-    const els = { cal: [], sets: [] };
+    const els = { cal: [], sets: [], tm: [] };
     const mkRow = (kind, labelText) => {
       const row = this._makeEl('div');
       if (!row) return null;
@@ -427,7 +492,8 @@ export class GymSimulator {
     };
     const calRow = mkRow('cal', 'Calories today');
     const setsRow = mkRow('sets', 'Sets today');
-    if (calRow && setsRow) {
+    const tmRow = mkRow('tm', 'Treadmill today');
+    if (calRow && setsRow && tmRow) {
       const note = this._makeEl('p');
       if (note) {
         note.className = 'gym-goal-note';
@@ -442,6 +508,7 @@ export class GymSimulator {
             wrap.id = 'gym-goals';
             wrap.appendChild(calRow);
             wrap.appendChild(setsRow);
+            wrap.appendChild(tmRow);
             bar.appendChild(wrap);
           }
         } catch (e) { /* goals-bar append failed — objectives rows below still work */ }
@@ -457,18 +524,23 @@ export class GymSimulator {
         try {
           const liCal = this._makeEl('li');
           const liSets = this._makeEl('li');
-          if (liCal && liSets) {
+          const liTm = this._makeEl('li');
+          if (liCal && liSets && liTm) {
             liCal.setAttribute('data-goal', 'cal');
             liSets.setAttribute('data-goal', 'sets');
+            liTm.setAttribute('data-goal', 'tm');
             // Fresh rows for the overlay (the panel rows above are separate
             // nodes — one node cannot live in two places).
             const calRow2 = mkRow('cal', 'Calories today');
             const setsRow2 = mkRow('sets', 'Sets today');
-            if (calRow2 && setsRow2) {
+            const tmRow2 = mkRow('tm', 'Treadmill today');
+            if (calRow2 && setsRow2 && tmRow2) {
               liCal.appendChild(calRow2);
               liSets.appendChild(setsRow2);
+              liTm.appendChild(tmRow2);
               list.appendChild(liCal);
               list.appendChild(liSets);
+              list.appendChild(liTm);
             }
           }
         } catch (e) { /* ignore */ }
@@ -483,6 +555,7 @@ export class GymSimulator {
     const g = this.getGoals();
     const calText = g.calKcal.toFixed(1) + ' / ' + g.calGoal + ' kcal';
     const setsText = g.setsToday + ' / ' + g.setsGoal;
+    const tmText = g.tmM + ' / ' + g.tmGoal + ' m';
     for (const slot of this._goalEls.cal) {
       try {
         slot.fill.style.width = g.calPct + '%';
@@ -495,6 +568,106 @@ export class GymSimulator {
         slot.value.textContent = setsText;
       } catch (e) { /* ignore */ }
     }
+    for (const slot of (this._goalEls.tm || [])) {
+      try {
+        slot.fill.style.width = g.tmPct + '%';
+        slot.value.textContent = tmText;
+      } catch (e) { /* ignore */ }
+    }
+  }
+
+  // ---------- AAA redesign: stamina ----------
+
+  // Heavy weights slow the rep animation to 0.9x (the rep takes ~11%
+  // longer); the stamina drain stays -8 per rep regardless of weight.
+  // Heavy = 16 kg dumbbells (level 2) or 60 kg bench/squat (upgraded).
+  _isHeavyWeight(equipment) {
+    if (equipment === 'dumbbell') return this.upgrades.dumbbell >= 2;
+    if (equipment === 'bench' || equipment === 'squat') return this.upgrades[equipment] >= 1;
+    return false;
+  }
+
+  getStamina() {
+    const now = performance.now();
+    return {
+      energy: Math.round(this._stamina),
+      max: STAMINA_MAX,
+      breatherMs: Math.max(0, Math.round((this._breatherUntil || 0) - now)),
+      perRep: STAMINA_PER_REP,
+      regenPerSec: STAMINA_REGEN_PER_S,
+    };
+  }
+
+  // Stamina: +2/s regen while not exercising; during the 3 s breather the
+  // recovery is +8/s, so the pause restores ~24 energy (3 reps) and the
+  // player is never stuck at 0 after a breather. Drain is -8 per counted
+  // rep only (doRep); treadmill sprint bursts are free.
+  _updateStamina(dt) {
+    if (!this.exercising) {
+      this._stamina = Math.min(STAMINA_MAX, this._stamina + STAMINA_REGEN_PER_S * dt);
+    } else if (performance.now() < (this._breatherUntil || 0)) {
+      this._stamina = Math.min(STAMINA_MAX, this._stamina + STAMINA_BREATHER_REGEN_PER_S * dt);
+    }
+    this._updateStaminaBar();
+  }
+
+  // Small stamina bar in the exercise panel (same row pattern as the G3
+  // goal rows: label + 8 px bar + value, all inline-styled, no new CSS).
+  // The shell can also disable #btn-rep from the onExercise payload's
+  // breatherMs — doRep ignores presses during a breather regardless.
+  _buildStaminaBar() {
+    const host = this._el('exercise-panel') || this._el('gym-goals-bar');
+    if (!host) return;
+    const wrap = this._makeEl('div');
+    const row = this._makeEl('div');
+    const label = this._makeEl('span');
+    const bar = this._makeEl('div');
+    const fill = this._makeEl('div');
+    const value = this._makeEl('span');
+    const note = this._makeEl('span');
+    if (!wrap || !row || !label || !bar || !fill || !value || !note) return;
+    label.className = 'gym-goal-label';
+    label.textContent = 'Stamina';
+    bar.className = 'gym-goal-bar';
+    fill.className = 'gym-goal-fill';
+    value.className = 'gym-goal-value';
+    note.className = 'gym-stamina-note';
+    note.textContent = 'Catch your breath…';
+    try {
+      wrap.id = 'gym-stamina';
+      row.style.cssText = 'display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px;';
+      bar.style.cssText = 'height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;flex:1;min-width:60px;';
+      fill.style.cssText = 'height:100%;width:100%;background:#b7f34a;border-radius:4px;';
+      note.style.cssText = 'display:none;color:#fbbf24;font-weight:700;font-size:12px;';
+      row.appendChild(label);
+      bar.appendChild(fill);
+      row.appendChild(bar);
+      row.appendChild(value);
+      wrap.appendChild(row);
+      wrap.appendChild(note);
+      if (host.id === 'exercise-panel' && host.firstChild) host.insertBefore(wrap, host.firstChild);
+      else host.appendChild(wrap);
+    } catch (e) { return; }
+    this._staminaBar = { fill: fill, value: value, note: note, wrap: wrap };
+    this._staminaShown = -1;
+    this._breatherShown = null;
+    this._updateStaminaBar();
+  }
+
+  _updateStaminaBar() {
+    const b = this._staminaBar;
+    if (!b) return;
+    const shown = Math.round(this._stamina);
+    const breathing = performance.now() < (this._breatherUntil || 0);
+    if (shown === this._staminaShown && breathing === this._breatherShown) return;
+    this._staminaShown = shown;
+    this._breatherShown = breathing;
+    try {
+      b.fill.style.width = shown + '%';
+      b.fill.style.background = shown <= 0 ? '#f87171' : (shown < 25 ? '#fbbf24' : '#b7f34a');
+      b.value.textContent = shown + ' / 100';
+      b.note.style.display = breathing ? 'inline' : 'none';
+    } catch (e) { /* ignore */ }
   }
 
   // ---------- G4: switch-machine double-coin window ----------
@@ -572,6 +745,43 @@ export class GymSimulator {
     return true;
   }
 
+  // Public wrapper for the shell / mobile SPRINT button (the internal
+  // _trySprint is the double-tap W + joystick path). Returns false on
+  // cooldown or too close to a machine.
+  trySprint() {
+    return this._trySprint(performance.now());
+  }
+
+  // AAA redesign (integration): character picker adapter (worker C API ->
+  // shell shape). The character module returns {id, label, locked,
+  // unlockRule}; the shell renders {id, name, unlocked, selected, unlock}.
+  // selectCharacter persists the choice itself (ge_gym_sim_settings.
+  // character). Guarded: before init (no character yet) both are no-ops.
+  getCharacterOptions() {
+    const c = this.character;
+    if (!c || typeof c.getCharacterOptions !== 'function') return [];
+    let current = null;
+    try { current = typeof c.getVariant === 'function' ? c.getVariant() : null; } catch (_e) { /* ignore */ }
+    const reps = this.settings ? (this.settings.totalReps || 0) : 0;
+    let opts = [];
+    try { opts = c.getCharacterOptions(reps) || []; } catch (_e) { return []; }
+    return opts.map(function (o) {
+      return {
+        id: o.id,
+        name: o.label || o.id,
+        unlocked: !o.locked,
+        selected: !!current && current.outfit === o.id,
+        unlock: o.unlockRule || '',
+      };
+    });
+  }
+
+  selectCharacter(id) {
+    const c = this.character;
+    if (!c || typeof c.selectCharacter !== 'function') return false;
+    try { return !!c.selectCharacter(id); } catch (_e) { return false; }
+  }
+
   // Double-tap on the joystick (two taps ≤300 ms). The shell owns the
   // joystick's touch handling; this is a second, non-conflicting listener
   // added by the game, plus a public method so the shell (or a test) can
@@ -633,6 +843,33 @@ export class GymSimulator {
       this._sprintBarFill.style.width = pct + '%';
       this._sprintBarFill.style.background = sprinting ? '#fbbf24' : '#94a3b8';
     } catch (e) { /* ignore */ }
+  }
+
+  // AAA redesign: a visible 56 px SPRINT button for mobile (double-tap W
+  // / double-tap joystick existed but was undiscoverable). The game builds
+  // it into the goals bar under the frame — no HTML change — and removes
+  // it in stop() so a re-boot never duplicates it. Uses the existing
+  // .btn-ghost class + inline size; no new CSS class needed.
+  _buildSprintButton() {
+    if (this._sprintBtnEl) return;
+    const btn = this._makeEl('button');
+    if (!btn) return;
+    btn.id = 'gym-sprint-btn';
+    btn.type = 'button';
+    btn.className = 'btn-ghost';
+    btn.textContent = 'SPRINT';
+    try {
+      btn.style.cssText = 'min-width:56px;height:56px;border-radius:12px;font-weight:700;font-size:13px;padding:0 10px;';
+      btn.addEventListener('click', function () { this.trySprint(); }.bind(this));
+      const bar = this._el('gym-goals-bar');
+      if (bar && bar.appendChild) bar.appendChild(btn);
+      else {
+        const host = (this.canvas && this.canvas.parentElement) || (typeof document !== 'undefined' ? document.body : null);
+        if (host && host.appendChild) host.appendChild(btn);
+        else return;
+      }
+    } catch (e) { return; }
+    this._sprintBtnEl = btn;
   }
 
   // ---------- G6: tutorial through play (first boot only) ----------
@@ -721,9 +958,12 @@ export class GymSimulator {
     this._buildZones();
     this._applyUnlockVisuals();
     this._buildConfetti(); // G2
+    this._buildDust(); // AAA redesign: floating dust motes
     this._buildGoalRows(); // G3
     this._buildStreakEl(); // G4
     this._buildSprintBar(); // G5
+    this._buildSprintButton(); // AAA redesign: visible 56 px SPRINT button
+    this._buildStaminaBar(); // AAA redesign: stamina bar in the exercise panel
     this._buildAnchorBeacons(); // Rebuild 2026-12-09: machines really glow now
     // G5: joystick double-tap listener (second listener; the shell owns
     // the joystick's movement handling and is untouched by this).
@@ -755,6 +995,9 @@ export class GymSimulator {
     this.character.group.position.copy(this.pos);
     this.character.setLevel(this._levelFromReps());
     this.scene.add(this.character.group);
+    // AAA redesign: locate the character's prop barbell once (duplicate-
+    // barbell fix — it is hidden during bench sets; see _hideCharacterBarbellProp).
+    this._findCharacterBarbell();
 
     // Blob shadow (Low quality only; real shadows off there).
     this.blobShadow = new THREE.Mesh(
@@ -844,7 +1087,9 @@ export class GymSimulator {
     this.dirLight.shadow.bias = -0.0005;
     this.scene.add(this.dirLight);
     this.scene.add(new THREE.HemisphereLight(0xdfeaf2, 0x3a3f45, 1.0));
-    const benchLight = new THREE.PointLight(0xffd9a0, 8, 7, 2);
+    // AAA redesign: a warmer key light over the bench area (amber, a
+    // touch brighter) so the benches read as the warm heart of the hall.
+    const benchLight = new THREE.PointLight(0xffc27d, 10, 7, 2);
     benchLight.position.set(-3.5, 3.2, -2);
     this.scene.add(benchLight);
     const windowLight = new THREE.PointLight(0x9fd8ff, 6, 8, 2);
@@ -932,6 +1177,15 @@ export class GymSimulator {
     );
     mirror.position.set(0, 1.6, -HALL.d / 2 + 0.02);
     this.scene.add(mirror);
+    // AAA redesign: a framed mirror border (thin steel frame around the
+    // strip) so the mirror reads as a fitted gym mirror, not a dark plane.
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0x9aa5b1, roughness: 0.35, metalness: 0.8 });
+    this.scene.add(new THREE.Mesh(mergeGeometries([
+      box(6.24, 0.1, 0.04, 0, 1.6 + 0.75, -HALL.d / 2 + 0.03),
+      box(6.24, 0.1, 0.04, 0, 1.6 - 0.75, -HALL.d / 2 + 0.03),
+      box(0.1, 1.6, 0.04, -3.07, 1.6, -HALL.d / 2 + 0.03),
+      box(0.1, 1.6, 0.04, 3.07, 1.6, -HALL.d / 2 + 0.03),
+    ]), frameMat));
 
     // Ceiling strip lights (emissive boxes, no extra lights).
     const stripGeos = [
@@ -1164,6 +1418,11 @@ export class GymSimulator {
     }
     tree.castShadow = true;
     this.scene.add(tree);
+    // AAA redesign: bumper-plate colour variety (real gyms colour-code
+    // plates) — one colour per plate via per-instance colour.
+    const plateColors = [0x2b3440, 0x374151, 0x0f766e, 0xb7f34a, 0x22d3ee, 0xfbbf24];
+    for (let i = 0; i < 6; i++) tree.setColorAt(i, new THREE.Color(plateColors[i]));
+    if (tree.instanceColor) tree.instanceColor.needsUpdate = true;
     this._addCollider(4.7, 5.8, -3.6, -2.6);
 
     // ---- Treadmill (playable 30 s run) ----
@@ -1215,6 +1474,9 @@ export class GymSimulator {
     ]), plateMat);
     addMesh(cyl(0.16, 0.16, 0.16, 12, 1.15, 0.08, 3.15), tealMat);
     addMesh(cyl(0.14, 0.14, 0.14, 12, 1.5, 0.07, 2.6), orangeMat);
+    // AAA redesign: the kettlebell row is solid now (the player used to
+    // walk straight through the bells).
+    this._addCollider(5.2, 5.85, -1.5, -0.05);
 
     // ---- Water cooler (south-west corner, inside the posing zone) ----
     addMesh(box(0.35, 1.0, 0.35, -5.5, 0.5, 3.3), metal);
@@ -1303,13 +1565,24 @@ export class GymSimulator {
 
   _buildZones() {
     // Floor markings only in the prototype — the areas themselves are empty.
+    // AAA redesign: the cardio annex is cyan now (was teal), and the
+    // dumbbell area gets its own lime floor decal so each zone reads at
+    // a glance. The floor text + wall sign still label the whole annex
+    // as the cardio zone (untouched — only the colours changed).
     const cardio = new THREE.Mesh(
       new THREE.PlaneGeometry(2.4, 1.6),
-      new THREE.MeshBasicMaterial({ map: this._zoneTexture('CARDIO ZONE', '#2dd4bf'), transparent: true, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: this._zoneTexture('CARDIO ZONE', '#22d3ee'), transparent: true, depthWrite: false })
     );
     cardio.rotation.x = -Math.PI / 2;
     cardio.position.set(4.7, 0.01, 2.5);
     this.scene.add(cardio);
+    const dumbbellZone = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.4, 1.6),
+      new THREE.MeshBasicMaterial({ map: this._zoneTexture('DUMBBELL ZONE', '#b7f34a'), transparent: true, depthWrite: false })
+    );
+    dumbbellZone.rotation.x = -Math.PI / 2;
+    dumbbellZone.position.set(-4.7, 0.01, 1.5);
+    this.scene.add(dumbbellZone);
     const posing = new THREE.Mesh(
       new THREE.PlaneGeometry(2.4, 1.6),
       new THREE.MeshBasicMaterial({ map: this._zoneTexture('POSING ROOM', '#fbbf24'), transparent: true, depthWrite: false })
@@ -1322,7 +1595,7 @@ export class GymSimulator {
     // decals (y 0.009 vs 0.01) so the zone text stays crisp on top.
     const cardioSign = new THREE.Mesh(
       new THREE.PlaneGeometry(2.2, 1.1),
-      new THREE.MeshStandardMaterial({ map: this._signTexture('CARDIO ZONE', '#0f766e', '#ffffff'), roughness: 0.85 })
+      new THREE.MeshStandardMaterial({ map: this._signTexture('CARDIO ZONE', '#0891b2', '#ffffff'), roughness: 0.85 })
     );
     cardioSign.name = 'zone-sign-cardio';
     cardioSign.position.set(HALL.w / 2 - 0.02, 2.6, 2.5);
@@ -1338,7 +1611,7 @@ export class GymSimulator {
     this.scene.add(posingSign);
     const cardioTint = new THREE.Mesh(
       new THREE.PlaneGeometry(1.2, 1.0),
-      new THREE.MeshStandardMaterial({ color: 0x2dd4bf, transparent: true, opacity: 0.18, roughness: 0.9 })
+      new THREE.MeshStandardMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.18, roughness: 0.9 })
     );
     cardioTint.name = 'zone-tint-cardio';
     cardioTint.rotation.x = -Math.PI / 2;
@@ -1360,12 +1633,15 @@ export class GymSimulator {
     this._zones = [
       // Rebuild 2026-12-09: the cardio rect used to cover the whole east
       // annex (3.5–5.9 × 1.7–3.3), including the treadmill belt and its
-      // approach — so the "Cardio Zone is locked" toast fired on the walk
+      // approach — so the "Exercise Bike is locked" toast fired on the walk
       // to a free machine. It now hugs the bike corner only (the bike is
       // the locked thing, at 3.9, 2.9); the treadmill approach (4.2, 2.5)
       // and belt (x ≥ 4.7) are outside it. The floor text + wall sign
       // still label the whole annex as the cardio zone.
-      { id: 'cardio', minX: 3.5, maxX: 4.2, minZ: 2.6, maxZ: 3.3, price: 500, label: 'Cardio Zone' },
+      // AAA redesign: the zone label is 'Exercise Bike' (the toast only —
+      // the zone id stays 'cardio' and the floor text/sign are untouched),
+      // so nobody reads the toast as "the whole cardio annex is locked".
+      { id: 'cardio', minX: 3.5, maxX: 4.2, minZ: 2.6, maxZ: 3.3, price: 500, label: 'Exercise Bike' },
       { id: 'posing', minX: -5.9, maxX: -3.5, minZ: 2.2, maxZ: 3.8, price: 1000, label: 'Posing Room' },
     ];
   }
@@ -1385,12 +1661,17 @@ export class GymSimulator {
     this._anchorMarkers = [];
     const ringGeo = new THREE.RingGeometry(0.42, 0.55, 32);
     const markGeo = new THREE.OctahedronGeometry(0.12);
+    // AAA redesign: beacon colours follow the zone signage — lime for the
+    // dumbbell rack, cyan for the treadmill, teal for the rest (teal
+    // survives inside the 3D gym as environment colour only).
+    const ringColors = { dumbbell: 0xb7f34a, treadmill: 0x22d3ee };
+    const markColors = { dumbbell: 0xd6fa8f, treadmill: 0xa5f3fc };
     for (const a of this._anchors) {
-      const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x14b8a6, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
+      const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: ringColors[a.equipment] || 0x14b8a6, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
       ring.rotation.x = -Math.PI / 2;
       ring.position.set(a.pos.x, 0.02, a.pos.z);
       this.scene.add(ring);
-      const mark = new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.85 }));
+      const mark = new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ color: markColors[a.equipment] || 0x5eead4, transparent: true, opacity: 0.85 }));
       mark.position.set(a.pos.x, 2.0, a.pos.z);
       this.scene.add(mark);
       this._anchorMarkers.push({ anchor: a, ring: ring, mark: mark, phase: Math.random() * Math.PI * 2 });
@@ -1451,6 +1732,10 @@ export class GymSimulator {
       platform.position.set(-5.0, 0.03, 3.0);
       platform.receiveShadow = true;
       this._unlockGroup.add(platform);
+      // AAA redesign: the posing platform + mirror are solid now (the
+      // player used to walk straight through them). The mirror itself
+      // sits on the wall, so the platform footprint is the collider.
+      this._addCollider(-5.6, -4.4, 2.4, 3.6);
     }
   }
 
@@ -1578,6 +1863,65 @@ export class GymSimulator {
     return { alive: this._confettiAlive, capacity: CONFETTI_MAX };
   }
 
+  // ---------- AAA redesign: floating dust ----------
+
+  // 40 slow dust motes, same preallocated InstancedMesh pattern as the
+  // confetti pool (one extra draw call, 40 matrix writes per frame —
+  // negligible next to the hall). Decision: implemented, not skipped:
+  // the cost is one small instanced draw and the hall reads noticeably
+  // less empty in stills. If it ever costs FPS it is one small method
+  // to delete — no gameplay depends on it.
+  _buildDust() {
+    if (!this.scene) return;
+    this._dustParts = [];
+    for (let i = 0; i < DUST_COUNT; i++) {
+      this._dustParts.push({
+        x: (Math.random() - 0.5) * (HALL.w - 1),
+        y: 0.2 + Math.random() * 3.2,
+        z: (Math.random() - 0.5) * (HALL.d - 1),
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.03 + Math.random() * 0.05,
+      });
+    }
+    const geo = new THREE.PlaneGeometry(0.03, 0.03);
+    const mat = new THREE.MeshBasicMaterial({ color: 0xfff6d8, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false });
+    const mesh = new THREE.InstancedMesh(geo, mat, DUST_COUNT);
+    mesh.frustumCulled = false;
+    this._dustM4 = new THREE.Matrix4();
+    this._dustQ = new THREE.Quaternion();
+    this._dustPos = new THREE.Vector3();
+    this._dustScale = new THREE.Vector3(1, 1, 1);
+    for (let i = 0; i < DUST_COUNT; i++) {
+      const pt = this._dustParts[i];
+      this._dustPos.set(pt.x, pt.y, pt.z);
+      this._dustM4.compose(this._dustPos, this._dustQ, this._dustScale);
+      mesh.setMatrixAt(i, this._dustM4);
+    }
+    if (mesh.instanceMatrix) mesh.instanceMatrix.needsUpdate = true;
+    this.scene.add(mesh);
+    this._dust = mesh;
+  }
+
+  _updateDust(dt, t) {
+    if (!this._dust) return;
+    const now = (t || 0) / 1000;
+    for (let i = 0; i < DUST_COUNT; i++) {
+      const pt = this._dustParts[i];
+      pt.y -= pt.speed * dt;
+      if (pt.y < 0.05) {
+        pt.y = 3.4;
+        pt.x = (Math.random() - 0.5) * (HALL.w - 1);
+        pt.z = (Math.random() - 0.5) * (HALL.d - 1);
+      }
+      const sway = 0.05 * Math.sin(now * 0.5 + pt.phase);
+      this._dustPos.set(pt.x + sway, pt.y, pt.z);
+      this._dustScale.set(1, 1, 1);
+      this._dustM4.compose(this._dustPos, this._dustQ, this._dustScale);
+      this._dust.setMatrixAt(i, this._dustM4);
+    }
+    if (this._dust.instanceMatrix) this._dust.instanceMatrix.needsUpdate = true;
+  }
+
   // ---------- loop / controls ----------
 
   start() {
@@ -1595,6 +1939,10 @@ export class GymSimulator {
       if (this._streakWindow) this._streakWindow.until += shift;
       if (this._sprintUntil) this._sprintUntil += shift;
       if (this._sprintCooldownUntil) this._sprintCooldownUntil += shift;
+      // AAA redesign: the victory/fail window and the breather are
+      // pause-safe too — a pause can never eat either one.
+      if (this._pendingEnd) this._pendingEnd.until += shift;
+      if (this._breatherUntil) this._breatherUntil += shift;
       this._pausedAt = 0;
     }
     this.running = true;
@@ -1624,6 +1972,17 @@ export class GymSimulator {
   stop() {
     this.pause();
     this._clearTutorialPulse();
+    this._pendingEnd = null;
+    // Remove the game-built SPRINT button + stamina bar so a re-boot
+    // never duplicates them (same leak pattern as the WC kit row, P0).
+    if (this._sprintBtnEl && this._sprintBtnEl.remove) {
+      try { this._sprintBtnEl.remove(); } catch (e) { /* ignore */ }
+    }
+    this._sprintBtnEl = null;
+    if (this._staminaBar && this._staminaBar.wrap && this._staminaBar.wrap.remove) {
+      try { this._staminaBar.wrap.remove(); } catch (e) { /* ignore */ }
+    }
+    this._staminaBar = null;
     // Remove the joystick double-tap listener added by init() (rebuild
     // 2026-12-09: the old anonymous listener was never removed, so one
     // accumulated per re-boot and a single tap fired N times).
@@ -2158,20 +2517,41 @@ export class GymSimulator {
     this._tmNextMilestone = 50;
     // 30 s × 3.5 m/s = 105 m (rebuild 2026-12-09: the old total 100 made
     // the panel read "Distance: 105 / 100" with ~1.5 s of the run left).
-    this.exercising = { equipment: 'treadmill', clip: 'walk', reps: 0, total: 105, label: 'Distance' };
+    this.exercising = { equipment: 'treadmill', clip: 'treadmill', reps: 0, total: 105, label: 'Distance' };
+    // AAA redesign (worker C clips): the treadmill clip (0.9 s, faster
+    // arm pump + lean) replaces walk@1.8x. It reads quicker even at rate
+    // 1 (its own 0.9 s cadence), so the run plays at rate 1 and a Rep
+    // sprint burst lifts it to 1.8x (see the _tick rate switch). setClip
+    // is a silent no-op for unknown clips (character.js guard), so if
+    // C's clips were absent this would fall back to the walk clip at
+    // rate 1 — a slower-looking run, but the belt still scrolls and the
+    // distance still accrues.
     this.character.setClip('walk');
+    this.character.setClip('treadmill');
     this.character.setPhase(0);
     // The treadmill "run" is a run, not a stroll (rebuild 2026-12-09):
-    // the walk clip plays at 1.8x so the legs read as running, and the
-    // belt texture scrolls with the distance (see _updateTreadmill).
+    // the run clip plays at rate 1, and the belt texture scrolls with
+    // the distance (see _updateTreadmill).
     if (typeof this.character.setPaused === 'function') this.character.setPaused(false);
-    if (typeof this.character.setRate === 'function') this.character.setRate(1.8);
-    this._tmRate = 1.8;
+    if (typeof this.character.setRate === 'function') this.character.setRate(1);
+    this._tmRate = 1;
     this._tmSprintUntil = 0;
     this._sfx('click');
     this.settings.usedEquipment.treadmill = true;
     this._saveAll();
     this._checkAchievement('all-equipment');
+    // AAA redesign: a pending treadmill challenge activates on the run,
+    // exactly like _startExercise activates a rep challenge — without
+    // this the tier-4 challenge could never be active during a run.
+    if (this.pendingChallenge && this.pendingChallenge.equipment === 'treadmill') {
+      this.challenge = { tier: this.pendingChallenge.tier, def: CHALLENGES[this.pendingChallenge.tier], startedAt: performance.now() };
+      this.pendingChallenge = null;
+      this._challengeWarned = false;
+      this._challengeRemainingShown = -1;
+      this.hooks.onToast('Challenge started: ' + this.challenge.def.label);
+    } else if (this.pendingChallenge) {
+      this.hooks.onToast('Challenge needs the ' + CHALLENGES[this.pendingChallenge.tier].goTo + ' — this is the treadmill');
+    }
     const tmPayload = this._exercisePayload();
     if (tmPayload) this.hooks.onExercise(tmPayload);
   }
@@ -2179,6 +2559,7 @@ export class GymSimulator {
   _updateTreadmill(now) {
     const ex = this.exercising;
     if (!ex || ex.equipment !== 'treadmill') return;
+    if (this._pendingEnd) return; // victory/fail window — the run is over
     const elapsed = (now - this._treadmillStartedAt) / 1000;
     const distance = Math.floor(elapsed * 3.5 + (this._treadmillBonus || 0));
     // The panel clamps at the 105 m total (sprint bursts can push the
@@ -2189,6 +2570,9 @@ export class GymSimulator {
     if (this._beltTex) this._beltTex.offset.y = (distance / 1.4) % 1;
     if (shown !== ex.reps) {
       ex.reps = shown;
+      // AAA redesign: the daily treadmill goal tracks the best distance
+      // live, so the goal row fills during the run, not only at the end.
+      this._recordTreadmillToday(distance);
       const tmPayload = this._exercisePayload();
       if (tmPayload) this.hooks.onExercise(tmPayload);
     }
@@ -2197,15 +2581,36 @@ export class GymSimulator {
       this._tmNextMilestone += 50;
     }
     if (elapsed >= 30) {
-      const reward = 5 + Math.floor(distance / 20);
+      // Run stats are recorded on BOTH paths: a challenge run is still
+      // a run (best distance, run count, today's goal).
       if (distance > (this.setStats.treadmillBestM || 0)) this.setStats.treadmillBestM = distance;
       this.setStats.treadmillRuns = (this.setStats.treadmillRuns || 0) + 1;
+      this._recordTreadmillToday(distance);
+      // Treadmill challenge (tier 4): 100 m in 30 s. At the base 3.5 m/s
+      // a full 30 s run is 105 m, so finishing the run normally passes;
+      // the fail branch is defensive (a future rate change could make
+      // it real) and mirrors _updateChallenge()'s timeout path.
+      const tmChallenge = this.challenge && this.challenge.def.equipment === 'treadmill' ? this.challenge : null;
+      if (tmChallenge && distance >= 100) {
+        this._completeChallenge();
+        return;
+      }
+      const reward = 5 + Math.floor(distance / 20);
       this.coins += reward;
       this._saveAll();
       this._sfx('coin');
       this.hooks.onCoins(this.coins);
       this.hooks.onToast('Treadmill run complete: ' + distance + ' m, +' + reward + ' coins');
-      this._endExercise();
+      if (tmChallenge) {
+        // Failed the challenge: clear it like the timeout path (null +
+        // fail sound + toast), then end on the fail clip.
+        this.challenge = null;
+        this._sfx('fail');
+        this.hooks.onToast('Time up — challenge failed');
+        this._endExerciseDelayed('fail', FAIL_CLIP_MS);
+      } else {
+        this._endExerciseDelayed('victory', VICTORY_CLIP_MS);
+      }
     }
   }
 
@@ -2220,6 +2625,10 @@ export class GymSimulator {
     const p = { equipment: ex.equipment, reps: ex.reps, total: ex.total, goals: this.getGoals() };
     if (ex.label) p.label = ex.label;
     if (this.challenge) p.challengeRemainingS = Math.max(0, Math.ceil(this.challenge.def.seconds - (performance.now() - this.challenge.startedAt) / 1000));
+    // AAA redesign: stamina rides the payload so the shell can disable
+    // the Rep button during a breather (doRep ignores presses anyway).
+    p.stamina = Math.round(this._stamina);
+    p.breatherMs = Math.max(0, Math.round((this._breatherUntil || 0) - performance.now()));
     if (ex.equipment !== 'treadmill') {
       p.repWindowMs = [400, 1800];
       p.repGapMs = this._lastRepGapMs || 0;
@@ -2248,6 +2657,10 @@ export class GymSimulator {
     this.exercising = { equipment: anchor.equipment, clip: anchor.clip, reps: 0, total: SET_REPS, anchor: anchor };
     this.character.setClip(anchor.clip);
     this.character.setPhase(0);
+    // AAA redesign: hide the character's prop barbell during a bench set
+    // (duplicate-barbell fix — the world barbell moved by
+    // _animateWeights is the visible one; see _hideCharacterBarbellProp).
+    if (anchor.equipment === 'bench') this._hideCharacterBarbellProp();
     // Rep-driven motion (rebuild 2026-12-09): hold the clip at its rest
     // pose until the first Rep press — doRep unpauses it for exactly one
     // rep cycle. _tick re-pauses at the end of the cycle.
@@ -2256,8 +2669,10 @@ export class GymSimulator {
     this._repAnimUntil = 0;
     this._lastRepGapMs = 0;
     // G1: the weight animation follows this clip's rep duration.
+    // AAA redesign: heavy weights (16 kg / 60 kg) slow the rep to 0.9x
+    // rate — the rep takes ~11% longer; stamina drain stays -8/rep.
     this._repPhase = 0;
-    this._repClipDur = CLIP_DUR[anchor.clip] || 1.5;
+    this._repClipDur = (CLIP_DUR[anchor.clip] || 1.5) * (this._isHeavyWeight(anchor.equipment) ? 1 / HEAVY_REP_RATE : 1);
     this._sfx('click');
     this.settings.usedEquipment[anchor.equipment] = true;
     this._saveAll();
@@ -2277,11 +2692,16 @@ export class GymSimulator {
 
   doRep() {
     if (!this.exercising) return;
+    if (this._pendingEnd) return; // set already complete — victory/fail clip is playing
+    // AAA redesign: during a breather the Rep button is disabled (the
+    // stamina note says so; the shell can also read payload.breatherMs).
+    // Never blocks starting a set — only mid-set reps, for 3 s.
+    if (performance.now() < (this._breatherUntil || 0)) return;
     const ex = this.exercising;
     // Treadmill: Rep is a sprint burst, not a counted rep.
     if (ex.equipment === 'treadmill') {
       this._treadmillBonus = (this._treadmillBonus || 0) + 3;
-      // Sprint burst: the run clip speeds up to 2.6x for 1 s (the _tick
+      // Sprint burst: the run clip speeds up to 1.8x for 1 s (the _tick
       // rate switch), so the burst is visible, not just +3 m.
       this._tmSprintUntil = performance.now() + 1000;
       this._sfx('rep');
@@ -2289,6 +2709,12 @@ export class GymSimulator {
     }
     ex.reps += 1;
     this.settings.totalReps += 1;
+    // AAA redesign: stamina drain — 8 per counted rep, regardless of
+    // weight. At 0 the player takes a forced 3 s breather (guard above);
+    // the breather itself regens +8/s, so ~24 energy returns.
+    this._stamina = Math.max(0, this._stamina - STAMINA_PER_REP);
+    if (this._stamina <= 0) this._breatherUntil = performance.now() + BREATHER_MS;
+    this._updateStaminaBar();
     // G1: restart the rep phase (mirrors character.setPhase(0) below).
     this._repPhase = 0;
     // G3: every counted rep credits 0.4 kcal toward today's goal.
@@ -2382,7 +2808,10 @@ export class GymSimulator {
       this.hooks.onToast(setMsg);
       this.character.setLevel(this._levelFromReps());
       this._checkAchievement('first-workout');
-      this._endExercise();
+      // AAA redesign: set-complete plays the 'victory' clip (1.6 s)
+      // before returning to idle — the delayed end also freezes further
+      // reps, so the 10th rep cannot double-pay.
+      this._endExerciseDelayed('victory', VICTORY_CLIP_MS);
     } else {
       this._saveAll();
     }
@@ -2406,6 +2835,7 @@ export class GymSimulator {
   _endExercise() {
     this.exercising = null;
     this.challenge = null;
+    this._pendingEnd = null;
     // G1: every weight returns to its rest position on any exit path.
     this._repPhase = 0;
     this._animateWeights(0, null);
@@ -2446,6 +2876,61 @@ export class GymSimulator {
     this.hooks.onExercise(null);
   }
 
+  // AAA redesign: end an exercise on a celebration/defeat clip instead
+  // of snapping to idle. The character plays the clip for `ms`, then
+  // _endExercise runs. Pause-safe: the deadline is a performance.now()
+  // clock checked in _tick and shifted by start() on resume. While the
+  // window is open, doRep / _updateTreadmill / _updateChallenge all
+  // return early, so no second reward or timeout can fire. If the clip
+  // does not exist yet (worker C), setClip no-ops and the character
+  // holds its rest pose for the same window — nothing breaks.
+  _endExerciseDelayed(clipName, ms) {
+    if (this.character) {
+      try {
+        this.character.setClip(clipName);
+        this.character.setPhase(0);
+        if (typeof this.character.setPaused === 'function') this.character.setPaused(false);
+        if (typeof this.character.setRate === 'function') this.character.setRate(1);
+      } catch (e) { /* character unavailable — the window still ends below */ }
+    }
+    // Weights back to rest for the celebration (the world barbell is the
+    // visible one; the character prop bar is hidden separately).
+    this._repAnimUntil = 0;
+    this._repPhase = 0;
+    this._animateWeights(0, null);
+    this._pendingEnd = { until: performance.now() + ms, clip: clipName };
+  }
+
+  // AAA redesign — duplicate-barbell fix. During a bench set BOTH the
+  // character's prop barbell and the world bench barbell show near the
+  // chest. Choice: hide the CHARACTER prop bar; the WORLD barbell stays
+  // because it is the one _animateWeights moves (it dips -0.25 m per rep
+  // and sits on the bench the player is lying on). The prop bar is not
+  // exposed on the character API, so find it by its unique 1.7 m bar
+  // cylinder (world barbells are 1.8-1.9 m). If worker C changes the
+  // prop, this finds nothing and the game carries on — worst case the
+  // duplicate barbell returns, nothing breaks.
+  _findCharacterBarbell() {
+    if (this._charBarbellSearched) return this._charBarbellProp;
+    this._charBarbellSearched = true;
+    this._charBarbellProp = null;
+    if (!this.character || !this.character.group || typeof this.character.group.traverse !== 'function') return null;
+    let found = null;
+    this.character.group.traverse(function (obj) {
+      if (found) return;
+      if (obj && obj.geometry && obj.geometry.parameters && obj.geometry.parameters.height === 1.7 && obj.parent) {
+        found = obj.parent;
+      }
+    });
+    this._charBarbellProp = found;
+    return found;
+  }
+
+  _hideCharacterBarbellProp() {
+    const prop = this._findCharacterBarbell();
+    if (prop) prop.visible = false;
+  }
+
   // ---------- challenges / upgrades / unlocks / achievements ----------
 
   startChallenge(tier) {
@@ -2483,11 +2968,29 @@ export class GymSimulator {
     this.hooks.onCoins(this.coins);
     this.hooks.onToast('Challenge complete: +50 coins (' + elapsed.toFixed(1) + ' s)');
     this._checkAchievement('first-workout');
-    this._endExercise();
+    // Clear the challenge now (the victory window keeps exercising set,
+    // so _updateChallenge cannot time it out mid-celebration), then end
+    // on the victory clip.
+    this.challenge = null;
+    this._endExerciseDelayed('victory', VICTORY_CLIP_MS);
   }
 
   _updateChallenge(now) {
     if (!this.challenge) return;
+    if (this._pendingEnd) return; // victory/fail window — already resolved
+    // Treadmill challenges are resolved by _updateTreadmill (distance-
+    // based), not by this timer — otherwise the timeout would fire on
+    // the same frame the run ends and steal the completion. Keep the
+    // countdown payload fresh so the panel still counts down.
+    if (this.challenge.def.equipment === 'treadmill' && this.exercising && this.exercising.equipment === 'treadmill') {
+      const remaining = Math.max(0, Math.ceil(this.challenge.def.seconds - (now - this.challenge.startedAt) / 1000));
+      if (remaining !== this._challengeRemainingShown) {
+        this._challengeRemainingShown = remaining;
+        const payload = this._exercisePayload();
+        if (payload) this.hooks.onExercise(payload);
+      }
+      return;
+    }
     const elapsed = (now - this.challenge.startedAt) / 1000;
     // Visible countdown (rebuild 2026-12-09): push the remaining seconds
     // to the shell once per second so the player can pace the set instead
@@ -2506,7 +3009,9 @@ export class GymSimulator {
       this.challenge = null;
       this._sfx('fail');
       this.hooks.onToast('Time up — challenge failed');
-      this._endExercise();
+      // AAA redesign: a failed challenge plays the 'fail' clip (1.2 s)
+      // before returning to idle.
+      this._endExerciseDelayed('fail', FAIL_CLIP_MS);
     }
   }
 
@@ -2546,7 +3051,7 @@ export class GymSimulator {
     this._saveAll();
     this._sfx('success');
     this.hooks.onCoins(this.coins);
-    this.hooks.onToast((id === 'cardio' ? 'Cardio Zone' : 'Posing Room') + ' unlocked');
+    this.hooks.onToast((id === 'cardio' ? 'Exercise Bike' : 'Posing Room') + ' unlocked');
     return true;
   }
 
@@ -2578,7 +3083,7 @@ export class GymSimulator {
       owned: squat >= 1,
     });
     items.push({
-      kind: 'unlock', id: 'cardio', name: 'Cardio Zone',
+      kind: 'unlock', id: 'cardio', name: 'Exercise Bike',
       detail: 'Unlock the exercise bike area',
       price: UNLOCK_PRICES.cardio,
       owned: !!this.upgrades.cardio,
@@ -2629,6 +3134,9 @@ export class GymSimulator {
       // data-objective rows (the game also renders its own rows, G3).
       'cal-goal': g.calKcal >= CAL_GOAL_KCAL,
       'sets-goal': g.setsToday >= SETS_GOAL_N,
+      // AAA redesign: gym-side 'Treadmill 100 m' daily goal (same
+      // getGoals row the game renders in the goals bar).
+      'treadmill-100': g.tmM >= TM_GOAL_M,
     };
   }
 
@@ -2697,7 +3205,7 @@ export class GymSimulator {
     // cycle a Rep press starts; between reps it holds at 0 (rest pose),
     // so the motion on screen is caused by the press, not a free-running
     // loop. The weights follow the same gate.
-    if (this.exercising && this.exercising.equipment !== 'treadmill') {
+    if (this.exercising && this.exercising.equipment !== 'treadmill' && !this._pendingEnd) {
       const nowMs = performance.now();
       if (this._repAnimUntil && nowMs < this._repAnimUntil) {
         this._repPhase = (this._repPhase + dt / (this._repClipDur || 1.5)) % 1;
@@ -2711,10 +3219,11 @@ export class GymSimulator {
         this._animateWeights(0, this.exercising.equipment);
       }
     }
-    // Treadmill: the run clip rate follows the sprint burst (1.8x run,
-    // 2.6x while a Rep burst is live), so a burst is visible.
-    if (this.exercising && this.exercising.equipment === 'treadmill') {
-      const rate = performance.now() < (this._tmSprintUntil || 0) ? 2.6 : 1.8;
+    // Treadmill: the run clip rate follows the sprint burst (1.0x run,
+    // 1.8x while a Rep burst is live), so a burst is visible. Skipped
+    // during the victory/fail window — the end clip plays at rate 1.
+    if (this.exercising && this.exercising.equipment === 'treadmill' && !this._pendingEnd) {
+      const rate = performance.now() < (this._tmSprintUntil || 0) ? 1.8 : 1.0;
       if (rate !== this._tmRate) {
         this._tmRate = rate;
         if (typeof this.character.setRate === 'function') this.character.setRate(rate);
@@ -2726,10 +3235,22 @@ export class GymSimulator {
     this._updateConfetti(dt);
     this._updateStreak(t);
     this._updateSprintBar(t);
+    // AAA redesign: stamina regen + bar, and the dust drift.
+    this._updateStamina(dt);
+    this._updateDust(dt, t);
+    // Victory/fail window: the delayed _endExercise fires here.
+    if (this._pendingEnd && performance.now() >= this._pendingEnd.until) {
+      this._pendingEnd = null;
+      this._endExercise();
+    }
 
     this.character.group.position.copy(this.pos);
     this.character.group.rotation.y = this.charYaw;
     this.character.update(dt);
+    // Duplicate-barbell fix: while a bench set runs, the character's
+    // prop bar is hidden — the world barbell (moved by _animateWeights)
+    // is the only bar over the chest.
+    if (this.exercising && this.exercising.equipment === 'bench') this._hideCharacterBarbellProp();
     if (this.blobShadow) {
       this.blobShadow.position.x = this.pos.x;
       this.blobShadow.position.z = this.pos.z;

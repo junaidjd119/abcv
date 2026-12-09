@@ -33,17 +33,36 @@
 
 import { loadCoins, addCoins } from './economy.js';
 
+// AAA redesign (worker C builds this file in parallel): the shared 2D
+// athlete (DESIGN.md §3 API). Loaded lazily via dynamic import — if the
+// module is not there yet the import rejects and _drawFigure (the local
+// layered vector athlete) is used instead, so the game never depends on
+// worker C landing first. The ?v=12 query matches this round's versioning.
+let _athlete2dPromise = null;
+function _importAthlete2d() {
+  if (!_athlete2dPromise) {
+    _athlete2dPromise = import('./athlete2d.js?v=12').then(
+      function (m) { return (m && typeof m.drawAthlete === 'function') ? m.drawAthlete : null; },
+      function () { return null; }
+    );
+  }
+  return _athlete2dPromise;
+}
+
 const SAVE_KEY = 'ge_gym_bodybuilding';
 const REPS_PER_SET = 10;
 const WIN_SCORE = 150;      // judges' total needed to win a competition
 const POSE_HOLD_SECONDS = 3;
 
-// Difficulty: intermediate is byte-for-byte the PR #98 tuning, so an old
-// save (which has no difficulty field) plays exactly as before.
+// Difficulty: intermediate is byte-for-byte the PR #98 tuning for the
+// TIMING windows, so an old save (which has no difficulty field) plays
+// exactly as before. AAA redesign: only the pose stability DECAY was
+// rebalanced (beginner 0.07 -> 0.11, intermediate 0.10 -> 0.16, advanced
+// 0.14 -> 0.20) — see _steadyTap: a hold now needs ~4-5 well-timed taps.
 const DIFFICULTIES = {
-  beginner:     { label: 'Beginner',     perfectHalf: 0.060, goodHalf: 0.220, sweep: 0.75, decay: 0.07 },
-  intermediate: { label: 'Intermediate', perfectHalf: 0.045, goodHalf: 0.180, sweep: 1.00, decay: 0.10 },
-  advanced:     { label: 'Advanced',     perfectHalf: 0.032, goodHalf: 0.140, sweep: 1.25, decay: 0.14 },
+  beginner:     { label: 'Beginner',     perfectHalf: 0.060, goodHalf: 0.220, sweep: 0.75, decay: 0.11 },
+  intermediate: { label: 'Intermediate', perfectHalf: 0.045, goodHalf: 0.180, sweep: 1.00, decay: 0.16 },
+  advanced:     { label: 'Advanced',     perfectHalf: 0.032, goodHalf: 0.140, sweep: 1.25, decay: 0.20 },
 };
 const DIFFICULTY_ORDER = ['beginner', 'intermediate', 'advanced'];
 
@@ -148,6 +167,14 @@ export class BodybuildingGame {
     this.combo = 0;
     this.setsDone = 0;
     this._phase = 0.25; // sweep phase 0..1; marker pos is a triangle wave of it
+    // Wall-clock sweep (AAA redesign, WC pattern): the marker phase is
+    // derived from performance.now(), never integrated per frame — see
+    // _reanchorSweep / _tick. _sweepT0 is the wall-clock origin,
+    // _sweepRate the traversals/second from _sweepSpeed(); _pausedAt is
+    // set by pause() so resume() can shift _sweepT0 by the paused time.
+    this._sweepT0 = 0;
+    this._sweepRate = 0;
+    this._pausedAt = 0;
     this._keysDown = new Set();
 
     // Posing state.
@@ -189,6 +216,12 @@ export class BodybuildingGame {
     // (rebuilt on resize, not per frame); pose crossfade state.
     this._steadyCooldown = 0;
     this._steadyPulse = 0;
+    // AAA redesign: trailing-save timer (see _saveSoon) + shared-athlete
+    // load state (see _loadAthlete2d) + DOM tally element (see _syncTally).
+    this._saveTimer = 0;
+    this._athlete2d = null; // drawAthlete fn once the shared module loads
+    this._athlete2dTried = false;
+    this._tallyEl = null;
     this._bgGrad = null;
     this._bgGradH = 0;
     this._glowGrad = null;
@@ -278,6 +311,29 @@ export class BodybuildingGame {
     });
   }
 
+  // Trailing save (AAA redesign, WC pattern): doRep used to serialise
+  // and write the whole save on every rep — several times a second for a
+  // fast tapper. Reps now schedule one write 200 ms after the last rep;
+  // set-complete / competition end / pause / achievements still save
+  // immediately, and _flushSave() is called on pause so nothing is lost
+  // to a tab close. (WC: workout-challenge.js _saveSoon / _flushSave.)
+  _saveSoon() {
+    if (typeof setTimeout !== 'function') { this._save(); return; }
+    if (this._saveTimer) clearTimeout(this._saveTimer);
+    this._saveTimer = setTimeout(() => {
+      this._saveTimer = 0;
+      this._save();
+    }, 200);
+  }
+
+  _flushSave() {
+    if (this._saveTimer) {
+      clearTimeout(this._saveTimer);
+      this._saveTimer = 0;
+    }
+    this._save();
+  }
+
   // ---------- derived values ----------
 
   get level() {
@@ -357,6 +413,27 @@ export class BodybuildingGame {
     return f < 0.5 ? f * 2 : 2 - f * 2;
   }
 
+  _now() {
+    if (typeof performance !== 'undefined' && performance.now) return performance.now();
+    return Date.now();
+  }
+
+  // Re-anchor the absolute sweep so the marker stays exactly where it is
+  // when the rate changes (difficulty / weight change, rep edge-reset) or
+  // the game resumes from pause. WC pattern: workout-challenge.js
+  // _reanchorSweep — same formula, same guarantee.
+  _reanchorSweep(now) {
+    if (!this._sweepRate || this._sweepRate <= 0) return;
+    this._sweepT0 = now - (this._phase / this._sweepRate) * 1000;
+  }
+
+  // Recompute the sweep rate from the current combo/difficulty/weight and
+  // re-anchor, so a rate change never jumps the marker.
+  _updateSweepRate(now) {
+    this._sweepRate = this._sweepSpeed();
+    this._reanchorSweep(now === undefined ? this._now() : now);
+  }
+
   _sweepSpeed() {
     // Marker gets a little faster as the combo grows; difficulty scales it.
     const raw = (0.85 + Math.min(this.combo, 20) * 0.02) * this.difficultyConfig().sweep;
@@ -402,6 +479,7 @@ export class BodybuildingGame {
     if (this.mode === 'posing') return false;
     if (id === this.difficulty) return true;
     this.difficulty = id;
+    this._updateSweepRate(); // wall-clock sweep: new rate, same marker pos
     this._save();
     this._syncUI();
     // Quote the COMBINED effective window (difficulty × weight), not
@@ -434,6 +512,7 @@ export class BodybuildingGame {
     if (this.mode === 'train' && this.reps === 0 && this.combo === 0) {
       this.weight = id;
       this._pendingWeight = null;
+      this._updateSweepRate(); // wall-clock sweep: new rate, same marker pos
     } else {
       this._pendingWeight = id;
     }
@@ -449,6 +528,7 @@ export class BodybuildingGame {
     if (this._pendingWeight) {
       this.weight = this._pendingWeight;
       this._pendingWeight = null;
+      this._updateSweepRate(); // wall-clock sweep: new rate, same marker pos
     }
   }
 
@@ -558,6 +638,7 @@ export class BodybuildingGame {
     this._resize();
     this._bindButtons();
     this._buildExtraControls();
+    this._loadAthlete2d(); // fire-and-forget: local figure until it lands
     if (typeof window !== 'undefined' && window.addEventListener) {
       window.addEventListener('resize', this._onResize);
     }
@@ -613,8 +694,20 @@ export class BodybuildingGame {
       self.startCompetition();
     });
     // Tapping the canvas itself counts as a rep / steady tap — big target.
+    // AAA redesign (WC pattern): ignore right-clicks (pointerdown has no
+    // button check) and taps in the top HUD strip — the canvas-drawn HUD
+    // (Physique / centre line / weakest / projected, see _hudStripHeight)
+    // is not a tap target, so a tap aimed at it must not score a phantom
+    // rep. (WC: workout-challenge.js canvas pointerdown guard.)
     if (this.canvas && this.canvas.addEventListener) {
-      const fn = function () {
+      const fn = function (e) {
+        if (e && e.button !== undefined && e.button !== 0) return;
+        if (e && e.clientY !== undefined && self.canvas.getBoundingClientRect) {
+          try {
+            const rect = self.canvas.getBoundingClientRect();
+            if (e.clientY - rect.top < self._hudStripHeight()) return;
+          } catch (err) { /* fall through to the rep */ }
+        }
         self._ensureAudio();
         self.doRep();
       };
@@ -703,6 +796,7 @@ export class BodybuildingGame {
     this._diffBtn = row.children[0] || null;
     this._cosBtn = row.children[1] || null;
     this._buildGoalsPanel();
+    this._buildTallyPanel();
   }
 
   // Goals panel (rebuild 2026-12-09): the cosmetics' unlock conditions
@@ -726,6 +820,55 @@ export class BodybuildingGame {
       stats.appendChild(el);
       this._goalsEl = el;
     } catch (e) { /* goals panel is optional */ }
+  }
+
+  // Result tally DOM copy (AAA redesign): the canvas result clears after
+  // 6 s, so the numbers also live in this game-built element under
+  // #bb-last-rep's parent (.bb-stats) — it survives the auto-return and
+  // is overwritten by the next competition. Built like _buildGoalsPanel;
+  // it uses the existing 'bb-goals' class (worker S may add dedicated
+  // .bb-result-tally styling) and minimal inline display toggling only.
+  _buildTallyPanel() {
+    if (typeof document === 'undefined' || typeof document.createElement !== 'function') return;
+    try {
+      const stale = document.getElementById('bb-result-tally');
+      if (stale && stale.parentElement) stale.parentElement.removeChild(stale);
+      const last = document.getElementById('bb-last-rep');
+      const parent = last && last.parentElement ? last.parentElement : null;
+      if (!parent || typeof parent.appendChild !== 'function') return;
+      const el = document.createElement('div');
+      el.id = 'bb-result-tally';
+      el.className = 'bb-goals';
+      el.style.display = 'none';
+      parent.appendChild(el);
+      this._tallyEl = el;
+    } catch (e) { /* tally panel is optional */ }
+  }
+
+  // Fill the DOM tally from the finished competition result. Called once
+  // per competition (not on every _syncUI) — the copy must outlive the
+  // canvas result, so _toTrain() deliberately does NOT clear it.
+  _syncTally() {
+    const el = this._tallyEl || (typeof document !== 'undefined' ? document.getElementById('bb-result-tally') : null);
+    if (!el || !this.result) return;
+    const r = this.result;
+    const rows = this.tallyRows();
+    const reward = (r.win ? 50 : 10) + (r.beatRival ? 25 : 0);
+    let html = '<p class="bb-goals-title">' + (r.win ? 'Competition won!' : 'Competition result') + '</p><ul class="bb-goals-list">';
+    for (let i = 0; i < rows.length; i++) {
+      const row = rows[i];
+      html += '<li>' + row.pose + ': you ' + row.you + ' vs ' +
+        (r.opponent ? r.opponent.name + ' ' : '') +
+        (row.rival !== null && row.rival !== undefined ? row.rival : '—') + '</li>';
+    }
+    html += '</ul><p>Total: ' + r.total + ' / ' + WIN_SCORE + ' to win the trophy</p>';
+    if (r.opponent) {
+      html += '<p>Rival ' + r.opponent.name + ': ' + r.opponent.total + ' — ' +
+        (r.beatRival ? 'you beat the rival! +25 coins' : 'rival beat you this time') + '</p>';
+    }
+    html += '<p>Coins: +' + reward + ' coins</p>';
+    el.innerHTML = html;
+    el.style.display = '';
   }
 
   _syncGoals() {
@@ -765,13 +908,36 @@ export class BodybuildingGame {
     }
   }
 
+  // Shared 2D athlete (AAA redesign, DESIGN.md §3): resolve drawAthlete
+  // once; a missing module leaves _athlete2d null and the local figure
+  // is used. Never awaited in init() — the game must start even if the
+  // module has not landed yet.
+  _loadAthlete2d() {
+    if (this._athlete2dTried) return;
+    this._athlete2dTried = true;
+    const self = this;
+    _importAthlete2d().then(function (fn) {
+      self._athlete2d = fn;
+    });
+  }
+
+  // Canvas-drawn top HUD strip height (see _render): taps above this
+  // line are not reps. Narrow canvases stack the HUD on two rows.
+  _hudStripHeight() {
+    return this._cssW < 520 ? 84 : 64;
+  }
+
   start() {
     if (this.running && !this._paused) return;
     this._hideOverlay();
     this._resize();
     this.running = true;
     this._paused = false;
-    this._lastT = (typeof performance !== 'undefined' && performance.now) ? performance.now() : 0;
+    this._lastT = this._now();
+    // Wall-clock sweep: (re-)anchor the marker at its current phase, so
+    // a resume never jumps it. pause()/resume() shift _sweepT0 by the
+    // paused time first; re-anchoring here is consistent with that shift.
+    this._updateSweepRate(this._lastT);
     if (typeof requestAnimationFrame === 'function') {
       this._rafId = requestAnimationFrame(this._tick);
     }
@@ -780,14 +946,22 @@ export class BodybuildingGame {
   pause() {
     this._paused = true;
     this.running = false;
+    this._pausedAt = this._now();
     if (this._rafId && typeof cancelAnimationFrame === 'function') {
       cancelAnimationFrame(this._rafId);
     }
     this._rafId = 0;
+    this._flushSave(); // trailing rep save lands now, not 200 ms later
   }
 
   resume() {
     if (!this._paused && this.running) return;
+    // Shift the absolute sweep by the paused duration, or the marker
+    // would jump forward by the paused time (WC pattern).
+    const now = this._now();
+    const pausedMs = this._pausedAt ? now - this._pausedAt : 0;
+    if (pausedMs > 0 && this._sweepT0) this._sweepT0 += pausedMs;
+    this._pausedAt = 0;
     this.start();
   }
 
@@ -800,6 +974,10 @@ export class BodybuildingGame {
 
   dispose() {
     this.stop();
+    if (this._saveTimer) {
+      clearTimeout(this._saveTimer);
+      this._saveTimer = 0;
+    }
     for (const h of this._handlers) {
       try { h.el.removeEventListener(h.type, h.fn); } catch (e) { /* ignore */ }
     }
@@ -814,10 +992,12 @@ export class BodybuildingGame {
       if (this._extraRow && this._extraRow.parentElement) this._extraRow.parentElement.removeChild(this._extraRow);
       if (this._weightRow && this._weightRow.parentElement) this._weightRow.parentElement.removeChild(this._weightRow);
       if (this._goalsEl && this._goalsEl.parentElement) this._goalsEl.parentElement.removeChild(this._goalsEl);
+      if (this._tallyEl && this._tallyEl.parentElement) this._tallyEl.parentElement.removeChild(this._tallyEl);
     } catch (e) { /* ignore */ }
     this._extraRow = null;
     this._weightRow = null;
     this._goalsEl = null;
+    this._tallyEl = null;
     this._diffBtn = null;
     this._cosBtn = null;
     this._weightBtns = {};
@@ -1020,7 +1200,12 @@ export class BodybuildingGame {
     // Now the marker starts at an edge and approaches the zone: left
     // edge on even reps, right edge on odd reps — fair, readable, and
     // the approach direction alternates so it is not pure rhythm.
+    // AAA redesign (wall-clock): the edge is set by re-anchoring the
+    // sweep origin — the rate is recomputed first (the combo just
+    // changed, and the rate depends on it), then _reanchorSweep makes
+    // the next tick derive the edge phase from the wall clock.
     this._phase = (this.reps % 2 === 0) ? 0 : 0.5;
+    this._updateSweepRate(this._now());
 
     if (kind === 'perfect') {
       this._sfx('perfect');
@@ -1051,7 +1236,7 @@ export class BodybuildingGame {
 
     if (!this.hints.space && pts > 0) {
       this.hints.space = true; // first scoring rep: canvas hint retires
-      this._save();
+      this._saveSoon();
     }
 
     // X3 onboarding: the FIRST scoring rep pays a one-time +5 coin
@@ -1062,7 +1247,7 @@ export class BodybuildingGame {
       this._awardCoins(5);
       this.hooks.onToast('First rep! +5 coins bonus');
       this._removeRepPulse();
-      this._save();
+      this._saveSoon();
     }
 
     this._checkAchievement('points-100', this.totalPoints >= 100, 'First 100 muscle points');
@@ -1075,7 +1260,7 @@ export class BodybuildingGame {
 
     if (this.reps >= REPS_PER_SET) this._completeSet();
     this._maybeSymmetryHint();
-    this._save();
+    this._saveSoon(); // trailing 200 ms save — never synchronous per rep
     this._syncUI();
   }
 
@@ -1112,16 +1297,16 @@ export class BodybuildingGame {
   }
 
   _steadyTap() {
-    // Rebuild 2026-12-09: one accepted tap per ~400 ms. Before, every
-    // tap added +0.18 with no cooldown while decay is only 0.10–0.14/s,
-    // so mashing Space/REP pinned stability at 1.0 and the hold
-    // mechanic collapsed into "who can mash fastest". The +0.18 value
-    // and the decay are unchanged — only the rate is limited, so posing
-    // is timed taps through the 3 s hold. Each accepted tap pulses the
-    // needle so the player sees it land.
+    // AAA redesign: one accepted tap per 500 ms (was 400 ms), +0.14
+    // steadiness (was +0.18), against decay 0.11–0.20/s (was 0.07–0.14/s).
+    // A 3 s hold now needs ~4-5 well-timed taps instead of ~2: at
+    // Intermediate decay 0.16/s the hold drains 0.48 over 3 s, so 4 taps
+    // (+0.56) hold ~1.0 while 2 taps (+0.28) end near 0.8. Mashing still
+    // cannot pin stability — the cooldown is the rate limit. Each
+    // accepted tap pulses the needle so the player sees it land.
     if (this._steadyCooldown > 0) return;
-    this._steadyCooldown = 0.4;
-    this.stability = clamp(this.stability + 0.18, 0, 1);
+    this._steadyCooldown = 0.5;
+    this.stability = clamp(this.stability + 0.14, 0, 1);
     this._steadyPulse = 1;
     this._sfx('click');
   }
@@ -1220,6 +1405,7 @@ export class BodybuildingGame {
     this.result = { total: total, win: win, beatRival: beatRival, scores: this.poseScores.slice(), opponent: this.opponent };
     this._resultTimer = 0;
     this._trophyT = 0;
+    this._syncTally(); // DOM copy outlives the 6 s canvas auto-return
     if (win) {
       this._sfx('success');
       this._sfx('coin');
@@ -1414,8 +1600,12 @@ export class BodybuildingGame {
     if (typeof requestAnimationFrame === 'function') {
       this._rafId = requestAnimationFrame(this._tick);
     }
-    const dtMs = clamp(t - this._lastT, 0.1, 50);
-    this._lastT = t;
+    // rAF timestamps share performance.now()'s clock; fall back to _now()
+    // when called without one (harness). `now` is also the wall-clock
+    // input for the sweep derivation below.
+    const now = (typeof t === 'number') ? t : this._now();
+    const dtMs = clamp(now - this._lastT, 0.1, 50);
+    this._lastT = now;
     const dt = dtMs / 1000;
     this._lastFrameMs = dtMs;
     this._frameTimes.push(dtMs);
@@ -1446,12 +1636,20 @@ export class BodybuildingGame {
     if (this.mode === 'result' && this.result && this.result.win) this._trophyT += dt;
 
     if (this.mode === 'train') {
-      this._phase = (this._phase + dt * this._sweepSpeed()) % 1;
+      // Wall-clock sweep (WC pattern): phase = elapsed seconds x
+      // traversals/second, folded 0..1 — identical at 5 fps and 120 fps.
+      // The rate never changes mid-frame here; rate changes re-anchor
+      // via _updateSweepRate (difficulty / weight / rep edge-reset).
+      if (!this._sweepT0) {
+        this._sweepRate = this._sweepSpeed();
+        this._sweepT0 = now - (this._phase / this._sweepRate) * 1000;
+      }
+      this._phase = ((((now - this._sweepT0) / 1000 * this._sweepRate) % 1) + 1) % 1;
     } else if (this.mode === 'posing') {
       this.poseTime += dt;
       // The hold gets harder the longer it goes without a steady tap.
-      // Decay is difficulty-scaled (beginner 0.07, intermediate 0.10,
-      // advanced 0.14) plus a small per-pose increase.
+      // Decay is difficulty-scaled (beginner 0.11, intermediate 0.16,
+      // advanced 0.20) plus a small per-pose increase.
       this.stability = clamp(this.stability - dt * (this.difficultyConfig().decay + this.poseIndex * 0.02) + (Math.random() - 0.5) * dt * 0.08, 0, 1);
       if (this.poseTime >= POSE_HOLD_SECONDS) this._finishPose();
     } else if (this.mode === 'result') {
@@ -1542,6 +1740,12 @@ export class BodybuildingGame {
     g.fillStyle = '#132a4a';
     g.fillRect(0, h * 0.68, w, h * 0.32);
     this._calls++;
+
+    // Stage dressing (AAA redesign): gold spotlight cones from the top,
+    // a gold stage-edge trim at the floor line, and an audience
+    // silhouette row along the bottom — drawn under the figure and UI,
+    // over the navy background + floor.
+    this._drawStageDressing(g, w, h);
 
     // Physique figure — visibly bigger / more defined as stats grow.
     const pose = this.mode === 'posing' ? POSES[this.poseIndex].id : this.mode === 'result' && this.result && this.result.win ? 'win' : 'idle';
@@ -1709,6 +1913,53 @@ export class BodybuildingGame {
 
     g.restore();
     this._lastCalls = this._calls;
+  }
+
+  // Gold spotlight cones + floor light pools, a gold stage-edge trim at
+  // the floor line, and a dark audience silhouette row at the bottom.
+  // Positions are deterministic (i-based), so the row never flickers.
+  _drawStageDressing(g, w, h) {
+    const groundY = h * 0.68;
+    // Spotlight cones from the top (gold, translucent).
+    g.fillStyle = 'rgba(251, 191, 36, 0.07)';
+    for (const cx of [w * 0.22, w * 0.5, w * 0.78]) {
+      g.beginPath();
+      g.moveTo(cx - w * 0.015, 0);
+      g.lineTo(cx + w * 0.015, 0);
+      g.lineTo(cx + w * 0.11, groundY);
+      g.lineTo(cx - w * 0.11, groundY);
+      g.closePath();
+      g.fill();
+      this._calls++;
+    }
+    // Light pools where the cones hit the floor.
+    g.fillStyle = 'rgba(251, 191, 36, 0.10)';
+    for (const cx of [w * 0.22, w * 0.5, w * 0.78]) {
+      g.beginPath();
+      g.ellipse(cx, groundY + 2, w * 0.09, h * 0.02, 0, 0, Math.PI * 2);
+      g.fill();
+      this._calls++;
+    }
+    // Gold stage-edge trim at the floor line.
+    g.fillStyle = 'rgba(251, 191, 36, 0.55)';
+    g.fillRect(0, groundY - 2, w, 3);
+    this._calls++;
+    // Audience silhouette row along the bottom: dark head-shoulder
+    // shapes, deterministic heights, drawn behind the UI.
+    g.fillStyle = 'rgba(2, 6, 17, 0.85)';
+    const n = Math.max(6, Math.floor(w / 64));
+    for (let i = 0; i < n; i++) {
+      const ax = ((i + 0.5) / n) * w;
+      const ah = h * (0.045 + ((i * 37) % 10) / 10 * 0.03);
+      g.beginPath();
+      g.arc(ax, h - ah - h * 0.018, h * 0.018, 0, Math.PI * 2);
+      g.fill();
+      this._calls++;
+      g.beginPath();
+      g.ellipse(ax, h - h * 0.008, w * 0.035, ah, 0, Math.PI, Math.PI * 2);
+      g.fill();
+      this._calls++;
+    }
   }
 
   // B2: three judge dots at the top of the canvas during a competition.
@@ -2035,21 +2286,172 @@ export class BodybuildingGame {
   // Pose crossfade (rebuild 2026-12-09): while a blend is active the
   // figure is drawn twice — the old pose fading out, the new pose fading
   // in — over 200 ms (Phaser pattern: animation/chained animation.js).
-  // Outside a blend this is a plain _drawFigure call.
+  // Outside a blend this is a plain figure draw. AAA redesign: the draw
+  // routes through the shared athlete2d base figure when that module has
+  // loaded, and through the local _drawFigure fallback otherwise.
   _drawFigureWithBlend(g, cx, groundY, u, pose, st, opts) {
     const blend = this.mode === 'posing' ? this._poseBlend : null;
+    const draw = (gg, pp) => {
+      if (this._athlete2d) this._drawFigureAthlete(gg, cx, groundY, u, pp, st, opts);
+      else this._drawFigure(gg, cx, groundY, u, pp, st, opts);
+    };
     if (!blend || blend.t >= 1) {
-      this._drawFigure(g, cx, groundY, u, pose, st, opts);
+      draw(g, pose);
       return;
     }
     g.save();
     g.globalAlpha = 1 - blend.t;
-    this._drawFigure(g, cx, groundY, u, blend.from, st, opts);
+    draw(g, blend.from);
     g.restore();
     g.save();
     g.globalAlpha = blend.t;
-    this._drawFigure(g, cx, groundY, u, blend.to, st, opts);
+    draw(g, blend.to);
     g.restore();
+  }
+
+  // Base figure via the shared athlete2d module (DESIGN.md §3 API), with
+  // the BB-only layers the API cannot express drawn on top: muscle-scaled
+  // torso definition (pec/abs alpha by stat), lat flare, cosmetics, and
+  // the cyan rim light. Pose map: fdb -> 'curl' (arms curled), side ->
+  // 'idle' (the API has no profile pose — the local fallback keeps the
+  // true narrow profile), lat -> 'victory' (arms wide), win -> 'victory',
+  // idle -> 'idle'. The torso overlay geometry reuses _drawFigure's
+  // formulas, so the definition sits where the local figure's torso is;
+  // exact alignment with athlete2d's internal proportions needs a visual
+  // check once worker C's module lands (see report). Wristbands and
+  // sunglasses are NOT drawn on this path — their hand/eye anchor points
+  // are internal to athlete2d, and a guessed position would float — they
+  // remain on the local fallback.
+  _drawFigureAthlete(g, cx, groundY, u, pose, st, opts) {
+    const palette = (opts && opts.palette) || { skin: '#e2a878', skinDark: '#c98d5f', hair: '#1f2937', shorts: '#14b8a6' };
+    const cosmetic = (opts && opts.noCosmetics) ? 'none' : this.cosmetic;
+    const skin = palette.skin;
+    const skinDark = palette.skinDark;
+    const shorts = palette.shorts;
+
+    const flex = this._repAnim ? Math.sin(this._repAnim.t * Math.PI * 0.5) : 0;
+    const flexMuscle = this._repAnim ? this._repAnim.muscle : null;
+    const poseFlex = pose === 'fdb' ? 0.35 : pose === 'side' ? 0.3 : pose === 'lat' ? 0.35 : pose === 'win' ? 0.3 : 0;
+    const breathe = (Math.sin(this._animTime * 2.2) + 1) / 2;
+
+    // Overlay geometry — same formulas as _drawFigure.
+    const breatheMul = 1 + 0.02 * Math.sin(this._animTime * 2.2);
+    const shoulderHalf = 1.12 * u * (1 + st.shoulders / 100 * 0.45) * breatheMul;
+    const chestHalf = 0.92 * u * (1 + st.chest / 100 * 0.5) * breatheMul * (1 + (flexMuscle === 'chest' ? flex * 0.18 : 0) + (pose === 'side' ? poseFlex * 0.3 : 0));
+    const waistHalf = 0.60 * u * (1 + st.back / 100 * 0.25);
+    const narrow = pose === 'side' ? 0.6 : 1;
+    const headR = 0.52 * u;
+    const squat = flexMuscle === 'legs' ? flex * 0.55 * u : 0;
+    const headY = groundY - 6.55 * u + squat;
+    const shoulderY = groundY - 5.75 * u + squat;
+    const chestY = groundY - 4.9 * u + squat;
+    const waistY = groundY - 3.55 * u + squat;
+    const def = function (stat) { return 0.25 + (stat / 100) * 0.75; };
+
+    // Champion cape (behind everything) — cosmetic, visible when equipped.
+    if (cosmetic === 'cape') {
+      g.fillStyle = '#dc2626';
+      g.beginPath();
+      g.moveTo(cx - shoulderHalf * 0.8, shoulderY);
+      g.lineTo(cx + shoulderHalf * 0.8, shoulderY);
+      g.lineTo(cx + shoulderHalf * 1.15, groundY - 0.4 * u);
+      g.lineTo(cx - shoulderHalf * 1.15, groundY - 0.4 * u);
+      g.closePath();
+      g.fill();
+      this._calls++;
+    }
+
+    const poseMap = { idle: 'idle', fdb: 'curl', side: 'idle', lat: 'victory', win: 'victory' };
+    this._athlete2d(g, {
+      x: cx,
+      y: groundY,
+      s: u,
+      pose: poseMap[pose] || 'idle',
+      phase: pose === 'fdb' ? 0.5 : 0,
+      palette: {
+        skin: skin,
+        skinDark: skinDark,
+        hair: palette.hair,
+        shirt: skin, // bare-chested bodybuilder: shirt = skin
+        shorts: shorts,
+        shoes: '#0f2240',
+        band: cosmetic === 'headband' ? '#dc2626' : shorts,
+      },
+      facing: 1,
+      flex: clamp(poseFlex + (flexMuscle ? flex * 0.5 : 0), 0, 1),
+      breathe: breathe,
+    });
+    this._calls++;
+
+    // Muscle definition overlays (same shapes/alpha as _drawFigure).
+    if (pose === 'lat') {
+      const flare = 1 + (flexMuscle === 'back' ? flex * 0.25 : 0) + poseFlex * 0.2;
+      g.fillStyle = skinDark;
+      for (const s of [-1, 1]) {
+        g.beginPath();
+        g.moveTo(cx + s * waistHalf * 0.9, waistY);
+        g.lineTo(cx + s * shoulderHalf * 1.08 * flare, shoulderY + 0.35 * u);
+        g.lineTo(cx + s * shoulderHalf * 0.7, shoulderY + 0.1 * u);
+        g.closePath();
+        g.fill();
+        this._calls++;
+      }
+      g.strokeStyle = skinDark;
+      g.globalAlpha = def(st.back);
+      g.lineWidth = Math.max(2, 0.05 * u);
+      g.beginPath();
+      g.moveTo(cx, shoulderY + 0.1 * u);
+      g.lineTo(cx, waistY);
+      g.stroke();
+      g.globalAlpha = 1;
+      this._calls++;
+    } else {
+      g.fillStyle = skinDark;
+      g.globalAlpha = def(st.chest);
+      for (const s of [-1, 1]) {
+        g.beginPath();
+        g.arc(cx + s * chestHalf * 0.45 * narrow, chestY + 0.15 * u, chestHalf * 0.40 * narrow, 0, Math.PI * 2);
+        g.fill();
+        this._calls++;
+      }
+      g.globalAlpha = 1;
+      g.strokeStyle = skinDark;
+      g.globalAlpha = def(Math.max(st.chest, st.back));
+      g.lineWidth = Math.max(2, 0.05 * u);
+      g.beginPath();
+      g.moveTo(cx - waistHalf * 0.5 * narrow, waistY - 0.55 * u);
+      g.lineTo(cx + waistHalf * 0.5 * narrow, waistY - 0.55 * u);
+      g.moveTo(cx, chestY + 0.5 * u);
+      g.lineTo(cx, waistY - 0.15 * u);
+      g.stroke();
+      g.globalAlpha = 1;
+      this._calls++;
+    }
+
+    // Gold belt + headband (positions known from the overlay geometry).
+    if (cosmetic === 'gold-belt') {
+      g.fillStyle = '#fbbf24';
+      g.fillRect(cx - waistHalf * narrow - 0.18 * u, waistY - 0.15 * u, (waistHalf * narrow + 0.18 * u) * 2, 0.22 * u);
+      this._calls++;
+      g.fillStyle = '#92400e';
+      g.fillRect(cx - 0.14 * u, waistY - 0.18 * u, 0.28 * u, 0.28 * u);
+      this._calls++;
+    }
+    if (cosmetic === 'headband') {
+      g.fillStyle = '#dc2626';
+      g.fillRect(cx - headR * 0.95, headY - headR * 0.55, headR * 1.9, headR * 0.32);
+      this._calls++;
+    }
+
+    // Cyan rim light (AAA redesign): same right-edge stroke as _drawFigure.
+    g.strokeStyle = 'rgba(34, 211, 238, 0.55)';
+    g.lineWidth = Math.max(2, 0.05 * u);
+    g.beginPath();
+    g.moveTo(cx + shoulderHalf * narrow, shoulderY);
+    g.lineTo(cx + chestHalf * narrow, chestY);
+    g.lineTo(cx + waistHalf * narrow, waistY);
+    g.stroke();
+    this._calls++;
   }
 
   _drawFigure(g, cx, groundY, u, pose, st, opts) {
@@ -2162,6 +2564,17 @@ export class BodybuildingGame {
     g.quadraticCurveTo(cx, shoulderY - 0.35 * u, cx - shoulderHalf * narrow, shoulderY);
     g.closePath();
     g.fill();
+    this._calls++;
+
+    // Cyan rim light (AAA redesign): a thin cyan edge on the figure's
+    // right side, so the athlete reads against the navy stage.
+    g.strokeStyle = 'rgba(34, 211, 238, 0.55)';
+    g.lineWidth = Math.max(2, 0.05 * u);
+    g.beginPath();
+    g.moveTo(cx + shoulderHalf * narrow, shoulderY);
+    g.lineTo(cx + chestHalf * narrow, chestY);
+    g.lineTo(cx + waistHalf * narrow, waistY);
+    g.stroke();
     this._calls++;
 
     if (pose === 'lat') {

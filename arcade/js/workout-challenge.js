@@ -70,6 +70,18 @@ const EXERCISES = [
 ];
 
 const ROUND_SECONDS = 30;
+
+// AAA redesign: athlete2d pose per exercise (DESIGN.md §3). The
+// per-exercise colour becomes the athlete's shirt; the kit colour
+// becomes its band.
+const WC_POSE = {
+  'jumping-jacks': 'jump',
+  'push-ups': 'bench',
+  squats: 'squat',
+  burpees: 'climb',
+  'mountain-climbers': 'run',
+};
+
 const HIIT_SECONDS = 20;
 const REST_SECONDS = 5;
 const COINS_PER_ROUND = 5;
@@ -268,6 +280,7 @@ export class WorkoutChallengeGame {
     this._speedSelect = null;
     this._kitBtns = null; // {kitId: button} — game-built kit buttons (X5)
     this._kitRow = null; // container div for the kit buttons
+    this._drawAthleteFn = null; // drawAthlete from athlete2d.js (worker C) — null until loaded in init(); _drawFigure falls back locally
     this._bound = []; // {el, ev, fn} for dispose()
     this._hudLast = 0;
     this._hudCache = {};
@@ -525,6 +538,16 @@ export class WorkoutChallengeGame {
     this.ctx = this.canvas.getContext('2d');
     if (!this.ctx) throw new Error('Canvas 2D is not available in this browser.');
     this._bindPanel();
+    // AAA redesign: layered 2D athlete (worker C, arcade/js/athlete2d.js).
+    // Loaded lazily so the game still boots if the module is not there
+    // yet — _drawFigure falls back to a local layered athlete. The
+    // relative specifier resolves against this module's versioned URL;
+    // worker S should add './arcade/js/athlete2d.js' to the import map
+    // (?v=12) so the shared module is versioned like the rest.
+    try {
+      const m = await import('./athlete2d.js');
+      if (m && typeof m.drawAthlete === 'function') this._drawAthleteFn = m.drawAthlete;
+    } catch (e) { /* athlete2d not landed yet — local fallback draws */ }
     this._resize();
     if (typeof window !== 'undefined' && window.addEventListener) {
       window.addEventListener('resize', this._onResize);
@@ -551,7 +574,17 @@ export class WorkoutChallengeGame {
   // existing label/select styling; css-snippet.css only adds the
   // small-screen rule. Hidden unless practice mode is on.
   _buildSpeedControl() {
+    if (this._speedLabel) return;
     if (typeof document === 'undefined' || !document.createElement) return;
+    // AAA redesign (P0, mirror of BB's stale-row cleanup): a previous
+    // instance's label must never survive into this build — one
+    // #wc-practice-speed, ever.
+    try {
+      const stale = document.getElementById && document.getElementById('wc-practice-speed');
+      if (stale && stale.parentElement && stale.parentElement.parentElement) {
+        stale.parentElement.parentElement.removeChild(stale.parentElement);
+      }
+    } catch (e) { /* ignore */ }
     const practiceBtn = this._els['wc-btn-practice'];
     const row = practiceBtn && practiceBtn.parentElement;
     if (!row || typeof row.appendChild !== 'function') return;
@@ -602,6 +635,17 @@ export class WorkoutChallengeGame {
     const practiceBtn = this._els['wc-btn-practice'];
     const row = practiceBtn && practiceBtn.parentElement;
     if (!row || typeof row.appendChild !== 'function') return;
+    // AAA redesign (P0, mirror of BB's stale-row cleanup): drop a stale
+    // kit row left by a previous instance before building a new one.
+    try {
+      const kids = row.children || [];
+      for (let i = kids.length - 1; i >= 0; i--) {
+        const k = kids[i];
+        if (k && typeof k.className === 'string' && k.className.split(' ').indexOf('wc-kit-row') !== -1) {
+          row.removeChild(k);
+        }
+      }
+    } catch (e) { /* ignore */ }
     const div = document.createElement('div');
     div.className = 'wc-kit-row';
     this._kitBtns = {};
@@ -868,6 +912,20 @@ export class WorkoutChallengeGame {
       } catch (e) { /* ignore */ }
     }
     this._bound = [];
+    // AAA redesign (P0, mirror of BB's dispose fix): dispose used to
+    // remove the listeners but NEVER removed the DOM the game built —
+    // the shell re-boots on every tab switch, so each WC visit stacked
+    // another .wc-kit-row + a duplicate id="wc-practice-speed". Both
+    // are removed here and the refs reset, so re-booting builds exactly
+    // one of each.
+    try {
+      if (this._kitRow && this._kitRow.parentElement) this._kitRow.parentElement.removeChild(this._kitRow);
+      if (this._speedLabel && this._speedLabel.parentElement) this._speedLabel.parentElement.removeChild(this._speedLabel);
+    } catch (e) { /* ignore */ }
+    this._kitRow = null;
+    this._kitBtns = null;
+    this._speedLabel = null;
+    this._speedSelect = null;
     this.ctx = null;
   }
 
@@ -1166,7 +1224,10 @@ export class WorkoutChallengeGame {
       color: kind === 'perfect' ? '#2dd4bf' : kind === 'good' ? '#5eead4' : kind === 'bonus' ? '#fbbf24' : '#ef4444',
     });
     if (kind === 'perfect') this._burst(mx, my, 6, '#2dd4bf');
-    if (kind === 'bonus') this._burst(mx, my, 10, '#ef4444');
+    // AAA redesign: the bonus burst is GOLD, not red — a +4 bonus must
+    // never read as a miss. (The bonus ZONE on the bar stays red; it is
+    // a distinct zone marker, not feedback.)
+    if (kind === 'bonus') this._burst(mx, my, 10, '#fbbf24');
 
     // Combo bonus: every 10-combo = +5 points + celebration.
     let bonus = 0;
@@ -1191,7 +1252,9 @@ export class WorkoutChallengeGame {
       this.hooks.onToast('POWER ×2 — next 5 reps pay double!');
       this._sfx('success');
     }
-    if (kind === 'bonus') this._addPopup('BONUS ×2 +' + gained, '#ef4444');
+    // AAA redesign: the bonus popup is GOLD (#fbbf24), not red — a +4
+    // bonus must never read as a miss. Miss popups stay red.
+    if (kind === 'bonus') this._addPopup('BONUS ×2 +' + gained, '#fbbf24');
     else if (kind === 'perfect') this._addPopup('PERFECT +' + gained, '#2dd4bf');
     else if (kind === 'good') this._addPopup('Good +' + gained, '#5eead4');
     else this._addPopup('Miss', '#ef4444');
@@ -1441,14 +1504,18 @@ export class WorkoutChallengeGame {
       // canvas countdown (see _render). Rebuild 2026-12-09: all three
       // cues used to share the same 'click' as every UI button, so a
       // half-time cue was indistinguishable by ear from tapping a
-      // button; half-time now gets 'coin' and the last 5 s are visible.
+      // button; half-time now gets the distinct 'halfway' cue (AAA
+      // redesign; worker A adds the synth case — AudioSynth.play()
+      // no-ops unknown names via its default case, and _sfx() wraps
+      // the call in try/catch, so this is safe before it lands) and
+      // the last 5 s are visible.
       if (!this.practice) {
         const totalMs = this._roundSeconds(this.round) * 1000;
         const remainMs = this._roundEndsAt - now;
         if (!this._halfCueFired && remainMs <= totalMs / 2) {
           this._halfCueFired = true;
           this.hooks.onToast('Half time!');
-          this._sfx('coin');
+          this._sfx('halfway');
         }
         const remainSec = Math.ceil(remainMs / 1000);
         this._finalCount = (remainSec >= 1 && remainSec <= 5) ? remainSec : 0;
@@ -1660,6 +1727,9 @@ export class WorkoutChallengeGame {
       g.fillRect(0, 0, w, h);
       this._drawCalls++;
     }
+    // AAA redesign: arena dressing (light beams, crowd dots, lane
+    // lines) — drawn behind the figure, over the navy background.
+    this._drawArena(g, L, hiit);
 
     // Countdown timer bar, drawn just below the measured DOM HUD strip.
     // (The remaining seconds themselves live in the DOM HUD timer pill
@@ -1885,136 +1955,257 @@ export class WorkoutChallengeGame {
     // overlaps canvas text.
   }
 
-  // One animated figure per exercise, each with its own colour and its
-  // own pose cycle. (cx, cy) = centre of the figure, s = overall size,
-  // t = phase (radians-ish). A just-scored rep makes the figure pump
-  // slightly (scale 1 + flash*0.06).
+  // AAA redesign: arena dressing — light beams from the top corners,
+  // floor lane markings and a crowd-dots row at the back. Cheap static
+  // shapes (no per-frame allocation, deterministic colours so nothing
+  // flickers). The navy background is untouched; beams are cyan, gold
+  // on HIIT rounds (which already carry the orange tint).
+  _drawArena(g, L, hiit) {
+    const w = this._w;
+    const h = this._h;
+    const floorY = L.figCy + L.figS * 0.58;
+    const beam = hiit ? 'rgba(251, 191, 36, 0.10)' : 'rgba(34, 211, 238, 0.08)';
+    const beamCore = hiit ? 'rgba(251, 191, 36, 0.07)' : 'rgba(34, 211, 238, 0.05)';
+    // Light beams: wide soft triangles from the top corners converging
+    // on the stage, with a narrower brighter core each.
+    g.fillStyle = beam;
+    g.beginPath();
+    g.moveTo(0, 0); g.lineTo(w * 0.22, 0); g.lineTo(w * 0.42, floorY); g.lineTo(w * 0.28, floorY); g.closePath(); g.fill();
+    g.beginPath();
+    g.moveTo(w, 0); g.lineTo(w * 0.78, 0); g.lineTo(w * 0.58, floorY); g.lineTo(w * 0.72, floorY); g.closePath(); g.fill();
+    g.fillStyle = beamCore;
+    g.beginPath();
+    g.moveTo(w * 0.06, 0); g.lineTo(w * 0.16, 0); g.lineTo(w * 0.38, floorY); g.lineTo(w * 0.32, floorY); g.closePath(); g.fill();
+    g.beginPath();
+    g.moveTo(w * 0.94, 0); g.lineTo(w * 0.84, 0); g.lineTo(w * 0.62, floorY); g.lineTo(w * 0.68, floorY); g.closePath(); g.fill();
+    this._drawCalls += 4;
+    // Crowd-dots row at the back: a dark stand band + one row of heads
+    // just under the combo row. Colours cycle deterministically by index.
+    const crowdY = L.contentTop + 6;
+    if (crowdY > L.timerY + L.timerH + 14 && crowdY < floorY - 20) {
+      g.fillStyle = '#0d1b33';
+      g.fillRect(0, L.contentTop - 2, w, 16);
+      const dots = ['#64748b', '#94a3b8', '#475569', '#fbbf24', '#22d3ee', '#94a3b8', '#64748b'];
+      const gap = 16;
+      const n = Math.floor((w - 32) / gap);
+      for (let i = 0; i < n; i++) {
+        const cx = 16 + i * gap + gap / 2;
+        const r = 3 + ((i * 7) % 3);
+        g.fillStyle = dots[(i * 5 + 1) % dots.length];
+        g.beginPath(); g.arc(cx, crowdY, r, 0, Math.PI * 2); g.fill();
+      }
+      this._drawCalls += 1 + n;
+    }
+    // Floor markings: lane lines running down the floor + a mid-floor line.
+    const lane = hiit ? 'rgba(251, 191, 36, 0.20)' : 'rgba(34, 211, 238, 0.16)';
+    g.strokeStyle = lane;
+    g.lineWidth = 2;
+    g.beginPath();
+    for (let i = 1; i <= 4; i++) {
+      const x = (w * i) / 5;
+      g.moveTo(x, floorY + 2);
+      g.lineTo(x, h - 2);
+    }
+    const midY = floorY + (h - floorY) * 0.55;
+    g.moveTo(0, midY);
+    g.lineTo(w, midY);
+    g.stroke();
+    this._drawCalls++;
+  }
+
+  // Animated demonstrating figure, centre stage — AAA redesign: the
+  // stick figure is replaced by the shared layered athlete
+  // (arcade/js/athlete2d.js, worker C; DESIGN.md §3 API). Pose per
+  // exercise, per-exercise colour becomes the shirt, the equipped kit
+  // colour becomes the band. If athlete2d is not loaded (worker C
+  // still in flight, or the import failed), _drawAthleteFallback draws
+  // a local layered athlete with the same pose/palette inputs — never
+  // the old stick figure.
+  // (cx, cy) = centre of the figure, s = overall size, t = phase.
+  // A just-scored rep makes the figure pump slightly (scale 1 +
+  // flash*0.06) and flex.
   _drawFigure(g, cx, cy, s, t) {
     const ex = this.exercise.id;
-    // Rebuild 2026-12-09: the figure keeps its PER-EXERCISE colour
-    // (teal/orange/green/pink/blue coding from the per-game report) and
-    // the equipped kit colours an accent — a headband — instead of
-    // replacing the figure colour entirely, which erased the exercise
-    // coding the moment a kit was equipped.
     const exDef = EXERCISES.filter(function (e) { return e.id === ex; })[0];
-    const color = exDef ? exDef.color : '#5eead4';
-    const kitColor = this._kitColor(); // X5 accent colour
+    const shirt = exDef ? exDef.color : '#5eead4';
+    const pose = WC_POSE[ex] || 'idle';
     const pump = 1 + this._repFlash * 0.06;
-    s = s * pump;
-    const u = s / 100; // unit
-    const bob = Math.sin(t * 2) * 2 * u;
-    // Ground shadow.
+    const u = (s * pump) / 100; // old figure unit: ~100u tall head-to-toe
+    const feetY = cy + 52 * u;
+    // NOTE (scale convention): DESIGN.md §3 says "s, px per body unit;
+    // ~1 = ~90 px tall", which is self-contradictory — worker C's
+    // athlete2d.js implements s as px per body unit with the figure
+    // ~1.9 units tall (s ≈ 47 draws ~90 px). Code against the module
+    // as built: scale = figure height / 1.9, keeping the old ~s-px
+    // figure height.
+    const scale = (s * pump) / 1.9;
+    const phase = (((t / Math.PI) % 1) + 1) % 1; // one cycle per pi of figPhase
+    const palette = {
+      skin: '#e0ac69', skinDark: '#c98d5f', hair: '#1f2937',
+      shirt: shirt, shorts: '#0f172a', shoes: '#f1f5f9',
+      band: this._kitColor(),
+    };
+    const opts = {
+      x: cx, y: feetY, s: scale, pose: pose, phase: phase,
+      palette: palette, facing: 1,
+      flex: this._repFlash, breathe: (Math.sin(t * 0.5) + 1) / 2,
+    };
+    if (this._drawAthleteFn) {
+      try {
+        this._drawAthleteFn(g, opts);
+        this._drawCalls++;
+        return;
+      } catch (e) { /* fall through to the local athlete */ }
+    }
+    this._drawAthleteFallback(g, opts);
+  }
+
+  // Local layered athlete (fallback while athlete2d.js is not loaded).
+  // Same inputs as drawAthlete: o = {x, y (feet), s, pose, phase,
+  // palette, facing, flex, breathe}, with s = px per body unit per
+  // athlete2d.js (s ≈ 47 draws ~90 px). The fallback's internal unit K
+  // is 1 ≈ 90 px at o.s = 47, so both athletes scale identically.
+  // Limbs are stroked capsules with joint circles, torso a filled
+  // polygon, head + hair cap + band — the same layered look, just fewer
+  // joints than the shared module.
+  // Poses: jump/squat/climb/idle upright; bench/run side-view horizontal.
+  _drawAthleteFallback(g, o) {
+    const K = Math.max(0.2, (o.s || 47) / 47);
+    const p = o.palette || {};
+    const skin = p.skin || '#e0ac69';
+    const shirt = p.shirt || '#5eead4';
+    const shorts = p.shorts || '#0f172a';
+    const shoes = p.shoes || '#f1f5f9';
+    const band = p.band || '#14b8a6';
+    const hair = p.hair || '#1f2937';
+    const cyc = (o.phase || 0) * Math.PI * 2;
+    const sw = Math.sin(cyc);
+    const ab = Math.abs(sw);
+    const x = o.x;
+    const y = o.y;
+    const dir = o.facing === -1 ? -1 : 1;
+    const flex = clamp(o.flex || 0, 0, 1);
+    // Ground shadow (drawAthlete draws its own; the fallback must too).
     g.fillStyle = 'rgba(0,0,0,0.35)';
     g.beginPath();
-    g.ellipse(cx, cy + 52 * u, 26 * u, 5 * u, 0, 0, Math.PI * 2);
+    g.ellipse(x, y + 2 * K, 24 * K, 4.5 * K, 0, 0, Math.PI * 2);
     g.fill();
-    this._drawCalls++;
-
-    g.strokeStyle = color;
-    g.fillStyle = color;
-    g.lineWidth = Math.max(4, 6 * u);
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
-
-    const head = { x: cx, y: cy - 38 * u + bob };
-    const hip = { x: cx, y: cy + 2 * u + bob * 0.5 };
-
-    if (ex === 'push-ups') {
-      // Horizontal body, bobbing up/down; arms bend with the dip.
-      const dip = Math.abs(Math.sin(t * 2));
-      const y = cy + 6 * u + dip * 8 * u;
-      const x0 = cx - 34 * u, x1 = cx + 34 * u;
-      g.beginPath(); g.arc(x1, y - 6 * u, 9 * u, 0, Math.PI * 2); g.fill();
-      // Kit accent: headband in the equipped kit's colour.
-      g.strokeStyle = kitColor;
-      g.lineWidth = Math.max(3, 4 * u);
-      g.beginPath(); g.moveTo(x1 - 8 * u, y - 9 * u); g.lineTo(x1 + 8 * u, y - 9 * u); g.stroke();
-      g.strokeStyle = color;
-      g.lineWidth = Math.max(4, 6 * u);
-      g.beginPath(); g.moveTo(x1 - 6 * u, y - 2 * u); g.lineTo(x0 + 8 * u, y); g.stroke();
-      // Arms: straight at the top of the rep, bent at the bottom.
-      const elbowY = y + 8 * u + dip * 10 * u;
-      g.beginPath(); g.moveTo(x0 + 8 * u, y); g.lineTo(x0 - 2 * u, elbowY); g.lineTo(x0, y + 16 * u); g.stroke();
-      g.beginPath(); g.moveTo(x0 + 14 * u, y); g.lineTo(x0 + 4 * u, elbowY + 2 * u); g.lineTo(x0 + 6 * u, y + 18 * u); g.stroke();
-      g.beginPath(); g.moveTo(x0, y + 16 * u); g.lineTo(x0 - 12 * u, y + 16 * u); g.stroke();
-      this._drawCalls += 5;
-      return;
-    }
-
-    // Head. (Burpees draw their own head: it jumps with the body.)
-    if (ex !== 'burpees') {
-      g.beginPath(); g.arc(head.x, head.y, 10 * u, 0, Math.PI * 2); g.fill();
-      this._drawCalls++;
-      // Kit accent: headband in the equipped kit's colour.
-      g.strokeStyle = kitColor;
-      g.lineWidth = Math.max(3, 4 * u);
-      g.beginPath(); g.moveTo(head.x - 9 * u, head.y - 3 * u); g.lineTo(head.x + 9 * u, head.y - 3 * u); g.stroke();
-      g.strokeStyle = color;
-      g.lineWidth = Math.max(4, 6 * u);
-    }
-
-    if (ex === 'jumping-jacks') {
-      const spread = Math.abs(Math.sin(t * 2)); // 0..1
-      const lift = spread * 8 * u; // the whole figure leaves the ground
-      const armY = head.y + 8 * u - spread * 22 * u - lift;
-      const armX = 26 * u * spread + 6 * u;
-      const legX = 20 * u * spread + 4 * u;
-      const legY = hip.y + 34 * u - lift;
-      g.beginPath(); g.moveTo(cx, head.y + 10 * u - lift); g.lineTo(hip.x, hip.y - lift); g.stroke();
-      g.beginPath(); g.moveTo(cx, head.y + 14 * u - lift); g.lineTo(cx - armX, armY); g.stroke();
-      g.beginPath(); g.moveTo(cx, head.y + 14 * u - lift); g.lineTo(cx + armX, armY); g.stroke();
-      g.beginPath(); g.moveTo(hip.x, hip.y - lift); g.lineTo(cx - legX, legY - spread * 8 * u); g.stroke();
-      g.beginPath(); g.moveTo(hip.x, hip.y - lift); g.lineTo(cx + legX, legY - spread * 8 * u); g.stroke();
-      this._drawCalls += 5;
-    } else if (ex === 'squats') {
-      const dip = Math.abs(Math.sin(t * 2)) * 16 * u; // squat depth
-      const hy = hip.y + dip;
-      // Torso leans slightly forward as the squat deepens; arms reach forward.
-      const lean = dip * 0.35;
-      g.beginPath(); g.moveTo(cx, head.y + 10 * u); g.lineTo(cx + lean, hy); g.stroke();
-      g.beginPath(); g.moveTo(cx, head.y + 14 * u); g.lineTo(cx + 20 * u + lean, head.y + 16 * u - dip * 0.4); g.stroke();
-      g.beginPath(); g.moveTo(cx, head.y + 14 * u); g.lineTo(cx + 18 * u + lean, head.y + 24 * u - dip * 0.4); g.stroke();
-      g.beginPath(); g.moveTo(cx + lean, hy); g.lineTo(cx - 14 * u, hy + 18 * u); g.lineTo(cx - 14 * u, hip.y + 36 * u); g.stroke();
-      g.beginPath(); g.moveTo(cx + lean, hy); g.lineTo(cx + 14 * u, hy + 18 * u); g.lineTo(cx + 14 * u, hip.y + 36 * u); g.stroke();
-      this._drawCalls += 5;
-    } else if (ex === 'burpees') {
-      // Crouch -> jump cycle, arms thrown up at the top of the jump.
-      const cyc = (Math.sin(t * 2) + 1) / 2; // 0 crouch, 1 jump
-      const jump = cyc * 14 * u;
-      const hy = hip.y - jump + (1 - cyc) * 10 * u;
-      const headY = head.y - jump;
-      g.beginPath(); g.arc(head.x, headY, 10 * u, 0, Math.PI * 2); g.fill();
-      // Kit accent: headband in the equipped kit's colour.
-      g.strokeStyle = kitColor;
-      g.lineWidth = Math.max(3, 4 * u);
-      g.beginPath(); g.moveTo(head.x - 9 * u, headY - 3 * u); g.lineTo(head.x + 9 * u, headY - 3 * u); g.stroke();
-      g.strokeStyle = color;
-      g.lineWidth = Math.max(4, 6 * u);
-      g.beginPath(); g.moveTo(cx, headY + 10 * u); g.lineTo(cx, hy); g.stroke();
-      if (cyc > 0.6) {
-        // Arms up in the jump.
-        g.beginPath(); g.moveTo(cx, headY + 14 * u); g.lineTo(cx - 18 * u, headY - 8 * u); g.stroke();
-        g.beginPath(); g.moveTo(cx, headY + 14 * u); g.lineTo(cx + 18 * u, headY - 8 * u); g.stroke();
+    const seg = function (x1, y1, x2, y2, w, col) {
+      g.strokeStyle = col;
+      g.lineWidth = w;
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    };
+    const dot = function (cx, cy, r, col) {
+      g.fillStyle = col;
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+    };
+    const lw = Math.max(3.5, 6 * K);
+    const pose = o.pose || 'idle';
+    let head, neck, hip, handL, handR, elbowL, elbowR, footL, footR, kneeL, kneeR;
+    const breathe = (o.breathe || 0) * 1.5 * K;
+    if (pose === 'bench' || pose === 'run') {
+      // Side view, horizontal body (push-ups / mountain climbers).
+      const dip = pose === 'bench' ? ab * 6 * K : 0;
+      head = { x: x + 30 * K, y: y - 16 * K - dip };
+      neck = { x: x + 20 * K, y: y - 11 * K - dip };
+      hip = { x: x - 12 * K, y: y - 9 * K - dip };
+      elbowL = { x: x + 18 * K, y: y - 3 * K };
+      elbowR = { x: x + 14 * K, y: y - 3 * K };
+      handL = { x: x + 16 * K, y: y };
+      handR = { x: x + 12 * K, y: y };
+      if (pose === 'run') {
+        kneeL = { x: x - 2 * K + sw * 6 * K, y: y - 4 * K };
+        kneeR = { x: x - 20 * K - sw * 6 * K, y: y - 4 * K };
+        footL = { x: x + 4 * K + sw * 8 * K, y: y - 1 * K };
+        footR = { x: x - 28 * K - sw * 6 * K, y: y - 1 * K };
       } else {
-        // Arms down / reaching to the floor in the crouch.
-        g.beginPath(); g.moveTo(cx, headY + 14 * u); g.lineTo(cx - 16 * u, headY + 30 * u - jump); g.stroke();
-        g.beginPath(); g.moveTo(cx, headY + 14 * u); g.lineTo(cx + 16 * u, headY + 30 * u - jump); g.stroke();
+        kneeL = { x: x - 22 * K, y: y - 5 * K };
+        kneeR = { x: x - 22 * K, y: y - 5 * K };
+        footL = { x: x - 32 * K, y: y - 2 * K };
+        footR = { x: x - 32 * K, y: y - 2 * K };
       }
-      g.beginPath(); g.moveTo(cx, hy); g.lineTo(cx - 12 * u, hip.y + 36 * u); g.stroke();
-      g.beginPath(); g.moveTo(cx, hy); g.lineTo(cx + 12 * u, hip.y + 36 * u); g.stroke();
-      this._drawCalls += 6;
-    } else { // mountain-climbers
-      const alt = Math.sin(t * 4);
-      const y = cy + 6 * u;
-      const x0 = cx - 30 * u, x1 = cx + 30 * u;
-      g.beginPath(); g.arc(x1, y - 6 * u, 9 * u, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.moveTo(x1 - 6 * u, y - 2 * u); g.lineTo(x0 + 10 * u, y); g.stroke();
-      g.beginPath(); g.moveTo(x0 + 10 * u, y); g.lineTo(x0, y + 14 * u); g.stroke();
-      // Alternating knees driving forward.
-      g.beginPath(); g.moveTo(x0 + 10 * u, y); g.lineTo(x0 + 22 * u + alt * 8 * u, y + 16 * u); g.stroke();
-      g.beginPath(); g.moveTo(x0 + 10 * u, y); g.lineTo(x0 + 22 * u - alt * 8 * u, y + 16 * u); g.stroke();
-      this._drawCalls += 5;
+    } else {
+      // Upright poses.
+      const lift = pose === 'jump' ? ab * 10 * K
+        : pose === 'climb' ? Math.max(0, sw) * 12 * K : 0;
+      const crouch = pose === 'squat' ? ab * 12 * K
+        : pose === 'climb' ? (1 - Math.max(0, sw)) * 9 * K : 0;
+      hip = { x: x, y: y - 36 * K - lift + crouch };
+      neck = { x: x, y: hip.y - 26 * K - breathe };
+      head = { x: x, y: neck.y - 11 * K };
+      if (pose === 'jump') {
+        const spread = ab;
+        handL = { x: x - (12 + spread * 16) * K, y: neck.y - (2 + spread * 16) * K };
+        handR = { x: x + (12 + spread * 16) * K, y: neck.y - (2 + spread * 16) * K };
+        elbowL = { x: x - (10 + spread * 8) * K, y: neck.y - (2 + spread * 8) * K };
+        elbowR = { x: x + (10 + spread * 8) * K, y: neck.y - (2 + spread * 8) * K };
+        kneeL = { x: x - (6 + spread * 8) * K, y: y - 18 * K - lift * 0.5 };
+        kneeR = { x: x + (6 + spread * 8) * K, y: y - 18 * K - lift * 0.5 };
+        footL = { x: x - (8 + spread * 12) * K, y: y - lift };
+        footR = { x: x + (8 + spread * 12) * K, y: y - lift };
+      } else if (pose === 'squat') {
+        handL = { x: x + 18 * K * dir, y: neck.y + 6 * K };
+        handR = { x: x + 16 * K * dir, y: neck.y + 12 * K };
+        elbowL = { x: x + 10 * K * dir, y: neck.y + 2 * K };
+        elbowR = { x: x + 9 * K * dir, y: neck.y + 7 * K };
+        kneeL = { x: x - 8 * K, y: hip.y + 14 * K };
+        kneeR = { x: x + 8 * K, y: hip.y + 14 * K };
+        footL = { x: x - 12 * K, y: y };
+        footR = { x: x + 12 * K, y: y };
+      } else if (pose === 'climb') {
+        const up = sw > 0;
+        handL = up ? { x: x - 18 * K, y: neck.y - 14 * K } : { x: x - 15 * K, y: neck.y + 24 * K };
+        handR = up ? { x: x + 18 * K, y: neck.y - 14 * K } : { x: x + 15 * K, y: neck.y + 24 * K };
+        elbowL = { x: (neck.x + handL.x) / 2, y: (neck.y + handL.y) / 2 };
+        elbowR = { x: (neck.x + handR.x) / 2, y: (neck.y + handR.y) / 2 };
+        kneeL = { x: x - 9 * K, y: hip.y + 14 * K };
+        kneeR = { x: x + 9 * K, y: hip.y + 14 * K };
+        footL = { x: x - 12 * K, y: y - (up ? 8 * K : 0) };
+        footR = { x: x + 12 * K, y: y - (up ? 8 * K : 0) };
+      } else { // idle
+        handL = { x: x - 13 * K, y: neck.y + 26 * K };
+        handR = { x: x + 13 * K, y: neck.y + 26 * K };
+        elbowL = { x: x - 12 * K, y: neck.y + 13 * K };
+        elbowR = { x: x + 12 * K, y: neck.y + 13 * K };
+        kneeL = { x: x - 7 * K, y: y - 18 * K };
+        kneeR = { x: x + 7 * K, y: y - 18 * K };
+        footL = { x: x - 7 * K, y: y };
+        footR = { x: x + 7 * K, y: y };
+      }
     }
+    // Legs: thigh (shorts) + shin (skin) + shoe.
+    seg(hip.x, hip.y, kneeL.x, kneeL.y, lw, shorts);
+    seg(hip.x, hip.y, kneeR.x, kneeR.y, lw, shorts);
+    seg(kneeL.x, kneeL.y, footL.x, footL.y, lw * 0.85, skin);
+    seg(kneeR.x, kneeR.y, footR.x, footR.y, lw * 0.85, skin);
+    dot(footL.x, footL.y, lw * 0.55, shoes);
+    dot(footR.x, footR.y, lw * 0.55, shoes);
+    // Torso: filled polygon (shirt), wider with flex.
+    const tw = (11 + flex * 3) * K;
+    g.fillStyle = shirt;
+    g.beginPath();
+    g.moveTo(neck.x - tw, neck.y + 2 * K);
+    g.lineTo(neck.x + tw, neck.y + 2 * K);
+    g.lineTo(hip.x + tw * 0.85, hip.y);
+    g.lineTo(hip.x - tw * 0.85, hip.y);
+    g.closePath(); g.fill();
+    // Arms: upper (shirt) + forearm (skin) + hand.
+    seg(neck.x, neck.y + 4 * K, elbowL.x, elbowL.y, lw * 0.9, shirt);
+    seg(neck.x, neck.y + 4 * K, elbowR.x, elbowR.y, lw * 0.9, shirt);
+    seg(elbowL.x, elbowL.y, handL.x, handL.y, lw * 0.8, skin);
+    seg(elbowR.x, elbowR.y, handR.x, handR.y, lw * 0.8, skin);
+    dot(handL.x, handL.y, lw * 0.45, skin);
+    dot(handR.x, handR.y, lw * 0.45, skin);
+    // Head: skin + hair cap + kit band.
+    dot(head.x, head.y, 9 * K, skin);
+    g.fillStyle = hair;
+    g.beginPath();
+    g.arc(head.x, head.y - 1.5 * K, 9 * K, Math.PI, 0);
+    g.fill();
+    seg(head.x - 8 * K, head.y - 3 * K, head.x + 8 * K, head.y - 3 * K, Math.max(2.5, 3.5 * K), band);
+    this._drawCalls += 12;
   }
 
   _sfx(name) {

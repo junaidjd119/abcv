@@ -34,6 +34,7 @@ const CLEAR_SAVE_KEYS = [
   'ge_gym_challenge',
   'ge_gym_adventure',
   'ge_gym_missions',
+  'ge_gym_missions_meta',
 ];
 // Never cleared by "Clear save": ge_points, ge_best_fs, ge_best_fb.
 
@@ -237,6 +238,142 @@ function showAchievement(text) {
 
 /* ---------- HUD (shared wallet) ---------- */
 
+/* Fitness Adventure character picker (per-game upgrade 2026-12-09).
+   The FA game exposes getCharacters()/selectCharacter(); this renders
+   the picker row in its panel from the live game instance. A signature
+   guard keeps it cheap and focus-safe: it only rebuilds the buttons when
+   the lock/selection state actually changed (e.g. a runner unlocked at
+   the end of a run). Called on every FA tab boot and on every coin
+   change while FA is active. */
+let faCharSignature = '';
+function renderFaCharacters() {
+  const list = $('fa-character-list');
+  if (!list) return;
+  if (
+    !game ||
+    activeGame !== 'fitness-adventure' ||
+    typeof game.getCharacters !== 'function'
+  ) {
+    if (faCharSignature !== '') {
+      list.textContent = '';
+      faCharSignature = '';
+    }
+    return;
+  }
+  const chars = game.getCharacters();
+  const sig = chars
+    .map(function (c) {
+      return c.id + ':' + (c.unlocked ? 1 : 0) + ':' + (c.selected ? 1 : 0);
+    })
+    .join('|');
+  if (sig === faCharSignature) return;
+  faCharSignature = sig;
+  list.textContent = '';
+  chars.forEach(function (c) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className =
+      'fa-character-btn' +
+      (c.selected ? ' fa-character-selected' : '') +
+      (c.unlocked ? '' : ' fa-character-locked');
+    b.setAttribute('aria-pressed', c.selected ? 'true' : 'false');
+    b.disabled = !c.unlocked;
+    b.textContent = c.unlocked
+      ? c.name
+      : '🔒 ' + c.name + ' (' + c.unlock + ' m)';
+    b.addEventListener('click', function () {
+      if (
+        game &&
+        typeof game.selectCharacter === 'function' &&
+        game.selectCharacter(c.id)
+      ) {
+        renderFaCharacters();
+      }
+    });
+    list.appendChild(b);
+  });
+  const note = $('fa-characters-note');
+  if (note) {
+    const locked = chars.filter(function (c) {
+      return !c.unlocked;
+    });
+    note.textContent = locked.length
+      ? 'Next runner: ' + locked[0].name + ' at ' + locked[0].unlock + ' m best.'
+      : 'All runners unlocked!';
+  }
+}
+
+/* Gym Simulator shop (per-game upgrade 2026-12-09). The game exposes
+   getShop() (prices live there, next to the buy methods); this renders
+   the shop row in the gym panel from the live game instance. A signature
+   guard keeps it cheap: it only rebuilds the buttons when coins or
+   ownership actually changed. Unaffordable buttons stay clickable so the
+   game's own "Not enough coins" toast can explain the price; only owned /
+   maxed items are disabled. Called on every gym boot and on every coin
+   change while the gym is active. */
+let gymShopSignature = '';
+function renderGymShop() {
+  const list = $('gym-shop-list');
+  if (!list) return;
+  if (
+    !game ||
+    activeGame !== 'gym-simulator' ||
+    typeof game.getShop !== 'function'
+  ) {
+    if (gymShopSignature !== '') {
+      list.textContent = '';
+      gymShopSignature = '';
+    }
+    return;
+  }
+  let shop = null;
+  try {
+    shop = game.getShop();
+  } catch (_e) {
+    return;
+  }
+  if (!shop || !Array.isArray(shop.items)) return;
+  const sig =
+    shop.items
+      .map(function (it) {
+        return it.id + ':' + (it.owned ? 1 : 0) + ':' + it.price;
+      })
+      .join('|') + '|coins:' + shop.coins;
+  if (sig === gymShopSignature) return;
+  gymShopSignature = sig;
+  list.textContent = '';
+  shop.items.forEach(function (it) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className =
+      'gym-shop-btn' +
+      (it.owned ? ' gym-shop-owned' : '') +
+      (it.owned || shop.coins >= it.price ? '' : ' gym-shop-poor');
+    b.disabled = it.owned;
+    b.textContent = it.owned
+      ? '✓ ' + it.name + ' — ' + it.detail
+      : it.name + ' — ' + it.detail + ' · 🪙' + it.price;
+    b.addEventListener('click', function () {
+      if (!game) return;
+      try {
+        if (it.kind === 'unlock') game.buyUnlock(it.id);
+        else game.buyUpgrade(it.id);
+      } catch (_e) {
+        /* the game toasts failures itself */
+      }
+      renderGymShop();
+    });
+    list.appendChild(b);
+  });
+  const note = $('gym-shop-note');
+  if (note) {
+    note.textContent =
+      'Your coins: 🪙' +
+      shop.coins +
+      ' — earn more by finishing sets and challenges.';
+  }
+}
+
 function updateHudCoins(total) {
   totalCoins = total;
   if (total !== lastCoinsShown) {
@@ -277,6 +414,13 @@ function updateHudCoins(total) {
 /* ---------- daily missions + progress (shared, shell-owned) ---------- */
 
 const MISSIONS_KEY = 'ge_gym_missions';
+// Last-seen totals, updated on every mission read: the day-rollover
+// snapshot below uses THESE, not the live totals. A new day's state can be
+// created mid-day (e.g. new code first running after a deploy, or the app
+// opened late), and snapshotting the live totals then would silently eat
+// the play that already happened today (seen live after PR #98: a 10-rep
+// set stayed 0/10 because the snapshot was taken after the set).
+const MISSIONS_META_KEY = 'ge_gym_missions_meta';
 const MISSION_DEFS = [
   {
     id: 'gym-set',
@@ -334,6 +478,16 @@ const ACHIEVEMENT_LABELS = {
   'hiit-survivor': 'HIIT survivor',
   'first-50-round': 'First 50-point round',
   'combo-20': 'Combo x20',
+  'perfect-50': '50 perfect reps',
+  'physique-80': 'Physique 80 — elite',
+  'trophy-3': '3 competition wins',
+  'rival-beaten': 'Beat your rival',
+  'cosmetic-headband': 'Unlocked: Headband',
+  'cosmetic-gold-belt': 'Unlocked: Gold Belt',
+  'cosmetic-cape': 'Unlocked: Champion Cape',
+  'cosmetic-wristbands': 'Unlocked: Wristbands',
+  'cosmetic-sunglasses': 'Unlocked: Sunglasses',
+  'daily-goal': 'Daily goal smashed',
   'first-500': 'First 500 m run',
   'club-1000': '1,000 m club',
   'shakes-10': '10 shakes in one run',
@@ -367,12 +521,26 @@ function loadMissionState() {
       snapshot: { reps: 0, coins: 0 },
       claimed: {},
     };
-    // Snapshot today's starting totals once, at the first load of the day.
+    // Snapshot the day's starting totals from the last-seen record (see
+    // MISSIONS_META_KEY), NOT the live totals: this state can be created
+    // mid-day, after play already happened, and the live totals would bake
+    // that play into the baseline (progress 0/10 after a set — seen live
+    // after PR #98). With no last-seen record (first run ever) the live
+    // totals are the only baseline available. Math.min guards a save reset.
     try {
+      const meta = readJson(MISSIONS_META_KEY, null);
       const sim = readJson('ge_gym_sim_settings', {});
-      stored.snapshot.reps =
+      const liveReps =
         typeof sim.totalReps === 'number' ? sim.totalReps : 0;
-      stored.snapshot.coins = loadCoins();
+      const liveCoins = loadCoins();
+      stored.snapshot.reps =
+        meta && typeof meta.reps === 'number'
+          ? Math.min(meta.reps, liveReps)
+          : liveReps;
+      stored.snapshot.coins =
+        meta && typeof meta.coins === 'number'
+          ? Math.min(meta.coins, liveCoins)
+          : liveCoins;
     } catch (_e) {
       /* snapshots stay 0 */
     }
@@ -397,14 +565,27 @@ function missionProgress() {
   const stored = loadMissionState();
   const sim = readJson('ge_gym_sim_settings', {});
   const adv = readJson('ge_gym_adventure', {});
+  const totalReps = typeof sim.totalReps === 'number' ? sim.totalReps : 0;
+  const coins = loadCoins();
+  // Remember the latest totals: the next day-rollover snapshot uses these
+  // as the baseline (see MISSIONS_META_KEY), so play that happens before
+  // the new day's state is first created still counts.
+  try {
+    localStorage.setItem(
+      MISSIONS_META_KEY,
+      JSON.stringify({ reps: totalReps, coins: coins })
+    );
+  } catch (_e) {
+    /* best-effort */
+  }
   return {
     stored: stored,
     state: {
       today: stored.date,
       snap: stored.snapshot,
       claimed: stored.claimed,
-      totalReps: typeof sim.totalReps === 'number' ? sim.totalReps : 0,
-      coins: loadCoins(),
+      totalReps: totalReps,
+      coins: coins,
       lastRun: adv.lastRun || null,
     },
   };
@@ -588,6 +769,11 @@ function makeHooks() {
     audio: audio,
     onCoins: function (total) {
       updateHudCoins(total);
+      // A run-end coin award can unlock a new FA runner; refresh the
+      // picker (signature-guarded, so mid-run coin collects are no-ops).
+      if (activeGame === 'fitness-adventure') renderFaCharacters();
+      // Coin changes also re-price the Gym Shop buttons.
+      if (activeGame === 'gym-simulator') renderGymShop();
     },
     onToast: function (msg) {
       if (msg) showToast(msg, 2500);
@@ -907,6 +1093,7 @@ async function bootGym() {
   show(instructions);
   updateGymObjectives();
   bindGymChallenges();
+  renderGymShop();
 }
 
 // Boot any game on first visit to its tab. Games 2-4 carry their own
@@ -925,6 +1112,7 @@ async function bootGame(id) {
     const inst = await initGameInstance(id);
     if (!inst) return; // superseded by a tab switch while loading
     showInstructions(id);
+    renderFaCharacters();
   } catch (err) {
     showToast(
       reg.title + ' could not start: ' +
@@ -1080,6 +1268,11 @@ function stopGameInstance() {
   hide($('hud'));
   hide($('pause-overlay'));
   hide($('settings-panel'));
+  // A toast fired by the outgoing game (e.g. a hit toast) must not linger
+  // on the next game's tab — seen live after PR #98 (an FA hit toast on
+  // the Gym tab after a mid-run switch).
+  hide($('toast'));
+  hide($('achievement-toast'));
   if (document.pointerLockElement) {
     try {
       document.exitPointerLock();

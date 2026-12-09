@@ -10,26 +10,64 @@
 // exercise is shown at a time with an animated 2D figure demonstrating it.
 // A marker sweeps across a timing bar; press Space or tap REP while the
 // marker is in the green (perfect) or teal (good) zone. Perfect = +2,
-// good = +1, outside = miss (combo resets). 3 misses in a row ends the
-// round early ("gassed out"). Every 3rd round is a HIIT round: 20 s,
-// double points, faster sweep, narrower zones.
+// good = +1, outside = miss (combo resets). HIIT rounds pay double.
+// 3 misses in a row ends the round early ("gassed out") — 4 on easy,
+// 3 on normal, 2 on hard. Every 3rd round is a HIIT round: 20 s,
+// double points, faster sweep, narrower zones. Every 10-combo = +5
+// bonus points. A finished round pays coins: floor(round points / 10)
+// + 5. Practice mode has no timer, no gas-out and no coins, and its
+// marker speed is adjustable (0.5x–1.5x).
+//
+// Scoring is DELIBERATELY unchanged from PR #98: perfect +2 (not +3 —
+// the +3 figure in the per-game brief is wrong; the code, the overlay
+// copy and the how-to all say +2). Any correction to scoring would
+// need a verified bug; none was found.
+//
+// Frame-rate fairness: the marker position is derived from the wall
+// clock (absolute sweep phase), never integrated per frame, so it
+// tracks real time at 5 fps exactly as at 120 fps. Pause/resume and
+// mid-round speed/difficulty changes re-anchor the sweep so the
+// marker never jumps.
 
 import { loadCoins, addCoins } from './economy.js';
 
 const SAVE_KEY = 'ge_gym_challenge';
 
 const EXERCISES = [
-  { id: 'jumping-jacks', name: 'Jumping Jacks', short: 'Jumping Jacks' },
-  { id: 'push-ups', name: 'Push-ups', short: 'Push-ups' },
-  { id: 'squats', name: 'Squats', short: 'Squats' },
-  { id: 'burpees', name: 'Burpees', short: 'Burpees' },
-  { id: 'mountain-climbers', name: 'Mountain Climbers', short: 'Mountain Climbers' },
+  { id: 'jumping-jacks', name: 'Jumping Jacks', short: 'Jumping Jacks', color: '#5eead4' },
+  { id: 'push-ups', name: 'Push-ups', short: 'Push-ups', color: '#fb923c' },
+  { id: 'squats', name: 'Squats', short: 'Squats', color: '#4ade80' },
+  { id: 'burpees', name: 'Burpees', short: 'Burpees', color: '#f472b6' },
+  { id: 'mountain-climbers', name: 'Mountain Climbers', short: 'Mountain Climbers', color: '#60a5fa' },
 ];
 
 const ROUND_SECONDS = 30;
 const HIIT_SECONDS = 20;
 const REST_SECONDS = 5;
 const COINS_PER_ROUND = 5;
+const COMBO_BONUS_EVERY = 10;
+const COMBO_BONUS_POINTS = 5;
+// One physical tap / press is one rep. A second doRep() inside this
+// window is dropped (defence in depth: the shell already dedupes held
+// keys and owns Space on focused buttons; this also covers a fast
+// double-fire from touch pointerdown + click).
+const REP_DEBOUNCE_MS = 60;
+const PRACTICE_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5];
+
+// Round patterns. Every 3rd round is HIIT (pattern 'hiit'); the other
+// rounds cycle steady / sprint / precision / sprint over the non-HIIT
+// count, so no two back-to-back rounds feel the same and the tighter
+// precision rounds are always compensated with a slower bar.
+const PATTERNS = ['steady', 'sprint', 'precision', 'sprint'];
+const PATTERN_SPEED = { steady: 1, sprint: 1.15, precision: 0.85, hiit: 1 };
+const PATTERN_PERFECT = { steady: 1, sprint: 1, precision: 0.85, hiit: 1 };
+const PATTERN_GOOD = { steady: 1, sprint: 1.15, precision: 1, hiit: 1 };
+const PATTERN_LABEL = {
+  steady: 'Steady',
+  sprint: 'Sprint — faster bar, wider good zone',
+  precision: 'Precision — slower bar, tighter perfect zone',
+  hiit: 'HIIT Blitz — double points!',
+};
 
 function loadJSON(key, fallback) {
   try {
@@ -57,6 +95,18 @@ function yesterdayStr() {
   const dt = new Date();
   dt.setDate(dt.getDate() - 1);
   return todayStr(dt);
+}
+
+function dayOfYear(d) {
+  const dt = d || new Date();
+  const start = new Date(dt.getFullYear(), 0, 0);
+  return Math.floor((dt - start) / 86400000);
+}
+
+// Daily challenge target: deterministic from the date, 80/100/120/140.
+// Same target for every player on the same day; no server needed.
+function dailyTargetFor(d) {
+  return 80 + ((dayOfYear(d) % 4) * 20);
 }
 
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -91,6 +141,10 @@ export class WorkoutChallengeGame {
     this.totalReps = 0;
     this._achieved = new Set();
     this._hintsSeen = {};
+    // Daily challenge (added 2026-12-09; old saves load without it).
+    this.todayDate = '';
+    this.todayPoints = 0;
+    this.dailyTarget = dailyTargetFor();
 
     // Session / round state.
     // phase: 'idle' | 'playing' | 'rest'
@@ -113,24 +167,35 @@ export class WorkoutChallengeGame {
     this._roundCoins = 0;
     this._lastRoundScore = 0;
     this._pausedAt = 0;
+    this._roundHadPractice = false; // true if the round ever ran in practice mode
 
     // Practice mode (no timer, no gas-out, no coins) + difficulty.
     this.practice = false;
+    this.practiceSpeed = 1; // marker speed multiplier, practice only
     this.difficulty = 'normal';
     this._exerciseOrder = null; // shuffled per session
+    this._orderCycle = 0; // reshuffled every 5-round cycle
 
-    // Timing-bar sweep. _marker is 0..1; _sweepPhase advances and is
-    // folded into a ping-pong triangle wave each frame.
-    this._marker = 0.5;
+    // Timing-bar sweep. The marker is derived from the WALL CLOCK:
+    // _sweepPhase = (now - _sweepT0) / 1000 * _sweepRate (traversals),
+    // folded into a ping-pong triangle wave each frame. No per-frame
+    // integration, so the marker is frame-rate independent. _sweepT0 is
+    // re-anchored whenever the rate changes or the game resumes, which
+    // preserves the current marker position exactly.
+    this._marker = 0;
     this._sweepPhase = 0;
-    this._sweepDir = 1;
+    this._sweepT0 = 0;
+    this._sweepRate = 0;
 
     // Figure animation + rep flash.
     this._figPhase = 0;
     this._repFlash = 0; // 1 just after a rep, decays to 0
     this._repFlashKind = ''; // 'perfect' | 'good' | 'miss'
+    this._lastRepAt = -1e9; // ms clock of the last accepted rep (debounce)
 
     this._popups = []; // {x, y, text, color, life}
+    this._particles = []; // {x, y, vx, vy, life, color, size}
+    this._rings = []; // {x, y, r, maxR, life, color}
     this._celebrateUntil = 0; // ms clock until combo celebration ends
 
     this._keysDown = new Set();
@@ -147,6 +212,12 @@ export class WorkoutChallengeGame {
     this._w = 800;
     this._h = 450;
     this._els = {};
+    this._hudEl = null; // .wc-hud strip (measured so canvas bars clear it)
+    this._reserveCache = 158; // px reserved at the canvas bottom (measured)
+    this._reserveAt = -1e9; // ms clock of the last reserve measurement
+    this._reserveWH = ''; // w/h the cached reserve was measured at
+    this._speedLabel = null; // practice-speed <label> (created dynamically)
+    this._speedSelect = null;
     this._bound = []; // {el, ev, fn} for dispose()
     this._hudLast = 0;
     this._hudCache = {};
@@ -155,7 +226,7 @@ export class WorkoutChallengeGame {
     this._onResize = this._onResize.bind(this);
   }
 
-  // ---------- save / streak ----------
+  // ---------- save / streak / daily ----------
 
   _loadSave() {
     const s = loadJSON(SAVE_KEY, null);
@@ -171,6 +242,19 @@ export class WorkoutChallengeGame {
       if (s.hintsSeen && typeof s.hintsSeen === 'object') this._hintsSeen = s.hintsSeen;
       if (typeof s.practice === 'boolean') this.practice = s.practice;
       if (s.difficulty === 'easy' || s.difficulty === 'normal' || s.difficulty === 'hard') this.difficulty = s.difficulty;
+      // New fields (2026-12-09): old saves simply lack them and fall
+      // back to defaults — an old save must load cleanly.
+      if (typeof s.practiceSpeed === 'number' && PRACTICE_SPEEDS.indexOf(s.practiceSpeed) !== -1) {
+        this.practiceSpeed = s.practiceSpeed;
+      }
+      if (typeof s.todayDate === 'string') this.todayDate = s.todayDate;
+      if (typeof s.todayPoints === 'number') this.todayPoints = Math.max(0, s.todayPoints);
+    }
+    // New day → today's progress resets (target is date-derived).
+    this.dailyTarget = dailyTargetFor();
+    if (this.todayDate !== todayStr()) {
+      this.todayDate = todayStr();
+      this.todayPoints = 0;
     }
   }
 
@@ -187,11 +271,19 @@ export class WorkoutChallengeGame {
       hintsSeen: this._hintsSeen,
       practice: this.practice,
       difficulty: this.difficulty,
+      practiceSpeed: this.practiceSpeed,
+      todayDate: this.todayDate,
+      todayPoints: this.todayPoints,
     });
   }
 
   _updateStreak() {
     const today = todayStr();
+    if (this.todayDate !== today) {
+      this.todayDate = today;
+      this.todayPoints = 0;
+      this.dailyTarget = dailyTargetFor();
+    }
     if (this.lastPlayed === today) return; // already counted today
     if (this.lastPlayed === yesterdayStr()) this.streak += 1;
     else this.streak = 1;
@@ -200,7 +292,7 @@ export class WorkoutChallengeGame {
     this._save();
   }
 
-  // ---------- difficulty ----------
+  // ---------- difficulty / patterns ----------
 
   _isHiit(round) { return round % 3 === 0; }
 
@@ -217,6 +309,16 @@ export class WorkoutChallengeGame {
     return this.difficulty === 'easy' ? 4 : this.difficulty === 'hard' ? 2 : 3;
   }
 
+  // Round pattern: 'hiit' on every 3rd round, otherwise steady /
+  // sprint / precision / sprint over the non-HIIT count.
+  _pattern(round) {
+    if (this._isHiit(round)) return 'hiit';
+    const nonHiit = round - Math.floor(round / 3);
+    return PATTERNS[(nonHiit - 1) % PATTERNS.length];
+  }
+
+  _patternLabel(round) { return PATTERN_LABEL[this._pattern(round)]; }
+
   // Traversals of the bar per second (ping-pong). Round 1 slow, faster later.
   _sweepSpeed(round) {
     let s = 0.55 + (round - 1) * 0.07;
@@ -225,10 +327,19 @@ export class WorkoutChallengeGame {
     return Math.min(s, 1.4);
   }
 
+  // Effective sweep rate: base speed x pattern factor x practice speed
+  // (practice speed applies ONLY in practice mode).
+  _computeSweepRate(round) {
+    let r = this._sweepSpeed(round) * PATTERN_SPEED[this._pattern(round)];
+    if (this.practice) r *= this.practiceSpeed;
+    return Math.min(r, 1.6);
+  }
+
   _perfectHalf(round) {
     let h = Math.max(0.04, 0.08 - (round - 1) * 0.006);
     if (this._isHiit(round)) h *= 0.8;
     h *= this.difficulty === 'easy' ? 1.25 : this.difficulty === 'hard' ? 0.85 : 1;
+    h *= PATTERN_PERFECT[this._pattern(round)];
     return h;
   }
 
@@ -236,12 +347,32 @@ export class WorkoutChallengeGame {
     let h = Math.max(0.11, 0.18 - (round - 1) * 0.005);
     if (this._isHiit(round)) h *= 0.85;
     h *= this.difficulty === 'easy' ? 1.2 : this.difficulty === 'hard' ? 0.9 : 1;
+    h *= PATTERN_GOOD[this._pattern(round)];
     return h;
   }
 
   _exerciseForRound(round) {
-    if (!this._exerciseOrder) this._exerciseOrder = EXERCISES.slice();
+    const cycle = Math.floor((round - 1) / EXERCISES.length);
+    if (!this._exerciseOrder || this._orderCycle !== cycle) {
+      // Fresh shuffle every 5-round cycle, so rounds 6-10 do not just
+      // replay rounds 1-5 in the same order.
+      const order = EXERCISES.slice();
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+      }
+      this._exerciseOrder = order;
+      this._orderCycle = cycle;
+    }
     return this._exerciseOrder[(round - 1) % this._exerciseOrder.length];
+  }
+
+  // Re-anchor the absolute sweep so the marker stays exactly where it
+  // is when the rate changes (difficulty / practice-speed change) or
+  // the game resumes from pause.
+  _reanchorSweep(now) {
+    if (!this._sweepRate || this._sweepRate <= 0) return;
+    this._sweepT0 = now - (this._sweepPhase / this._sweepRate) * 1000;
   }
 
   // ---------- init / DOM binding ----------
@@ -273,6 +404,48 @@ export class WorkoutChallengeGame {
     this._bound.push({ el: el, ev: ev, fn: fn });
   }
 
+  // Practice-speed control: the HTML has no element for it (HTML is
+  // owned by the shell and must not be edited), so it is built here
+  // and appended to the existing .wc-mode-row. It reuses the row's
+  // existing label/select styling; css-snippet.css only adds the
+  // small-screen rule. Hidden unless practice mode is on.
+  _buildSpeedControl() {
+    if (typeof document === 'undefined' || !document.createElement) return;
+    const practiceBtn = this._els['wc-btn-practice'];
+    const row = practiceBtn && practiceBtn.parentElement;
+    if (!row || typeof row.appendChild !== 'function') return;
+    const label = document.createElement('label');
+    label.textContent = 'Practice speed ';
+    const select = document.createElement('select');
+    select.id = 'wc-practice-speed';
+    select.setAttribute('aria-label', 'Practice marker speed');
+    for (const v of PRACTICE_SPEEDS) {
+      const opt = document.createElement('option');
+      opt.value = String(v);
+      opt.textContent = v + '×';
+      select.appendChild(opt);
+    }
+    select.value = String(this.practiceSpeed);
+    label.appendChild(select);
+    row.appendChild(label);
+    this._speedLabel = label;
+    this._speedSelect = select;
+    this._on(select, 'change', () => {
+      const v = parseFloat(select.value);
+      if (PRACTICE_SPEEDS.indexOf(v) !== -1) {
+        this.practiceSpeed = v;
+        this._save();
+        // Live-apply: recompute the rate and re-anchor so the marker
+        // does not jump when the speed changes mid-round.
+        if (this.phase === 'playing' && this.practice) {
+          this._sweepRate = this._computeSweepRate(this.round);
+          this._reanchorSweep(this._clock || this._now());
+        }
+        this._updateHud(true);
+      }
+    });
+  }
+
   _bindPanel() {
     const ids = [
       'btn-play-workout-challenge', 'wc-btn-rep', 'wc-btn-start-round',
@@ -282,6 +455,13 @@ export class WorkoutChallengeGame {
       'wc-overlay', 'wc-best-line',
     ];
     for (const id of ids) this._els[id] = this._el(id);
+    // The HUD strip sits over the canvas; measure it so the canvas
+    // timer bar is drawn below it instead of underneath it.
+    try {
+      const parent = this.canvas && this.canvas.parentElement;
+      this._hudEl = parent && parent.querySelector
+        ? parent.querySelector('.wc-hud') : null;
+    } catch (e) { this._hudEl = null; }
 
     // Play: start the RAF loop (if needed) and begin round 1.
     this._on(this._els['btn-play-workout-challenge'], 'click', () => {
@@ -307,12 +487,12 @@ export class WorkoutChallengeGame {
     this._on(this._els['wc-btn-practice'], 'click', () => {
       this.practice = !this.practice;
       this._save();
-      // Toggling mid-round: practice on clears the timer; off restarts it.
-      if (this.phase === 'playing') {
-        this._roundEndsAt = this.practice
-          ? Infinity
-          : this._now() + this._roundSeconds(this.round) * 1000;
-      }
+      // A mode change mid-round RESTARTS the round fresh. This closes
+      // the practice exploit: reps banked with no timer / no gas-out
+      // used to survive a toggle-off and then pay coins when the round
+      // completed. A practice round can now never pay coins or set a
+      // best (see _endRound's _roundHadPractice guard).
+      if (this.phase === 'playing') this._startRound(this.round);
       this._refreshPracticeUI();
       this._updateHud(true);
     });
@@ -323,10 +503,15 @@ export class WorkoutChallengeGame {
         if (diff.value === 'easy' || diff.value === 'normal' || diff.value === 'hard') {
           this.difficulty = diff.value;
           this._save();
+          if (this.phase === 'playing') {
+            this._sweepRate = this._computeSweepRate(this.round);
+            this._reanchorSweep(this._clock || this._now());
+          }
           this._updateHud(true);
         }
       });
     }
+    this._buildSpeedControl();
     this._refreshPracticeUI();
     // Tapping the canvas itself is also a rep (thumb play on mobile).
     this._on(this.canvas, 'pointerdown', () => { this.doRep(); });
@@ -338,6 +523,11 @@ export class WorkoutChallengeGame {
     if (!b) return;
     b.setAttribute('aria-pressed', String(this.practice));
     b.textContent = this.practice ? 'Practice mode: ON' : 'Practice mode';
+    if (this._speedLabel) {
+      // The select only makes sense while practising; hide it otherwise.
+      this._speedLabel.hidden = !this.practice;
+    }
+    if (this._speedSelect) this._speedSelect.value = String(this.practiceSpeed);
   }
 
   _ensureAudio() {
@@ -397,6 +587,9 @@ export class WorkoutChallengeGame {
     if (pausedMs > 0) {
       if (this._roundEndsAt) this._roundEndsAt += pausedMs;
       if (this._restEndsAt) this._restEndsAt += pausedMs;
+      // The absolute sweep must shift by the same amount, or the
+      // marker would jump forward by the paused duration.
+      if (this._sweepT0) this._sweepT0 += pausedMs;
     }
     this._paused = false;
     this._lastT = this._now();
@@ -474,6 +667,12 @@ export class WorkoutChallengeGame {
     if (code) this._keysDown.delete(code);
   }
 
+  // The shell calls this on window blur so a key held across the blur
+  // never stays stuck as "down" when the player comes back.
+  clearKeys() {
+    this._keysDown.clear();
+  }
+
   // No joystick in this game; the shell may still call it — accept and ignore.
   setMoveVector(_x, _y) { /* not used: timing game, no movement */ }
 
@@ -490,6 +689,7 @@ export class WorkoutChallengeGame {
       const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
     }
     this._exerciseOrder = order;
+    this._orderCycle = 0;
     this._showOverlay(false);
     this._startRound(1);
     this.start(); // starts the RAF loop if not already running
@@ -508,11 +708,17 @@ export class WorkoutChallengeGame {
     this.goodCount = 0;
     this.missCount = 0;
     this._missStreak = 0;
-    this._marker = 0.5;
+    // The marker starts at the LEFT EDGE (0), not dead centre: starting
+    // at 0.5 used to hand the player a free perfect on the first tap.
+    this._marker = 0;
     this._sweepPhase = 0;
-    this._sweepDir = 1;
+    this._sweepRate = this._computeSweepRate(round);
+    this._sweepT0 = now;
     this._repFlash = 0;
+    this._particles = [];
+    this._rings = [];
     this.phase = 'playing';
+    this._roundHadPractice = this.practice;
     // Practice mode has no round timer (Infinity never ends the round).
     this._roundEndsAt = this.practice ? Infinity : now + this._roundSeconds(round) * 1000;
     this._restEndsAt = 0;
@@ -521,7 +727,7 @@ export class WorkoutChallengeGame {
     this.hooks.onExercise({ equipment: this.exercise.id, reps: 0, total: 0 });
     this.hooks.onToast(
       (hiit ? 'HIIT Round ' + round + ' — ' : 'Round ' + round + ' — ') +
-      this.exercise.name + (hiit ? ' (double points!)' : '')
+      this.exercise.name + ' • ' + this._patternLabel(round)
     );
     this._sfx('click');
     this._refreshHint();
@@ -547,8 +753,21 @@ export class WorkoutChallengeGame {
     this._restReason = completed ? 'complete' : 'gassed';
     this._nextRound = completed ? this.round + 1 : this.round;
 
+    // Daily challenge: every round's points count towards today.
+    if (this.todayDate !== todayStr()) {
+      this.todayDate = todayStr();
+      this.todayPoints = 0;
+      this.dailyTarget = dailyTargetFor();
+    }
+    this.todayPoints += this.score;
+
     let coins = 0;
-    if (completed) {
+    // Coins + bests ONLY for a real (never-practice) completed round.
+    // A round that ever ran in practice mode pays nothing and sets no
+    // best — this is the second half of the practice-exploit fix (the
+    // first half is the restart-on-toggle in the practice handler).
+    const countsForRewards = completed && !this.practice && !this._roundHadPractice;
+    if (countsForRewards) {
       coins = Math.floor(this.score / 10) + COINS_PER_ROUND;
       this._roundCoins = coins;
       if (coins > 0) {
@@ -557,16 +776,23 @@ export class WorkoutChallengeGame {
         this._addPopup('+ ' + coins + ' coins', '#fbbf24');
         this._sfx('coin');
       }
+      if (this.score > this.bestRound) this.bestRound = this.score;
+      if (this.totalScore > this.bestTotal) this.bestTotal = this.totalScore;
+    } else {
+      this._roundCoins = 0;
     }
-    if (this.score > this.bestRound) this.bestRound = this.score;
-    if (this.totalScore > this.bestTotal) this.bestTotal = this.totalScore;
+    if (this.todayPoints >= this.dailyTarget) {
+      this._checkAchievement('daily-goal', 'Daily goal smashed — ' + this.dailyTarget + ' pts!');
+    }
     this._save();
 
     if (completed) {
       this._sfx('success');
+      this._burst(this._w / 2, this._h * 0.42, 18, '#fbbf24');
       this.hooks.onToast(
         'Round ' + this.round + ' done: ' + this.score + ' pts' +
-        (coins > 0 ? ' — +' + coins + ' coins' : '')
+        (coins > 0 ? ' — +' + coins + ' coins' : '') +
+        (this._roundHadPractice ? ' (practice — no coins)' : '')
       );
       if (this._isHiit(this.round)) this._checkAchievement('hiit-survivor', 'HIIT survivor');
       if (this.score >= 50) this._checkAchievement('first-50-round', 'First 50-point round');
@@ -585,10 +811,17 @@ export class WorkoutChallengeGame {
 
   // The rep the player just attempted. Reads the current marker position.
   // Exactly one rep per call; callers (button, canvas tap, Space) each
-  // produce one call, and onKeyDown dedupes held keys.
+  // produce one call, onKeyDown dedupes held keys, and a 60 ms debounce
+  // drops any second call from a double-fired tap. Scoring (unchanged
+  // from PR #98): perfect +2, good +1, miss 0, HIIT doubles the points,
+  // every 10-combo +5. A finished round pays floor(score/10) + 5 coins.
   doRep() {
     if (this.phase !== 'playing' || this._paused) return null;
     const now = this._clock || this._now();
+    if (now - this._lastRepAt < REP_DEBOUNCE_MS) {
+      return { kind: 'debounced', gained: 0, bonus: 0, combo: this.combo, score: this.score };
+    }
+    this._lastRepAt = now;
     const perfectHalf = this._perfectHalf(this.round);
     const goodHalf = this._goodHalf(this.round);
     const d = Math.abs(this._marker - 0.5);
@@ -621,13 +854,24 @@ export class WorkoutChallengeGame {
     this.score += gained;
     if (this.combo > this.bestCombo) this.bestCombo = this.combo;
 
+    // Hit feedback at the marker: an expanding ring + particles.
+    const bar = this._barGeom();
+    const mx = bar.x + this._marker * bar.w;
+    const my = bar.y + bar.h / 2;
+    this._rings.push({
+      x: mx, y: my, r: 8, maxR: 42, life: 1,
+      color: kind === 'perfect' ? '#2dd4bf' : kind === 'good' ? '#5eead4' : '#ef4444',
+    });
+    if (kind === 'perfect') this._burst(mx, my, 6, '#2dd4bf');
+
     // Combo bonus: every 10-combo = +5 points + celebration.
     let bonus = 0;
-    if (kind !== 'miss' && this.combo > 0 && this.combo % 10 === 0) {
-      bonus = 5;
+    if (kind !== 'miss' && this.combo > 0 && this.combo % COMBO_BONUS_EVERY === 0) {
+      bonus = COMBO_BONUS_POINTS;
       this.score += bonus;
       this._celebrateUntil = now + 1200;
       this._addPopup('COMBO x' + this.combo + '! +' + bonus, '#fbbf24');
+      this._burst(mx, my, 16, '#fbbf24');
       this.hooks.onToast('COMBO x' + this.combo + '! +' + bonus + ' bonus points');
       this._sfx('success');
     }
@@ -659,8 +903,25 @@ export class WorkoutChallengeGame {
   }
 
   _addPopup(text, color) {
-    this._popups.push({ x: this._w / 2, y: this._h * 0.42, text: text, color: color, life: 1 });
+    // Popups sit in the free band between the figure and the zone
+    // label — NOT at the figure centre, where they collided with the
+    // big PERFECT!/Good!/MISS flash word.
+    const L = this._layout();
+    this._popups.push({ x: this._w / 2, y: L.labelY - 24, text: text, color: color, life: 1 });
     if (this._popups.length > 4) this._popups.shift();
+  }
+
+  _burst(x, y, n, color) {
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.6;
+      const sp = 60 + Math.random() * 140;
+      this._particles.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40,
+        life: 1, color: color, size: 2 + Math.random() * 3,
+      });
+    }
+    if (this._particles.length > 120) this._particles.splice(0, this._particles.length - 120);
   }
 
   // First-time contextual hints; each fades (and is remembered) after
@@ -714,14 +975,15 @@ export class WorkoutChallengeGame {
     this._setText('wc-exercise', this.exercise.name);
     this._setText('wc-best-line',
       'Best round: ' + this.bestRound + ' pts  •  Best total: ' + this.bestTotal +
-      ' pts  •  Day streak: ' + this.streak);
+      ' pts  •  Day streak: ' + this.streak +
+      '  •  Daily: ' + this.todayPoints + '/' + this.dailyTarget + ' pts');
     let status = '';
     if (this.phase === 'idle') status = 'Press Play — 30 seconds, hit the green zone!';
     else if (this.phase === 'playing') status = this.practice
-      ? 'Practice mode — no timer, no coins'
+      ? 'Practice mode — no timer, no coins • Speed ' + this.practiceSpeed + '×'
       : this._isHiit(this.round)
         ? 'HIIT round — double points, faster bar!'
-        : 'Round ' + this.round + ' — ' + this.exercise.name;
+        : 'Round ' + this.round + ' — ' + this.exercise.name + ' • ' + this._patternLabel(this.round);
     else if (this.phase === 'rest') {
       const counts = '  •  Perfect: ' + this.perfectCount + '  •  Good: ' + this.goodCount + '  •  Miss: ' + this.missCount;
       status = this._restReason === 'gassed'
@@ -756,10 +1018,13 @@ export class WorkoutChallengeGame {
       this._frameTimeSum -= this._frameTimes.shift();
     }
 
-    // Sweep the marker (ping-pong triangle wave).
+    // Sweep the marker from the WALL CLOCK (frame-rate independent):
+    // phase = elapsed seconds x traversals/second, folded into a
+    // ping-pong triangle wave. At 5 fps the marker is in exactly the
+    // same place as at 120 fps.
     if (this.phase === 'playing') {
-      this._sweepPhase += this._sweepSpeed(this.round) * dt;
-      const cyc = this._sweepPhase % 2;
+      this._sweepPhase = (now - this._sweepT0) / 1000 * this._sweepRate;
+      const cyc = ((this._sweepPhase % 2) + 2) % 2;
       this._marker = cyc <= 1 ? cyc : 2 - cyc;
       this._figPhase += dt * (this._isHiit(this.round) ? 2.2 : 1.6);
       if (this._repFlash > 0) this._repFlash = Math.max(0, this._repFlash - dt * 2.5);
@@ -777,6 +1042,18 @@ export class WorkoutChallengeGame {
 
     for (const p of this._popups) p.life -= dt * 0.8;
     this._popups = this._popups.filter((p) => p.life > 0);
+    for (const pt of this._particles) {
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vy += 260 * dt;
+      pt.life -= dt * 1.4;
+    }
+    this._particles = this._particles.filter((pt) => pt.life > 0);
+    for (const r of this._rings) {
+      r.r += (r.maxR - r.r) * dt * 8;
+      r.life -= dt * 2.2;
+    }
+    this._rings = this._rings.filter((r) => r.life > 0);
 
     this._updateHud(false);
     this._render(now);
@@ -802,6 +1079,88 @@ export class WorkoutChallengeGame {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  // ---------- layout ----------
+  //
+  // The DOM HUD strip (top) and the status/hint/reps pills + controls
+  // (bottom ~158 px) are drawn OVER the canvas. The old fixed fractions
+  // put the timing bar at 0.70h — at 390 px wide (frame 477 tall) that
+  // is y≈334, directly underneath the status pill (bottom:122px), so the
+  // pill covered the middle of the bar. The layout below is computed
+  // from the measured HUD height and a reserved bottom zone, so every
+  // canvas element clears the DOM overlays at any width.
+
+  // Bottom reserve: distance from the canvas bottom to the top of the
+  // highest DOM overlay (controls row + status/hint/reps pills), so no
+  // canvas drawing ever sits underneath a DOM pill or button. Measured
+  // from the live DOM (throttled to ~1 s + resize) because the pills
+  // move: at <=480px the controls wrap to two rows and the pills sit
+  // higher (see css-snippet.css). Falls back to 158 px when the DOM
+  // cannot be measured (node harness, hidden panel).
+  _measureReserve() {
+    const now = this._clock || this._now();
+    const wh = this._w + 'x' + this._h;
+    if (wh === this._reserveWH && now - this._reserveAt < 1000) return this._reserveCache;
+    let reserve = 158;
+    try {
+      const parent = this.canvas && this.canvas.parentElement;
+      const cRect = this.canvas && this.canvas.getBoundingClientRect
+        ? this.canvas.getBoundingClientRect() : null;
+      if (parent && parent.querySelector && cRect && cRect.height > 0) {
+        let top = Infinity;
+        for (const sel of ['.wc-controls', '.wc-status', '.wc-hint', '.wc-reps']) {
+          const el = parent.querySelector(sel);
+          if (!el || el.offsetParent === null) continue; // hidden (e.g. empty hint)
+          const r = el.getBoundingClientRect();
+          if (!r || r.height === 0) continue;
+          top = Math.min(top, r.top - cRect.top);
+        }
+        if (isFinite(top)) reserve = clamp(this._h - top + 8, 120, 320);
+      }
+    } catch (e) { reserve = 158; }
+    this._reserveCache = reserve;
+    this._reserveAt = now;
+    this._reserveWH = wh;
+    return reserve;
+  }
+
+  _layout() {
+    const w = this._w;
+    const h = this._h;
+    const hudH = (this._hudEl && this._hudEl.offsetHeight) || 40;
+    const timerY = hudH + 8;
+    const timerH = 8;
+    const comboRowY = timerY + timerH + 6; // combo label + bar row
+    const contentTop = comboRowY + 18;
+    const contentBottom = h - this._measureReserve(); // top edge of the DOM pill stack
+    const barH = 18;
+    const barY = contentBottom - barH - 11; // 5px combo bar + 6px gap below
+    const comboBarY = barY + barH + 6;
+    const labelY = barY - 8; // instruction text baseline, above the bar
+    // Figure: centred in the free space between contentTop and labelY.
+    const figAreaTop = contentTop;
+    const figAreaBottom = labelY - 6;
+    const figCy = (figAreaTop + figAreaBottom) / 2;
+    const figS = clamp(
+      Math.min(Math.min(w, h) * 0.30, (figAreaBottom - figAreaTop) / 1.15),
+      40, 400
+    );
+    const restY = Math.min(figCy + figS * 0.55 + 20, labelY - 14);
+    const margin = Math.max(16, w * 0.06);
+    return {
+      hudH: hudH, timerY: timerY, timerH: timerH,
+      comboRowY: comboRowY, contentTop: contentTop,
+      contentBottom: contentBottom, barY: barY, barH: barH,
+      comboBarY: comboBarY, labelY: labelY,
+      figCx: w / 2, figCy: figCy, figS: figS, restY: restY,
+      barX: margin, barW: w - margin * 2,
+    };
+  }
+
+  _barGeom() {
+    const L = this._layout();
+    return { x: L.barX, y: L.barY, w: L.barW, h: L.barH };
+  }
+
   // ---------- rendering (Canvas 2D paths only) ----------
 
   _render(now) {
@@ -809,40 +1168,73 @@ export class WorkoutChallengeGame {
     if (!g) return;
     const w = this._w;
     const h = this._h;
+    const L = this._layout();
     this._drawCalls = 0;
+    const hiit = this.phase === 'playing' && this._isHiit(this.round);
 
-    // Background: navy gradient + subtle floor.
+    // Background: navy gradient + subtle floor under the figure.
     const bg = g.createLinearGradient(0, 0, 0, h);
     bg.addColorStop(0, '#0a1628');
     bg.addColorStop(1, '#0f2240');
     g.fillStyle = bg;
     g.fillRect(0, 0, w, h);
     this._drawCalls++;
+    const floorY = L.figCy + L.figS * 0.58;
     g.fillStyle = '#12294d';
-    g.fillRect(0, h * 0.62, w, h * 0.38);
+    g.fillRect(0, floorY, w, h - floorY);
     this._drawCalls++;
     g.strokeStyle = '#1e3a5f';
     g.lineWidth = 2;
-    g.beginPath(); g.moveTo(0, h * 0.62); g.lineTo(w, h * 0.62); g.stroke();
+    g.beginPath(); g.moveTo(0, floorY); g.lineTo(w, floorY); g.stroke();
     this._drawCalls++;
+    // HIIT rounds get a faint warm tint so they read as different
+    // the instant they start, before any text is read.
+    if (hiit) {
+      g.fillStyle = 'rgba(249, 115, 22, 0.07)';
+      g.fillRect(0, 0, w, h);
+      this._drawCalls++;
+    }
 
-    // Header info (round, exercise, score, combo, timer, reps, streak)
-    // lives in the DOM HUD above the canvas — the canvas does not draw
-    // it again, so nothing overlaps at 390px wide.
-
-    // Countdown timer bar, just below the DOM HUD strip (y 46 clears it).
+    // Countdown timer bar, drawn just below the measured DOM HUD strip.
+    // (The remaining seconds themselves live in the DOM HUD timer pill
+    // above — drawing them on the canvas too put the text on top of
+    // the combo row below the bar.)
     const total = this._roundSeconds(Math.max(1, this.round)) * 1000;
     const remainMs = this.phase === 'playing'
       ? Math.max(0, this._roundEndsAt - now) : total;
     const frac = clamp(remainMs / total, 0, 1);
     g.fillStyle = '#1e3a5f';
-    g.fillRect(16, 46, w - 32, 8);
-    g.fillStyle = frac > 0.33 ? '#14b8a6' : '#ef4444';
-    g.fillRect(16, 46, (w - 32) * frac, 8);
+    g.fillRect(16, L.timerY, w - 32, L.timerH);
+    g.fillStyle = hiit ? '#f97316' : frac > 0.33 ? '#14b8a6' : '#ef4444';
+    g.fillRect(16, L.timerY, (w - 32) * frac, L.timerH);
     this._drawCalls += 2;
 
+    // Combo progress row: label, bar to the next +5 bonus, countdown.
+    const toBonus = this.combo > 0 ? COMBO_BONUS_EVERY - (this.combo % COMBO_BONUS_EVERY) : COMBO_BONUS_EVERY;
+    const comboFrac = this.combo > 0 ? (this.combo % COMBO_BONUS_EVERY) / COMBO_BONUS_EVERY : 0;
+    g.textAlign = 'left';
+    g.font = '700 11px system-ui, sans-serif';
+    g.fillStyle = this.combo > 1 ? '#2dd4bf' : '#94a3b8';
+    const comboLabel = this.combo > 1 ? 'Combo x' + this.combo : 'Combo —';
+    const labelW = g.measureText(comboLabel).width;
+    g.fillText(comboLabel, 16, L.comboRowY + 11);
+    const rightText = toBonus === COMBO_BONUS_EVERY && this.combo === 0
+      ? '10 reps to +5'
+      : toBonus + ' to +5';
+    const rightW = g.measureText(rightText).width;
+    g.textAlign = 'right';
+    g.fillStyle = '#94a3b8';
+    g.fillText(rightText, w - 16, L.comboRowY + 11);
+    const cBarX = 16 + labelW + 10;
+    const cBarW = Math.max(20, w - 32 - labelW - rightW - 20);
+    g.fillStyle = '#1e3a5f';
+    g.fillRect(cBarX, L.comboRowY + 4, cBarW, 5);
+    g.fillStyle = '#fbbf24';
+    g.fillRect(cBarX, L.comboRowY + 4, cBarW * comboFrac, 5);
+    this._drawCalls += 4;
+
     // Animated demonstrating figure, centre stage.
-    this._drawFigure(g, w / 2, h * 0.42, Math.min(w, h) * 0.30, this._figPhase);
+    this._drawFigure(g, L.figCx, L.figCy, L.figS, this._figPhase);
 
     // Rep flash word over the figure.
     if (this._repFlash > 0) {
@@ -854,11 +1246,27 @@ export class WorkoutChallengeGame {
       g.fillText(
         this._repFlashKind === 'perfect' ? 'PERFECT!'
           : this._repFlashKind === 'good' ? 'Good!' : 'MISS',
-        w / 2, h * 0.20
+        w / 2, L.figCy
       );
       g.globalAlpha = 1;
       this._drawCalls++;
     }
+
+    // Hit rings + particles.
+    for (const r of this._rings) {
+      g.globalAlpha = clamp(r.life, 0, 1);
+      g.strokeStyle = r.color;
+      g.lineWidth = 3;
+      g.beginPath(); g.arc(r.x, r.y, r.r, 0, Math.PI * 2); g.stroke();
+      this._drawCalls++;
+    }
+    for (const pt of this._particles) {
+      g.globalAlpha = clamp(pt.life, 0, 1);
+      g.fillStyle = pt.color;
+      g.beginPath(); g.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); g.fill();
+      this._drawCalls++;
+    }
+    g.globalAlpha = 1;
 
     // Timing bar (only meaningful while playing; dimmed otherwise).
     const bar = this._barGeom();
@@ -869,8 +1277,19 @@ export class WorkoutChallengeGame {
     g.fillRect(bar.x, bar.y, bar.w, bar.h);
     g.fillStyle = '#0d9488';
     g.fillRect(bar.x + (0.5 - goodHalf) * bar.w, bar.y, goodHalf * 2 * bar.w, bar.h);
+    // The perfect zone pulses while the marker is inside it — a live
+    // "hit it NOW" signal, not just a static green block.
+    const inPerfect = this.phase === 'playing' && Math.abs(this._marker - 0.5) <= perfectHalf;
+    const pulse = inPerfect ? 0.75 + 0.25 * Math.sin(now / 70) : 1;
+    g.globalAlpha = (this.phase === 'playing' ? 1 : 0.45) * pulse;
     g.fillStyle = '#2dd4bf';
     g.fillRect(bar.x + (0.5 - perfectHalf) * bar.w, bar.y, perfectHalf * 2 * bar.w, bar.h);
+    if (inPerfect) {
+      g.globalAlpha = (this.phase === 'playing' ? 1 : 0.45) * (pulse - 0.6);
+      g.fillRect(bar.x + (0.5 - perfectHalf) * bar.w - 3, bar.y - 3,
+        perfectHalf * 2 * bar.w + 6, bar.h + 6);
+    }
+    g.globalAlpha = this.phase === 'playing' ? 1 : 0.45;
     this._drawCalls += 3;
     // Marker.
     const mx = bar.x + this._marker * bar.w;
@@ -890,8 +1309,19 @@ export class WorkoutChallengeGame {
     g.textAlign = 'center';
     g.font = '600 12px system-ui, sans-serif';
     g.fillStyle = '#94a3b8';
-    g.fillText('Tap REP (or SPACE) when the marker is in the green zone', w / 2, bar.y + bar.h + 26);
+    g.fillText(
+      hiit ? 'HIIT — double points! Tap REP (or SPACE) in the green zone'
+        : 'Tap REP (or SPACE) when the marker is in the green zone',
+      w / 2, L.labelY
+    );
     this._drawCalls++;
+
+    // Combo progress bar under the timing bar (thin gold fill).
+    g.fillStyle = '#1e3a5f';
+    g.fillRect(bar.x, L.comboBarY, bar.w, 5);
+    g.fillStyle = '#fbbf24';
+    g.fillRect(bar.x, L.comboBarY, bar.w * comboFrac, 5);
+    this._drawCalls += 2;
 
     // Coin popups.
     for (const p of this._popups) {
@@ -905,8 +1335,6 @@ export class WorkoutChallengeGame {
     g.globalAlpha = 1;
 
     // Rest / idle messages on canvas (DOM status line mirrors these).
-    // Placed just below the figure, above the timing bar — clear of the
-    // DOM status lines and controls at the bottom of the frame.
     if (this.phase === 'rest') {
       const remain = Math.max(0, Math.ceil((this._restEndsAt - now) / 1000));
       g.textAlign = 'center';
@@ -916,39 +1344,36 @@ export class WorkoutChallengeGame {
         this._restReason === 'gassed'
           ? 'Gassed out! Rest up…'
           : 'Round ' + this.round + ' done: ' + this._lastRoundScore + ' pts',
-        w / 2, h * 0.58
+        w / 2, L.restY
       );
       g.font = '600 14px system-ui, sans-serif';
       g.fillStyle = '#94a3b8';
       g.fillText(
         'Next: ' + this._exerciseForRound(this._nextRound).name +
         '  •  Round ' + this._nextRound + ' in ' + remain + 's (or tap Start Round)',
-        w / 2, h * 0.58 + 22
+        w / 2, L.restY + 22
       );
       this._drawCalls += 2;
     } else if (this.phase === 'idle') {
       g.textAlign = 'center';
       g.fillStyle = '#94a3b8';
       g.font = '600 14px system-ui, sans-serif';
-      g.fillText('Press Play, then hit SPACE / REP in the green zone.', w / 2, h * 0.58);
+      g.fillText('Press Play, then hit SPACE / REP in the green zone.', w / 2, L.restY);
       this._drawCalls++;
     }
     // First-time hint: shown in the DOM (#wc-hint) only, so it never
     // overlaps canvas text.
   }
 
-  _barGeom() {
-    const w = this._w;
-    const h = this._h;
-    const margin = Math.max(16, w * 0.06);
-    return { x: margin, y: h * 0.70, w: w - margin * 2, h: 18 };
-  }
-
-  // Simple animated stick figure, one pose cycle per exercise.
-  // (cx, cy) = centre of the figure, s = overall size, t = phase (radians-ish).
+  // One animated figure per exercise, each with its own colour and its
+  // own pose cycle. (cx, cy) = centre of the figure, s = overall size,
+  // t = phase (radians-ish). A just-scored rep makes the figure pump
+  // slightly (scale 1 + flash*0.06).
   _drawFigure(g, cx, cy, s, t) {
-    const flash = this._repFlash;
     const ex = this.exercise.id;
+    const color = this.exercise.color || '#5eead4';
+    const pump = 1 + this._repFlash * 0.06;
+    s = s * pump;
     const u = s / 100; // unit
     const bob = Math.sin(t * 2) * 2 * u;
     // Ground shadow.
@@ -958,8 +1383,8 @@ export class WorkoutChallengeGame {
     g.fill();
     this._drawCalls++;
 
-    g.strokeStyle = '#5eead4';
-    g.fillStyle = '#5eead4';
+    g.strokeStyle = color;
+    g.fillStyle = color;
     g.lineWidth = Math.max(4, 6 * u);
     g.lineCap = 'round';
     g.lineJoin = 'round';
@@ -968,54 +1393,71 @@ export class WorkoutChallengeGame {
     const hip = { x: cx, y: cy + 2 * u + bob * 0.5 };
 
     if (ex === 'push-ups') {
-      // Horizontal body, bobbing up/down.
-      const y = cy + 6 * u + Math.sin(t * 2) * 7 * u;
+      // Horizontal body, bobbing up/down; arms bend with the dip.
+      const dip = Math.abs(Math.sin(t * 2));
+      const y = cy + 6 * u + dip * 8 * u;
       const x0 = cx - 34 * u, x1 = cx + 34 * u;
       g.beginPath(); g.arc(x1, y - 6 * u, 9 * u, 0, Math.PI * 2); g.fill();
       g.beginPath(); g.moveTo(x1 - 6 * u, y - 2 * u); g.lineTo(x0 + 8 * u, y); g.stroke();
-      g.beginPath(); g.moveTo(x0 + 8 * u, y); g.lineTo(x0, y + 16 * u); g.stroke();
-      g.beginPath(); g.moveTo(x0 + 14 * u, y); g.lineTo(x0 + 4 * u, y + 18 * u); g.stroke();
+      // Arms: straight at the top of the rep, bent at the bottom.
+      const elbowY = y + 8 * u + dip * 10 * u;
+      g.beginPath(); g.moveTo(x0 + 8 * u, y); g.lineTo(x0 - 2 * u, elbowY); g.lineTo(x0, y + 16 * u); g.stroke();
+      g.beginPath(); g.moveTo(x0 + 14 * u, y); g.lineTo(x0 + 4 * u, elbowY + 2 * u); g.lineTo(x0 + 6 * u, y + 18 * u); g.stroke();
       g.beginPath(); g.moveTo(x0, y + 16 * u); g.lineTo(x0 - 12 * u, y + 16 * u); g.stroke();
       this._drawCalls += 5;
       return;
     }
 
-    // Head.
-    g.beginPath(); g.arc(head.x, head.y, 10 * u, 0, Math.PI * 2); g.fill();
-    this._drawCalls++;
+    // Head. (Burpees draw their own head: it jumps with the body.)
+    if (ex !== 'burpees') {
+      g.beginPath(); g.arc(head.x, head.y, 10 * u, 0, Math.PI * 2); g.fill();
+      this._drawCalls++;
+    }
 
     if (ex === 'jumping-jacks') {
       const spread = Math.abs(Math.sin(t * 2)); // 0..1
-      const armY = head.y + 8 * u - spread * 22 * u;
+      const lift = spread * 8 * u; // the whole figure leaves the ground
+      const armY = head.y + 8 * u - spread * 22 * u - lift;
       const armX = 26 * u * spread + 6 * u;
       const legX = 20 * u * spread + 4 * u;
-      const legY = hip.y + 34 * u;
-      g.beginPath(); g.moveTo(cx, head.y + 10 * u); g.lineTo(hip.x, hip.y); g.stroke();
-      g.beginPath(); g.moveTo(cx, head.y + 14 * u); g.lineTo(cx - armX, armY); g.stroke();
-      g.beginPath(); g.moveTo(cx, head.y + 14 * u); g.lineTo(cx + armX, armY); g.stroke();
-      g.beginPath(); g.moveTo(hip.x, hip.y); g.lineTo(cx - legX, legY - spread * 8 * u); g.stroke();
-      g.beginPath(); g.moveTo(hip.x, hip.y); g.lineTo(cx + legX, legY - spread * 8 * u); g.stroke();
+      const legY = hip.y + 34 * u - lift;
+      g.beginPath(); g.moveTo(cx, head.y + 10 * u - lift); g.lineTo(hip.x, hip.y - lift); g.stroke();
+      g.beginPath(); g.moveTo(cx, head.y + 14 * u - lift); g.lineTo(cx - armX, armY); g.stroke();
+      g.beginPath(); g.moveTo(cx, head.y + 14 * u - lift); g.lineTo(cx + armX, armY); g.stroke();
+      g.beginPath(); g.moveTo(hip.x, hip.y - lift); g.lineTo(cx - legX, legY - spread * 8 * u); g.stroke();
+      g.beginPath(); g.moveTo(hip.x, hip.y - lift); g.lineTo(cx + legX, legY - spread * 8 * u); g.stroke();
       this._drawCalls += 5;
     } else if (ex === 'squats') {
       const dip = Math.abs(Math.sin(t * 2)) * 16 * u; // squat depth
       const hy = hip.y + dip;
-      g.beginPath(); g.moveTo(cx, head.y + 10 * u); g.lineTo(cx, hy); g.stroke();
-      g.beginPath(); g.moveTo(cx, head.y + 14 * u); g.lineTo(cx - 18 * u, head.y + 22 * u); g.stroke();
-      g.beginPath(); g.moveTo(cx, head.y + 14 * u); g.lineTo(cx + 18 * u, head.y + 22 * u); g.stroke();
-      g.beginPath(); g.moveTo(cx, hy); g.lineTo(cx - 14 * u, hy + 18 * u); g.lineTo(cx - 14 * u, hip.y + 36 * u); g.stroke();
-      g.beginPath(); g.moveTo(cx, hy); g.lineTo(cx + 14 * u, hy + 18 * u); g.lineTo(cx + 14 * u, hip.y + 36 * u); g.stroke();
+      // Torso leans slightly forward as the squat deepens; arms reach forward.
+      const lean = dip * 0.35;
+      g.beginPath(); g.moveTo(cx, head.y + 10 * u); g.lineTo(cx + lean, hy); g.stroke();
+      g.beginPath(); g.moveTo(cx, head.y + 14 * u); g.lineTo(cx + 20 * u + lean, head.y + 16 * u - dip * 0.4); g.stroke();
+      g.beginPath(); g.moveTo(cx, head.y + 14 * u); g.lineTo(cx + 18 * u + lean, head.y + 24 * u - dip * 0.4); g.stroke();
+      g.beginPath(); g.moveTo(cx + lean, hy); g.lineTo(cx - 14 * u, hy + 18 * u); g.lineTo(cx - 14 * u, hip.y + 36 * u); g.stroke();
+      g.beginPath(); g.moveTo(cx + lean, hy); g.lineTo(cx + 14 * u, hy + 18 * u); g.lineTo(cx + 14 * u, hip.y + 36 * u); g.stroke();
       this._drawCalls += 5;
     } else if (ex === 'burpees') {
-      // Crouch -> jump cycle.
+      // Crouch -> jump cycle, arms thrown up at the top of the jump.
       const cyc = (Math.sin(t * 2) + 1) / 2; // 0 crouch, 1 jump
       const jump = cyc * 14 * u;
       const hy = hip.y - jump + (1 - cyc) * 10 * u;
-      g.beginPath(); g.moveTo(cx, head.y + 10 * u - jump); g.lineTo(cx, hy); g.stroke();
-      g.beginPath(); g.moveTo(cx, head.y + 14 * u - jump); g.lineTo(cx - 16 * u, head.y + 30 * u - jump); g.stroke();
-      g.beginPath(); g.moveTo(cx, head.y + 14 * u - jump); g.lineTo(cx + 16 * u, head.y + 30 * u - jump); g.stroke();
+      const headY = head.y - jump;
+      g.beginPath(); g.arc(head.x, headY, 10 * u, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.moveTo(cx, headY + 10 * u); g.lineTo(cx, hy); g.stroke();
+      if (cyc > 0.6) {
+        // Arms up in the jump.
+        g.beginPath(); g.moveTo(cx, headY + 14 * u); g.lineTo(cx - 18 * u, headY - 8 * u); g.stroke();
+        g.beginPath(); g.moveTo(cx, headY + 14 * u); g.lineTo(cx + 18 * u, headY - 8 * u); g.stroke();
+      } else {
+        // Arms down / reaching to the floor in the crouch.
+        g.beginPath(); g.moveTo(cx, headY + 14 * u); g.lineTo(cx - 16 * u, headY + 30 * u - jump); g.stroke();
+        g.beginPath(); g.moveTo(cx, headY + 14 * u); g.lineTo(cx + 16 * u, headY + 30 * u - jump); g.stroke();
+      }
       g.beginPath(); g.moveTo(cx, hy); g.lineTo(cx - 12 * u, hip.y + 36 * u); g.stroke();
       g.beginPath(); g.moveTo(cx, hy); g.lineTo(cx + 12 * u, hip.y + 36 * u); g.stroke();
-      this._drawCalls += 5;
+      this._drawCalls += 6;
     } else { // mountain-climbers
       const alt = Math.sin(t * 4);
       const y = cy + 6 * u;
@@ -1028,7 +1470,6 @@ export class WorkoutChallengeGame {
       g.beginPath(); g.moveTo(x0 + 10 * u, y); g.lineTo(x0 + 22 * u - alt * 8 * u, y + 16 * u); g.stroke();
       this._drawCalls += 5;
     }
-    void flash;
   }
 
   _sfx(name) {

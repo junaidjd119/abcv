@@ -653,3 +653,197 @@
   cursor: pointer;
   font-family: inherit;
 }
+
+/* ===== Fitness Adventure additions (per-game upgrade 2026-12-09) ===== */
+
+/* Prominent instant retry: the Run Again button pulses so the eye lands
+   on it the moment the game-over overlay appears. */
+#btn-fa-restart {
+  animation: fa-retry-pulse 1.2s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.55);
+}
+@keyframes fa-retry-pulse {
+  0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.55); }
+  50%  { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(20, 184, 166, 0); }
+  100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #btn-fa-restart { animation: none; }
+}
+
+/* Bigger, thumb-friendlier JUMP button on coarse pointers (phones/tablets),
+   and keep it clear of the iOS home-indicator safe area. */
+@media (pointer: coarse) {
+  .fa-jump-btn {
+    width: 88px;
+    height: 88px;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    font-size: 16px;
+  }
+}
+
+/* Small phones: HUD pills wrap to two rows without covering the runner. */
+@media (max-width: 480px) {
+  .fa-hud { gap: 4px; padding: 6px; }
+  .fa-pill { font-size: 12px; padding: 4px 8px; }
+  .fa-hint { bottom: 118px; }
+}
+
+/* Runner picker row (rendered by the shell from getCharacters()). */
+.fa-characters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.fa-characters-label { font-weight: 700; }
+.fa-character-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.fa-character-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #e2e8f0;
+  cursor: pointer;
+  font-size: 14px;
+}
+.fa-character-btn:hover:not(:disabled) { border-color: #14b8a6; }
+.fa-character-selected { border-color: #14b8a6; background: #134e4a; font-weight: 700; }
+.fa-character-locked { opacity: 0.6; cursor: not-allowed; }
+.fa-characters-note { font-size: 13px; color: #94a3b8; margin: 0; }
+
+/* ===== Bodybuilding Champion additions (per-game upgrade 2026-12-09) ===== */
+   MERGE INTO arcade/css/games.css (parent merges; do not edit games.css here).
+   Only bb- prefixed classes + the JS-created .bb-extra-row. No other game
+   is touched. The two extra buttons (Difficulty / Look) are created by
+   bodybuilding.js itself (_buildExtraControls) — the HTML panel is unchanged.
+   Mobile rule: at <=480px every control is at least 52px tall, full-width
+   where it matters, with gaps — no overlap between REP / Compete / muscle
+   buttons. (The existing <=600px block in games.css already makes the REP
+   and Compete buttons full-width; this adds the extra row + taller targets.)
+*/
+
+.bb-extra-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  flex: 1 1 100%;
+  margin-top: 4px;
+}
+
+.bb-extra-btn {
+  min-height: 48px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .bb-controls {
+    gap: 8px;
+  }
+  .bb-muscles {
+    gap: 6px;
+    width: 100%;
+  }
+  .bb-muscle-btn {
+    flex: 1 1 30%;
+    min-height: 56px;
+    font-size: 14px;
+    padding: 10px 6px;
+  }
+  .bb-rep-btn {
+    flex: 1 1 100%;
+    min-height: 72px;
+    font-size: 22px;
+  }
+  .bb-compete-btn {
+    flex: 1 1 100%;
+    min-height: 60px;
+  }
+  .bb-extra-btn {
+    flex: 1 1 45%;
+    min-height: 52px;
+  }
+  .bb-pause-btn {
+    min-height: 52px;
+  }
+  .bb-stats {
+    padding: 10px 12px;
+  }
+}
+
+/* ===== Extreme Workout Challenge additions (per-game upgrade 2026-12-09) ===== */
+   MERGE into arcade/css/games.css (parent merges; do not edit games.css here).
+   The ≤480px REP-button rule from PR #98 is UNCHANGED.
+   workout-challenge.js is the ONLY file that draws on the canvas; the
+   rules below only move DOM elements the game measures (see _layout /
+   _measureReserve in the game file — the canvas reserves exactly the
+   space these pills + controls occupy, so nothing overlaps). */
+
+/* 1. Practice-speed label (created by _buildSpeedControl(), appended to
+   .wc-mode-row). It already inherits .wc-mode-row label/select styling;
+   the [hidden] rule is REQUIRED because .wc-mode-row label sets
+   display:flex, which overrides the hidden attribute's UA display:none
+   (verified in headless Chrome: without this rule the select shows even
+   when practice mode is off). */
+.wc-mode-row label[hidden] {
+  display: none;
+}
+
+/* 2. Status / hint / reps pills vs the controls row.
+   DEFECT (found in headless screenshots at 390px AND desktop, shipped
+   in PR #98, never checked on a phone): the reps pill (bottom:50px)
+   sits underneath the REP button (min-height 64px + bottom:12px = the
+   controls occupy the bottom 76px), so the "Reps: N • Perfect: N •
+   Good: N" line is half-hidden behind the REP button at every width —
+   and at ≤480px the controls wrap to TWO rows (REP full-width + Start/
+   Pause row = bottom 134px), which also covers the status pill.
+   Fix: restack the pills above the controls at every width. */
+.wc-reps { bottom: 82px; }
+.wc-hint { bottom: 118px; }
+.wc-status { bottom: 154px; }
+
+@media (max-width: 480px) {
+  /* Keep the mode row (practice toggle + difficulty + practice speed)
+     from overflowing a 390px frame once the speed select appears. */
+  .wc-mode-row {
+    gap: 8px;
+  }
+  .wc-mode-row select {
+    max-width: 110px;
+  }
+
+  /* Two-row controls occupy the bottom 134px (12 + 64 REP + 10 gap +
+     48 buttons); the pill stack moves above them. */
+  .wc-reps { bottom: 140px; }
+  .wc-hint { bottom: 174px; }
+  .wc-status { bottom: 208px; }
+}
+
+/* ===== Gym Simulator shop (per-game upgrade 2026-12-09) ===== */
+.gym-shop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.gym-shop-label { font-weight: 700; }
+.gym-shop-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.gym-shop-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #e2e8f0;
+  cursor: pointer;
+  font-size: 14px;
+}
+.gym-shop-btn:hover:not(:disabled) { border-color: #14b8a6; }
+.gym-shop-owned { border-color: #14b8a6; background: #134e4a; font-weight: 700; }
+.gym-shop-poor { opacity: 0.6; }
+.gym-shop-note { font-size: 13px; color: #94a3b8; margin: 0; }

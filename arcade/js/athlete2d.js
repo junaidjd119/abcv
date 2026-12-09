@@ -11,7 +11,8 @@
 //     s        scale, px per body unit; the figure is ~1.9 units tall,
 //              so s ≈ 47 draws a ~90 px athlete
 //     pose     'idle'|'run'|'jump'|'land'|'curl'|'squat'|'bench'|'press'|
-//              'victory'|'fail'|'slide'|'climb' (unknown -> 'idle')
+//              'victory'|'fail'|'slide'|'climb'|'jack'|'knees'|'punch'|
+//              'march'|'star' (unknown -> 'idle')
 //     phase    0..1 cycle phase (run/jump/curl/squat/bench/press/climb)
 //     palette  {skin, skinDark, hair, shirt, shorts, shoes, band} object,
 //              or an ATHLETE_PALETTES id string
@@ -46,6 +47,7 @@ const NECK = 0.08;
 export const ATHLETE_POSES = [
   'idle', 'run', 'jump', 'land', 'curl', 'squat', 'bench', 'press',
   'victory', 'fail', 'slide', 'climb',
+  'jack', 'knees', 'punch', 'march', 'star',
 ];
 
 // Named palettes. gym-lime / bb-gold / wc-cyan are the per-game defaults;
@@ -192,6 +194,58 @@ function poseAngles(pose, phase, breathe) {
     a.hipR = frontLeft ? -1.20 : 0.90;
     a.kneeL = frontLeft ? -0.40 : 0.30;
     a.kneeR = frontLeft ? 0.30 : -0.40;
+  } else if (pose === 'jack') {
+    // Jumping jack (Move Master): arms sweep overhead and legs split
+    // wide, symmetric, grounded. s goes 0 -> 1 -> 0 across the cycle.
+    const s = Math.sin(Math.PI * p);
+    a.shL = -2.75 * s; a.shR = -2.75 * s;
+    a.elL = 0.15; a.elR = 0.15;
+    a.hipL = 0.75 * s; a.hipR = -0.75 * s;
+    a.kneeL = 0.15 * s; a.kneeR = 0.15 * s;
+    a.hipY = 0.95 + 0.04 * s;
+  } else if (pose === 'knees') {
+    // High knees (Move Master): alternating thighs driven near horizontal,
+    // arms pumping opposite, slight bounce. drive is +1 at phase 0.5
+    // (left knee up) so the pose reads at any sampled phase.
+    const drive = -Math.cos(p * TAU);
+    const upL = Math.max(0, drive); const upR = Math.max(0, -drive);
+    a.hipL = 1.35 * upL; a.hipR = 1.35 * upR;
+    a.kneeL = 1.85 * upL + 0.10; a.kneeR = 1.85 * upR + 0.10;
+    a.shL = -0.85 * drive; a.shR = 0.85 * drive;
+    a.elL = 1.0; a.elR = 1.0;
+    a.lean = 0.12; a.hipY = 0.95 + 0.05 * Math.abs(Math.sin(p * TAU));
+  } else if (pose === 'punch') {
+    // Punch (Move Master): one arm extended straight forward, the other
+    // guarding the chin; feet planted in a staggered boxer's stance.
+    const drive = -Math.cos(p * TAU);
+    const pR = Math.max(0, drive); const pL = Math.max(0, -drive);
+    a.shR = 1.45 * pR + 0.85 * pL; a.shL = 0.85 * pR + 1.45 * pL;
+    a.elR = 0.05 * pR + 1.90 * pL; a.elL = 1.90 * pR + 0.05 * pL;
+    a.hipL = 0.35; a.hipR = -0.35;
+    a.kneeL = 0.20; a.kneeR = 0.25;
+    a.lean = 0.12; a.hipY = 0.93;
+  } else if (pose === 'march') {
+    // March (Move Master): alternating knees lifted to ~90 deg with
+    // opposite arm swings, upright torso, gentle and slow — clearly
+    // lower and calmer than high knees (straighter elbows, no bounce,
+    // shin hangs near-vertical instead of folding back).
+    const drive = -Math.cos(p * TAU);
+    const upL = Math.max(0, drive); const upR = Math.max(0, -drive);
+    a.hipL = 1.30 * upL; a.hipR = 1.30 * upR;
+    a.kneeL = 1.25 * upL + 0.08; a.kneeR = 1.25 * upR + 0.08;
+    a.shL = -0.45 * drive; a.shR = 0.45 * drive;
+    a.elL = 0.20; a.elR = 0.20;
+    a.lean = 0; a.hipY = 0.95 + 0.01 * Math.abs(Math.sin(p * TAU));
+  } else if (pose === 'star') {
+    // Star jump (Move Master): mid-air X — arms up-out, legs wide,
+    // body lifted. Distinct from 'jump' (which tucks) and 'jack'
+    // (which stays grounded).
+    const spread = 0.35 + 0.65 * Math.sin(Math.PI * p);
+    a.shL = -2.45 * spread; a.shR = -2.05 * spread;
+    a.elL = 0.10; a.elR = 0.10;
+    a.hipL = 0.85 * spread; a.hipR = -0.85 * spread;
+    a.kneeL = 0.25 * spread; a.kneeR = 0.25 * spread;
+    a.hipY = 0.95 + 0.30 * spread;
   } else { // 'idle' + unknown poses fall back to idle
     const s = Math.sin(b * TAU);
     a.lean = 0.03 * s; a.hipY = 0.95 + 0.012 * s;

@@ -30,29 +30,20 @@ function _notes(base, semis) {
   });
 }
 const MUSIC_TUNES = {
-  // Gym Simulator: 100 BPM, A major, warm triangle.
-  'gym-simulator': {
-    bpm: 100, type: 'triangle', base: 220,
-    notes: _notes(220, [0, 4, 7, 12, null, 7, 4, 2]),
-    notes2: _notes(220, [0, 4, 12, 7, null, 2, 4, 7]),
+  // Plate Rush (2026-12-09): 112 BPM, C major, playful triangle.
+  // startMusic() returns false for an unknown id, so the new games
+  // need their own tunes here or they play silent.
+  'plate-rush': {
+    bpm: 112, type: 'triangle', base: 262,
+    notes: _notes(262, [0, 4, 7, 12, null, 7, 4, 2]),
+    notes2: _notes(262, [0, 7, 12, 9, 7, 4, 2, 4]),
   },
-  // Bodybuilding Champion: 90 BPM, G minor, slow sine.
-  bodybuilding: {
-    bpm: 90, type: 'sine', base: 196,
-    notes: _notes(196, [0, 3, 7, 10, 7, 3, 5, null]),
-    notes2: _notes(196, [0, 7, 10, 12, 10, 7, 3, 5]),
-  },
-  // Extreme Workout Challenge: 128 BPM, driving square, root-heavy.
-  'workout-challenge': {
+  // Move Master (2026-12-09): 128 BPM, driving square, root-heavy —
+  // the music IS the beat the player taps on.
+  'move-master': {
     bpm: 128, type: 'square', base: 220,
     notes: _notes(220, [0, 0, 7, 0, 10, 0, 7, 12]),
     notes2: _notes(220, [0, 7, 0, 10, 12, 10, 7, 0]),
-  },
-  // Fitness Adventure: 132 BPM, C major, upbeat triangle.
-  'fitness-adventure': {
-    bpm: 132, type: 'triangle', base: 262,
-    notes: _notes(262, [0, 4, 7, 9, 12, 9, 7, 4]),
-    notes2: _notes(262, [0, 7, 12, 9, 7, 4, 2, 7]),
   },
 };
 

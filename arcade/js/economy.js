@@ -1,8 +1,9 @@
 // economy.js — GymTranning Arcade shared coins wallet.
-// All 4 arcade games read/write the SAME coin balance through this module.
+// Both arcade games (Plate Rush, Move Master) read/write the SAME coin
+// balance through this module.
 // Single storage key: 'ge_gym_coins'. No other module may read/write that
-// key directly. Migration from the legacy 'ge_points' key lives ONLY in
-// gym-simulator.js (it owns first-run migration) and is untouched here.
+// key directly. The legacy 'ge_points' migration lives in the arcade shell
+// (arcade-shell.js runs it first at boot); it is untouched here.
 // Safe in browsers without localStorage (in-memory fallback).
 
 const COINS_KEY = 'ge_gym_coins';

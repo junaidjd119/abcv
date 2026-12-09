@@ -464,6 +464,30 @@ const MISSION_DEFS = [
       );
     },
   },
+  {
+    id: 'bb-train',
+    text: 'Train 2 muscle groups in Bodybuilding',
+    reward: 10,
+    progress: function (state) {
+      return Math.min(2, Math.max(0, state.bbTrained - state.snap.bbTrained));
+    },
+    target: 2,
+    done: function (state) {
+      return state.bbTrained - state.snap.bbTrained >= 2;
+    },
+  },
+  {
+    id: 'wc-score',
+    text: 'Score 50 in one Workout Challenge round',
+    reward: 10,
+    progress: function (state) {
+      return Math.min(50, Math.max(0, state.wcBest - state.snap.wcBest));
+    },
+    target: 50,
+    done: function (state) {
+      return state.wcBest - state.snap.wcBest >= 50;
+    },
+  },
 ];
 
 const ACHIEVEMENT_LABELS = {
@@ -512,13 +536,32 @@ function readJson(key, fallback) {
   }
 }
 
+/* Live cumulative totals behind the two round-2 missions (X4).
+   BB: number of muscle groups trained (the BB save's `trained` set,
+   true = that group has scored a point). WC: best round score.
+   Both are cumulative, so the day baseline is the last-seen meta value,
+   exactly like reps/coins — never the live total (PR #99 fix). */
+function liveBbTrained() {
+  const bb = readJson('ge_gym_bodybuilding', {});
+  const trained = bb && typeof bb.trained === 'object' ? bb.trained : null;
+  if (!trained) return 0;
+  let n = 0;
+  for (const k in trained) if (trained[k]) n++;
+  return n;
+}
+
+function liveWcBest() {
+  const wc = readJson('ge_gym_challenge', {});
+  return typeof wc.bestRound === 'number' ? wc.bestRound : 0;
+}
+
 function loadMissionState() {
   const today = todayStr();
   let stored = readJson(MISSIONS_KEY, null);
   if (!stored || stored.date !== today) {
     stored = {
       date: today,
-      snapshot: { reps: 0, coins: 0 },
+      snapshot: { reps: 0, coins: 0, bbTrained: 0, wcBest: 0 },
       claimed: {},
     };
     // Snapshot the day's starting totals from the last-seen record (see
@@ -533,6 +576,8 @@ function loadMissionState() {
       const liveReps =
         typeof sim.totalReps === 'number' ? sim.totalReps : 0;
       const liveCoins = loadCoins();
+      const liveBb = liveBbTrained();
+      const liveWc = liveWcBest();
       stored.snapshot.reps =
         meta && typeof meta.reps === 'number'
           ? Math.min(meta.reps, liveReps)
@@ -541,6 +586,14 @@ function loadMissionState() {
         meta && typeof meta.coins === 'number'
           ? Math.min(meta.coins, liveCoins)
           : liveCoins;
+      stored.snapshot.bbTrained =
+        meta && typeof meta.bbTrained === 'number'
+          ? Math.min(meta.bbTrained, liveBb)
+          : liveBb;
+      stored.snapshot.wcBest =
+        meta && typeof meta.wcBest === 'number'
+          ? Math.min(meta.wcBest, liveWc)
+          : liveWc;
     } catch (_e) {
       /* snapshots stay 0 */
     }
@@ -548,6 +601,37 @@ function loadMissionState() {
       localStorage.setItem(MISSIONS_KEY, JSON.stringify(stored));
     } catch (_e) {
       /* missions still render from memory */
+    }
+  } else if (!stored.snapshot) {
+    stored.snapshot = { reps: 0, coins: 0, bbTrained: 0, wcBest: 0 };
+  } else if (
+    typeof stored.snapshot.bbTrained !== 'number' ||
+    typeof stored.snapshot.wcBest !== 'number'
+  ) {
+    // Mid-day deploy of the round-2 code: today's state was created by
+    // the old code, so its snapshot has no bbTrained/wcBest fields.
+    // Fill them from the last-seen meta (or the live totals when there is
+    // no meta), the same fallback the new-day snapshot uses — never leave
+    // them undefined, or the new missions would render NaN.
+    try {
+      const meta = readJson(MISSIONS_META_KEY, null);
+      if (typeof stored.snapshot.bbTrained !== 'number') {
+        const liveBb = liveBbTrained();
+        stored.snapshot.bbTrained =
+          meta && typeof meta.bbTrained === 'number'
+            ? Math.min(meta.bbTrained, liveBb)
+            : liveBb;
+      }
+      if (typeof stored.snapshot.wcBest !== 'number') {
+        const liveWc = liveWcBest();
+        stored.snapshot.wcBest =
+          meta && typeof meta.wcBest === 'number'
+            ? Math.min(meta.wcBest, liveWc)
+            : liveWc;
+      }
+      localStorage.setItem(MISSIONS_KEY, JSON.stringify(stored));
+    } catch (_e) {
+      /* missions still render; progress clamps below */
     }
   }
   return stored;
@@ -567,26 +651,37 @@ function missionProgress() {
   const adv = readJson('ge_gym_adventure', {});
   const totalReps = typeof sim.totalReps === 'number' ? sim.totalReps : 0;
   const coins = loadCoins();
+  const bbTrained = liveBbTrained();
+  const wcBest = liveWcBest();
   // Remember the latest totals: the next day-rollover snapshot uses these
   // as the baseline (see MISSIONS_META_KEY), so play that happens before
   // the new day's state is first created still counts.
   try {
     localStorage.setItem(
       MISSIONS_META_KEY,
-      JSON.stringify({ reps: totalReps, coins: coins })
+      JSON.stringify({ reps: totalReps, coins: coins, bbTrained: bbTrained, wcBest: wcBest })
     );
   } catch (_e) {
     /* best-effort */
   }
+  // Defensive: a snapshot that somehow still lacks the round-2 fields
+  // falls back to the live totals (progress 0), never NaN.
+  const snap = Object.assign({}, stored.snapshot);
+  if (typeof snap.bbTrained !== 'number') snap.bbTrained = bbTrained;
+  if (typeof snap.wcBest !== 'number') snap.wcBest = wcBest;
+  if (typeof snap.reps !== 'number') snap.reps = totalReps;
+  if (typeof snap.coins !== 'number') snap.coins = coins;
   return {
     stored: stored,
     state: {
       today: stored.date,
-      snap: stored.snapshot,
+      snap: snap,
       claimed: stored.claimed,
       totalReps: totalReps,
       coins: coins,
       lastRun: adv.lastRun || null,
+      bbTrained: bbTrained,
+      wcBest: wcBest,
     },
   };
 }
@@ -604,6 +699,8 @@ function renderMissions() {
     ctx.state.coins,
     ctx.state.lastRun ? ctx.state.lastRun.distance : 0,
     ctx.state.lastRun ? ctx.state.lastRun.date : '',
+    ctx.state.bbTrained,
+    ctx.state.wcBest,
     JSON.stringify(ctx.stored.claimed),
   ].join('|');
   if (sig === lastMissionSig) return;
@@ -957,6 +1054,10 @@ function markPlaying() {
   paused = false;
   hide($('pause-overlay'));
   show($('hud'));
+  // Round 2 (X1): background music starts with the game, on the same
+  // gesture path. startMusic is a no-op without an AudioContext.
+  audio.ensure();
+  audio.startMusic(activeGame);
   if (settings.fpsMeter) startFpsMeter();
 }
 
@@ -1171,6 +1272,7 @@ function pauseGame() {
   } catch (_e) {
     /* pause is best-effort */
   }
+  audio.stopMusic();
   paused = true;
   show($('pause-overlay'));
   stopFpsMeter();
@@ -1194,6 +1296,8 @@ function resumeGame() {
     /* resume is best-effort */
   }
   paused = false;
+  audio.ensure();
+  audio.startMusic(activeGame);
   if (settings.fpsMeter) startFpsMeter();
 }
 
@@ -1239,6 +1343,8 @@ async function restartGame() {
 function stopGameInstance() {
   bootToken++;
   stopFpsMeter();
+  // Round 2 (X1): tab switch / quit / restart stops the music too.
+  audio.stopMusic();
   for (let i = 0; i < shellBound.length; i++) {
     try {
       shellBound[i].el.removeEventListener(shellBound[i].type, shellBound[i].fn);

@@ -47,6 +47,19 @@ const DIFFICULTIES = {
 };
 const DIFFICULTY_ORDER = ['beginner', 'intermediate', 'advanced'];
 
+// Per-set weight choice (B3). Medium is the exact PR #98 tuning, so an
+// old save (no weight field) plays exactly as before. Light widens the
+// zones but pays fewer points; Heavy narrows them but pays more.
+const WEIGHTS = {
+  light:  { label: 'Light',  zone: 1.3,  perfectPts: 2, goodPts: 1 },
+  medium: { label: 'Medium', zone: 1.0,  perfectPts: 3, goodPts: 1 },
+  heavy:  { label: 'Heavy',  zone: 0.75, perfectPts: 4, goodPts: 2 },
+};
+const WEIGHT_ORDER = ['light', 'medium', 'heavy'];
+
+// Rival palette (B1): distinct from the player's teal shorts + skin.
+const RIVAL_PALETTE = { skin: '#c98d5f', skinDark: '#8a5f3a', hair: '#111827', shorts: '#7c3aed' };
+
 const MUSCLES = [
   { id: 'chest', label: 'Chest', key: 'Digit1' },
   { id: 'back', label: 'Back', key: 'Digit2' },
@@ -123,6 +136,10 @@ export class BodybuildingGame {
     this.goodCount = 0;
     this.missCount = 0;
     this.bestCombo = 0;
+    // Round-2 fields (B3 + X3): weight choice + onboarding flag.
+    this.weight = 'medium';
+    this._pendingWeight = null; // chosen mid-set, applies at the next set
+    this.onboarded = false; // first-scoring-rep bonus paid (X3)
 
     // Session state.
     this.mode = 'train'; // 'train' | 'posing' | 'result'
@@ -150,6 +167,11 @@ export class BodybuildingGame {
     this._shake = 0;      // screen shake (miss), decays to 0
     this._flash = null;   // { kind, t } — ring flash around the power bar
     this._trophyT = 0;    // trophy-bounce clock on the result screen
+    // Round-2 visuals (B2 + B4): per-pose judge reactions + rep glow.
+    this._judgeReactions = []; // per pose: 'nod' | 'shake' | 'tie'
+    this._judgesDrawn = false; // set by _drawJudges (harness probe)
+    this._rivalDrawn = false; // set per frame in _render (harness probe)
+    this._glow = null;    // { kind: 'perfect'|'good', t } — radial glow
 
     // Loop / quality.
     this.quality = 'high';
@@ -210,6 +232,13 @@ export class BodybuildingGame {
       if (typeof s.goodCount === 'number') this.goodCount = Math.max(0, Math.floor(s.goodCount));
       if (typeof s.missCount === 'number') this.missCount = Math.max(0, Math.floor(s.missCount));
       if (typeof s.bestCombo === 'number') this.bestCombo = Math.max(0, Math.floor(s.bestCombo));
+      // Round-2 fields. An old save has neither: weight defaults to
+      // Medium (the exact PR #98 tuning) and onboarding is SKIPPED for
+      // an existing save (a returning player is not a first-time player);
+      // only a brand-new save (no stored record at all) gets onboarding.
+      if (typeof s.weight === 'string' && WEIGHTS[s.weight]) this.weight = s.weight;
+      if (typeof s.onboarded === 'boolean') this.onboarded = s.onboarded;
+      else this.onboarded = true;
     }
     this._achieved = new Set(this.achievements);
     this._refreshCosmetics();
@@ -234,6 +263,8 @@ export class BodybuildingGame {
       goodCount: this.goodCount,
       missCount: this.missCount,
       bestCombo: this.bestCombo,
+      weight: this.weight,
+      onboarded: this.onboarded,
     });
   }
 
@@ -245,6 +276,24 @@ export class BodybuildingGame {
 
   difficultyConfig() {
     return DIFFICULTIES[this.difficulty] || DIFFICULTIES.intermediate;
+  }
+
+  // Effective timing windows + point values for the current weight
+  // (B3): difficulty windows scaled by the weight's zone factor, points
+  // from the weight table. Medium is exactly the PR #98 math.
+  weightConfig() {
+    const cfg = this.difficultyConfig();
+    const w = WEIGHTS[this.weight] || WEIGHTS.medium;
+    return {
+      perfectHalf: cfg.perfectHalf * w.zone,
+      goodHalf: cfg.goodHalf * w.zone,
+      perfectPts: w.perfectPts,
+      goodPts: w.goodPts,
+    };
+  }
+
+  weightLabel() {
+    return (WEIGHTS[this.weight] || WEIGHTS.medium).label;
   }
 
   trainedCount() {
@@ -338,6 +387,68 @@ export class BodybuildingGame {
   cycleDifficulty() {
     const i = DIFFICULTY_ORDER.indexOf(this.difficulty);
     return this.setDifficulty(DIFFICULTY_ORDER[(i + 1) % DIFFICULTY_ORDER.length]);
+  }
+
+  // ---------- weight choice (B3) ----------
+
+  // A weight chosen mid-set applies to the NEXT set (the current set's
+  // zones/points must not change under the player); with 0 reps done it
+  // applies immediately. Returns false for an unknown id.
+  setWeight(id) {
+    if (!WEIGHTS[id]) return false;
+    if (id === this.weight && this._pendingWeight === null) return true;
+    if (this.mode === 'train' && this.reps === 0 && this.combo === 0) {
+      this.weight = id;
+      this._pendingWeight = null;
+    } else {
+      this._pendingWeight = id;
+    }
+    const w = WEIGHTS[id];
+    this._save();
+    this._syncUI();
+    this.hooks.onToast('Weight: ' + w.label + ' — perfect +' + w.perfectPts + ', good +' + w.goodPts +
+      (this._pendingWeight ? ' (from the next set)' : ''));
+    return true;
+  }
+
+  _applyPendingWeight() {
+    if (this._pendingWeight) {
+      this.weight = this._pendingWeight;
+      this._pendingWeight = null;
+    }
+  }
+
+  // Rival's physique for the canvas figure (B1): every muscle at
+  // round(rival total / 3), capped at 100 — deterministic, same source
+  // as the rival's per-pose scores, so the figure matches the numbers.
+  _rivalStats() {
+    const v = this.opponent ? clamp(Math.round(this.opponent.total / 3), 0, 100) : 0;
+    return { chest: v, back: v, legs: v, arms: v, shoulders: v };
+  }
+
+  // Per-pose tally rows for the result table (B2). The existing result
+  // text line stays the data source — this just re-reads it.
+  tallyRows() {
+    if (!this.result) return [];
+    return POSES.map(function (p, i) {
+      return {
+        pose: p.name,
+        you: this.result.scores[i] !== undefined ? this.result.scores[i] : null,
+        rival: this.result.opponent ? this.result.opponent.scores[i] : null,
+      };
+    }, this);
+  }
+
+  // Judge reactions so far (B2): one entry per finished pose.
+  judgeReactions() {
+    return this._judgeReactions.slice();
+  }
+
+  // Glow radius factor behind the figure (B4): Perfect gold is larger
+  // than Good teal; 0 when no glow is active. Harness probe.
+  _glowRadiusFactor() {
+    if (!this._glow) return 0;
+    return this._glow.kind === 'perfect' ? 4.5 : 3.4;
   }
 
   _refreshCosmetics() {
@@ -499,6 +610,22 @@ export class BodybuildingGame {
       self.cycleCosmetic();
     }));
     anchor.appendChild(row);
+    // Weight row (B3): Light / Medium / Heavy, game-built like the D/V
+    // buttons above. Appended to the same anchor (the REP button's
+    // parent), i.e. next to the muscle row controls.
+    const wrow = document.createElement('div');
+    wrow.className = 'bb-extra-row bb-weight-row';
+    this._weightBtns = {};
+    for (const id of WEIGHT_ORDER) {
+      const b = mkBtn('bb-weight-' + id, WEIGHTS[id].label, (function (wid) {
+        return function () { self.setWeight(wid); };
+      })(id));
+      b.classList.add('bb-weight-btn');
+      wrow.appendChild(b);
+      this._weightBtns[id] = b;
+    }
+    anchor.appendChild(wrow);
+    this._weightRow = wrow;
     this._extraRow = row;
     // Keep direct references: _syncUI updates these labels, and
     // getElementById is not the only way the buttons should be reachable.
@@ -566,7 +693,24 @@ export class BodybuildingGame {
   }
 
   getState() {
-    return { level: this.level, difficulty: this.difficulty, physique: this.physiqueScore() };
+    return { level: this.level, difficulty: this.difficulty, physique: this.physiqueScore(), weight: this.weight, onboarded: this.onboarded };
+  }
+
+  // X3: pulse the REP button until the first scoring rep. The class is
+  // defined in games.css by the cross-game agent; adding/removing it here
+  // is a no-op if the stylesheet has not landed yet.
+  _syncRepPulse() {
+    if (typeof document === 'undefined') return;
+    const rep = document.getElementById('bb-btn-rep');
+    if (!rep || !rep.classList) return;
+    if (this.onboarded) rep.classList.remove('pulse-hint');
+    else rep.classList.add('pulse-hint');
+  }
+
+  _removeRepPulse() {
+    if (typeof document === 'undefined') return;
+    const rep = document.getElementById('bb-btn-rep');
+    if (rep && rep.classList) rep.classList.remove('pulse-hint');
   }
 
   clearKeys() {
@@ -616,6 +760,7 @@ export class BodybuildingGame {
       if (this.reps > 0) {
         this.reps = 0;
         this.combo = 0;
+        this._applyPendingWeight(); // B3: a fresh set uses the new weight
         this.hooks.onToast('Set reset — training ' + this._muscleLabel(id) + ' now');
       }
       this.muscle = id;
@@ -629,6 +774,7 @@ export class BodybuildingGame {
     if (this.reps === 0 && this.combo === 0) return;
     this.reps = 0;
     this.combo = 0;
+    this._applyPendingWeight(); // B3: a restarted set uses the new weight
     this.hooks.onToast('Set restarted — 0 / 10 reps');
     this._syncUI();
   }
@@ -650,7 +796,7 @@ export class BodybuildingGame {
     }
     if (this.mode !== 'train') return;
 
-    const cfg = this.difficultyConfig();
+    const wc = this.weightConfig(); // B3: zones/points for the chosen weight
     const pos = this._markerPos();
     const d = Math.abs(pos - 0.5);
     let pts = 0;
@@ -658,13 +804,13 @@ export class BodybuildingGame {
     // 1e-9 epsilon: the triangle-wave position is floating-point, so a
     // marker exactly on a zone edge (d = 0.04500000000000001) must still
     // count as inside the zone.
-    if (d <= cfg.perfectHalf + 1e-9) {
-      pts = 3;
+    if (d <= wc.perfectHalf + 1e-9) {
+      pts = wc.perfectPts;
       kind = 'perfect';
       this.combo += 1;
       this.perfectCount += 1;
-    } else if (d <= cfg.goodHalf + 1e-9) {
-      pts = 1;
+    } else if (d <= wc.goodHalf + 1e-9) {
+      pts = wc.goodPts;
       kind = 'good';
       this.combo += 1; // FIX: good builds the combo too (was: left untouched)
       this.goodCount += 1;
@@ -694,6 +840,7 @@ export class BodybuildingGame {
       this._sfx('rep');
       this._popup('PERFECT +' + pts, '#fbbf24', 26);
       this._flash = { kind: kind, t: 1 };
+      this._glow = { kind: 'perfect', t: 1 }; // B4: gold glow, larger
       if (this.combo > 0 && this.combo % 10 === 0) this._sfx('success'); // combo milestone fanfare
       if (!this.hints.space) {
         this.hints.space = true; // first perfect rep: canvas hint retires
@@ -703,11 +850,24 @@ export class BodybuildingGame {
       this._sfx('click');
       this._popup('Good +' + pts, '#5eead4', 20);
       this._flash = { kind: kind, t: 1 };
+      this._glow = { kind: 'good', t: 1 }; // B4: teal glow, smaller
     } else {
       this._sfx('fail');
       this._popup('MISS', '#ef4444', 18);
       this._shake = 1;
       this._flash = { kind: kind, t: 1 };
+      this._glow = null;
+    }
+
+    // X3 onboarding: the FIRST scoring rep pays a one-time +5 coin
+    // "first rep" bonus via economy, then the REP pulse is removed and
+    // the flag is persisted. Old saves skip this (onboarded=true on load).
+    if (!this.onboarded && pts > 0) {
+      this.onboarded = true;
+      this._awardCoins(5);
+      this.hooks.onToast('First rep! +5 coins bonus');
+      this._removeRepPulse();
+      this._save();
     }
 
     this._checkAchievement('points-100', this.totalPoints >= 100, 'First 100 muscle points');
@@ -733,6 +893,7 @@ export class BodybuildingGame {
     this.hooks.onToast('Set complete: +' + reward + ' coins' + (bonus > 0 ? ' (combo bonus +' + bonus + ')' : ''));
     this._popup('+' + reward + ' COINS', '#fbbf24', 22);
     this.reps = 0;
+    this._applyPendingWeight(); // B3: the next set uses the chosen weight
     // NOTE: the combo is deliberately NOT reset here (change vs PR #98,
     // which reset it). A combo is a scoring streak: it ends on a miss, a
     // muscle switch or a restart — not on finishing a set. Resetting it
@@ -779,6 +940,7 @@ export class BodybuildingGame {
     this.stability = 1;
     this.poseScores = [];
     this.result = null;
+    this._judgeReactions = []; // B2: fresh reactions per competition
     this.opponent = this._opponentFor();
     this._sfx('click');
     this.hooks.onToast('Pose 1/3: ' + POSES[0].name + ' — tap REP / SPACE to steady yourself! Rival: ' +
@@ -794,6 +956,10 @@ export class BodybuildingGame {
     if (score >= 60) this._sfx('success');
     else this._sfx('fail');
     const rivalScore = this.opponent ? this.opponent.scores[this.poseIndex] : null;
+    // B2: the judges react to this pose — nod when the player won it,
+    // shake when the rival did, tie on equal scores.
+    this._judgeReactions.push(rivalScore === null || rivalScore === undefined
+      ? 'tie' : score > rivalScore ? 'nod' : score < rivalScore ? 'shake' : 'tie');
     this.hooks.onToast(pose.name + ': you ' + score + (rivalScore !== null && rivalScore !== undefined ? ' — ' + this.opponent.name + ' ' + rivalScore : '') + ' points');
     this.poseIndex += 1;
     this.poseTime = 0;
@@ -935,6 +1101,19 @@ export class BodybuildingGame {
       const c = COSMETICS.filter(function (x) { return x.id === this.cosmetic; }, this)[0];
       cosBtn.textContent = 'Look: ' + (c ? c.label : 'Default') + ' (V)';
     }
+    // B3: weight buttons track the current weight + the pending choice.
+    for (const id of WEIGHT_ORDER) {
+      const b = (this._weightBtns && this._weightBtns[id]) || $('bb-weight-' + id);
+      if (!b) continue;
+      const isCurrent = this.weight === id && !this._pendingWeight;
+      const isPending = this._pendingWeight === id;
+      b.textContent = WEIGHTS[id].label + (isCurrent ? ' ✓' : isPending ? ' (next)' : '');
+      if (b.classList) {
+        if (isCurrent || isPending) b.classList.add('bb-active');
+        else b.classList.remove('bb-active');
+      }
+    }
+    this._syncRepPulse(); // X3
   }
 
   // ---------- stats ----------
@@ -1002,6 +1181,10 @@ export class BodybuildingGame {
     if (this._flash) {
       this._flash.t -= dt * 1.8;
       if (this._flash.t <= 0) this._flash = null;
+    }
+    if (this._glow) { // B4: glow fades over ~0.8 s
+      this._glow.t -= dt * 1.2;
+      if (this._glow.t <= 0) this._glow = null;
     }
     if (this.mode === 'result' && this.result && this.result.win) this._trophyT += dt;
 
@@ -1104,7 +1287,45 @@ export class BodybuildingGame {
     const phys = this.physiqueScore();
     const u = Math.min(h * 0.52 / 7.2, w * 0.88 / 5.0) * (1 + phys / 100 * 0.10);
     const groundY = h * 0.68;
-    this._drawFigure(g, w / 2, groundY, u, pose, this.stats);
+    const inComp = (this.mode === 'posing' || (this.mode === 'result' && this.result)) && this.opponent;
+    this._rivalDrawn = !!inComp; // harness probe: rival drawn this frame
+    const playerCx = inComp ? w * 0.30 : w / 2;
+    // B4: radial glow behind the player figure — gold + larger on
+    // Perfect, teal + smaller on Good, pulsing while it fades.
+    if (this._glow) {
+      const radius = u * this._glowRadiusFactor();
+      const pulse = 0.75 + 0.25 * Math.sin(this._animTime * 8);
+      const alpha = clamp(this._glow.t, 0, 1) * 0.55 * pulse;
+      const col = this._glow.kind === 'perfect' ? '251, 191, 36' : '94, 234, 212';
+      const grad = g.createRadialGradient(playerCx, groundY - 3.4 * u, u * 0.4, playerCx, groundY - 3.4 * u, radius);
+      grad.addColorStop(0, 'rgba(' + col + ', ' + alpha.toFixed(3) + ')');
+      grad.addColorStop(1, 'rgba(' + col + ', 0)');
+      g.fillStyle = grad;
+      g.fillRect(playerCx - radius, groundY - 3.4 * u - radius, radius * 2, radius * 2);
+      this._calls++;
+    }
+    if (inComp) {
+      // B1: the rival stands opposite, mirrored, in the rival palette
+      // with no cosmetics, performing the same pose — with a name tag.
+      this._drawFigure(g, playerCx, groundY, u, pose, this.stats);
+      g.save();
+      g.translate(2 * w * 0.70, 0);
+      g.scale(-1, 1);
+      this._drawFigure(g, w * 0.70, groundY, u, pose, this._rivalStats(), { palette: RIVAL_PALETTE, noCosmetics: true });
+      g.restore();
+      g.font = '700 13px system-ui, sans-serif';
+      g.textAlign = 'center';
+      g.fillStyle = '#5eead4';
+      g.fillText('YOU', playerCx, groundY - 7.4 * u);
+      this._calls++;
+      g.fillStyle = '#c4b5fd';
+      g.fillText(this.opponent.name.toUpperCase(), w * 0.70, groundY - 7.4 * u);
+      this._calls++;
+      g.textAlign = 'left';
+      this._drawJudges(g, w, h); // B2
+    } else {
+      this._drawFigure(g, w / 2, groundY, u, pose, this.stats);
+    }
 
     // Top HUD. On narrow canvases (<520px, phones) the three texts do not
     // fit on one line — they collided at 390px — so the centre line drops
@@ -1118,7 +1339,7 @@ export class BodybuildingGame {
     this._calls++;
     g.fillStyle = '#e2e8f0';
     g.textAlign = 'center';
-    g.fillText(this._muscleLabel(this.muscle) + '  •  Set ' + this.reps + '/' + REPS_PER_SET + '  •  ' + this.difficultyConfig().label, w / 2, narrow ? 30 : 10);
+    g.fillText(this._muscleLabel(this.muscle) + '  •  Set ' + this.reps + '/' + REPS_PER_SET + '  •  ' + this.difficultyConfig().label + '  •  ' + this.weightLabel() + (this._pendingWeight ? ' → ' + WEIGHTS[this._pendingWeight].label : ''), w / 2, narrow ? 30 : 10);
     this._calls++;
     g.textAlign = 'right';
     g.fillStyle = this.combo >= 5 ? '#fbbf24' : '#94a3b8';
@@ -1184,12 +1405,63 @@ export class BodybuildingGame {
     this._lastCalls = this._calls;
   }
 
+  // B2: three judge dots at the top of the canvas during a competition.
+  // After each pose they react to that pose's winner: nod (bobbing,
+  // green ring) when the player won it, shake (side-to-side, red ring)
+  // when the rival did, grey + still while the pose is undecided.
+  _drawJudges(g, w, h) {
+    this._judgesDrawn = true;
+    const y = 64;
+    const labelY = y - 24;
+    g.font = '700 11px system-ui, sans-serif';
+    g.textAlign = 'center';
+    g.fillStyle = '#94a3b8';
+    g.fillText('JUDGES', w / 2, labelY);
+    this._calls++;
+    for (let i = 0; i < 3; i++) {
+      const cx = w / 2 + (i - 1) * 44;
+      const reaction = this._judgeReactions[i] || null;
+      let dx = 0;
+      let dy = 0;
+      let ring = '#475569';
+      if (reaction === 'nod') { dy = Math.sin(this._animTime * 6 + i) * 3; ring = '#22c55e'; }
+      else if (reaction === 'shake') { dx = Math.sin(this._animTime * 8 + i) * 3; ring = '#ef4444'; }
+      else if (reaction === 'tie') { ring = '#fbbf24'; }
+      g.fillStyle = '#1e3a5f';
+      g.beginPath();
+      g.arc(cx + dx, y + dy, 13, 0, Math.PI * 2);
+      g.fill();
+      this._calls++;
+      g.strokeStyle = ring;
+      g.lineWidth = 2;
+      g.beginPath();
+      g.arc(cx + dx, y + dy, 13, 0, Math.PI * 2);
+      g.stroke();
+      this._calls++;
+      // Simple face: two eyes + a mouth that smiles (nod) / frowns (shake).
+      g.fillStyle = '#e2e8f0';
+      g.beginPath();
+      g.arc(cx + dx - 4, y + dy - 3, 1.6, 0, Math.PI * 2);
+      g.arc(cx + dx + 4, y + dy - 3, 1.6, 0, Math.PI * 2);
+      g.fill();
+      this._calls++;
+      g.strokeStyle = '#e2e8f0';
+      g.lineWidth = 1.5;
+      g.beginPath();
+      if (reaction === 'shake') g.arc(cx + dx, y + dy + 7, 4, 1.15 * Math.PI, 1.85 * Math.PI);
+      else g.arc(cx + dx, y + dy + 2, 4, 0.15 * Math.PI, 0.85 * Math.PI);
+      g.stroke();
+      this._calls++;
+    }
+    g.textAlign = 'left';
+  }
+
   _drawPowerBar(g, w, h) {
     const barX = w * 0.08;
     const barW = w * 0.84;
     const barY = h * 0.80;
     const barH = 26;
-    const cfg = this.difficultyConfig();
+    const cfg = this.weightConfig(); // B3: zones follow the chosen weight
     const toX = function (p) { return barX + p * barW; };
     const pos = this._markerPos();
     const d = Math.abs(pos - 0.5);
@@ -1219,10 +1491,16 @@ export class BodybuildingGame {
     this._calls++;
     // Perfect zone — pulses (grows brighter) while the marker is inside.
     const pulse = inPerfect ? 0.65 + 0.35 * Math.sin(this._animTime * 10) : 1;
+    // B4: pulsing glow around the perfect zone while the marker is in it.
+    if (inPerfect) {
+      g.shadowColor = '#22c55e';
+      g.shadowBlur = 14 + 8 * Math.sin(this._animTime * 10);
+    }
     g.globalAlpha = pulse;
     g.fillStyle = '#22c55e';
     g.fillRect(toX(0.5 - cfg.perfectHalf), barY, barW * cfg.perfectHalf * 2, barH);
     g.globalAlpha = 1;
+    g.shadowBlur = 0;
     this._calls++;
     g.font = '800 11px system-ui, sans-serif';
     g.fillStyle = '#04211d';
@@ -1320,10 +1598,14 @@ export class BodybuildingGame {
 
   _drawResult(g, w, h) {
     const r = this.result;
+    // Tally table (B2) above the total: 3 pose rows + header need a
+    // taller box, so it is anchored to the canvas bottom (y = h - boxH
+    // - 8) instead of h*0.72 — at 16:10 (h=500) and 3:4 (h=520) every
+    // line, including the "Press R" hint, stays on-canvas.
     const boxW = Math.min(w * 0.86, 440);
-    const boxH = r.win || r.beatRival ? 158 : 148;
+    const boxH = 182;
     const x = (w - boxW) / 2;
-    const y = h * 0.72;
+    const y = h - boxH - 8;
     // Trophy bounce: the box lifts and settles while _trophyT runs.
     const bounce = r.win ? Math.abs(Math.sin(this._trophyT * 4)) * 6 * Math.max(0, 1 - this._trophyT / 3) : 0;
     const by = y - bounce;
@@ -1341,23 +1623,40 @@ export class BodybuildingGame {
     g.fillStyle = r.win ? '#fbbf24' : '#e2e8f0';
     g.fillText(r.win ? '🏆 Competition Won!' : 'Not quite — total ' + r.total, w / 2, by + 22);
     this._calls++;
+    // B2 tally table: one row per pose (you vs rival), above the total.
+    // The "Poses: … = total" line below stays the table's data source.
+    const rows = this.tallyRows();
+    g.font = '700 12px system-ui, sans-serif';
+    g.fillStyle = '#94a3b8';
+    g.fillText('Pose — You vs ' + (r.opponent ? r.opponent.name : 'Rival'), w / 2, by + 44);
+    this._calls++;
+    g.font = '600 14px system-ui, sans-serif';
+    for (let i = 0; i < rows.length; i++) {
+      const row = rows[i];
+      const won = row.rival !== null && row.rival !== undefined && row.you > row.rival;
+      const lost = row.rival !== null && row.rival !== undefined && row.you < row.rival;
+      g.fillStyle = won ? '#5eead4' : lost ? '#fbbf24' : '#e2e8f0';
+      g.fillText((i + 1) + '. ' + row.pose + ':  ' + row.you + '  vs  ' + (row.rival !== null && row.rival !== undefined ? row.rival : '—') +
+        (won ? '  ✓' : lost ? '  ✗' : ''), w / 2, by + 62 + i * 16);
+      this._calls++;
+    }
     g.font = '600 15px system-ui, sans-serif';
     g.fillStyle = '#94a3b8';
-    g.fillText('Poses: ' + r.scores.join('  •  ') + '   =   ' + r.total + ' / ' + WIN_SCORE + ' to win', w / 2, by + 54);
+    g.fillText('Poses: ' + r.scores.join('  •  ') + '   =   ' + r.total + ' / ' + WIN_SCORE + ' to win', w / 2, by + 112);
     this._calls++;
     if (r.opponent) {
       g.fillStyle = r.beatRival ? '#5eead4' : '#fbbf24';
       g.fillText('Rival ' + r.opponent.name + ': ' + r.opponent.total + ' — ' +
-        (r.beatRival ? 'you beat the rival! +25 coins' : 'rival beat you this time'), w / 2, by + 78);
+        (r.beatRival ? 'you beat the rival! +25 coins' : 'rival beat you this time'), w / 2, by + 132);
       this._calls++;
     }
     g.fillStyle = '#5eead4';
     g.fillText(r.win ? 'Best score: ' + this.bestScore + '   •   +' + ((r.win ? 50 : 10) + (r.beatRival ? 25 : 0)) + ' coins'
-      : 'Keep training — best score: ' + this.bestScore + '   •   +' + (10 + (r.beatRival ? 25 : 0)) + ' coins', w / 2, by + 102);
+      : 'Keep training — best score: ' + this.bestScore + '   •   +' + (10 + (r.beatRival ? 25 : 0)) + ' coins', w / 2, by + 152);
     this._calls++;
     g.font = '600 13px system-ui, sans-serif';
     g.fillStyle = '#94a3b8';
-    g.fillText('Press R to rematch the rival  •  SPACE to keep training', w / 2, by + 126);
+    g.fillText('Press R to rematch the rival  •  SPACE to keep training', w / 2, by + 172);
     this._calls++;
     if (r.win) {
       // Big bouncing trophy above the box.
@@ -1370,11 +1669,15 @@ export class BodybuildingGame {
 
   // ---------- physique figure ----------
 
-  _drawFigure(g, cx, groundY, u, pose, st) {
-    const skin = '#e2a878';
-    const skinDark = '#c98d5f';
-    const hair = '#1f2937';
-    const shorts = '#14b8a6';
+  _drawFigure(g, cx, groundY, u, pose, st, opts) {
+    // B1: an optional palette override draws the rival (mirrored by the
+    // caller) in rival colours with no cosmetics. Default = the player.
+    const palette = (opts && opts.palette) || { skin: '#e2a878', skinDark: '#c98d5f', hair: '#1f2937', shorts: '#14b8a6' };
+    const cosmetic = (opts && opts.noCosmetics) ? 'none' : this.cosmetic;
+    const skin = palette.skin;
+    const skinDark = palette.skinDark;
+    const hair = palette.hair;
+    const shorts = palette.shorts;
 
     // Rep animation: flex = 1 at the moment of a rep, decaying to 0.
     // Each muscle flexes differently (see below) — chest pushes, back
@@ -1415,7 +1718,7 @@ export class BodybuildingGame {
     this._calls++;
 
     // Champion cape (behind everything) — cosmetic, visible when equipped.
-    if (this.cosmetic === 'cape') {
+    if (cosmetic === 'cape') {
       g.fillStyle = '#dc2626';
       g.beginPath();
       g.moveTo(cx - shoulderHalf * 0.8, shoulderY);
@@ -1532,7 +1835,7 @@ export class BodybuildingGame {
     g.fill();
     this._calls++;
     // Gold belt — cosmetic, visible when equipped.
-    if (this.cosmetic === 'gold-belt') {
+    if (cosmetic === 'gold-belt') {
       g.fillStyle = '#fbbf24';
       g.fillRect(cx - waistHalf * narrow - 0.18 * u, waistY - 0.15 * u, (waistHalf * narrow + 0.18 * u) * 2, 0.22 * u);
       this._calls++;
@@ -1552,13 +1855,13 @@ export class BodybuildingGame {
     g.arc(cx, headY - 0.08 * u, headR * 0.98, Math.PI, Math.PI * 2);
     g.fill();
     this._calls++;
-    if (this.cosmetic === 'headband') {
+    if (cosmetic === 'headband') {
       g.fillStyle = '#dc2626';
       g.fillRect(cx - headR * 0.95, headY - headR * 0.55, headR * 1.9, headR * 0.32);
       this._calls++;
     }
     if (pose !== 'lat') {
-      if (this.cosmetic === 'sunglasses') {
+      if (cosmetic === 'sunglasses') {
         g.fillStyle = '#0f172a';
         for (const s of [-1, 1]) {
           this._rrect(g, cx + s * headR * 0.36 - headR * 0.3, headY - headR * 0.22, headR * 0.6, headR * 0.34, 0.08 * u);
@@ -1627,7 +1930,7 @@ export class BodybuildingGame {
       g.fill();
       this._calls++;
       // Wristbands — cosmetic, visible when equipped.
-      if (this.cosmetic === 'wristbands') {
+      if (cosmetic === 'wristbands') {
         g.fillStyle = '#14b8a6';
         g.beginPath();
         g.arc(haX, haY - armW * 0.4, armW * 0.55, 0, Math.PI * 2);

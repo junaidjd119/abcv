@@ -11,7 +11,8 @@
  * display.
  *
  * The games own their saves; the shell never writes coin or upgrade
- * values to localStorage directly (except the shared settings key).
+ * values to localStorage directly (except the shared settings key and
+ * daily-mission rewards, paid through economy.addCoins).
  * Each game binds its OWN panel buttons in init(); the shell only marks
  * itself "playing" when a game's Play button is pressed, so Esc, keyboard
  * forwarding and the FPS meter stay in sync with games the shell did not
@@ -19,7 +20,7 @@
  */
 
 import { AudioSynth } from './audio-synth.js';
-import { loadCoins } from './economy.js';
+import { loadCoins, addCoins } from './economy.js';
 
 const SETTINGS_KEY = 'ge_gym_settings';
 const CLEAR_SAVE_KEYS = [
@@ -32,6 +33,7 @@ const CLEAR_SAVE_KEYS = [
   'ge_gym_bodybuilding',
   'ge_gym_challenge',
   'ge_gym_adventure',
+  'ge_gym_missions',
 ];
 // Never cleared by "Clear save": ge_points, ge_best_fs, ge_best_fb.
 
@@ -180,12 +182,34 @@ function setLoading(pct, text) {
   if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
   if (label) label.textContent = text;
 }
-function loadingError(message) {
+// Auto-switch to a 2D game only once per page load (see loadingError).
+let webglAutoSwitched = false;
+function loadingError(message, autoSwitch) {
   setLoading(100, message);
-  const fallback = $('webgl-fallback');
-  if (fallback) {
-    fallback.textContent = message;
-    show(fallback);
+  if (autoSwitch) {
+    // Gym-only failure: explain in the fallback card's own message
+    // element — never textContent the container (that would wipe its
+    // heading and buttons) — and open a playable 2D game instead.
+    const msgEl = $('webgl-fallback-message');
+    if (msgEl) msgEl.textContent = message;
+    const fallback = $('webgl-fallback');
+    if (fallback) show(fallback);
+    if (!webglAutoSwitched) {
+      webglAutoSwitched = true;
+      showToast(
+        'Gym Simulator needs WebGL, so Fitness Adventure opened instead. ' +
+          'The other games work without WebGL.',
+        5000
+      );
+      // The fallback card lives inside the gym panel, so switching away
+      // hides it; its message stays put, so the card (with its buttons)
+      // is still there when the user opens the Gym tab again.
+      if (activeGame === 'gym-simulator') {
+        switchTab('fitness-adventure', { silent: true });
+      }
+    }
+  } else {
+    showToast(message, 5000);
   }
 }
 function showToast(msg, ms) {
@@ -244,6 +268,286 @@ function updateHudCoins(total) {
     const el = $('hud-level');
     if (el) el.textContent = 'Level ' + level;
     lastLevelShown = level;
+  }
+  // Coins feed the "earn 20 coins" mission and the progress bests.
+  renderMissions();
+  renderProgress();
+}
+
+/* ---------- daily missions + progress (shared, shell-owned) ---------- */
+
+const MISSIONS_KEY = 'ge_gym_missions';
+const MISSION_DEFS = [
+  {
+    id: 'gym-set',
+    text: 'Complete a Gym Simulator set (10 reps)',
+    reward: 15,
+    progress: function (state) {
+      return Math.min(10, Math.max(0, state.totalReps - state.snap.reps));
+    },
+    target: 10,
+    done: function (state) {
+      return state.totalReps - state.snap.reps >= 10;
+    },
+  },
+  {
+    id: 'earn-coins',
+    text: 'Earn 20 coins today',
+    reward: 10,
+    progress: function (state) {
+      return Math.min(20, Math.max(0, state.coins - state.snap.coins));
+    },
+    target: 20,
+    done: function (state) {
+      return state.coins - state.snap.coins >= 20;
+    },
+  },
+  {
+    id: 'run-250',
+    text: 'Run 250 m in one Fitness Adventure run',
+    reward: 20,
+    progress: function (state) {
+      return state.lastRun && state.lastRun.distance
+        ? Math.min(250, state.lastRun.distance)
+        : 0;
+    },
+    target: 250,
+    done: function (state) {
+      return Boolean(
+        state.lastRun &&
+          state.lastRun.date === state.today &&
+          state.lastRun.distance >= 250
+      );
+    },
+  },
+];
+
+const ACHIEVEMENT_LABELS = {
+  'first-workout': 'First workout complete',
+  'reps-100': '100 total reps',
+  'all-equipment': 'Used all equipment',
+  'points-100': 'First 100 muscle points',
+  'combo-10': 'Combo x10',
+  'first-set': 'First set complete',
+  'balanced': 'Balanced physique — all muscles 50+',
+  'comp-win': 'Competition won',
+  'hiit-survivor': 'HIIT survivor',
+  'first-50-round': 'First 50-point round',
+  'combo-20': 'Combo x20',
+  'first-500': 'First 500 m run',
+  'club-1000': '1,000 m club',
+  'shakes-10': '10 shakes in one run',
+};
+
+function todayStr() {
+  const d = new Date();
+  return (
+    d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0')
+  );
+}
+
+function readJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : fallback;
+  } catch (_e) {
+    return fallback;
+  }
+}
+
+function loadMissionState() {
+  const today = todayStr();
+  let stored = readJson(MISSIONS_KEY, null);
+  if (!stored || stored.date !== today) {
+    stored = {
+      date: today,
+      snapshot: { reps: 0, coins: 0 },
+      claimed: {},
+    };
+    // Snapshot today's starting totals once, at the first load of the day.
+    try {
+      const sim = readJson('ge_gym_sim_settings', {});
+      stored.snapshot.reps =
+        typeof sim.totalReps === 'number' ? sim.totalReps : 0;
+      stored.snapshot.coins = loadCoins();
+    } catch (_e) {
+      /* snapshots stay 0 */
+    }
+    try {
+      localStorage.setItem(MISSIONS_KEY, JSON.stringify(stored));
+    } catch (_e) {
+      /* missions still render from memory */
+    }
+  }
+  return stored;
+}
+
+function saveMissionState(state) {
+  try {
+    localStorage.setItem(MISSIONS_KEY, JSON.stringify(state));
+  } catch (_e) {
+    /* best-effort */
+  }
+}
+
+function missionProgress() {
+  const stored = loadMissionState();
+  const sim = readJson('ge_gym_sim_settings', {});
+  const adv = readJson('ge_gym_adventure', {});
+  return {
+    stored: stored,
+    state: {
+      today: stored.date,
+      snap: stored.snapshot,
+      claimed: stored.claimed,
+      totalReps: typeof sim.totalReps === 'number' ? sim.totalReps : 0,
+      coins: loadCoins(),
+      lastRun: adv.lastRun || null,
+    },
+  };
+}
+
+let lastMissionSig = '';
+function renderMissions() {
+  const list = $('missions-list');
+  if (!list) return;
+  const ctx = missionProgress();
+  // Rebuild only when something the missions show actually changed
+  // (updateHudCoins calls this on every coin change).
+  const sig = [
+    ctx.stored.date,
+    ctx.state.totalReps,
+    ctx.state.coins,
+    ctx.state.lastRun ? ctx.state.lastRun.distance : 0,
+    ctx.state.lastRun ? ctx.state.lastRun.date : '',
+    JSON.stringify(ctx.stored.claimed),
+  ].join('|');
+  if (sig === lastMissionSig) return;
+  lastMissionSig = sig;
+  while (list.firstChild) list.removeChild(list.firstChild);
+  MISSION_DEFS.forEach(function (def) {
+    const done = def.done(ctx.state);
+    const claimed = Boolean(ctx.stored.claimed[def.id]);
+    const li = document.createElement('li');
+    li.className = 'mission-row' + (claimed ? ' mission-claimed' : '');
+    const label = document.createElement('span');
+    label.className = 'mission-text';
+    label.textContent = def.text + ' — +' + def.reward + ' coins';
+    li.appendChild(label);
+    const prog = document.createElement('span');
+    prog.className = 'mission-progress';
+    prog.textContent = def.progress(ctx.state) + ' / ' + def.target;
+    li.appendChild(prog);
+    const bar = document.createElement('span');
+    bar.className = 'mission-bar';
+    const fill = document.createElement('span');
+    fill.className = 'mission-bar-fill';
+    fill.style.width =
+      Math.round((def.progress(ctx.state) / def.target) * 100) + '%';
+    bar.appendChild(fill);
+    li.appendChild(bar);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-primary mission-claim-btn';
+    btn.setAttribute('data-mission', def.id);
+    btn.disabled = !done || claimed;
+    btn.textContent = claimed ? 'Claimed' : done ? 'Claim' : 'Not yet';
+    btn.addEventListener('click', function () {
+      claimMission(def.id);
+    });
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
+}
+
+function claimMission(id) {
+  const ctx = missionProgress();
+  const def = MISSION_DEFS.filter(function (d) { return d.id === id; })[0];
+  if (!def) return;
+  if (ctx.stored.claimed[id]) return;
+  if (!def.done(ctx.state)) return;
+  ctx.stored.claimed[id] = true;
+  saveMissionState(ctx.stored);
+  addCoins(def.reward);
+  updateHudCoins(loadCoins());
+  showToast('Mission complete! +' + def.reward + ' coins.', 3000);
+  renderMissions();
+  renderProgress();
+}
+
+let lastProgressSig = '';
+function renderProgress() {
+  const bests = $('progress-bests');
+  const achEl = $('progress-achievements');
+  if (!bests && !achEl) return;
+  const sim = readJson('ge_gym_sim_settings', {});
+  const bb = readJson('ge_gym_bodybuilding', {});
+  const wc = readJson('ge_gym_challenge', {});
+  const adv = readJson('ge_gym_adventure', {});
+  const best = readJson('ge_gym_best', {});
+  const sig = JSON.stringify([loadCoins(), sim, bb, wc, adv, best]);
+  if (sig === lastProgressSig) return;
+  lastProgressSig = sig;
+  if (bests) {
+    while (bests.firstChild) bests.removeChild(bests.firstChild);
+    const setTimes = [
+      best['curl-30'] ? 'Curls ' + best['curl-30'] + 's' : null,
+      best['bench-30'] ? 'Bench ' + best['bench-30'] + 's' : null,
+      best['squat-30'] ? 'Squats ' + best['squat-30'] + 's' : null,
+    ].filter(Boolean).join(', ');
+    const rows = [
+      ['Coins', String(loadCoins())],
+      ['Gym Simulator total reps', String(sim.totalReps || 0)],
+      ['Gym Simulator best set times', setTimes || '—'],
+      ['Bodybuilding best score', String(bb.bestScore || 0)],
+      ['Bodybuilding competitions won', String(bb.bestWin || 0)],
+      ['Workout Challenge best round', String(wc.bestRound || 0) + ' pts'],
+      ['Workout Challenge best total', String(wc.bestTotal || 0) + ' pts'],
+      ['Workout Challenge day streak', String(wc.streak || 0)],
+      ['Fitness Adventure best distance', String(adv.best || 0) + ' m'],
+      ['Fitness Adventure total runs', String(adv.totalRuns || 0)],
+    ];
+    rows.forEach(function (row) {
+      const p = document.createElement('p');
+      p.className = 'progress-row';
+      const k = document.createElement('span');
+      k.className = 'progress-key';
+      k.textContent = row[0];
+      const v = document.createElement('span');
+      v.className = 'progress-val';
+      v.textContent = row[1];
+      p.appendChild(k);
+      p.appendChild(v);
+      bests.appendChild(p);
+    });
+  }
+  if (achEl) {
+    while (achEl.firstChild) achEl.removeChild(achEl.firstChild);
+    const all = []
+      .concat(sim.achievements || [])
+      .concat(bb.achievements || [])
+      .concat(wc.achievements || [])
+      .concat(adv.achievements || []);
+    const seen = {};
+    const unique = all.filter(function (id) {
+      if (seen[id]) return false;
+      seen[id] = true;
+      return true;
+    });
+    if (!unique.length) {
+      const li = document.createElement('li');
+      li.textContent = 'No achievements yet — play a game to earn your first.';
+      achEl.appendChild(li);
+    } else {
+      unique.forEach(function (id) {
+        const li = document.createElement('li');
+        li.textContent = ACHIEVEMENT_LABELS[id] || id;
+        achEl.appendChild(li);
+      });
+    }
   }
 }
 
@@ -316,14 +620,34 @@ function makeHooks() {
       if (!state) {
         exercising = false;
         hide(panel);
+        updateGymObjectives();
+        showGymChallenges();
         return;
       }
       exercising = true;
       show(panel);
       const reps = typeof state.reps === 'number' ? state.reps : state.count || 0;
       const total = state.total || state.target || REPS_PER_SET;
+      const label = state.label || 'Reps';
       const count = $('rep-count');
-      if (count) count.textContent = 'Reps: ' + reps + ' / ' + total;
+      if (count) count.textContent = label + ': ' + reps + ' / ' + total;
+      const feedback = $('rep-feedback');
+      if (feedback) {
+        const remaining = total - reps;
+        if (reps >= total) {
+          feedback.textContent =
+            label === 'Distance' ? 'Run complete — nice work!' : 'Set complete — nice work!';
+        } else if (remaining === 1) {
+          feedback.textContent = label === 'Distance' ? 'Almost there!' : 'Last rep!';
+        } else if (remaining <= 3) {
+          feedback.textContent = remaining + ' to go!';
+        } else if (reps * 2 >= total) {
+          feedback.textContent = 'Halfway there!';
+        } else {
+          feedback.textContent = '';
+        }
+      }
+      updateGymObjectives();
       const ring = $('rep-ring');
       if (ring) {
         let circumference = 0;
@@ -374,6 +698,63 @@ function showInstructions(id) {
   if (!reg) return;
   const el = $(reg.overlayId);
   if (el) el.classList.remove(reg.overlayHiddenClass);
+  if ((id || activeGame) === 'gym-simulator') updateGymObjectives();
+}
+
+// Gym tutorial objectives + challenge buttons (instructions overlay).
+function updateGymObjectives() {
+  if (activeGame !== 'gym-simulator' || !game) return;
+  let obj = null;
+  try {
+    if (typeof game.getObjectives === 'function') obj = game.getObjectives();
+  } catch (_e) {
+    return;
+  }
+  if (!obj) return;
+  const list = $('gym-objectives');
+  if (!list || typeof list.querySelectorAll !== 'function') return;
+  list.querySelectorAll('li[data-objective]').forEach(function (li) {
+    const key = li.getAttribute('data-objective');
+    li.classList.toggle('done', Boolean(obj[key]));
+  });
+}
+
+function showGymChallenges() {
+  const block = $('gym-challenges');
+  if (!block) return;
+  const active = game && (game.challenge || game.pendingChallenge);
+  if (!active) block.classList.remove('overlay-hidden');
+}
+
+function hideGymChallenges() {
+  const block = $('gym-challenges');
+  if (block) block.classList.add('overlay-hidden');
+}
+
+let gymChallengesBound = false;
+function bindGymChallenges() {
+  if (gymChallengesBound) return;
+  const block = $('gym-challenges');
+  if (!block || typeof block.querySelectorAll !== 'function') return;
+  const buttons = block.querySelectorAll('[data-challenge-tier]');
+  if (!buttons || !buttons.length) return;
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!game || typeof game.startChallenge !== 'function') return;
+      const tier = parseInt(btn.getAttribute('data-challenge-tier'), 10);
+      try {
+        if (game.startChallenge(tier)) {
+          hideGymChallenges();
+          // Start the game so the player can walk straight to the machine.
+          startPlaying();
+        }
+      } catch (_e) {
+        /* best-effort */
+      }
+      btn.blur();
+    });
+  });
+  gymChallengesBound = true;
 }
 
 function hideInstructions(id) {
@@ -492,6 +873,16 @@ async function bootGym() {
   const instructions = $('instructions-overlay');
   show(loading);
   setLoading(10, 'Loading Gym Simulator…');
+  if (!webglAvailable()) {
+    hide(loading);
+    loadingError(
+      'Your browser could not start WebGL, so the 3D gym cannot load. ' +
+        'Try a recent version of Chrome, Edge, Firefox or Safari with ' +
+        'hardware acceleration turned on.',
+      true
+    );
+    return;
+  }
   try {
     const inst = await initGameInstance('gym-simulator', setLoading);
     if (!inst) return; // superseded by a tab switch while loading
@@ -500,7 +891,7 @@ async function bootGym() {
       'Gym Simulator could not start: ' +
       (err && err.message ? err.message : 'unknown error') +
       ' Please refresh the page to try again.';
-    loadingError(msg);
+    loadingError(msg, true);
     return;
   }
   hide(loading);
@@ -514,6 +905,8 @@ async function bootGym() {
       '<p><strong>Mobile:</strong> left joystick to move, drag the right side of the screen to look around, Interact when prompted, Jump button to jump.</p>';
   }
   show(instructions);
+  updateGymObjectives();
+  bindGymChallenges();
 }
 
 // Boot any game on first visit to its tab. Games 2-4 carry their own
@@ -554,7 +947,8 @@ async function startPlaying() {
     } catch (err) {
       loadingError(
         GAME_REGISTRY[activeGame].title + ' could not start: ' +
-          (err && err.message ? err.message : 'unknown error')
+          (err && err.message ? err.message : 'unknown error'),
+        activeGame === 'gym-simulator'
       );
       return;
     }
@@ -567,7 +961,8 @@ async function startPlaying() {
   } catch (_e) {
     loadingError(
       GAME_REGISTRY[activeGame].title +
-        ' could not start. Please refresh the page.'
+        ' could not start. Please refresh the page.',
+      activeGame === 'gym-simulator'
     );
     return;
   }
@@ -628,7 +1023,8 @@ async function restartGame() {
     } catch (err) {
       loadingError(
         'Gym Simulator could not restart: ' +
-          (err && err.message ? err.message : 'unknown error')
+          (err && err.message ? err.message : 'unknown error'),
+        true
       );
       return;
     }
@@ -702,23 +1098,33 @@ function quitToInstructions() {
 
 /* ---------- tabs ---------- */
 
-function switchTab(target) {
+function switchTab(target, opts) {
   if (GAMES.indexOf(target) === -1) return;
   if (target === activeGame) return;
-  audio.ensure();
-  audio.play('click');
+  if (!opts || !opts.silent) {
+    audio.ensure();
+    audio.play('click');
+  }
   // Only one game active at a time: fully tear down the active game.
   stopGameInstance();
   document.querySelectorAll('.arcade-tab').forEach(function (tab) {
     const isTarget = tab.getAttribute('data-game') === target;
     tab.classList.toggle('tab-active', isTarget);
     tab.setAttribute('aria-selected', String(isTarget));
+    // Roving tabindex: only the selected tab is in the tab order.
+    tab.setAttribute('tabindex', isTarget ? '0' : '-1');
   });
   document.querySelectorAll('.game-panel').forEach(function (panel) {
     panel.classList.toggle('panel-active', panel.id === PANEL_IDS[target]);
   });
   activeGame = target;
   updateHudCoins(loadCoins());
+  renderMissions();
+  renderProgress();
+  if (opts && opts.focus) {
+    const tab = $('tab-' + target);
+    if (tab && typeof tab.focus === 'function') tab.focus();
+  }
   bootGame(target);
 }
 
@@ -1015,24 +1421,66 @@ function bindUI() {
       switchTab(tab.getAttribute('data-game'));
     });
   });
+  // Accessible tab navigation: arrows move between tabs (wrapping),
+  // Home/End jump to the first/last tab. stopPropagation keeps the
+  // arrows from also driving the game while a tab has focus.
+  const tablist = $('arcade-tabs');
+  if (tablist) {
+    tablist.addEventListener('keydown', function (e) {
+      const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+      if (keys.indexOf(e.code) === -1) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const idx = GAMES.indexOf(activeGame);
+      let next = idx;
+      if (e.code === 'ArrowLeft') next = (idx - 1 + GAMES.length) % GAMES.length;
+      else if (e.code === 'ArrowRight') next = (idx + 1) % GAMES.length;
+      else if (e.code === 'Home') next = 0;
+      else if (e.code === 'End') next = GAMES.length - 1;
+      if (next !== idx) switchTab(GAMES[next], { focus: true });
+      else {
+        const tab = $('tab-' + GAMES[next]);
+        if (tab && typeof tab.focus === 'function') tab.focus();
+      }
+    });
+  }
+  // WebGL fallback: the 2D games need no WebGL.
+  on('btn-fallback-adventure', 'click', function () {
+    switchTab('fitness-adventure');
+    $('btn-fallback-adventure').blur();
+  });
+  on('btn-fallback-bodybuilding', 'click', function () {
+    switchTab('bodybuilding');
+    $('btn-fallback-bodybuilding').blur();
+  });
 
   /* ----- keyboard: the shell is the single keyboard owner ----- */
   window.addEventListener('keydown', function (e) {
     if (e.repeat) return;
+    // Never steal keys from a form control: typing in the settings
+    // selects/checkboxes (or any input) must work normally.
+    const tgt = e.target;
+    if (tgt && (tgt.tagName === 'INPUT' || tgt.tagName === 'TEXTAREA' ||
+        tgt.tagName === 'SELECT' || tgt.isContentEditable)) {
+      return;
+    }
     // A focused button owns Space/Enter: its native click handles the
     // action (e.g. Rep button -> exactly one doRep()). Return before
     // preventDefault (a prevented keydown would suppress the click in
     // per-spec browsers) and before dispatching to the game (which
     // would fire the same action a second time).
     if ((e.code === 'Space' || e.code === 'Enter') &&
-        e.target && typeof e.target.closest === 'function' &&
-        e.target.closest('button')) {
+        tgt && typeof tgt.closest === 'function' &&
+        tgt.closest('button')) {
       return;
     }
-    if (e.code === 'Space' || e.code.indexOf('Arrow') === 0) {
+    // Space/Arrow defaults are stopped only while a game is actually
+    // running — never on menus, overlays or a paused game — so the
+    // page still scrolls normally when no game is active.
+    const gameRunning = running && !paused && gameIsRunning();
+    if ((e.code === 'Space' || e.code.indexOf('Arrow') === 0) && gameRunning) {
       e.preventDefault();
     }
-    audio.ensure();
     if (e.code === 'Escape') {
       // Esc with settings open closes settings instead of pausing.
       const settingsPanel = $('settings-panel');
@@ -1040,23 +1488,21 @@ function bindUI() {
         closeSettings();
         return;
       }
-      if (running && !paused) pauseGame();
-      else if (running && paused) resumeGame();
+      if (!running) return;
+      if (!paused) pauseGame();
+      else resumeGame();
       return;
     }
     if (e.code === 'KeyF') {
+      if (!running) return;
       toggleFullscreen();
       return;
     }
-    if (!running || paused) return;
-    // A game that stopped itself (run over, round over) takes no keys.
-    if (!gameIsRunning()) return;
+    if (!gameRunning) return;
+    audio.ensure();
     // One dispatch per physical keydown: the game records held keys and
     // fires the one-shot actions (Space = rep/jump, E = interact).
     // Nothing here calls doRep/interact/jump directly any more.
-    // (Fitness Adventure ALSO listens on window for Space/ArrowUp as a
-    // backup; its jump() is grounded-guarded, so the double call in one
-    // tick still jumps exactly once.)
     if (game && typeof game.onKeyDown === 'function') {
       try {
         game.onKeyDown(e.code);
@@ -1065,6 +1511,8 @@ function bindUI() {
       }
     }
   });
+  // Keyup is state cleanup, not gameplay input: always forward it so a
+  // held key never stays stuck when the game pauses or stops mid-press.
   window.addEventListener('keyup', function (e) {
     if (game && typeof game.onKeyUp === 'function') {
       try {
@@ -1243,19 +1691,20 @@ function bindUI() {
 function boot() {
   try {
     bindUI();
+    renderMissions();
+    renderProgress();
     // Games 2-4 are Canvas 2D and do not need WebGL: if WebGL is missing
-    // only the gym tab shows the fallback; the other tabs still boot.
+    // the gym tab shows the fallback and Fitness Adventure opens instead;
+    // the other tabs still boot.
     if (!webglAvailable()) {
-      const fallback = $('webgl-fallback');
       const loading = $('loading-screen');
       if (loading) hide(loading);
-      if (fallback) {
-        fallback.textContent =
-          'Your browser could not start WebGL, so the 3D gym cannot load. ' +
+      loadingError(
+        'Your browser could not start WebGL, so the 3D gym cannot load. ' +
           'Please try Chrome, Edge or Firefox with hardware acceleration enabled, ' +
-          'then refresh this page. The rest of the site still works.';
-        show(fallback);
-      }
+          'then refresh this page. The rest of the site still works.',
+        true
+      );
       return; // STOP — page links/menus must still work; no uncaught error.
     }
     if (activeGame === 'gym-simulator') bootGym();

@@ -106,6 +106,7 @@ export class BodybuildingGame {
 
     // FPS stats.
     this._frameTimes = [];
+    this._frameTimeSum = 0; // running sum — no per-frame reduce()
     this._lastFrameMs = 16.7;
     this._calls = 0;
     this._lastCalls = 0;
@@ -391,6 +392,9 @@ export class BodybuildingGame {
     } else {
       this.combo = 0;
     }
+    // Readable timing feedback: what the last rep scored and how far
+    // the marker was from the centre of the zone.
+    this._lastRep = { kind: kind, pts: pts, offset: d };
 
     this.trained[this.muscle] = true;
     this.reps += 1;
@@ -573,6 +577,10 @@ export class BodybuildingGame {
       if (val) val.textContent = String(this.stats[m.id]);
       const bar = $('bb-statbar-' + m.id);
       if (bar) bar.style.width = this.stats[m.id] + '%';
+      // The number on the muscle button itself, so the player sees the
+      // value while choosing a group.
+      const mv = $('bb-muscleval-' + m.id);
+      if (mv) mv.textContent = String(this.stats[m.id]);
     }
     const comp = $('bb-btn-compete');
     if (comp) {
@@ -593,13 +601,26 @@ export class BodybuildingGame {
     if (best) best.textContent = 'Best ' + this.bestScore;
     const lvl = $('bb-level');
     if (lvl) lvl.textContent = 'Level ' + this.level;
+    const last = $('bb-last-rep');
+    if (last) {
+      if (this._lastRep) {
+        const lr = this._lastRep;
+        last.textContent =
+          lr.kind === 'miss'
+            ? 'Last rep: MISS — marker was ' + lr.offset.toFixed(2) + ' from centre'
+            : 'Last rep: ' + lr.kind.toUpperCase() + ' +' + lr.pts + ' — ' +
+              lr.offset.toFixed(2) + ' from centre';
+      } else {
+        last.textContent = '';
+      }
+    }
   }
 
   // ---------- stats ----------
 
   getStats() {
     const times = this._frameTimes;
-    const avg = times.length ? times.reduce(function (a, b) { return a + b; }, 0) / times.length : 16.7;
+    const avg = times.length ? this._frameTimeSum / times.length : 16.7;
     const worst = times.length ? Math.max.apply(null, times) : 16.7;
     return {
       fps: Math.round(1000 / Math.max(avg, 0.01)),
@@ -647,8 +668,9 @@ export class BodybuildingGame {
     const dt = dtMs / 1000;
     this._lastFrameMs = dtMs;
     this._frameTimes.push(dtMs);
-    while (this._frameTimes.length > 0 && this._frameTimes.reduce(function (a, b) { return a + b; }, 0) > 5000) {
-      this._frameTimes.shift();
+    this._frameTimeSum += dtMs;
+    while (this._frameTimes.length > 0 && this._frameTimeSum > 5000) {
+      this._frameTimeSum -= this._frameTimes.shift();
     }
 
     if (this.mode === 'train') {

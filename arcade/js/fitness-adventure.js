@@ -48,8 +48,15 @@ const OBSTACLE_TYPES = {
   bench:    { w: 78, h: 50, label: 'Bench' },
   puddle:   { w: 96, h: 16, label: 'Puddle' },
   rack:     { w: 66, h: 66, label: 'Dumbbell rack' },
+  hurdle:   { w: 30, h: 78, label: 'Hurdle' },
+  kettlebell: { w: 54, h: 30, label: 'Kettlebell' },
 };
-const OBSTACLE_KEYS = ['cone', 'bench', 'puddle', 'rack'];
+const OBSTACLE_KEYS = ['cone', 'bench', 'puddle', 'rack', 'hurdle', 'kettlebell'];
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
 
 function loadJSON(key, fallback) {
   try {
@@ -87,7 +94,7 @@ export class FitnessAdventureGame {
     this.quality = 'medium';
     this.save = {
       best: 0, totalRuns: 0, totalCoinsEarned: 0,
-      achievements: [], hintsSeen: {}, quality: 'medium',
+      achievements: [], hintsSeen: {}, quality: 'medium', lastRun: null,
     };
 
     // Run state
@@ -122,6 +129,7 @@ export class FitnessAdventureGame {
     this._rafId = 0;
     this._lastT = 0;
     this._frameTimes = [];
+    this._frameTimeSum = 0; // running sum — no per-frame reduce()
     this._lastFrameMs = 16.7;
     this._calls = 0; // canvas draw ops in the last frame
     this._lastDrawCalls = 0;
@@ -135,8 +143,8 @@ export class FitnessAdventureGame {
     // instance's Play listener attached and both instances would start.
     this._btnHandlers = [];
 
-    this._onKeyDown = this._onKeyDown.bind(this);
-    this._onKeyUp = this._onKeyUp.bind(this);
+    // Keyboard is owned by the shell (single owner): this game only
+    // exposes onKeyDown/onKeyUp. No window key listeners here.
     this._onResize = this._onResize.bind(this);
     this._onCanvasPointer = this._onCanvasPointer.bind(this);
     this._tick = this._tick.bind(this);
@@ -153,6 +161,7 @@ export class FitnessAdventureGame {
       if (Array.isArray(st.achievements)) this.save.achievements = st.achievements;
       if (st.hintsSeen && typeof st.hintsSeen === 'object') this.save.hintsSeen = st.hintsSeen;
       if (st.quality === 'low' || st.quality === 'medium' || st.quality === 'high') this.save.quality = st.quality;
+      if (st.lastRun && typeof st.lastRun === 'object') this.save.lastRun = st.lastRun;
     }
     this._achieved = new Set(this.save.achievements);
     this.quality = this.save.quality;
@@ -170,8 +179,6 @@ export class FitnessAdventureGame {
     this._loadSave();
     this._bindPanel();
     this._onResize();
-    window.addEventListener('keydown', this._onKeyDown);
-    window.addEventListener('keyup', this._onKeyUp);
     window.addEventListener('resize', this._onResize);
     if (this.canvas) this.canvas.addEventListener('pointerdown', this._onCanvasPointer);
     this._showInstructions();
@@ -189,7 +196,7 @@ export class FitnessAdventureGame {
     const ids = [
       'btn-play-fitness-adventure', 'btn-fa-jump', 'btn-fa-restart',
       'fa-overlay-instructions', 'fa-overlay-gameover',
-      'fa-distance', 'fa-coins', 'fa-hearts', 'fa-theme', 'fa-hint',
+      'fa-distance', 'fa-milestone', 'fa-coins', 'fa-hearts', 'fa-theme', 'fa-hint',
       'fa-go-distance', 'fa-go-coins', 'fa-go-best', 'fa-new-best',
     ];
     for (const id of ids) this._els[id] = this._el(id);
@@ -275,8 +282,6 @@ export class FitnessAdventureGame {
     this.pause();
     this.paused = false;
     this.state = 'idle';
-    window.removeEventListener('keydown', this._onKeyDown);
-    window.removeEventListener('keyup', this._onKeyUp);
     window.removeEventListener('resize', this._onResize);
     if (this.canvas && typeof this.canvas.removeEventListener === 'function') {
       this.canvas.removeEventListener('pointerdown', this._onCanvasPointer);
@@ -340,6 +345,7 @@ export class FitnessAdventureGame {
     this.player.vy = -JUMP_VELOCITY * this._s;
     this.player.grounded = false;
     this._sfx('rep');
+    this._burst(this.player.x + this.player.w / 2, this._groundY, '#d6d3d1', 8);
     if (this._hintJumpActive) {
       this._hintJumpActive = false;
       this.save.hintsSeen.jump = true;
@@ -357,20 +363,6 @@ export class FitnessAdventureGame {
 
   setMoveVector(_x, _y) { /* auto-runner: no joystick movement */ }
 
-  _onKeyDown(e) {
-    if (!e) return;
-    // Own listener as well as the shell forwarding: jump() is grounded-guarded,
-    // so a double call in the same tick still jumps exactly once.
-    if (e.code === 'Space' || e.code === 'ArrowUp') {
-      if (typeof e.preventDefault === 'function') e.preventDefault();
-      this.onKeyDown(e.code);
-    }
-  }
-
-  _onKeyUp(e) {
-    if (e) this.onKeyUp(e.code);
-  }
-
   _onCanvasPointer(e) {
     if (e && typeof e.preventDefault === 'function') e.preventDefault();
     this.jump();
@@ -387,7 +379,7 @@ export class FitnessAdventureGame {
 
   getStats() {
     const times = this._frameTimes;
-    const avg = times.length ? times.reduce((a, b) => a + b, 0) / times.length : 16.7;
+    const avg = times.length ? this._frameTimeSum / times.length : 16.7;
     const worst = times.length ? Math.max.apply(null, times) : 16.7;
     return {
       fps: Math.round(1000 / Math.max(avg, 0.01)),
@@ -461,7 +453,7 @@ export class FitnessAdventureGame {
     } else if (roll < 0.8) {
       // Flat line of coins on the ground (easy grab).
       for (let i = 0; i < 4; i++) this._addCoin(x + i * 40 * s, this._groundY - 30 * s);
-    } else if (roll < 0.92) {
+    } else if (roll < 0.94) {
       // Protein shake high up — needs a full jump.
       this._addShake(x, this._groundY - 150 * s);
       if (!this.save.hintsSeen.shake && !this._shakeHintShown) {
@@ -469,10 +461,15 @@ export class FitnessAdventureGame {
         this._hintShakeActive = true;
         this._setHint('Grab the shakes for +5 coins!');
       }
+    } else if (roll < 0.97) {
+      // Rare heart pickup high up — needs a full jump.
+      this._addHeart(x, this._groundY - 150 * s);
     } else {
-      // Two low obstacles with a jumpable gap between them.
+      // Two low obstacles with a speed-scaled gap between them, so
+      // faster runs stay fair.
+      const gap = clamp(this.speed * 0.55, 190 * s, 340 * s);
       this._addObstacle('cone', x);
-      this._addObstacle(pick(['cone', 'puddle']), x + 190 * s);
+      this._addObstacle(pick(['cone', 'puddle']), x + gap);
     }
     this._nextSpawn = rand(360, 640) * s;
   }
@@ -497,6 +494,11 @@ export class FitnessAdventureGame {
     this._entities.push({ kind: 'shake', x: x, y: y, w: 30 * s, h: 44 * s, taken: false });
   }
 
+  _addHeart(x, y) {
+    const s = this._s;
+    this._entities.push({ kind: 'heart', x: x, y: y, w: 28 * s, h: 26 * s, taken: false });
+  }
+
   // ---------- update ----------
 
   _tick(t) {
@@ -508,8 +510,10 @@ export class FitnessAdventureGame {
     this._now = t;
     this._lastFrameMs = dtMs;
     this._frameTimes.push(dtMs);
-    while (this._frameTimes.length > 0 &&
-      this._frameTimes.reduce((a, b) => a + b, 0) > 5000) this._frameTimes.shift();
+    this._frameTimeSum += dtMs;
+    while (this._frameTimes.length > 0 && this._frameTimeSum > 5000) {
+      this._frameTimeSum -= this._frameTimes.shift();
+    }
 
     this._update(dt, t);
     this._draw();
@@ -551,6 +555,7 @@ export class FitnessAdventureGame {
         p.vy = 0;
         p.grounded = true;
         this._sfx('thud');
+        this._burst(p.x + p.w / 2, this._groundY, '#d6d3d1', 8);
       }
     }
 
@@ -578,6 +583,7 @@ export class FitnessAdventureGame {
         const ob = { x: e.x + 4 * this._s, y: e.y + 3 * this._s, w: e.w - 8 * this._s, h: e.h - 3 * this._s };
         if (this._overlaps(box, ob)) {
           e.hit = true;
+          e.hitAt = now;
           this._hitObstacle(now);
         }
       } else if (!e.taken) {
@@ -588,6 +594,7 @@ export class FitnessAdventureGame {
         if (near) {
           e.taken = true;
           if (e.kind === 'coin') this._collectCoin(e);
+          else if (e.kind === 'heart') this._collectHeart(e);
           else this._collectShake(e, now);
         }
       }
@@ -612,6 +619,14 @@ export class FitnessAdventureGame {
     this.hooks.onCoins(total);
     this._sfx('coin');
     this._burst(e.x + e.w / 2, e.y + e.h / 2, '#fbbf24', 8);
+    this._updateHud(true);
+  }
+
+  _collectHeart(e) {
+    this.hearts = Math.min(MAX_HEARTS, this.hearts + 1);
+    this._sfx('success');
+    this._burst(e.x + e.w / 2, e.y + e.h / 2, '#ef4444', 10);
+    this.hooks.onToast('+1 heart!');
     this._updateHud(true);
   }
 
@@ -640,6 +655,8 @@ export class FitnessAdventureGame {
     const d = Math.floor(this.distance);
     this._lastRunWasBest = d > this.save.best;
     if (this._lastRunWasBest) this.save.best = d;
+    // Last run, for the daily "run 250 m" mission.
+    this.save.lastRun = { distance: d, date: todayStr() };
     this._saveAll();
     this._sfx('fail');
     this.hooks.onCoins(loadCoins());
@@ -689,6 +706,9 @@ export class FitnessAdventureGame {
     if (force || d !== this._lastHudDistance) {
       this._lastHudDistance = d;
       if (this._els['fa-distance']) this._els['fa-distance'].textContent = d + ' m';
+      if (this._els['fa-milestone']) {
+        this._els['fa-milestone'].textContent = 'Next: ' + Math.floor(this._nextMilestone) + ' m';
+      }
     }
     if (force || this.coinsRun !== this._lastHudCoins) {
       this._lastHudCoins = this.coinsRun;
@@ -875,6 +895,23 @@ export class FitnessAdventureGame {
         ctx.textBaseline = 'middle';
         ctx.fillText('PRO', x + e.w / 2, y + e.h * 0.59);
         this._calls += 3;
+      } else if (e.kind === 'heart') {
+        const bob = Math.sin((this._now || 0) / 200 + e.x * 0.01) * 4 * s;
+        const x = e.x + e.w / 2;
+        const y = e.y + e.h / 2 + bob;
+        const r = e.w * 0.28;
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.arc(x - r * 0.7, y - r * 0.3, r, 0, Math.PI * 2);
+        ctx.arc(x + r * 0.7, y - r * 0.3, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(x - r * 1.5, y);
+        ctx.lineTo(x + r * 1.5, y);
+        ctx.lineTo(x, y + r * 1.6);
+        ctx.closePath();
+        ctx.fill();
+        this._calls += 3;
       }
     }
   }
@@ -926,6 +963,36 @@ export class FitnessAdventureGame {
       ctx.fillStyle = '#9ca3af';
       ctx.fillRect(e.x + e.w * 0.3 - 4 * s, e.y + 8 * s, 8 * s, e.h - 16 * s);
       ctx.fillRect(e.x + e.w * 0.7 - 4 * s, e.y + 8 * s, 8 * s, e.h - 16 * s);
+    } else if (e.type === 'hurdle') {
+      // Tall, narrow: two posts + a top bar.
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(e.x + 2 * s, e.y, 4 * s, e.h);
+      ctx.fillRect(e.x + e.w - 6 * s, e.y, 4 * s, e.h);
+      ctx.fillStyle = '#f43f5e';
+      ctx.fillRect(e.x, e.y, e.w, 8 * s);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(e.x + e.w * 0.2, e.y, e.w * 0.2, 8 * s);
+      ctx.fillRect(e.x + e.w * 0.6, e.y, e.w * 0.2, 8 * s);
+    } else if (e.type === 'kettlebell') {
+      // Low and wide: round body + handle.
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.arc(e.x + e.w / 2, e.y + e.h * 0.62, e.w * 0.42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 6 * s;
+      ctx.beginPath();
+      ctx.arc(e.x + e.w / 2, e.y + e.h * 0.22, e.w * 0.22, Math.PI, 0);
+      ctx.stroke();
+      ctx.fillStyle = '#64748b';
+      ctx.beginPath();
+      ctx.arc(e.x + e.w / 2, e.y + e.h * 0.55, e.w * 0.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Red flash on the obstacle that just hit the player.
+    if (e.hit && typeof e.hitAt === 'number' && (this._now || 0) - e.hitAt < 300) {
+      ctx.fillStyle = 'rgba(239,68,68,0.45)';
+      ctx.fillRect(e.x, e.y, e.w, e.h);
     }
     this._calls += 3;
   }

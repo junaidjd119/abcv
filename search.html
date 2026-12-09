@@ -12,7 +12,6 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://www.googletagmanager.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link as="image" fetchpriority="high" href="https://gymtranning.com/og-image.jpg" rel="preload">
 <!-- Open Graph / Facebook -->
 <meta content="website" property="og:type">
 <meta content="https://gymtranning.com/search.html" property="og:url">
@@ -181,6 +180,16 @@
             margin-top: 1rem;
         }
         .byline { color: #4a5568; font-size: 0.85rem; }
+        .breadcrumb { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.875rem; color: #4a5568; }
+        .breadcrumb a { color: #0F766E; text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb .sep { color: #A0AEC0; }
+        .breadcrumb .current { color: #2D3748; font-weight: 600; }
+        .faq-section { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; text-align: left; }
+        .faq-section h2 { font-size: 1.25rem; margin: 0 0 1rem; color: #2D3748; }
+        .faq-item + .faq-item { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #EDF2F7; }
+        .faq-item h3 { font-size: 1rem; margin: 0 0 0.35rem; color: #0F766E; }
+        .faq-item p { margin: 0; color: #4A5568; font-size: 0.95rem; }
 </style>
 <script type="application/ld+json">
 {
@@ -189,6 +198,26 @@
     "name": "Search GymTranning: Workouts, Calculators & Medicines",
     "description": "Search GymTranning for free workout plans, calorie and BMI calculators, diet planners, nutrition guides, blog articles and medicines.",
     "url": "https://gymtranning.com/search.html"
+}
+</script>
+<script type="application/ld+json" id="breadcrumb-jsonld">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://gymtranning.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Search",
+            "item": "https://gymtranning.com/search.html"
+        }
+    ]
 }
 </script>
 <script type="application/ld+json">
@@ -209,6 +238,11 @@
 <body class="overflow-x-hidden">
 <a class="skip-link" href="#main-content" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#2563eb;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
 <div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/links.html">Partner Links</a></nav></noscript></div>
+<nav class="breadcrumb max-w-7xl mx-auto px-4 pt-3" aria-label="Breadcrumb">
+<a href="/">Home</a>
+<span class="sep" aria-hidden="true">/</span>
+<span class="current" aria-current="page">Search</span>
+</nav>
 <!-- Hero Section -->
 <div class="hero-section py-4 md:py-6 px-4">
 <div class="max-w-7xl mx-auto text-center">
@@ -244,6 +278,21 @@
 <div id="search-error" class="search-error" hidden>
 <strong>Search is temporarily unavailable.</strong> The search index could not be loaded. Please check your connection and refresh the page, or browse the <a href="/sitemap.html">site map</a> instead.
 </div>
+<section class="faq-section" aria-labelledby="faq-heading">
+<h2 id="faq-heading">Frequently Asked Questions</h2>
+<div class="faq-item">
+<h3>What can I search for on GymTranning?</h3>
+<p>You can search workouts, calculators, diet plans, blog articles and medicines. Try a calculator name such as BMI, an exercise such as deadlift, a food or nutrient such as protein, or a medicine such as Panadol.</p>
+</div>
+<div class="faq-item">
+<h3>Why do I see no results for my search?</h3>
+<p>Check the spelling, try a shorter or more general word, for example protein instead of protein powder for weight gain, or browse the most popular pages listed on the search page.</p>
+</div>
+<div class="faq-item">
+<h3>What are the most popular pages on GymTranning?</h3>
+<p>The most visited tools are the Calorie Calculator, the BMI Calculator, the Workout Planner, the Diet Planner and the Fitness Blog.</p>
+</div>
+</section>
 <p class="byline mt-6">By GymTranning Editorial Team &middot; Updated 7 December 2026</p>
 </div>
 </main>

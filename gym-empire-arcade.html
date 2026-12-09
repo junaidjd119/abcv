@@ -2,7 +2,7 @@
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Play 4 free fitness games online: explore a 3D gym, build bodybuilding scores, beat timed workout challenges and run for high scores. No download needed.">
+    <meta name="description" content="Play 2 free fitness games for kids: catch healthy foods in Plate Rush and copy exercise moves in Move Master. No download needed.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://www.googletagmanager.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms https://fonts.gstatic.com; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
     <link rel="canonical" href="https://gymtranning.com/gym-empire-arcade.html">
@@ -13,14 +13,14 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://gymtranning.com/gym-empire-arcade.html">
     <meta property="og:title" content="Free Fitness Games Online | Gym Empire Arcade">
-    <meta property="og:description" content="Play 4 free fitness games online: explore a 3D gym, build bodybuilding scores, beat timed workout challenges and run for high scores. No download needed.">
+    <meta property="og:description" content="Play 2 free fitness games for kids: catch healthy foods in Plate Rush and copy exercise moves in Move Master. No download needed.">
     <meta property="og:image" content="https://gymtranning.com/og-arcade-1200x630.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Gym Empire Arcade">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Free Fitness Games Online | Gym Empire Arcade">
-    <meta name="twitter:description" content="Play 4 free fitness games online: explore a 3D gym, build bodybuilding scores, beat timed workout challenges and run for high scores. No download needed.">
+    <meta name="twitter:description" content="Play 2 free fitness games for kids: catch healthy foods in Plate Rush and copy exercise moves in Move Master. No download needed.">
     <meta name="twitter:image" content="https://gymtranning.com/og-arcade-1200x630.jpg">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="">
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
@@ -92,34 +92,29 @@
 
     <!-- Local Tailwind v4.3.3 + arcade styles (no CDN CSS) -->
     <link rel="stylesheet" href="css/tailwind.min.css">
-    <link rel="stylesheet" href="arcade/css/arcade.css?v=12">
-    <link rel="stylesheet" href="arcade/css/games.css?v=12">
+    <link rel="stylesheet" href="arcade/css/arcade.css?v=13">
+    <link rel="stylesheet" href="arcade/css/games.css?v=13">
     <script type="importmap">
     {
         "imports": {
-            "three": "./arcade/vendor/three/three.module.js?v=12",
-            "three/addons/": "./arcade/vendor/three/examples/jsm/",
-            "./arcade/js/arcade-shell.js": "./arcade/js/arcade-shell.js?v=12",
-            "./arcade/js/gym-simulator.js": "./arcade/js/gym-simulator.js?v=12",
-            "./arcade/js/bodybuilding.js": "./arcade/js/bodybuilding.js?v=12",
-            "./arcade/js/workout-challenge.js": "./arcade/js/workout-challenge.js?v=12",
-            "./arcade/js/fitness-adventure.js": "./arcade/js/fitness-adventure.js?v=12",
-            "./arcade/js/character.js": "./arcade/js/character.js?v=12",
-            "./arcade/js/glb-character.js": "./arcade/js/glb-character.js?v=12",
-            "./arcade/js/economy.js": "./arcade/js/economy.js?v=12",
-            "./arcade/js/audio-synth.js": "./arcade/js/audio-synth.js?v=12",
-            "./arcade/js/athlete2d.js": "./arcade/js/athlete2d.js?v=12"
+            "./arcade/js/arcade-shell.js": "./arcade/js/arcade-shell.js?v=13",
+            "./arcade/js/plate-rush.js": "./arcade/js/plate-rush.js?v=13",
+            "./arcade/js/move-master.js": "./arcade/js/move-master.js?v=13",
+            "./arcade/js/economy.js": "./arcade/js/economy.js?v=13",
+            "./arcade/js/audio-synth.js": "./arcade/js/audio-synth.js?v=13",
+            "./arcade/js/athlete2d.js": "./arcade/js/athlete2d.js?v=13"
         }
     }
     </script>
-    <!-- NOTE (per-game upgrade, 2026-12-09): the import-map entries above
-         version every arcade module (?v=12). The service worker is
+    <!-- NOTE (new-games rebuild, 2026-12-09): the import-map entries above
+         version every arcade module (?v=13). The service worker is
          cache-first, and unversioned module URLs let a new HTML page run
-         stale JS indefinitely after a deploy (seen live after PR #98:
-         new title/H1 but the old Gym module with "coming soon" treadmill).
-         A new deploy bumps ?v=12 in this map, the script/CSS links below
-         and sw.js together, so old and new code can never mix. -->
-    <script type="module" src="arcade/js/arcade-shell.js?v=12"></script>
+         stale JS indefinitely after a deploy (seen live after PR #98).
+         A new deploy bumps ?v=13 in this map, the script/CSS links below
+         and sw.js together, so old and new code can never mix. The old
+         4 games, character.js / glb-character.js and the Three.js vendor
+         entries are gone with them — the new arcade is 2D Canvas only. -->
+    <script type="module" src="arcade/js/arcade-shell.js?v=13"></script>
 
 <script type="application/ld+json">
 {
@@ -146,7 +141,7 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Free Fitness Games Online | Gym Empire Arcade",
-    "description": "Play 4 free fitness games online: explore a 3D gym, build bodybuilding scores, beat timed workout challenges and run for high scores. No download needed.",
+    "description": "Play 2 free fitness games for kids: catch healthy foods in Plate Rush and copy exercise moves in Move Master. No download needed.",
     "url": "https://gymtranning.com/gym-empire-arcade.html",
     "inLanguage": "en",
     "isAccessibleForFree": true,
@@ -157,35 +152,21 @@
     },
     "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": 4,
+        "numberOfItems": 2,
         "itemListElement": [
             {
                 "@type": "ListItem",
                 "position": 1,
-                "name": "Gym Simulator",
-                "url": "https://gymtranning.com/gym-empire-arcade.html#gym-simulator",
-                "description": "Explore a 3D gym, walk to the dumbbell rack, bench and squat rack, and complete sets of reps to earn coins. Requires WebGL."
+                "name": "Plate Rush",
+                "url": "https://gymtranning.com/gym-empire-arcade.html#plate-rush",
+                "description": "Foods rain from the sky — catch the healthy ones in the right part of your plate and dodge the junk. Learn the food groups while you play."
             },
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Bodybuilding Champion",
-                "url": "https://gymtranning.com/gym-empire-arcade.html#bodybuilding",
-                "description": "Pick a muscle group, time your reps on a moving marker, and build your score. Scores are a game mechanic, not a real-world fitness tracker."
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "Workout Challenge",
-                "url": "https://gymtranning.com/gym-empire-arcade.html#workout-challenge",
-                "description": "Hit as many reps as you can before the timer runs out. Play practice mode or pick easy, normal or hard difficulty."
-            },
-            {
-                "@type": "ListItem",
-                "position": 4,
-                "name": "Fitness Adventure",
-                "url": "https://gymtranning.com/gym-empire-arcade.html#fitness-adventure",
-                "description": "Run, jump and dodge obstacles to collect coins and shakes. Works on desktop and mobile touch screens without WebGL."
+                "name": "Move Master",
+                "url": "https://gymtranning.com/gym-empire-arcade.html#move-master",
+                "description": "The coach shows a move — copy it on the beat. Tap the matching move button for jumping jacks, squats, punches and more."
             }
         ]
     }
@@ -209,14 +190,10 @@
               <span class="ge-brand-sub">Train. Compete. Level Up.</span>
             </span>
           </div>
-          <!-- Shared HUD (rebuild 2026-12-09): this used to live inside the Gym
-               panel's #game-frame, so the Bodybuilding / Workout Challenge /
-               Fitness Adventure tabs had no coins, level, music pill, mute,
-               settings or fullscreen. It now sits in the compact header as the
-               control row (static, not overlaid on the frame, so it can never
-               cover a game's own HUD pills). The "?" Help button reopens the
-               active game's instructions overlay. Element ids unchanged so
-               the shell keeps working; restyled + repositioned only. -->
+          <!-- Shared HUD: coins, level, music pill, pause, mute,
+               fullscreen, settings, help. Element ids unchanged so the
+               shell keeps working. The "?" Help button reopens the
+               active game's "How to play" overlay. -->
           <div id="hud">
             <span id="hud-coins">0</span>
             <span id="hud-level">Level 1</span>
@@ -231,312 +208,96 @@
         <nav class="breadcrumb text-sm mb-6 flex gap-2" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span class="text-gray-600">Free Fitness Games Online | Gym Empire Arcade</span></nav>
         <h1>Free Fitness Games Online – Gym Empire Arcade</h1>
 <nav id="arcade-tabs" aria-label="Arcade games" role="tablist">
-<button type="button" class="arcade-tab ge-card ge-card-gym tab-active" data-game="gym-simulator" role="tab" id="tab-gym-simulator" aria-controls="panel-gym-simulator" aria-selected="true" tabindex="0">
-<span class="ge-card-art" aria-hidden="true"><svg viewBox="0 0 120 64" focusable="false"><rect width="120" height="64" rx="10" fill="#171d29"/><rect x="14" y="22" width="14" height="20" rx="3" fill="#b7f34a"/><rect x="32" y="26" width="10" height="12" rx="2" fill="#f1f5f9"/><rect x="46" y="29" width="28" height="6" rx="3" fill="#94a3b8"/><rect x="78" y="26" width="10" height="12" rx="2" fill="#f1f5f9"/><rect x="92" y="22" width="14" height="20" rx="3" fill="#b7f34a"/><circle cx="60" cy="52" r="3" fill="#22d3ee"/></svg></span>
-<span class="ge-card-title">Gym Simulator</span>
-<span class="ge-card-desc">Explore a 3D gym, lift and finish sets for coins.</span>
-<span class="ge-card-meta"><span class="ge-card-badge">Beginner</span><span class="ge-card-best" data-best-for="gym-simulator">No sets yet</span></span>
+<button type="button" class="arcade-tab ge-card ge-card-plate tab-active" data-game="plate-rush" role="tab" id="tab-plate-rush" aria-controls="panel-plate-rush" aria-selected="true" tabindex="0">
+<span class="ge-card-art" aria-hidden="true"><svg viewBox="0 0 120 64" focusable="false"><rect width="120" height="64" rx="10" fill="#171d29"/><ellipse cx="60" cy="36" rx="38" ry="20" fill="#f1f5f9"/><path d="M60 36 L60 16 A38 20 0 0 1 98 36 Z" fill="#b7f34a"/><path d="M60 36 L98 36 A38 20 0 0 1 60 56 Z" fill="#f97316"/><path d="M60 36 L60 56 A38 20 0 0 1 22 36 Z" fill="#a855f7"/><path d="M60 36 L22 36 A38 20 0 0 1 60 16 Z" fill="#22c55e"/><circle cx="74" cy="26" r="5" fill="#dc2626"/><circle cx="46" cy="46" r="5" fill="#fbbf24"/><circle cx="82" cy="46" r="4" fill="#f97316"/></svg></span>
+<span class="ge-card-title">Plate Rush</span>
+<span class="ge-card-desc">Catch healthy foods in the right part of your plate — dodge the junk!</span>
+<span class="ge-card-meta"><span class="ge-card-badge">Beginner</span><span class="ge-card-best" data-best-for="plate-rush">No score yet</span></span>
 <span class="ge-card-play">Play</span>
 </button>
-<button type="button" class="arcade-tab ge-card ge-card-bb" data-game="bodybuilding" role="tab" id="tab-bodybuilding" aria-controls="panel-bodybuilding" aria-selected="false" tabindex="-1">
-<span class="ge-card-art" aria-hidden="true"><svg viewBox="0 0 120 64" focusable="false"><rect width="120" height="64" rx="10" fill="#0b1226"/><path d="M8 54 L112 54 L104 30 L16 30 Z" fill="#111a30"/><circle cx="60" cy="18" r="7" fill="#fbbf24"/><path d="M52 26 L46 40 M68 26 L74 40 M54 30 L66 30" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="44" y="44" width="32" height="4" rx="2" fill="#fbbf24"/></svg></span>
-<span class="ge-card-title">Bodybuilding</span>
-<span class="ge-card-desc">Time your reps on the marker and build your physique.</span>
-<span class="ge-card-meta"><span class="ge-card-badge">Intermediate</span><span class="ge-card-best" data-best-for="bodybuilding">Best 0</span></span>
-<span class="ge-card-play">Play</span>
-</button>
-<button type="button" class="arcade-tab ge-card ge-card-wc" data-game="workout-challenge" role="tab" id="tab-workout-challenge" aria-controls="panel-workout-challenge" aria-selected="false" tabindex="-1">
-<span class="ge-card-art" aria-hidden="true"><svg viewBox="0 0 120 64" focusable="false"><rect width="120" height="64" rx="10" fill="#171d29"/><circle cx="60" cy="34" r="18" fill="none" stroke="#22d3ee" stroke-width="4"/><path d="M60 34 L60 20 M60 34 L72 40" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M52 10 L68 10" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="34" r="3" fill="#22d3ee"/><path d="M14 52 L106 52" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 5"/></svg></span>
-<span class="ge-card-title">Workout Challenge</span>
-<span class="ge-card-desc">30-second rounds — hit the green zone for perfect reps.</span>
-<span class="ge-card-meta"><span class="ge-card-badge">Advanced</span><span class="ge-card-best" data-best-for="workout-challenge">Best 0 pts</span></span>
-<span class="ge-card-play">Play</span>
-</button>
-<button type="button" class="arcade-tab ge-card ge-card-fa" data-game="fitness-adventure" role="tab" id="tab-fitness-adventure" aria-controls="panel-fitness-adventure" aria-selected="false" tabindex="-1">
-<span class="ge-card-art" aria-hidden="true"><svg viewBox="0 0 120 64" focusable="false"><rect width="120" height="64" rx="10" fill="#0b1226"/><circle cx="60" cy="16" r="6" fill="#b7f34a"/><path d="M52 26 L44 38 M60 26 L70 34 L76 26 M56 38 L50 52 M64 38 L72 50" stroke="#b7f34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M10 56 Q40 46 70 54 T112 52" stroke="#22d3ee" stroke-width="3" fill="none"/><circle cx="96" cy="20" r="4" fill="#fbbf24"/></svg></span>
-<span class="ge-card-title">Fitness Adventure</span>
-<span class="ge-card-desc">Run, jump the obstacles and grab coins and shakes.</span>
-<span class="ge-card-meta"><span class="ge-card-badge">Endless</span><span class="ge-card-best" data-best-for="fitness-adventure">Best 0 m</span></span>
+<button type="button" class="arcade-tab ge-card ge-card-move" data-game="move-master" role="tab" id="tab-move-master" aria-controls="panel-move-master" aria-selected="false" tabindex="-1">
+<span class="ge-card-art" aria-hidden="true"><svg viewBox="0 0 120 64" focusable="false"><rect width="120" height="64" rx="10" fill="#0b1226"/><path d="M8 54 L112 54 L104 30 L16 30 Z" fill="#111a30"/><circle cx="60" cy="16" r="6" fill="#b7f34a"/><path d="M52 26 L44 38 M60 26 L70 34 L76 26 M56 38 L50 52 M64 38 L72 50" stroke="#b7f34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M10 56 Q40 46 70 54 T112 52" stroke="#22d3ee" stroke-width="3" fill="none"/><circle cx="96" cy="20" r="4" fill="#fbbf24"/><circle cx="24" cy="20" r="4" fill="#22d3ee"/></svg></span>
+<span class="ge-card-title">Move Master</span>
+<span class="ge-card-desc">Copy the coach's moves on the beat — jump, squat, punch and march!</span>
+<span class="ge-card-meta"><span class="ge-card-badge">Beginner</span><span class="ge-card-best" data-best-for="move-master">No score yet</span></span>
 <span class="ge-card-play">Play</span>
 </button>
 </nav>
 
 <main id="arcade-stage">
-<div id="stage-grid">
-<div id="stage-main">
-<section id="panel-gym-simulator" class="game-panel panel-active" role="tabpanel" aria-labelledby="tab-gym-simulator" aria-label="Gym Simulator">
-<div id="game-frame">
-<canvas id="game-canvas"></canvas>
 <div id="loading-screen" class="overlay">
 <div>
 <p id="loading-text">Loading Gym Empire Arcade&hellip;</p>
-<div><div id="loading-bar"></div></div>
+<div id="loading-bar-wrap"><div id="loading-bar"></div></div>
 </div>
 </div>
-<div id="instructions-overlay" class="overlay">
+<div id="stage-grid">
+<div id="stage-main">
+<section id="panel-plate-rush" class="game-panel panel-active" role="tabpanel" aria-labelledby="tab-plate-rush" aria-label="Plate Rush">
+<div class="game-frame plate-frame">
+<canvas id="canvas-plate-rush" aria-label="Plate Rush game area"></canvas>
+<div id="plate-rush-overlay" class="overlay overlay-hidden" role="dialog" aria-labelledby="plate-rush-title">
 <div>
-<h2 id="instructions-title">Gym Simulator</h2>
-<p id="instructions-body">Explore the 3D gym, walk up to the equipment and train. Move with the WASD or arrow keys, or use the on-screen joystick on a phone. Press Interact near a machine to start an exercise, Jump to hop, and tap Rep to complete each rep.</p>
-<ul id="gym-objectives" aria-label="Gym Simulator objectives">
-<li data-objective="moved">Move with WASD, the arrow keys or the joystick</li>
-<li data-objective="interacted">Walk up to a machine and press Interact</li>
-<li data-objective="set-done">Finish a set of 10 reps</li>
-<li data-objective="treadmill">Run on the treadmill</li>
-<li data-objective="challenge-done">Finish a daily challenge</li>
-</ul>
-<div id="gym-challenges">
-<p>Daily challenges &mdash; finish a set on the named machine:</p>
-<button type="button" class="btn-ghost" data-challenge-tier="1">Start: 10 curls in 30 s</button>
-<button type="button" class="btn-ghost" data-challenge-tier="2">Start: 10 bench presses in 25 s</button>
-<button type="button" class="btn-ghost" data-challenge-tier="3">Start: 10 squats in 25 s</button>
-<button type="button" class="btn-ghost" data-challenge-tier="4">Start: Run 100 m in 30 s</button>
-</div>
-<button type="button" id="btn-play" class="btn-primary">Play</button>
+<h2 id="plate-rush-title">Plate Rush</h2>
+<p><strong>Goal:</strong> catch healthy foods in the right part of your plate.</p>
+<p><strong>Move:</strong> left / right arrow keys, mouse, or drag on a phone.</p>
+<p><strong>Coins:</strong> +1 coin per 10 points, +10 bonus for each plate you serve. Junk foods cost a heart — you have 3.</p>
+<p><strong>Watch out:</strong> golden foods are worth extra, and water refills a heart.</p>
+<button type="button" id="btn-play-plate-rush" class="btn-primary">▶ Start playing</button>
 </div>
 </div>
-<div id="prompt" class="overlay-hidden" role="status"></div>
-<div id="exercise-panel" class="overlay-hidden">
-<div class="rep-col">
-<p><span id="rep-count">Reps: 0 / 10</span></p>
-<p id="rep-feedback" aria-live="polite"></p>
-<!-- Rhythm window (rebuild 2026-12-09): the green zone is the 0.4–1.8 s
-     rhythm window, the gold marker is the gap before the last rep. -->
-<div id="rep-timing" class="overlay-hidden"><div id="rep-timing-bar"><span id="rep-timing-window"></span><span id="rep-timing-marker"></span></div><span id="rep-timing-streak"></span></div>
-<!-- Timed-challenge countdown (rebuild 2026-12-09). -->
-<p id="challenge-countdown" class="overlay-hidden"></p>
 </div>
-<!-- Rep progress ring (rebuild 2026-12-09): the two circles now carry
-     ids — the old markup had the id on the <svg>, so the shell's
-     getTotalLength() call hit the svg (no such method) and the ring
-     never filled. -->
-<div id="rep-ring-wrap"><svg id="rep-ring-svg" viewBox="0 0 120 120" role="img" aria-label="Rep progress ring"><circle id="rep-ring-bg" cx="60" cy="60" r="52"></circle><circle id="rep-ring-fg" cx="60" cy="60" r="52"></circle></svg></div>
-<button type="button" id="btn-rep" class="btn-primary">Rep</button>
-<button type="button" id="btn-finish-set" class="btn-ghost">Finish set</button>
+<p id="objective-plate-rush" class="game-objective" role="status">Catch foods in the right part of your plate!</p>
+<!-- Game controls slot: Plate Rush is driven by keyboard / mouse /
+     drag, so this stays empty; the game may append its own buttons
+     here if it needs any. -->
+<div class="game-controls" id="plate-rush-controls" aria-label="Plate Rush controls"></div>
+<div class="game-startbar">
+<button type="button" id="btn-start-plate-rush" class="btn-primary">▶ Play Plate Rush</button>
+<button type="button" id="btn-howto-plate-rush" class="btn-ghost">How to play</button>
+<span class="game-startbar-best">Best: <span data-best-for="plate-rush">No score yet</span></span>
+<span class="game-startbar-coins">🪙 <span data-coins-display>0</span></span>
 </div>
-<div id="joystick" class="mobile-only"><div id="joystick-knob"></div></div>
-<button type="button" id="btn-interact" class="mobile-only">Interact</button>
-<button type="button" id="btn-jump" class="mobile-only">Jump</button>
+</section>
 
-
-
-<div id="webgl-fallback" class="overlay-hidden">
+<section id="panel-move-master" class="game-panel" role="tabpanel" aria-labelledby="tab-move-master" aria-label="Move Master">
+<div class="game-frame move-frame">
+<canvas id="canvas-move-master" aria-label="Move Master game area"></canvas>
+<div id="move-master-overlay" class="overlay overlay-hidden" role="dialog" aria-labelledby="move-master-title">
 <div>
-<h2>WebGL is not available</h2>
-<p id="webgl-fallback-message">Your browser could not start WebGL, so the 3D gym cannot load. Try a recent version of Chrome, Edge, Firefox or Safari with hardware acceleration turned on.</p>
-<p>The other three games do not need WebGL and are ready to play:</p>
-<p>
-<button type="button" id="btn-fallback-adventure" class="btn-primary">Play Fitness Adventure</button>
-<button type="button" id="btn-fallback-bodybuilding" class="btn-ghost">Play Bodybuilding Champion</button>
-</p>
-<p>In the meantime, you can build a real workout with the <a href="/workoutplanner.html">Workout Planner</a>.</p>
+<h2 id="move-master-title">Move Master</h2>
+<p><strong>Goal:</strong> copy the coach — tap the matching move on the beat.</p>
+<p><strong>Move:</strong> tap the move buttons, or press keys 1–4.</p>
+<p><strong>Coins:</strong> +1 coin per 5 points. Perfect on the beat = +3, Good = +1.</p>
+<p><strong>Listen:</strong> when the coach says a move, tap it fast — but only when the coach says!</p>
+<button type="button" id="btn-play-move-master" class="btn-primary">▶ Start playing</button>
 </div>
 </div>
-
-  <!-- Gym Shop (per-game upgrade 2026-12-09): the game exposes getShop();
-       the shell renders the buttons here from the live game instance
-       (see renderGymShop). Coins are the shared arcade wallet. -->
-  <div class="gym-shop" id="gym-shop" aria-label="Gym shop">
-    <span class="gym-shop-label">Gym Shop:</span>
-    <div class="gym-shop-list" id="gym-shop-list" role="group" aria-label="Upgrades and gym zones"></div>
-    <p class="gym-shop-note" id="gym-shop-note">Earn coins by finishing sets and challenges.</p>
-  </div>
-
 </div>
-<!-- Daily goals bar (rebuild 2026-12-09): the Calories/Sets goal rows
-     used to be appended inside #exercise-panel, whose no-wrap flex
-     overflowed at 390 px and pushed the rep counter off-frame. They
-     now live in their own bar below the frame, full width. -->
-<div id="gym-goals-bar"></div>
-</section>
-
-<section id="panel-bodybuilding" class="game-panel" role="tabpanel" aria-labelledby="tab-bodybuilding" aria-label="Bodybuilding">
-  <div class="game-frame bb-frame">
-    <canvas id="canvas-bodybuilding" aria-label="Bodybuilding Champion game canvas"></canvas>
-    <div id="bb-overlay" class="overlay bb-overlay">
-      <h2>Bodybuilding Champion</h2>
-      <p><strong>Goal:</strong> build your physique rep by rep, then win the posing competition.</p>
-      <p><strong>Train:</strong> pick a muscle group (keys 1–5 or the buttons below), then press <strong>Space</strong> or tap <strong>REP</strong> to stop the marker in the green zone. Perfect = +3 muscle points, good = +1, miss = combo resets. 10 reps finish a set and earn coins.</p>
-      <p><strong>Compete:</strong> once you have trained at least 3 muscle groups, enter the competition — hold 3 poses steady by tapping REP / Space. Score 150+ to win the trophy and +50 coins.</p>
-      <p><strong>Tip:</strong> your weakest muscle counts double in your physique score, so train all 5 groups.</p>
-      <p><strong>About scores:</strong> points, muscle stats and competition results are part of this game only. They are not a real-world fitness tracker and do not measure your actual strength or body.</p>
-      <button type="button" id="btn-play-bodybuilding" class="btn-primary">Play</button>
-    </div>
-  </div>
-
-  <div class="bb-controls">
-    <div class="bb-muscles" role="group" aria-label="Choose a muscle group">
-      <button type="button" id="bb-muscle-chest" class="bb-muscle-btn bb-active" aria-pressed="true" aria-label="Train chest (key 1)">Chest <span class="bb-key">1</span> <span class="bb-stat" id="bb-muscleval-chest">0</span></button>
-      <button type="button" id="bb-muscle-back" class="bb-muscle-btn" aria-pressed="false" aria-label="Train back (key 2)">Back <span class="bb-key">2</span> <span class="bb-stat" id="bb-muscleval-back">0</span></button>
-      <button type="button" id="bb-muscle-legs" class="bb-muscle-btn" aria-pressed="false" aria-label="Train legs (key 3)">Legs <span class="bb-key">3</span> <span class="bb-stat" id="bb-muscleval-legs">0</span></button>
-      <button type="button" id="bb-muscle-arms" class="bb-muscle-btn" aria-pressed="false" aria-label="Train arms (key 4)">Arms <span class="bb-key">4</span> <span class="bb-stat" id="bb-muscleval-arms">0</span></button>
-      <button type="button" id="bb-muscle-shoulders" class="bb-muscle-btn" aria-pressed="false" aria-label="Train shoulders (key 5)">Shoulders <span class="bb-key">5</span> <span class="bb-stat" id="bb-muscleval-shoulders">0</span></button>
-    </div>
-    <button type="button" id="bb-btn-rep" class="bb-rep-btn" aria-label="Do a rep (Space key)">💪 REP</button>
-    <button type="button" id="bb-btn-compete" class="btn-primary bb-compete-btn" disabled>Enter Competition (0/3 trained)</button>
-    <button type="button" id="bb-btn-pause" class="btn-ghost bb-pause-btn" aria-label="Pause game">⏸ Pause</button>
-    <span class="bb-coins-pill" title="Shared arcade coins">🪙 <span data-coins-display>0</span></span>
-  </div>
-
-  <div class="bb-stats" aria-label="Physique stats">
-    <div class="bb-stat-row">
-      <span class="bb-stat-label">Chest</span>
-      <span class="bb-bar" role="progressbar" aria-label="Chest muscle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bb-statbar-chest" class="bb-bar-fill"></span></span>
-      <span id="bb-statval-chest" class="bb-stat-val">0</span>
-    </div>
-    <div class="bb-stat-row">
-      <span class="bb-stat-label">Back</span>
-      <span class="bb-bar" role="progressbar" aria-label="Back muscle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bb-statbar-back" class="bb-bar-fill"></span></span>
-      <span id="bb-statval-back" class="bb-stat-val">0</span>
-    </div>
-    <div class="bb-stat-row">
-      <span class="bb-stat-label">Legs</span>
-      <span class="bb-bar" role="progressbar" aria-label="Legs muscle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bb-statbar-legs" class="bb-bar-fill"></span></span>
-      <span id="bb-statval-legs" class="bb-stat-val">0</span>
-    </div>
-    <div class="bb-stat-row">
-      <span class="bb-stat-label">Arms</span>
-      <span class="bb-bar" role="progressbar" aria-label="Arms muscle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bb-statbar-arms" class="bb-bar-fill"></span></span>
-      <span id="bb-statval-arms" class="bb-stat-val">0</span>
-    </div>
-    <div class="bb-stat-row">
-      <span class="bb-stat-label">Shoulders</span>
-      <span class="bb-bar" role="progressbar" aria-label="Shoulders muscle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bb-statbar-shoulders" class="bb-bar-fill"></span></span>
-      <span id="bb-statval-shoulders" class="bb-stat-val">0</span>
-    </div>
-    <p class="bb-summary">
-      <span id="bb-reps">Reps 0 / 10</span>
-      <span id="bb-combo">Combo ×0</span>
-      <span id="bb-physique">Physique 0</span>
-      <span id="bb-best">Best 0</span>
-      <span id="bb-level">Level 1</span>
-    </p>
-    <p id="bb-last-rep" aria-live="polite"></p>
-  </div>
-</section>
-
-<section id="panel-workout-challenge" class="game-panel" role="tabpanel" aria-labelledby="tab-workout-challenge" aria-label="Workout Challenge">
-  <div class="game-frame wc-frame" id="wc-frame">
-    <canvas id="canvas-workout-challenge" class="wc-canvas" aria-label="Extreme Workout Challenge game area"></canvas>
-
-    <div class="wc-hud">
-      <span class="wc-hud-item wc-score" id="wc-score">Score: 0 &bull; Total: 0</span>
-      <span class="wc-hud-item wc-combo" id="wc-combo">Combo &mdash;</span>
-      <span class="wc-hud-item wc-timer" id="wc-timer">&mdash;</span>
-      <span class="wc-hud-item wc-round" id="wc-round">Round 1 &mdash; Jumping Jacks</span>
-      <span class="wc-hud-item wc-streak" id="wc-streak">Day streak: 0</span>
-      <span class="wc-hud-item wc-coins" title="Shared arcade coins">🪙 <span data-coins-display>0</span></span>
-    </div>
-
-    <p class="wc-status" id="wc-status">Press Play &mdash; 30 seconds, hit the green zone!</p>
-    <p class="wc-hint" id="wc-hint" aria-live="polite"></p>
-    <p class="wc-reps" id="wc-reps">Reps: 0 &bull; Perfect: 0 &bull; Good: 0</p>
-    <p class="wc-exercise" id="wc-exercise" aria-hidden="true">Jumping Jacks</p>
-
-    <div class="wc-controls">
-      <button type="button" class="wc-btn wc-btn-rep" id="wc-btn-rep" aria-label="Do a rep">REP</button>
-      <button type="button" class="wc-btn wc-btn-start" id="wc-btn-start-round" aria-label="Start the next round">Start Round</button>
-      <button type="button" class="wc-btn wc-btn-pause" id="wc-btn-pause" aria-label="Pause or resume the game">Pause</button>
-    </div>
-
-    <div class="wc-overlay overlay" id="wc-overlay">
-      <h2>Extreme Workout Challenge</h2>
-      <p><strong>How to play:</strong> each round lasts 30 seconds (HIIT rounds: 20 seconds, double points). A marker sweeps across the timing bar while a figure shows the exercise &mdash; Jumping Jacks, Push-ups, Squats, Burpees and Mountain Climbers, in a shuffled order each session.</p>
-      <p>Press <strong>Space</strong> or tap the big <strong>REP</strong> button when the marker is in the <strong>green zone</strong> for a Perfect rep (+2 points) or the teal zone for a Good rep (+1). Outside the zones is a miss and your combo resets. Misses in a row end the round early when you gas out &mdash; 3 on normal difficulty, 2 on hard, 4 on easy &mdash; and you can retry it. Practice mode has no timer, no gas-out and no coins.</p>
-      <p>Every 10-combo earns +5 bonus points. A narrow red BONUS zone pays +4 points, and at combo 10 you enter POWER mode &mdash; your next 5 scoring reps pay double. Each round you finish earns coins: your round points &divide; 10 (rounded down) + 5 coins. Later rounds are faster with a narrower green zone, and every 3rd round is a HIIT round. You can also buy kit colours (Gold 300 coins, Crimson 500 coins) below the canvas.</p>
-      <p id="wc-best-line" class="wc-best-line">Best round: 0 pts &bull; Best total: 0 pts &bull; Day streak: 0</p>
-      <button type="button" class="btn-primary wc-btn-play" id="btn-play-workout-challenge">Play</button>
-    </div>
-  </div>
-
-  <div class="wc-mode-row">
-    <button type="button" class="wc-btn" id="wc-btn-practice" aria-pressed="false">Practice mode</button>
-    <label for="wc-difficulty">Difficulty
-      <select id="wc-difficulty">
-        <option value="easy">Easy</option>
-        <option value="normal" selected>Normal</option>
-        <option value="hard">Hard</option>
-      </select>
-    </label>
-  </div>
-
-  <details class="wc-howto">
-    <summary>How to play &mdash; Extreme Workout Challenge</summary>
-    <p>Timed 30-second rounds (20 seconds on HIIT rounds, with double points). Watch the timing bar: tap <strong>REP</strong> or press <strong>Space</strong> while the marker is in the green zone for a Perfect rep (+2), or the teal zone for a Good rep (+1). A miss resets your combo; enough misses in a row (3 on normal difficulty, 2 on hard, 4 on easy) ends the round early (&ldquo;gassed out&rdquo;) and you can retry it. Every 10-combo is +5 bonus points. A narrow red BONUS zone pays +4 points, and combo 10 starts POWER mode (next 5 scoring reps pay double). Kit colours (Gold 300, Crimson 500 coins) are available below the canvas. Finished rounds pay coins (points &divide; 10 + 5). Practice mode has no timer, no gas-out and no coins. Your best round, best total and day streak are saved in your browser. No account, no download &mdash; keyboard and touch both work.</p>
-  </details>
-</section>
-
-<section id="panel-fitness-adventure" class="game-panel" role="tabpanel" aria-labelledby="tab-fitness-adventure" aria-label="Fitness Adventure">
-  <div class="game-frame fa-frame">
-    <canvas id="canvas-fitness-adventure" aria-label="Fitness Adventure game area"></canvas>
-
-    <div class="fa-hud">
-      <span class="fa-pill fa-distance-pill" title="Distance run">🏃 <span id="fa-distance">0 m</span></span>
-      <span class="fa-pill" title="Next distance milestone"><span id="fa-milestone">Next: 250 m</span></span>
-      <span class="fa-pill fa-coins-pill" title="Coins collected this run">🪙 <span id="fa-coins">0</span></span>
-      <span class="fa-pill fa-hearts-pill" title="Hearts left" aria-label="Hearts left"><span id="fa-hearts">♥♥♥</span></span>
-      <span class="fa-pill fa-theme-pill" title="Course theme"><span id="fa-theme">Park</span></span>
-      <span class="fa-pill fa-wallet-pill" title="Shared arcade coins">🪙 <span data-coins-display>0</span></span>
-      <button type="button" id="fa-btn-pause" class="fa-pill fa-pause-btn" aria-label="Pause game">⏸ Pause</button>
-    </div>
-
-    <div id="fa-hint" class="fa-hint fa-hidden" role="status"></div>
-
-    <button id="btn-fa-jump" class="fa-jump-btn mobile-only" type="button" aria-label="Jump over obstacles">JUMP</button>
-
-    <div id="fa-overlay-instructions" class="fa-overlay" role="dialog" aria-labelledby="fa-instructions-title">
-      <h2 id="fa-instructions-title">Fitness Adventure</h2>
-      <p><strong>Goal:</strong> run as far as you can through the park, the gym street and the track. Jump the cones, hurdles, benches, puddles, dumbbell racks and kettlebells — 3 hits and the run is over.</p>
-      <p><strong>Coins:</strong> gold coins are worth +1 coin each, protein shakes +5 coins. Coins go straight into your shared arcade wallet.</p>
-      <p><strong>Power-ups:</strong> grab the discs after 200 m — <strong>Shield</strong> absorbs one hit, <strong>Magnet</strong> pulls coins to you for 8 s, <strong>&times;2</strong> doubles every coin for 10 s.</p>
-      <p><strong>Desktop:</strong> Space / ↑ / W to jump. <strong>Mobile:</strong> tap the JUMP button or tap the game area.</p>
-      <p class="fa-howto-note">Every 250 m the course changes and the pace picks up. Grab shakes for a speed glow!</p>
-      <button id="btn-play-fitness-adventure" class="fa-btn-primary" type="button">▶ Start running</button>
-    </div>
-
-    <div id="fa-overlay-gameover" class="fa-overlay fa-hidden" role="dialog" aria-labelledby="fa-gameover-title">
-      <h2 id="fa-gameover-title">Run over!</h2>
-      <p class="fa-go-stats">
-        Distance: <strong id="fa-go-distance">0 m</strong><br>
-        Coins earned: <strong id="fa-go-coins">+0 coins</strong><br>
-        <span id="fa-go-best">Best: 0 m</span>
-      </p>
-      <p id="fa-new-best" class="fa-new-best fa-hidden">🎉 New best distance!</p>
-      <!-- Best-runs leaderboard (round 2, F3): the Fitness Adventure game
-           fills this list on game over from its ge_gym_fa_leaderboard save
-           (top 5 runs); empty until the first run ends. -->
-      <ol id="fa-go-leaderboard" class="fa-go-leaderboard" aria-label="Best runs"></ol>
-      <button id="btn-fa-restart" class="fa-btn-primary" type="button">↻ Run again</button>
-    </div>
-  </div>
-  <!-- Runner picker (per-game upgrade 2026-12-09): the FA game exposes
-       getCharacters()/selectCharacter(); the shell renders the buttons
-       here from the live game instance (see renderFaCharacters). -->
-  <div class="fa-characters" id="fa-characters">
-    <span class="fa-characters-label">Runner:</span>
-    <div class="fa-character-list" id="fa-character-list" role="group" aria-label="Runner characters"></div>
-    <p class="fa-characters-note" id="fa-characters-note">Unlock new runners by beating distance goals.</p>
-  </div>
+<p id="objective-move-master" class="game-objective" role="status">Copy the coach — tap the matching move on the beat!</p>
+<!-- Game controls slot: Move Master appends its 4 big move buttons
+     here (game-owned; the shell never binds them). -->
+<div class="game-controls" id="move-master-controls" aria-label="Move Master controls"></div>
+<div class="game-startbar">
+<button type="button" id="btn-start-move-master" class="btn-primary">▶ Play Move Master</button>
+<button type="button" id="btn-howto-move-master" class="btn-ghost">How to play</button>
+<span class="game-startbar-best">Best: <span data-best-for="move-master">No score yet</span></span>
+<span class="game-startbar-coins">🪙 <span data-coins-display>0</span></span>
+</div>
 </section>
 </div>
-<!-- Stage sidebar (AAA redesign 2026-12-09): desktop ~30% column next to
-     the game viewport; the shell fills title/status/objectives/progress/
+<!-- Stage sidebar: the shell fills title/status/objectives/progress/
      controls per active game (see updateStageSide). On mobile it sits
-     below the stage. The character picker lives here too, rendered by
-     the shell only when the gym game exposes getCharacterOptions(). -->
+     below the stage. -->
 <aside id="stage-side" aria-label="Game details">
-  <h2 id="stage-side-title">Gym Simulator</h2>
+  <h2 id="stage-side-title">Plate Rush</h2>
   <p id="stage-side-status" class="stage-side-status">Pick a game card above, then press Play.</p>
   <h3>Objectives</h3>
   <ul id="stage-side-objectives"></ul>
   <h3>Your progress</h3>
   <p id="stage-side-progress" class="stage-side-progress">No progress yet — play to earn coins.</p>
   <h3>Controls</h3>
-  <p id="stage-side-controls" class="stage-side-controls">WASD / arrows to move, E to interact, Space to jump or rep, Esc to pause, F for fullscreen.</p>
-  <div id="ge-character-picker" class="ge-character-picker">
-    <h3>Athlete</h3>
-    <div class="ge-character-list" id="ge-character-list" role="group" aria-label="Athlete characters"></div>
-    <p class="ge-character-note" id="ge-character-note"></p>
-  </div>
+  <p id="stage-side-controls" class="stage-side-controls">Left / Right arrow keys or mouse to move the plate. On a phone, drag anywhere on the screen. Esc to pause.</p>
 </aside>
 </div>
 <div id="pause-overlay" class="overlay overlay-hidden">
@@ -589,18 +350,16 @@
 </section>
 <section id="about-section" aria-label="About the Gym Empire Arcade" style="position:relative;z-index:10;max-width:1100px;margin:0 auto;padding:2.5rem 1rem 1rem;color:#e2e8f0;">
 <h2 style="color:#ffffff;font-size:1.6rem;font-weight:700;margin:0 0 .75rem;">About the Gym Empire Arcade</h2>
-<p style="margin:0 0 1rem;line-height:1.7;">The Gym Empire Arcade is GymTranning&rsquo;s free games corner — a short break between workouts. Everything runs in your browser: no download, no signup, no account. All four games are playable now — Gym Simulator, Bodybuilding Champion, Workout Challenge and Fitness Adventure. Pick a game from the tabs above and play straight away, on a phone or a computer. Coins earned in any game go into one shared arcade wallet, and your progress is saved in this browser on this device only.</p>
+<p style="margin:0 0 1rem;line-height:1.7;">The Gym Empire Arcade is GymTranning&rsquo;s free games corner — a short break between workouts. Everything runs in your browser: no download, no signup, no account. Both games are playable now — Plate Rush and Move Master. Pick a game from the cards above and play straight away, on a phone or a computer. Coins earned in either game go into one shared arcade wallet, and your progress is saved in this browser on this device only.</p>
 <h3 style="color:#ffffff;font-size:1.2rem;font-weight:700;margin:1.5rem 0 .5rem;">The games</h3>
 <ul style="line-height:1.8;margin:0 0 1rem;padding-left:1.25rem;">
-<li><strong style="color:#ffffff;">Gym Simulator</strong> — explore a 3D gym, walk to the dumbbell rack, bench and squat rack, and complete sets of reps to earn coins. Needs WebGL; if your browser cannot start WebGL, the other three games still work.</li>
-<li><strong style="color:#ffffff;">Bodybuilding Champion</strong> — pick a muscle group, time your reps on a moving marker, and build your score. Scores are a game mechanic, not a real-world fitness tracker.</li>
-<li><strong style="color:#ffffff;">Workout Challenge</strong> — timed rounds where you hit the green zone for perfect reps. Practice mode has no timer and no coins; easy, normal and hard change the marker speed and the number of misses that end a round.</li>
-<li><strong style="color:#ffffff;">Fitness Adventure</strong> — run, jump the cones, benches, hurdles, puddles, dumbbell racks and kettlebells, and collect coins and protein shakes. Every 250 m the course changes and the pace picks up. Works on desktop and mobile touch screens without WebGL.</li>
+<li><strong style="color:#ffffff;">Plate Rush</strong> — foods rain from the sky. Catch the healthy ones in the right part of your plate and dodge the junk. You learn the food groups — vegetables, fruit, grains, protein and dairy — while you play, with foods Pakistani kids actually eat, like roti, daal, dahi and sabzi.</li>
+<li><strong style="color:#ffffff;">Move Master</strong> — the coach shows a move, you copy it on the beat. Tap the matching button for jumping jacks, squats, high knees, punches and more. Perfect on the beat scores most, and sometimes the coach calls a move by name — tap it fast, but only when the coach says!</li>
 </ul>
 <h3 style="color:#ffffff;font-size:1.2rem;font-weight:700;margin:1.5rem 0 .5rem;">How to play</h3>
-<p style="margin:0 0 1rem;line-height:1.7;">Choose a game using the tabs at the top of the arcade, then press Play. Gym Simulator: move with the WASD or arrow keys (on a phone, use the on-screen joystick), walk up to a machine and press Interact to start an exercise, then tap Rep for each rep and Finish set when you are done. The treadmill is a 30-second run — press Rep for a sprint burst. Bodybuilding and Workout Challenge: press Space or tap REP in time with the marker. Fitness Adventure: press Space or tap JUMP to jump the obstacles. Press Esc to pause any game, and F for fullscreen. The games are a bit of fun between sets — for the actual training, see the <a href="/workoutplanner.html" style="color:#6ee7b7;">Workout Planner</a> or the <a href="/blog.html" style="color:#6ee7b7;">Blog</a>.</p>
+<p style="margin:0 0 1rem;line-height:1.7;">Choose a game using the cards at the top of the arcade, then press Play. Plate Rush: move the plate with the left / right arrow keys or the mouse (on a phone, drag anywhere), and catch each food in its matching coloured section. Move Master: tap the move buttons, or press keys 1–4, when the beat hits. Press Esc to pause any game, and F for fullscreen. The games are a bit of fun between sets — for the actual training, see the <a href="/workoutplanner.html" style="color:#6ee7b7;">Workout Planner</a> or the <a href="/blog.html" style="color:#6ee7b7;">Blog</a>. To learn more about healthy eating, see the <a href="/dietplanner.html" style="color:#6ee7b7;">Diet Planner</a>.</p>
 <h3 style="color:#ffffff;font-size:1.2rem;font-weight:700;margin:1.5rem 0 .5rem;">What you need</h3>
-<p style="margin:0 0 1rem;line-height:1.7;">Gym Simulator is a 3D game and needs WebGL. If your browser or device cannot start WebGL, the page shows a message and opens Fitness Adventure instead — Bodybuilding Champion and Workout Challenge also work without WebGL. The other three games run on desktop and mobile browsers with no download.</p>
+<p style="margin:0 0 1rem;line-height:1.7;">Both games run on desktop and mobile browsers with no download and no special hardware. Scores, coins and stars are part of the games only — they are not a real-world fitness tracker and do not measure your actual strength or health.</p>
 </section>
 <nav aria-label="More from GymTranning" style="text-align:center;padding:1.5rem 1rem;position:relative;z-index:10">
 <a href="/" style="color:#6ee7b7;margin:0 .75rem;">Home</a>
@@ -615,4 +374,3 @@
 
 <!-- Layout Loader -->
 </body></html>
-

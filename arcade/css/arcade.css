@@ -1,7 +1,10 @@
-/* arcade.css — GymTranning Arcade, Gym Empire redesign (AAA, 2026-12-09)
+/* arcade.css — GymTranning Arcade, 2-game rebuild (2026-12-09)
    Plain CSS, no framework. Charcoal (#0b0e14) + midnight navy, electric
-   lime primary, cyan FX, gold rewards (DESIGN.md §1). Teal is retired as
-   an accent. No external URLs. */
+   lime primary, cyan FX, gold rewards. Teal is retired as an accent.
+   No external URLs. Old-game-only rules (Gym Simulator 3D frame,
+   exercise panel, joystick, WebGL fallback, BB/WC/FA panels, gym shop,
+   character pickers) were removed with the old games — nothing in the
+   new shell or page references them. */
 
 :root {
   --bg0: #0b0e14;   /* charcoal page/stage background */
@@ -41,7 +44,7 @@
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-/* ---------- visible breadcrumb (A3-P2-1) ----------
+/* ---------- visible breadcrumb ----------
    The arcade page loads Tailwind utilities (flex/gap-2/text-sm/mb-6)
    for the layout, but no `.breadcrumb` base rule is defined in any
    stylesheet this page loads (only a `.breadcrumb .text-gray-400`
@@ -60,50 +63,12 @@
 .breadcrumb a:hover { text-decoration: underline; }
 .breadcrumb span { color: var(--muted); }
 
-/* ---------- tab bar ---------- */
-.arcade-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 12px;
-}
-.arcade-tab {
-  flex: 1 1 auto;
-  min-width: 130px;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--navy-2);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: center;
-}
-.arcade-tab:hover { background: var(--navy-3); border-color: var(--lime); }
-.arcade-tab:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
-.tab-active {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: var(--lime-ink);
-}
-
 /* ---------- panels ---------- */
 .game-panel { display: none; }
 .panel-active { display: block; }
-.coming-soon {
-  padding: 32px 20px;
-  text-align: center;
-  background: var(--navy-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.6;
-}
 
-/* ---------- game frame / canvas ---------- */
-#game-frame {
+/* ---------- game frame / canvas (shared by both new games) ---------- */
+.game-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -117,12 +82,11 @@
   user-select: none;
   -webkit-user-select: none;
 }
-#game-canvas {
+.game-frame canvas {
   display: block;
   width: 100%;
   height: 100%;
   touch-action: none;
-  cursor: crosshair;
 }
 
 /* ---------- overlays ---------- */
@@ -139,17 +103,17 @@
   color: var(--text);
   text-align: center;
   z-index: 30;
-  /* Rebuild 2026-12-09: the instructions overlay is taller than the
-     frame on a phone — without scrolling, its Play button was out of
-     reach. (On narrow screens the media query below also switches the
-     packing to flex-start: with centred packing, an overflowing flex
-     column clips its top edge out of reach.) */
+  /* The "How to play" overlay is taller than the frame on a phone —
+     without scrolling, its START button was out of reach. (On narrow
+     screens the media query below also switches the packing to
+     flex-start: with centred packing, an overflowing flex column clips
+     its top edge out of reach.) */
   overflow-y: auto;
 }
 .overlay-hidden { display: none !important; }
 .overlay h2 { margin: 0; font-size: 24px; color: var(--lime-soft); }
 .overlay p { margin: 0; max-width: 520px; line-height: 1.6; color: var(--text); }
-#loading-screen { background: var(--navy); }
+#loading-screen { background: var(--navy); z-index: 38; }
 #loading-bar-wrap {
   width: min(320px, 80%);
   height: 10px;
@@ -165,38 +129,10 @@
   transition: width 0.3s ease;
 }
 #loading-text { color: var(--muted); font-size: 14px; }
-#instructions-overlay { z-index: 32; }
-#instructions-title { font-size: 26px; }
-#instructions-body { font-size: 15px; }
-#instructions-body p { margin: 0 0 10px; }
-#gym-objectives { margin: 12px 0; padding-left: 20px; line-height: 1.7; font-size: 15px; }
-#gym-objectives li.done { color: var(--lime-soft); }
-#gym-objectives li.done::before { content: "✓ "; }
-#gym-challenges { margin: 12px 0; }
-#gym-challenges p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
-#gym-challenges .btn-ghost { margin: 0 6px 6px 0; }
 #pause-overlay { z-index: 34; }
 #settings-panel { z-index: 36; align-items: stretch; max-width: 420px; margin: 0 auto; left: 50%; transform: translateX(-50%); right: auto; width: calc(100% - 32px); border-radius: var(--radius); border: 1px solid var(--line); }
 #settings-panel label { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; }
 #settings-panel select { background: var(--navy-3); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
-#webgl-fallback {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  z-index: 35;
-  text-align: left;
-  background: rgba(11, 18, 38, 0.95);
-  border: 1px solid #26323f;
-  border-radius: 10px;
-  padding: 14px;
-  color: #e2e8f0;
-  line-height: 1.6;
-  font-size: 15px;
-}
-#webgl-fallback h2 { margin: 0 0 8px; font-size: 20px; color: #fecaca; }
-#webgl-fallback p { margin: 0 0 10px; }
-#webgl-fallback p:last-child { margin-bottom: 0; }
 
 /* ---------- buttons ---------- */
 .btn-primary {
@@ -233,8 +169,7 @@
 }
 .hud-btn:hover { border-color: var(--lime); }
 .hud-btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
-.btn-primary:focus-visible, .btn-ghost:focus-visible, .hud-btn:focus-visible,
-#btn-rep:focus-visible, #btn-interact:focus-visible, #btn-jump:focus-visible {
+.btn-primary:focus-visible, .btn-ghost:focus-visible, .hud-btn:focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 2px;
 }
@@ -267,18 +202,18 @@
 /* Subtle "♪ Music" pill, shown only while a music loop is playing. */
 #hud-music { color: var(--lime-soft); font-weight: 600; opacity: 0.85; }
 #hud .hud-spacer { flex: 1 1 auto; }
-/* AAA redesign 2026-12-09: the HUD now lives in #ge-header (see
-   gym-empire-arcade.html); it is a static flex row there, never an
+/* The HUD lives in #ge-header; it is a static flex row there, never an
    overlay on the game frame. */
 #ge-header #hud { position: static; margin: 0; }
 
-/* ---------- prompt ---------- */
-#prompt {
-  position: absolute;
-  left: 50%;
-  bottom: 96px;
-  transform: translateX(-50%);
-  max-width: 86%;
+/* ---------- objective line (always visible during play) ---------- */
+/* Sits below the frame so it can never cover the game's own canvas HUD.
+   One plain line, per game: Plate Rush — "Catch foods in the right
+   part of your plate!"; Move Master — "Copy the coach — tap the
+   matching move on the beat!" */
+.game-objective {
+  max-width: 960px;
+  margin: 10px auto 0;
   padding: 9px 16px;
   border-radius: 999px;
   background: rgba(11, 18, 38, 0.88);
@@ -287,154 +222,42 @@
   font-size: 15px;
   font-weight: 600;
   text-align: center;
-  z-index: 20;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-/* ---------- exercise panel ---------- */
-#exercise-panel {
-  position: absolute;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
+/* ---------- game controls slot + start bar ---------- */
+/* .game-controls is the slot games append their own buttons into
+   (Move Master: 4 big move buttons). Empty by default — no layout
+   shift when a game needs no DOM controls (Plate Rush). */
+.game-controls {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 18px;
-  border-radius: var(--radius);
-  background: rgba(11, 18, 38, 0.9);
-  border: 1px solid var(--lime);
-  z-index: 22;
-  /* Rebuild 2026-12-09: the no-wrap panel's min-content (~640 px with
-     the goal rows) overflowed the ~366 px frame at 390 px and pushed
-     the rep counter off-frame. The goal rows moved to #gym-goals-bar
-     below the frame; the panel itself now wraps inside the frame. */
-  max-width: calc(100% - 16px);
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
 }
-#rep-ring-wrap { position: relative; width: 64px; height: 64px; flex: 0 0 auto; }
-#rep-ring-wrap svg { width: 64px; height: 64px; transform: rotate(-90deg); }
-#rep-ring-bg { fill: none; stroke: var(--line); stroke-width: 6; }
-#rep-ring-fg { fill: none; stroke: var(--lime); stroke-width: 6; stroke-linecap: round; }
-#rep-count { display: inline-block; font-size: 16px; font-weight: 700; white-space: nowrap; }
-.rep-col { display: flex; flex-direction: column; gap: 2px; }
-#rep-feedback { margin: 0; font-size: 13px; color: var(--muted); min-height: 16px; }
-/* Rhythm window (rebuild 2026-12-09): a thin timing bar under the rep
-   count — the green zone is the 0.4–1.8 s rhythm window, the gold
-   marker is the gap before the last rep. */
-#rep-timing { display: flex; align-items: center; gap: 8px; }
-#rep-timing-bar {
-  position: relative;
-  width: 140px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--line);
-  overflow: hidden;
-}
-#rep-timing-window {
-  position: absolute;
-  top: 0; bottom: 0;
-  background: rgba(183, 243, 74, 0.55);
-}
-#rep-timing-marker {
-  position: absolute;
-  top: -2px;
-  width: 3px;
-  height: 12px;
-  margin-left: -1px;
-  background: var(--gold);
-  border-radius: 2px;
-}
-#rep-timing-streak { font-size: 12px; font-weight: 700; color: var(--gold); white-space: nowrap; }
-#challenge-countdown { margin: 0; font-size: 13px; font-weight: 700; color: var(--gold); white-space: nowrap; }
-/* Daily goals bar (rebuild 2026-12-09): the Calories/Sets goal rows
-   live here now, below the frame, full width — see _buildGoalRows. */
-#gym-goals-bar {
+.game-controls:empty { display: none; }
+.game-startbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
   align-items: center;
-  max-width: 960px;
-  margin: 12px auto 0;
-  padding: 0 4px;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
 }
-#gym-goals-bar .gym-goal { margin: 0; font-size: 14px; color: var(--text); }
-#gym-goals-bar .gym-goal .bar {
-  display: inline-block;
-  width: 120px;
-  height: 8px;
-  margin: 0 6px;
-  vertical-align: middle;
-  border-radius: 999px;
-  background: var(--line);
-  overflow: hidden;
-}
-#gym-goals-bar .gym-goal .fill { display: block; height: 100%; background: var(--lime); border-radius: 999px; }
-#gym-goals-bar .gym-streak { margin: 0; font-size: 14px; font-weight: 700; color: var(--gold); }
-#btn-rep {
-  padding: 14px 26px;
-  border: none;
-  border-radius: 999px;
-  background: var(--lime);
-  color: var(--lime-ink);
-  font-size: 18px;
-  font-weight: 800;
-  cursor: pointer;
-}
-#btn-rep:active { transform: scale(0.96); }
-#btn-finish-set { padding: 10px 16px; }
-
-/* ---------- mobile controls ---------- */
-.mobile-only { display: none; }
-#joystick {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  background: rgba(148, 163, 184, 0.14);
-  border: 2px solid rgba(148, 163, 184, 0.45);
-  z-index: 24;
-  touch-action: none;
-}
-#joystick-knob {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 48px;
-  height: 48px;
-  margin: -24px 0 0 -24px;
-  border-radius: 50%;
-  background: rgba(20, 184, 166, 0.75);
-  border: 2px solid var(--lime-soft);
-}
-#btn-interact, #btn-jump {
-  position: absolute;
-  right: 16px;
-  z-index: 24;
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  border: 2px solid var(--lime);
-  background: rgba(11, 18, 38, 0.8);
-  color: var(--lime-soft);
-  font-size: 13px;
+.game-startbar .btn-primary { min-height: 56px; }
+.game-startbar-best, .game-startbar-coins {
+  font-size: 14px;
   font-weight: 700;
-  cursor: pointer;
-  touch-action: none;
+  color: var(--gold);
+  white-space: nowrap;
 }
-#btn-interact { bottom: 96px; }
-#btn-jump { bottom: 16px; }
+.game-startbar-best { color: var(--gold); }
+.game-startbar-coins [data-coins-display] { color: var(--gold); }
 
 /* ---------- FPS meter ---------- */
-/* Rebuild 2026-12-09: top-right under the shared toolbar (the stage is
-   the positioning context, games.css #arcade-stage). It used to sit
-   bottom-left of the stage, where it was clipped at the left edge on
-   the Fitness Adventure run-over screen. */
+/* Top-right under the shared toolbar (the stage is the positioning
+   context, #arcade-stage). */
 #fps-meter {
   position: absolute;
   top: 56px;
@@ -483,27 +306,11 @@
 #achievement-toast::before { content: "\2605  "; }
 
 /* ---------- responsive ---------- */
-@media (pointer: coarse) {
-  .mobile-only { display: block; }
-  #prompt { bottom: 150px; }
-}
-@media (pointer: fine) {
-  /* No important flag here: the narrow-viewport rule below must win on
-     small desktop windows, and .overlay-hidden (important) must still
-     win for #btn-interact when no prompt is showing. */
-  .mobile-only { display: none; }
-}
-/* Touch controls also on narrow viewports, even with a fine pointer
-   (e.g. a 500px-wide desktop window): placed after the pointer:fine
-   rule so it wins at equal specificity. */
-@media (max-width: 820px) {
-  .mobile-only { display: block; }
-}
 @media (max-width: 480px) {
-  /* Rebuild 2026-12-09: a tall portrait frame (3/4) so the Gym and FA
-     instructions overlays fit — the 16:9 frame was ~206 px tall at
-     390 px with ~700 px of overlay content and no way to reach Play. */
-  #game-frame { aspect-ratio: 3 / 4; }
+  /* A tall portrait frame (3/4) so the "How to play" overlays fit —
+     the 16:9 frame was ~206 px tall at 390 px with ~400 px of overlay
+     content and no way to reach START. */
+  .game-frame { aspect-ratio: 3 / 4; }
   /* Overlays pack from the top on phones so a tall overlay's start is
      reachable; the overlay itself scrolls (see .overlay). */
   .overlay { justify-content: flex-start; }
@@ -511,25 +318,15 @@
   #hud { padding: 8px; gap: 6px; }
   #hud-coins, #hud-level { font-size: 13px; padding: 5px 9px; }
   .hud-btn { padding: 6px 9px; font-size: 13px; min-height: 44px; min-width: 44px; }
-  #prompt { font-size: 13px; bottom: 170px; max-width: 72%; }
   /* FPS meter: top-right under the HUD so it cannot overlap the
-     exercise panel at the bottom. */
+     start bar at the bottom. */
   #fps-meter { top: 56px; left: auto; right: 8px; bottom: auto; }
-  #exercise-panel { gap: 10px; padding: 10px 12px; bottom: 128px; }
-  /* Compact rep ring (48 px) instead of hidden — the ring is the
-     set-progress feedback on the smallest screens too. */
-  #rep-ring-wrap { width: 48px; height: 48px; }
-  #rep-ring-wrap svg { width: 48px; height: 48px; }
-  #btn-rep { padding: 12px 20px; font-size: 16px; }
-  #btn-finish-set { min-height: 44px; }
-  #rep-count { font-size: 14px; }
-  #joystick { width: 100px; height: 100px; left: 12px; bottom: 12px; }
-  #btn-interact, #btn-jump { width: 60px; height: 60px; right: 12px; }
   #toast, #achievement-toast { font-size: 13px; }
   .overlay h2 { font-size: 20px; }
+  .game-objective { font-size: 13px; }
 }
 @media (min-width: 1024px) {
-  #game-frame { aspect-ratio: 16 / 9; max-width: 960px; }
+  .game-frame { aspect-ratio: 16 / 9; max-width: 960px; }
   .arcade-tab { font-size: 16px; }
 }
 
@@ -565,8 +362,9 @@
 #progress-achievements li::before { content: "\2605"; position: absolute; left: 0; color: var(--gold); }
 
 /* ================================================================
-   AAA redesign (2026-12-09, DESIGN.md §1-2) — Gym Empire header,
-   game cards, stage grid + sidebar, immersive mode, mobile.
+   Gym Empire header, game cards, stage grid + sidebar, immersive
+   mode, mobile. (Kept from the AAA redesign; card themes are now
+   Plate Rush / Move Master.)
    ================================================================ */
 
 /* ---------- compact header ---------- */
@@ -599,7 +397,7 @@
   align-items: center;
   gap: 8px;
   padding: 0;
-  /* Safe-area insets on the header control row (DESIGN.md §2). */
+  /* Safe-area insets on the header control row. */
   padding-right: max(0px, env(safe-area-inset-right));
 }
 #hud-coins { color: var(--gold); }
@@ -610,7 +408,7 @@
 /* ---------- game cards (restyled #arcade-tabs) ---------- */
 #arcade-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin: 0 0 14px;
 }
@@ -660,14 +458,12 @@
   font-weight: 800;
   line-height: 28px;
 }
-/* Distinct themes per game (DESIGN.md §2). */
-.ge-card-gym { border-top: 3px solid var(--lime); }
-.ge-card-bb { border-top: 3px solid var(--gold); }
-.ge-card-bb .ge-card-badge { color: var(--gold); border-color: var(--gold); }
-.ge-card-wc { border-top: 3px solid var(--cyan); }
-.ge-card-wc .ge-card-badge { color: var(--cyan-soft); border-color: var(--cyan); }
-.ge-card-fa { border-top: 3px solid var(--lime); }
-.ge-card-fa .ge-card-badge { color: var(--lime-soft); border-color: var(--lime); }
+/* Distinct themes per game. Plate Rush: lime (fresh food). Move
+   Master: cyan (beat / movement). */
+.ge-card-plate { border-top: 3px solid var(--lime); }
+.ge-card-plate .ge-card-badge { color: var(--lime-soft); border-color: var(--lime); }
+.ge-card-move { border-top: 3px solid var(--cyan); }
+.ge-card-move .ge-card-badge { color: var(--cyan-soft); border-color: var(--cyan); }
 #arcade-tabs .arcade-tab:hover { border-color: var(--lime); transform: translateY(-2px); }
 #arcade-tabs .arcade-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 #arcade-tabs .arcade-tab.tab-active {
@@ -676,8 +472,7 @@
   box-shadow: 0 0 0 1px var(--lime), 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 #arcade-tabs .arcade-tab.tab-active .ge-card-play { background: var(--lime); }
-.ge-card-bb.tab-active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 8px 24px rgba(0, 0, 0, 0.35); }
-.ge-card-wc.tab-active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 8px 24px rgba(0, 0, 0, 0.35); }
+.ge-card-move.tab-active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 8px 24px rgba(0, 0, 0, 0.35); }
 
 /* ---------- stage grid + sidebar (desktop) ---------- */
 #stage-grid { display: block; }
@@ -712,26 +507,6 @@
 #stage-side-objectives { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; color: var(--text); }
 #stage-side-objectives li.done { color: var(--lime-soft); }
 #stage-side-objectives li.done::before { content: "\2713  "; }
-.ge-character-picker { margin-top: 6px; }
-.ge-character-picker h3 { margin-top: 14px; }
-.ge-character-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.ge-character-list:empty { display: none; }
-.ge-character-btn {
-  padding: 8px 14px;
-  min-height: 44px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg2);
-  color: var(--text);
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-}
-.ge-character-btn:hover:not(:disabled) { border-color: var(--lime); }
-.ge-character-selected { border-color: var(--lime); background: rgba(183, 243, 74, 0.14); font-weight: 700; }
-.ge-character-locked { opacity: 0.6; cursor: not-allowed; }
-.ge-character-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
-.ge-character-note:empty { display: none; }
 @media (min-width: 1024px) {
   #stage-grid {
     display: grid;
@@ -750,6 +525,8 @@ body.ge-playing #progress-section,
 body.ge-playing #about-section { display: none; }
 /* Keep the header controls + pause reachable while playing. */
 #game-root.ge-playing #ge-header { position: sticky; top: 0; z-index: 50; }
+/* The start bar is the idle-state control: hide it while playing. */
+#game-root.ge-playing .game-startbar { display: none; }
 
 /* ---------- missions / progress restyle (new tokens) ---------- */
 .mission-bar-fill { background: var(--lime); }
@@ -787,29 +564,14 @@ body.ge-playing #about-section { display: none; }
      on phones (the per-game aspect-ratio rules still cap it). */
   #arcade-stage { min-height: 50dvh; }
   #stage-side { margin-top: 12px; }
-  /* Safe-area insets on ALL control containers. */
-  #joystick {
-    left: max(12px, env(safe-area-inset-left));
-    bottom: max(12px, env(safe-area-inset-bottom));
-  }
-  #btn-interact, #btn-jump {
-    right: max(12px, env(safe-area-inset-right));
-    bottom: max(12px, env(safe-area-inset-bottom));
-  }
-  #btn-interact { bottom: max(96px, calc(env(safe-area-inset-bottom) + 84px)); }
-  #exercise-panel {
-    padding-left: max(12px, env(safe-area-inset-left));
-    padding-right: max(12px, env(safe-area-inset-right));
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
-  }
+  /* Safe-area insets on the header control row. */
   #hud { padding-left: max(8px, env(safe-area-inset-left)); }
 }
 @media (max-width: 480px) {
-  /* Primary touch targets 52-64 px, secondary >=44 px (DESIGN.md §2). */
+  /* Primary touch targets 52-64 px, secondary >=44 px. */
   .ge-card-play { min-height: 60px; }
-  #btn-play, .wc-btn-play, #btn-play-bodybuilding, #btn-play-workout-challenge,
-  #btn-play-fitness-adventure { min-height: 56px; }
-  #btn-rep { min-height: 56px; }
+  #btn-play-plate-rush, #btn-play-move-master,
+  #btn-start-plate-rush, #btn-start-move-master { min-height: 56px; }
   /* No horizontal overflow at 320/360/390/430 px. */
   #game-root, #arcade-stage, #stage-grid, #stage-main { max-width: 100%; min-width: 0; }
   #arcade-tabs .arcade-tab { flex-basis: 82vw; }

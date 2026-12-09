@@ -1,85 +1,84 @@
-/* games.css — GymTranning Arcade, Games 2-4 (Bodybuilding, Workout Challenge, Fitness Adventure)
-   Merged from the Phase-1 panel stylesheets (worker-g2/g3/g4, verbatim below)
-   plus small shell-integration rules at the end. Linked after arcade.css.
-   Shared classes (.overlay, .overlay-hidden, .btn-primary, .game-panel,
-   .mobile-only) come from arcade.css. No external URLs. */
+/* games.css — GymTranning Arcade, 2 new games (Plate Rush, Move Master)
+   Rebuilt 2026-12-09. Linked after arcade.css. Shared classes (.overlay,
+   .overlay-hidden, .btn-primary, .game-panel, .game-frame,
+   .game-objective, .game-startbar) come from arcade.css.
+   All old-game rules (bb- / wc- / fa- / gym-shop / character picker)
+   were removed with the old games — nothing in the new shell or page
+   references them. Games must not rely on removed classes.
+   No external URLs. */
 
-/* ===== Game 2: Bodybuilding Champion (worker-g2/panel.css, verbatim) ===== */
-/* panel.css — Game 2: Bodybuilding Champion (Worker G2)
-   All custom classes are bb- prefixed. Shared classes (.overlay,
-   .overlay-hidden, .btn-primary, .game-panel) come from arcade.css.
-   Charcoal + lime to match the arcade style. */
+/* ===== Shared frame tweaks ===== */
 
-/* ---------- game frame / canvas ---------- */
-.bb-frame {
+/* #arcade-stage is the positioning context for the shared stage-level
+   overlays (loading, pause, settings, toasts, FPS meter) moved out of
+   the game frame. */
+#arcade-stage {
   position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  max-width: 960px;
-  margin: 0 auto;
-  background: var(--bg0);
+}
+
+/* Shared-wallet coins pills (one per panel). The number itself lives
+   in the inner [data-coins-display] span, which the shell updates; the
+   coin emoji is a sibling so the shell never wipes it. */
+.game-startbar-coins {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ===== Plate Rush ===== */
+
+.plate-frame {
+  /* The plate sits at the bottom of the canvas; the frame keeps the
+     shared 16:9 (3:4 on phones) geometry from arcade.css. No extra
+     DOM is needed — food, plate and hearts are drawn on the canvas. */
+  touch-action: none;
+}
+
+/* ===== Move Master ===== */
+
+.move-frame {
+  touch-action: none;
+}
+
+/* Move buttons (game-owned, appended by move-master.js into
+   #move-master-controls). Big thumb targets, 52–64 px tall, spaced
+   for fingers. The shell never binds these; the game does. */
+.game-controls .move-btn {
+  flex: 1 1 22%;
+  min-width: 72px;
+  min-height: 56px;
+  padding: 12px 10px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  overflow: hidden;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-#canvas-bodybuilding {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-}
-.bb-overlay {
-  z-index: 30;
-}
-.bb-overlay p {
-  max-width: 560px;
-}
-
-/* ---------- controls ---------- */
-.bb-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 12px;
-}
-.bb-muscles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-}
-.bb-muscle-btn {
-  min-height: 48px;
-  min-width: 64px;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
   background: var(--navy-2);
   color: var(--text);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  touch-action: manipulation;
 }
-.bb-muscle-btn:hover {
+.game-controls .move-btn:hover:not(:disabled) {
   background: var(--navy-3);
   border-color: var(--lime);
 }
-.bb-muscle-btn:focus-visible {
+.game-controls .move-btn:focus-visible {
   outline: 2px solid var(--lime);
   outline-offset: 2px;
 }
-.bb-muscle-btn.bb-active,
-.bb-muscle-btn[aria-pressed="true"] {
+.game-controls .move-btn.move-active {
   background: var(--lime);
   border-color: var(--lime);
   color: var(--lime-ink);
 }
-.bb-key {
+.game-controls .move-btn.move-perfect {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #082f49;
+}
+.game-controls .move-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.game-controls .move-key {
   display: inline-block;
   min-width: 18px;
   padding: 1px 5px;
@@ -90,825 +89,36 @@
   font-weight: 700;
   text-align: center;
 }
-.bb-stat {
-  display: inline-block;
-  margin-left: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  opacity: .75;
-}
-.bb-rep-btn {
-  min-height: 64px;
-  min-width: 128px;
-  padding: 16px 32px;
-  border: none;
-  border-radius: 999px;
-  background: var(--lime);
-  color: var(--lime-ink);
-  font-size: 20px;
-  font-weight: 800;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.bb-rep-btn:hover { background: var(--lime-soft); }
-.bb-rep-btn:active { transform: scale(0.96); }
-.bb-rep-btn:focus-visible {
-  outline: 2px solid var(--lime-soft);
-  outline-offset: 2px;
-}
-.bb-compete-btn {
-  min-height: 56px;
-  padding: 14px 24px;
-  font-size: 16px;
-}
-.bb-compete-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
 
-/* ---------- stats ---------- */
-.bb-stats {
-  margin-top: 12px;
-  padding: 12px 16px;
-  background: var(--navy-2);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--text);
-}
-.bb-stat-row {
-  display: grid;
-  grid-template-columns: 90px 1fr 36px;
-  gap: 8px;
-  align-items: center;
-  margin: 6px 0;
-}
-.bb-stat-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-}
-.bb-bar {
-  display: block;
-  height: 10px;
-  background: var(--line);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.bb-bar-fill {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--lime);
-  border-radius: 999px;
-  transition: width 0.25s ease;
-}
-.bb-stat-val {
-  font-size: 14px;
-  font-weight: 700;
-  text-align: right;
-  color: var(--lime-soft);
-}
-.bb-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin: 10px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-}
-.bb-summary #bb-best { color: var(--gold); }
-.bb-summary #bb-combo { color: var(--gold); }
-
-/* ---------- responsive (390px phones) ---------- */
-@media (max-width: 600px) {
-  /* Taller frame on phones: figure on top, power bar below, no squish. */
-  .bb-frame { aspect-ratio: 3 / 4; }
-  .bb-rep-btn { flex: 1 1 100%; }
-  .bb-compete-btn { flex: 1 1 100%; }
-  .bb-muscle-btn { flex: 1 1 28%; font-size: 14px; padding: 10px 8px; }
-  .bb-stat-row { grid-template-columns: 76px 1fr 32px; }
-  .bb-summary { font-size: 14px; }
-  .bb-overlay h2 { font-size: 20px; }
-  .bb-overlay p { font-size: 14px; }
-}
-
-/* ===== Game 3: Extreme Workout Challenge (worker-g3/panel.css, verbatim) ===== */
-/* panel.css — Workout Challenge (Game 3) panel styles.
-   All classes are wc- prefixed. Charcoal + lime to match
-   arcade.css. The shell's .game-panel / .game-frame / .overlay /
-   .overlay-hidden / .btn-primary classes are reused, not redefined. */
-
-.wc-frame {
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  aspect-ratio: 16 / 10;
-}
-
-.wc-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-}
-
-/* ---------- HUD strip (top, over the canvas) ---------- */
-.wc-hud {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 8px 10px;
-  z-index: 20;
-  pointer-events: none;
-}
-
-.wc-hud-item {
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(10, 22, 40, 0.82);
-  border: 1px solid var(--line);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.wc-score { color: var(--gold); }
-.wc-combo { color: var(--cyan); }
-.wc-timer { color: var(--cyan-soft); }
-.wc-round { color: var(--text); }
-.wc-streak { color: var(--gold); }
-
-/* ---------- status / hint / rep lines (bottom, above controls) ---------- */
-.wc-status,
-.wc-hint,
-.wc-reps {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 92%;
-  margin: 0;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(10, 22, 40, 0.88);
-  border: 1px solid var(--line);
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  z-index: 20;
-}
-
-/* Rebuild 2026-12-09: the status pill wraps to two lines instead of
-   truncating with an ellipsis — the playing status (round + exercise +
-   pattern) was the longest string in the game and the pattern label was
-   the part cut off at 390 px. It is bottom-anchored, so it grows
-   upward; _measureReserve() re-measures the DOM, so the canvas bars
-   clear it. */
-.wc-status { white-space: normal; line-height: 1.35; border-radius: 12px; }
-
-.wc-hint:empty { display: none; }
-.wc-reps { color: var(--muted); font-size: 13px; }
-
-/* Exercise name is drawn on the canvas; keep the DOM copy for
-   screen readers / tests but out of the visual flow. */
-.wc-exercise {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-/* ---------- controls ---------- */
-.wc-controls {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  z-index: 22;
-  padding: 0 12px;
-}
-
-.wc-btn {
-  min-height: 48px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(10, 22, 40, 0.85);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.wc-btn:hover { border-color: var(--lime); color: var(--lime-soft); }
-.wc-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
-.wc-btn:disabled { opacity: 0.45; cursor: default; }
-
-.wc-btn-rep {
-  min-width: 120px;
-  min-height: 64px;
-  padding: 14px 28px;
-  border: none;
-  background: var(--lime);
-  color: var(--lime-ink);
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-
-.wc-btn-rep:hover { background: var(--lime-soft); color: var(--lime-ink); }
-.wc-btn-rep:active { transform: scale(0.96); }
-
-.wc-btn-start,
-.wc-btn-pause {
-  min-width: 96px;
-}
-
-.wc-btn-play {
-  min-height: 52px;
-  padding: 13px 36px;
-  font-size: 18px;
-}
-
-/* ---------- instructions overlay ---------- */
-.wc-overlay {
-  z-index: 32;
-  overflow-y: auto;
-}
-
-.wc-overlay h2 {
-  margin: 0;
-  font-size: 24px;
-  color: var(--lime-soft);
-}
-
-.wc-overlay p {
-  margin: 0;
-  max-width: 560px;
-  line-height: 1.6;
-  color: var(--text);
-  font-size: 15px;
-}
-
-.wc-best-line {
-  color: var(--gold);
-  font-weight: 700;
-}
-
-/* ---------- how-to details below the frame ---------- */
-.wc-howto {
-  margin-top: 12px;
-  padding: 14px 16px;
-  background: var(--navy-2);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.6;
-}
-
-.wc-howto summary {
-  color: var(--text);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.wc-howto p { margin: 10px 0 0; }
-
-/* ---------- practice mode + difficulty row ---------- */
-.wc-mode-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 12px;
-}
-.wc-mode-row label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #cbd5e1; }
-.wc-mode-row select {
-  background: var(--navy-2);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  /* Rebuild 2026-12-09: 44 px tall (was ~31 px) — the difficulty and
-     practice-speed selects now meet the same touch target as every
-     button in the row. */
-  padding: 12px 10px;
-}
-
-/* Kit row (rebuild 2026-12-09): the game-built kit buttons had no CSS
-   at all — the row had no display/flex, no gap, no wrap, so the three
-   buttons sat touching with an uncontrolled wrap at 390 px. */
-.wc-kit-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-}
-.wc-kit-btn { flex: 1 1 auto; min-width: 0; }
-
-/* ---------- responsive: 390px phones ---------- */
 @media (max-width: 480px) {
-  .wc-frame { aspect-ratio: 9 / 11; }
-
-  .wc-hud { padding: 6px; gap: 4px; }
-  .wc-hud-item { font-size: 12px; padding: 4px 8px; }
-
-  .wc-status,
-  .wc-hint,
-  .wc-reps { font-size: 12px; max-width: 94%; }
-
-  .wc-btn-rep {
-    flex: 1 1 100%;
-    order: -1;
-    min-width: 110px;
+  .game-controls .move-btn {
+    flex: 1 1 45%;
     min-height: 64px;
-    font-size: 20px;
-  }
-  .wc-controls { flex-wrap: wrap; }
-
-  .wc-btn { font-size: 14px; padding: 9px 14px; }
-
-  .wc-overlay h2 { font-size: 20px; }
-  .wc-overlay p { font-size: 14px; }
-}
-
-/* ===== Game 4: Fitness Adventure (worker-g4/panel.css, verbatim) ===== */
-/* panel.css — Fitness Adventure (Game 4) panel styles.
-   All classes prefixed fa-. Charcoal/lime GymTranning style, matching arcade.css.
-   The integrator inlines this into gym-empire-arcade.html alongside the panel
-   fragment. Uses the page's :root vars (--lime, --navy-2, --gold, --text,
-   --muted, --danger) with fallbacks so it also stands alone. */
-
-.fa-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  max-width: 960px;
-  margin: 0 auto;
-  background: var(--bg0);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-#canvas-fitness-adventure {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-}
-
-/* ---------- HUD ---------- */
-.fa-hud {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  z-index: 20;
-  pointer-events: none;
-}
-.fa-pill {
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(10, 22, 40, 0.8);
-  border: 1px solid var(--line);
-  font-weight: 700;
-  font-size: 15px;
-  white-space: nowrap;
-  color: var(--text);
-}
-.fa-coins-pill { color: var(--gold); }
-.fa-distance-pill { color: var(--cyan-soft); }
-.fa-hearts-pill { color: var(--danger); letter-spacing: 1px; }
-.fa-theme-pill { color: var(--muted); font-weight: 600; }
-
-/* ---------- hint ---------- */
-.fa-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 108px;
-  transform: translateX(-50%);
-  max-width: 88%;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: rgba(10, 22, 40, 0.88);
-  border: 1px solid var(--lime);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  text-align: center;
-  z-index: 20;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.fa-hidden { display: none !important; }
-
-/* ---------- overlays ---------- */
-/* Rebuild 2026-12-09 (F-04): scrollable as a safety net — at 390 px the
-   instructions (~460 px) and game-over (~285–393 px) content is taller
-   than the frame, and with justify-content: center the overflow clipped
-   top AND bottom, cutting off "▶ Start running" / "↻ Run again". The
-   ≤480 px rules below also shrink the content so it normally fits. */
-.fa-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 20px;
-  background: rgba(5, 11, 20, 0.82);
-  color: var(--text);
-  text-align: center;
-  z-index: 30;
-  overflow-y: auto;
-}
-.fa-overlay h2 {
-  margin: 0;
-  font-size: 24px;
-  color: var(--lime-soft);
-}
-.fa-overlay p {
-  margin: 0;
-  max-width: 520px;
-  line-height: 1.6;
-}
-.fa-howto-note { color: var(--muted); font-size: 14px; }
-.fa-go-stats { font-size: 17px; line-height: 1.9; }
-.fa-new-best {
-  color: var(--gold);
-  font-weight: 700;
-  font-size: 17px;
-}
-
-/* ---------- buttons ---------- */
-.fa-btn-primary {
-  padding: 12px 28px;
-  border: none;
-  border-radius: 999px;
-  background: var(--lime);
-  color: var(--lime-ink);
-  font-size: 17px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.fa-btn-primary:hover { background: var(--lime-soft); }
-.fa-btn-primary:focus-visible,
-.fa-jump-btn:focus-visible {
-  outline: 2px solid var(--lime-soft);
-  outline-offset: 2px;
-}
-
-/* JUMP: big tap target, bottom-right, touch devices only (mobile-only
-   pattern from arcade.css: display none on fine pointers). */
-.fa-jump-btn {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  z-index: 24;
-  width: 76px;
-  height: 76px;
-  min-width: 64px;
-  min-height: 64px;
-  border-radius: 50%;
-  border: 2px solid var(--lime);
-  background: rgba(10, 22, 40, 0.8);
-  color: var(--lime-soft);
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  touch-action: none;
-}
-.fa-jump-btn:active { transform: scale(0.94); background: rgba(183, 243, 74, 0.4); }
-
-/* SLIDE: same pattern as JUMP, 56 px, left of JUMP with a gap, vertically
-   centred on it (AAA redesign, worker F — was inline style, now a class).
-   Base geometry is for the 76 px JUMP (right 16 + 76 + 8 gap = 100). */
-.fa-slide-btn {
-  width: 56px;
-  height: 56px;
-  min-width: 56px;
-  min-height: 56px;
-  right: 100px;
-  bottom: 26px;
-  font-size: 12px;
-}
-
-/* ---------- responsive ---------- */
-@media (max-width: 480px) {
-  /* Rebuild 2026-12-09 (F-04/F-11): tall portrait frame — the 16:9
-     frame was ~219 px tall at 390 px, so the instructions and game-over
-     overlays clipped and the runner's head at jump apex passed ~10 px
-     from the canvas top, behind the two-row HUD. At 3/4 the frame is
-     ~520 px tall: overlays fit, the apex clears the HUD, and the
-     approach distance grows (longer reaction time). */
-  .fa-frame { aspect-ratio: 3 / 4; }
-  .fa-hud { padding: 8px; gap: 6px; }
-  .fa-pill { font-size: 13px; padding: 5px 9px; }
-  /* Rebuild 2026-12-09 (F-11b): the hint wraps to two lines instead of
-     truncating with an ellipsis ("Grab the shakes for +5…"). */
-  .fa-hint { font-size: 13px; bottom: 104px; white-space: normal; line-height: 1.35; border-radius: 12px; }
-  .fa-overlay { justify-content: flex-start; gap: 8px; padding: 14px 12px; }
-  .fa-overlay h2 { font-size: 20px; }
-  .fa-overlay p { font-size: 14px; }
-  .fa-jump-btn { width: 68px; height: 68px; right: 12px; bottom: 12px; }
-  /* SLIDE at ≤480 px: JUMP is 68 px at right 12 (left edge 80 px from
-     right); 8 px gap puts SLIDE's right edge at 88 px, centred on JUMP
-     (12 + 34 − 28 = 18 px from the bottom). */
-  .fa-slide-btn { right: 88px; bottom: 18px; }
-  .fa-go-stats { font-size: 15px; }
-  .fa-go-leaderboard { font-size: 13px; line-height: 1.6; }
-}
-
-/* Rebuild 2026-12-09 (F-09): the coins number needs a non-inline box
-   for the ge-pop scale animation to apply. */
-#fa-coins { display: inline-block; }
-
-/* ===== Shell integration (worker-w6) ===== */
-
-/* #arcade-stage is the positioning context for the shared stage-level
-   overlays (pause, settings, toasts, FPS meter) moved out of #game-frame. */
-#arcade-stage {
-  position: relative;
-}
-
-/* Shared frame class used by the three new panels. arcade.css only ever
-   defined #game-frame (Game 1, by id); without this, the absolutely
-   positioned HUD/controls inside the Workout Challenge frame (.wc-frame
-   declares no position itself) would anchor to the page instead of the
-   frame. Bodybuilding (.bb-frame) and Fitness Adventure (.fa-frame)
-   already declare position:relative themselves. */
-.game-frame {
-  position: relative;
-}
-.wc-frame {
-  position: relative;
-}
-
-/* Shared-wallet coins pills (one per new panel). The number itself lives
-   in the inner [data-coins-display] span, which the shell updates; the
-   coin emoji is a sibling so the shell never wipes it. */
-.bb-coins-pill,
-.wc-coins,
-.fa-wallet-pill {
-  color: var(--gold);
-  font-weight: 700;
-}
-.bb-coins-pill {
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(10, 22, 40, 0.8);
-  border: 1px solid var(--line);
-  font-size: 15px;
-  white-space: nowrap;
-}
-
-/* On-screen pause buttons for Games 2 and 4 (Game 3 already has its own).
-   Bound by the shell to the same pause/resume toggle as the gym HUD's
-   Pause button, so the shared pause overlay + Resume/Restart/Quit work
-   identically on every tab, including on phones with no Esc key. */
-.bb-pause-btn {
-  min-height: 48px;
-}
-.fa-pause-btn {
-  pointer-events: auto;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-/* ===== Fitness Adventure additions (per-game upgrade 2026-12-09) ===== */
-
-/* Prominent instant retry: the Run Again button pulses so the eye lands
-   on it the moment the game-over overlay appears. */
-#btn-fa-restart {
-  animation: fa-retry-pulse 1.2s ease-in-out infinite;
-  box-shadow: 0 0 0 0 rgba(183, 243, 74, 0.55);
-}
-@keyframes fa-retry-pulse {
-  0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(183, 243, 74, 0.55); }
-  50%  { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(183, 243, 74, 0); }
-  100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(183, 243, 74, 0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  #btn-fa-restart { animation: none; }
-}
-
-/* Bigger, thumb-friendlier JUMP button on coarse pointers (phones/tablets),
-   and keep it clear of the iOS home-indicator safe area. */
-@media (pointer: coarse) {
-  .fa-jump-btn {
-    width: 88px;
-    height: 88px;
-    right: max(16px, env(safe-area-inset-right));
-    bottom: max(16px, env(safe-area-inset-bottom));
     font-size: 16px;
   }
-  /* SLIDE on coarse pointers: JUMP is 88 px, so SLIDE sits 12 px left of
-     its left edge (max(16, safe) + 88 + 12) and vertically centred on it
-     (max(16, safe) + 44 − 28). */
-  .fa-slide-btn {
-    right: calc(max(16px, env(safe-area-inset-right, 0px)) + 100px);
-    bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 16px);
-  }
 }
 
-/* Small phones: HUD pills wrap to two rows without covering the runner. */
-@media (max-width: 480px) {
-  .fa-hud { gap: 4px; padding: 6px; }
-  .fa-pill { font-size: 12px; padding: 4px 8px; }
-  .fa-hint { bottom: 118px; }
+/* ===== Game-feel juice (shared, kept from the old arcade) ===== */
+
+/* Scale-pop, adapted from the Phaser 3 tween examples
+   (phaser3-examples/public/3.86/src/tweens/ — "change texture after
+   scale.js": a scale tween with yoyo, i.e. out and back). Here the same
+   out-and-back is a 0.28 s CSS keyframe on transform scale only, so it
+   costs nothing per frame and stays at 60 FPS; JS re-triggers it by
+   removing/re-adding the class (with a reflow in between). */
+@keyframes ge-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+.ge-pop {
+  animation: ge-pop 0.28s ease-out;
 }
 
-/* Runner picker row (rendered by the shell from getCharacters()). */
-.fa-characters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-}
-.fa-characters-label { font-weight: 700; }
-.fa-character-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.fa-character-btn {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid #334155;
-  background: var(--bg1);
-  color: var(--text);
-  cursor: pointer;
-  font-size: 14px;
-}
-.fa-character-btn:hover:not(:disabled) { border-color: var(--lime); }
-.fa-character-selected { border-color: var(--lime); background: rgba(183, 243, 74, 0.14); font-weight: 700; }
-.fa-character-locked { opacity: 0.6; cursor: not-allowed; }
-.fa-characters-note { font-size: 13px; color: var(--muted); margin: 0; }
-
-/* ===== Bodybuilding Champion additions (per-game upgrade 2026-12-09) ===== */
-/* Only bb- prefixed classes + the JS-created .bb-extra-row. The two extra
-   buttons (Difficulty / Look) are created by bodybuilding.js itself
-   (_buildExtraControls) — the HTML panel is unchanged. Mobile rule: at
-   <=480px every control is at least 52px tall, full-width where it
-   matters, with gaps — no overlap between REP / Compete / muscle buttons.
-   (The existing <=600px block already makes the REP and Compete buttons
-   full-width; this adds the extra row + taller targets.) */
-
-.bb-extra-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-  flex: 1 1 100%;
-  margin-top: 4px;
-}
-
-.bb-extra-btn {
-  min-height: 48px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-@media (max-width: 480px) {
-  .bb-controls {
-    gap: 8px;
-  }
-  .bb-muscles {
-    gap: 6px;
-    width: 100%;
-  }
-  .bb-muscle-btn {
-    flex: 1 1 30%;
-    min-height: 56px;
-    font-size: 14px;
-    padding: 10px 6px;
-  }
-  .bb-rep-btn {
-    flex: 1 1 100%;
-    min-height: 72px;
-    font-size: 22px;
-  }
-  .bb-compete-btn {
-    flex: 1 1 100%;
-    min-height: 60px;
-  }
-  .bb-extra-btn {
-    flex: 1 1 45%;
-    min-height: 52px;
-  }
-  .bb-pause-btn {
-    min-height: 52px;
-  }
-  .bb-stats {
-    padding: 10px 12px;
-  }
-}
-
-/* ===== Extreme Workout Challenge additions (per-game upgrade 2026-12-09) ===== */
-/* The ≤480px REP-button rule from PR #98 is UNCHANGED.
-   workout-challenge.js is the ONLY file that draws on the canvas; the
-   rules below only move DOM elements the game measures (see _layout /
-   _measureReserve in the game file — the canvas reserves exactly the
-   space these pills + controls occupy, so nothing overlaps). */
-
-/* 1. Practice-speed label (created by _buildSpeedControl(), appended to
-   .wc-mode-row). It already inherits .wc-mode-row label/select styling;
-   the [hidden] rule is REQUIRED because .wc-mode-row label sets
-   display:flex, which overrides the hidden attribute's UA display:none
-   (verified in headless Chrome: without this rule the select shows even
-   when practice mode is off). */
-.wc-mode-row label[hidden] {
-  display: none;
-}
-
-/* 2. Status / hint / reps pills vs the controls row.
-   DEFECT (found in headless screenshots at 390px AND desktop, shipped
-   in PR #98, never checked on a phone): the reps pill (bottom:50px)
-   sits underneath the REP button (min-height 64px + bottom:12px = the
-   controls occupy the bottom 76px), so the "Reps: N • Perfect: N •
-   Good: N" line is half-hidden behind the REP button at every width —
-   and at ≤480px the controls wrap to TWO rows (REP full-width + Start/
-   Pause row = bottom 134px), which also covers the status pill.
-   Fix: restack the pills above the controls at every width. */
-.wc-reps { bottom: 82px; }
-.wc-hint { bottom: 118px; }
-.wc-status { bottom: 154px; }
-
-@media (max-width: 480px) {
-  /* Keep the mode row (practice toggle + difficulty + practice speed)
-     from overflowing a 390px frame once the speed select appears. */
-  .wc-mode-row {
-    gap: 8px;
-  }
-  .wc-mode-row select {
-    max-width: 110px;
-  }
-
-  /* Two-row controls occupy the bottom 134px (12 + 64 REP + 10 gap +
-     48 buttons); the pill stack moves above them. */
-  .wc-reps { bottom: 140px; }
-  .wc-hint { bottom: 174px; }
-  .wc-status { bottom: 208px; }
-}
-
-/* ===== Gym Simulator shop (per-game upgrade 2026-12-09) ===== */
-.gym-shop {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-}
-.gym-shop-label { font-weight: 700; }
-.gym-shop-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.gym-shop-btn {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid #334155;
-  background: var(--bg1);
-  color: var(--text);
-  cursor: pointer;
-  font-size: 14px;
-}
-.gym-shop-btn:hover:not(:disabled) { border-color: var(--lime); }
-.gym-shop-owned { border-color: var(--lime); background: rgba(183, 243, 74, 0.14); font-weight: 700; }
-.gym-shop-poor { opacity: 0.6; }
-.gym-shop-note { font-size: 13px; color: var(--muted); margin: 0; }
-
-/* ===== Round 2 cross-game additions (2026-12-09) ===== */
-
-/* X3 — pulsing highlight ring for onboarding-through-play: the game
-   adds this class to its main button until the first successful action,
-   then removes it. Lime to match the arcade theme; the ring expands and
-   fades so it reads on both the dark frames and the light page. */
+/* Pulsing highlight ring for onboarding-through-play: the game adds
+   this class to its main button until the first successful action,
+   then removes it. Lime to match the arcade theme; the ring expands
+   and fades so it reads on both the dark frames and the light page. */
 @keyframes pulse-hint {
   0% { box-shadow: 0 0 0 0 rgba(183, 243, 74, 0.7); }
   70% { box-shadow: 0 0 0 12px rgba(183, 243, 74, 0); }
@@ -920,113 +130,7 @@
   outline-offset: 2px;
 }
 
-/* F3 — Fitness Adventure game-over leaderboard (filled by the game from
-   its top-5 runs save). Gold marker + first row, like the New-best line. */
-.fa-go-leaderboard {
-  list-style: decimal inside;
-  margin: 4px 0 0;
-  padding: 0;
-  max-width: 340px;
-  text-align: left;
-  font-size: 15px;
-  line-height: 1.8;
-  color: var(--text);
-}
-.fa-go-leaderboard li::marker { color: var(--gold); font-weight: 700; }
-.fa-go-leaderboard li:first-child { color: var(--gold); font-weight: 700; }
-.fa-go-leaderboard:empty::before {
-  content: 'No runs yet — finish a run to set a best distance.';
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* Rebuild 2026-12-09: the .bb-judges / .bb-tally-table rules above were
-   dead CSS — no element ever used them (the judges and tally are drawn
-   on the canvas, with per-pose scores under the judge dots and a
-   running total in the stability meter). Deleted here; the goals panel
-   below (built by bodybuilding.js _buildGoalsPanel) is the live DOM
-   panel for cosmetics + achievement chase. */
-#bb-last-rep {
-  margin: 8px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-  text-align: center;
-  min-height: 16px;
-}
-.bb-goals {
-  margin: 12px 0 0;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: rgba(10, 22, 40, 0.6);
-}
-.bb-goals-title {
-  margin: 0 0 6px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--lime-soft);
-}
-.bb-goals-list {
-  list-style: none;
-  margin: 0 0 6px;
-  padding: 0;
-  font-size: 13px;
-  line-height: 1.7;
-  color: #cbd5e1;
-}
-.bb-goals-list:last-child { margin-bottom: 0; }
-
-/* AAA redesign: the competition result tally (built by bodybuilding.js
-   _buildTallyPanel, reuses .bb-goals). Gold title + gold total line so the
-   result reads as a reward, distinct from the goals panel above it. */
-.bb-result-tally p { margin: 4px 0; }
-.bb-result-tally p:first-child { color: var(--gold); font-weight: 700; }
-
-/* ===== Enhancement round (2026-12-09, Worker C): game-feel juice ===== */
-
-/* Scale-pop, adapted from the Phaser 3 tween examples
-   (phaser3-examples/public/3.86/src/tweens/ — "change texture after
-   scale.js": a scale tween with yoyo, i.e. out and back). Here the same
-   out-and-back is a 0.28 s CSS keyframe on transform scale only, so it
-   costs nothing per frame and stays at 60 FPS; JS re-triggers it by
-   removing/re-adding the class (with a reflow in between). The combo
-   pill (.wc-hud-item, a flex item) and the stat value (.bb-stat-val, a
-   grid item) are both blockified by their containers, so transform
-   applies without any display change. */
-@keyframes ge-pop {
-  0% { transform: scale(1); }
-  35% { transform: scale(1.18); }
-  100% { transform: scale(1); }
-}
-.wc-pop,
-.bb-pop,
-.ge-pop {
-  animation: ge-pop 0.28s ease-out;
-}
-
-/* Bodybuilding Perfect flash: a gold wash over the timing-bar container
-   (.bb-frame), opacity-only, fading out in 0.4 s. The ::after overlay
-   is absolutely positioned inside the (already relative, overflow-hidden)
-   frame, pointer-events none, so it never moves layout or blocks taps.
-   The canvas-drawn Perfect glow/ring is untouched — this is only the
-   brief panel flash on top of it. */
-.bb-frame.bb-perfect-flash::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(251, 191, 36, 0.22);
-  opacity: 0;
-  pointer-events: none;
-  animation: bb-flash 0.4s ease-out;
-}
-@keyframes bb-flash {
-  0% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .wc-pop,
-  .bb-pop,
   .ge-pop { animation: none; }
-  .bb-frame.bb-perfect-flash::after { animation: none; }
+  .pulse-hint { animation: none; }
 }

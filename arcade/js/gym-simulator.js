@@ -1884,6 +1884,18 @@ export class GymSimulator {
 
   _updateZones(now) {
     if (!this._zones) return;
+    // No locked-zone toast while exercising: the treadmill belt sits
+    // inside the cardio zone rect, so the toast fired every 4 s for the
+    // whole 30 s run (and the player stands still on the belt). That was
+    // the false toast seen live when a treadmill run started.
+    // NOTE: no proximity guard here — the whole cardio rect lies within
+    // the treadmill anchor's prompt radius (farthest corner 1.88 m <
+    // 1.9 m), so skipping the toast near the treadmill would silence
+    // the cardio upsell entirely. Standing in the locked zone (including
+    // on the walk up to the treadmill) still toasts, throttled to 4 s:
+    // the zone IS locked (the bike is not usable), so that toast is a
+    // genuine upsell, not a false one.
+    if (this.exercising) return;
     for (const z of this._zones) {
       if (this.upgrades[z.id]) continue;
       if (this.pos.x >= z.minX && this.pos.x <= z.maxX && this.pos.z >= z.minZ && this.pos.z <= z.maxZ) {

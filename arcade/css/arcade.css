@@ -24,6 +24,25 @@
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
+/* ---------- visible breadcrumb (A3-P2-1) ----------
+   The arcade page loads Tailwind utilities (flex/gap-2/text-sm/mb-6)
+   for the layout, but no `.breadcrumb` base rule is defined in any
+   stylesheet this page loads (only a `.breadcrumb .text-gray-400`
+   descendant rule in tailwind.min.css). Minimal fallback so the
+   breadcrumb renders with link colour + current-page styling even
+   without the utilities. */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.breadcrumb a { color: var(--teal-soft); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb span { color: var(--muted); }
+
 /* ---------- tab bar ---------- */
 .arcade-tabs {
   display: flex;
@@ -210,7 +229,7 @@
   pointer-events: none;
 }
 #hud > * { pointer-events: auto; }
-#hud-coins, #hud-level {
+#hud-coins, #hud-level, #hud-music {
   padding: 6px 12px;
   border-radius: 999px;
   background: rgba(10, 22, 40, 0.8);
@@ -222,6 +241,8 @@
 #hud-coins::before { content: "🪙 "; }
 #hud-coins { color: var(--gold); }
 #hud-level { color: var(--teal-soft); }
+/* Subtle "♪ Music" pill, shown only while a music loop is playing. */
+#hud-music { color: var(--teal-soft); font-weight: 600; opacity: 0.85; }
 #hud .hud-spacer { flex: 1 1 auto; }
 
 /* ---------- prompt ---------- */

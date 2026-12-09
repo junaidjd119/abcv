@@ -96,6 +96,9 @@ const CHARACTER_IDS = CHARACTERS.map((c) => c.id);
 const POWERUP_TYPES = ['shield', 'magnet', 'double'];
 const POWERUP_ICON = { shield: '🛡', magnet: '🧲', double: '×2' };
 const POWERUP_COLOR = { shield: '#38bdf8', magnet: '#f43f5e', double: '#f59e0b' };
+// Round 2 enhancement: text label drawn under a power-up disc so its
+// type reads without guessing the icon (SHIELD / MAGNET / ×2).
+const POWERUP_LABEL = { shield: 'SHIELD', magnet: 'MAGNET', double: '×2' };
 // `inset` is the fraction of width/height trimmed from the collision box
 // so the box matches the VISIBLE shape (a puddle is an ellipse, a hurdle
 // is two thin posts + a bar — their corners are empty air).
@@ -152,6 +155,7 @@ export class FitnessAdventureGame {
     this.save = {
       best: 0, totalRuns: 0, totalCoinsEarned: 0,
       achievements: [], hintsSeen: {}, quality: 'medium', lastRun: null,
+      bestRunToday: null, // {distance, date} — best run of the day, for the daily "run 250 m" mission (round 2 enhancement)
       unlockedCharacters: ['rookie'], selectedCharacter: 'rookie',
       onboarded: false, // round 2 (X3): true once the first-jump/first-coin bonus is paid
     };
@@ -194,6 +198,10 @@ export class FitnessAdventureGame {
     this._shield = false;
     this._magnetUntil = 0;
     this._doubleUntil = 0;
+    // Round 2 enhancement: the first power-up of a run is guaranteed —
+    // the first coin-arc spawn after 300 m is a power-up, not coins
+    // (see _spawnPattern). Reset per run in _resetRun.
+    this._powerUpGiven = false;
 
     // Reused scratch boxes — no per-frame allocation in the hot loop.
     this._pbox = { x: 0, y: 0, w: 0, h: 0 };
@@ -237,6 +245,12 @@ export class FitnessAdventureGame {
       if (st.hintsSeen && typeof st.hintsSeen === 'object') this.save.hintsSeen = st.hintsSeen;
       if (st.quality === 'low' || st.quality === 'medium' || st.quality === 'high') this.save.quality = st.quality;
       if (st.lastRun && typeof st.lastRun === 'object') this.save.lastRun = st.lastRun;
+      // Round 2 enhancement: best run of the day — restore only a
+      // well-formed {distance, date} record; anything else stays null.
+      if (st.bestRunToday && typeof st.bestRunToday === 'object' &&
+          Number.isFinite(st.bestRunToday.distance) && typeof st.bestRunToday.date === 'string') {
+        this.save.bestRunToday = { distance: Math.floor(st.bestRunToday.distance), date: st.bestRunToday.date };
+      }
       // New fields (absent in old saves): default, then auto-unlock from
       // the loaded best so a returning player keeps what they earned.
       if (Array.isArray(st.unlockedCharacters)) {
@@ -577,6 +591,7 @@ export class FitnessAdventureGame {
     this._shield = false;
     this._magnetUntil = 0;
     this._doubleUntil = 0;
+    this._powerUpGiven = false; // round 2 enhancement: first power-up of the run not yet given
     this.player.x = Math.max(56 * s, w * 0.18);
     this.player.w = 40 * s;
     this.player.h = 58 * s;
@@ -606,6 +621,14 @@ export class FitnessAdventureGame {
     if (this._lastRunWasBest) this.save.best = d;
     // Last run, for the daily "run 250 m" mission.
     this.save.lastRun = { distance: d, date: todayStr() };
+    // Round 2 enhancement: best run of the day. The mission reads
+    // bestRunToday (not lastRun), so a short run after a long one must
+    // not shrink it; a new day resets it. lastRun above is untouched.
+    if (!this.save.bestRunToday || this.save.bestRunToday.date !== todayStr()) {
+      this.save.bestRunToday = { distance: d, date: todayStr() };
+    } else if (d > this.save.bestRunToday.distance) {
+      this.save.bestRunToday.distance = d;
+    }
     // Round 2 (F3): this run joins the top-5 leaderboard (finished and
     // abandoned runs alike, same as best/totalRuns above).
     this._recordLeaderboard(d, this.coinsRun);
@@ -744,9 +767,16 @@ export class FitnessAdventureGame {
         // Round 2 (F1): ~1 in 8 coin arcs is a power-up instead, only
         // after 300 m, never two on screen at once. It sits at the arc
         // centre, so the same reachability rules apply as for coins.
+        // Round 2 enhancement: the FIRST power-up of a run is
+        // guaranteed — the first coin-arc spawn after 300 m is always a
+        // power-up, because the post-300 m window is only a few spawn
+        // ticks and the 1-in-8 rate alone almost never fires in a
+        // typical run. After that first one, the 1-in-8 rate applies.
+        // POWERUP_AFTER_M / POWERUP_CHANCE are unchanged.
         if (this.distance >= POWERUP_AFTER_M && !this._powerUpOnScreen() &&
-            Math.random() < POWERUP_CHANCE) {
+            (!this._powerUpGiven || Math.random() < POWERUP_CHANCE)) {
           this._addPowerUp(pick(POWERUP_TYPES), x + def.w * s / 2, top);
+          this._powerUpGiven = true;
         } else {
           for (let i = 0; i < 5; i++) {
             const cx = x + def.w * s / 2 + (i - 2) * 34 * s;
@@ -1480,7 +1510,15 @@ export class FitnessAdventureGame {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(POWERUP_ICON[e.type] || '×2', cx, cy + 1);
-        this._calls += 3;
+        // Round 2 enhancement: label under the disc, in the power-up's
+        // colour — placed below the disc edge so it cannot overlap the
+        // runner (the disc sits up to 150 px above the ground).
+        ctx.fillStyle = POWERUP_COLOR[e.type] || '#f59e0b';
+        ctx.font = 'bold ' + Math.round(10 * s) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(POWERUP_LABEL[e.type] || '×2', cx, cy + e.h * 0.62 + 4 * s);
+        this._calls += 4;
       } else if (e.kind === 'heart') {
         const bob = Math.sin((this._now || 0) / 200 + e.x * 0.01) * 4 * s;
         const x = e.x + e.w / 2;
@@ -1623,7 +1661,8 @@ export class FitnessAdventureGame {
     const shoulderY = topY + h * 0.36 * squash * stretch;
     const headY = topY + h * 0.14 * squash * stretch;
 
-    // Shake glow aura + visible power timer ring.
+    // Shake glow aura + visible shake timer ring (labelled SHAKE Ns,
+    // not POWER — the protein shake is not a power-up).
     if (now < this._glowUntil) {
       const frac = (this._glowUntil - now) / SHAKE_GLOW_MS;
       ctx.fillStyle = 'rgba(45,212,191,0.25)';
@@ -1639,7 +1678,7 @@ export class FitnessAdventureGame {
       ctx.font = 'bold ' + Math.round(10 * s) + 'px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'bottom';
-      ctx.fillText('POWER ' + Math.ceil(frac * SHAKE_GLOW_MS / 1000) + 's', x + w / 2, topY - 6 * s);
+      ctx.fillText('SHAKE ' + Math.ceil(frac * SHAKE_GLOW_MS / 1000) + 's', x + w / 2, topY - 6 * s);
       this._calls += 3;
     }
 
@@ -1729,7 +1768,7 @@ export class FitnessAdventureGame {
   }
 
   // Round 2 (F1): HUD timer chips for the timed power-ups, same pattern
-  // as the shake POWER Ns timer (canvas-drawn, top-left). Shield has no
+  // as the shake SHAKE Ns timer (canvas-drawn, top-left). Shield has no
   // timer — its ring on the runner is the indicator.
   _drawPowerTimers(ctx) {
     const s = this._s;

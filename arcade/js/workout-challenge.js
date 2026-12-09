@@ -1061,6 +1061,12 @@ export class WorkoutChallengeGame {
     this.score += gained;
     if (this.combo > this.bestCombo) this.bestCombo = this.combo;
 
+    // C1 juice (enhancement round): pop the combo pill when the combo
+    // grows — a scale-pop adapted from the Phaser 3 scale+yoyo tween
+    // pattern (see games.css). Scoring reps only; a miss resets the
+    // combo and never pops. Class toggle only, no per-frame work.
+    if (kind !== 'miss') this._popCombo();
+
     // Hit feedback at the marker: an expanding ring + particles.
     const bar = this._barGeom();
     const mx = bar.x + this._marker * bar.w;
@@ -1135,6 +1141,18 @@ export class WorkoutChallengeGame {
     this._achieved.add(id);
     this._save();
     this.hooks.onAchievement(id, text);
+  }
+
+  // C1 juice: briefly scale-pop the combo pill (#wc-combo) when the
+  // combo grows. Re-trigger by removing/re-adding the class with a
+  // reflow in between, so rapid reps re-pop every time. Guarded for
+  // the harness (no DOM) — _els['wc-combo'] is simply absent there.
+  _popCombo() {
+    const el = this._els['wc-combo'];
+    if (!el || !el.classList) return;
+    el.classList.remove('wc-pop');
+    void el.offsetWidth; // reflow: re-adding the class restarts the animation
+    el.classList.add('wc-pop');
   }
 
   _addPopup(text, color) {

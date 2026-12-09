@@ -374,6 +374,20 @@ function renderGymShop() {
   }
 }
 
+// Enhancement (Worker A): subtle "♪ Music" pill in the HUD, visible
+// only while a background music loop is actually playing. Called from
+// updateHudCoins (runs on every coin change and on init) and from the
+// play/pause paths, so it never goes stale.
+function updateMusicIndicator() {
+  const el = $('hud-music');
+  if (!el) return;
+  try {
+    el.hidden = !audio.isMusicPlaying();
+  } catch (_e) {
+    el.hidden = true;
+  }
+}
+
 function updateHudCoins(total) {
   totalCoins = total;
   if (total !== lastCoinsShown) {
@@ -409,6 +423,7 @@ function updateHudCoins(total) {
   // Coins feed the "earn 20 coins" mission and the progress bests.
   renderMissions();
   renderProgress();
+  updateMusicIndicator();
 }
 
 /* ---------- daily missions + progress (shared, shell-owned) ---------- */
@@ -450,17 +465,22 @@ const MISSION_DEFS = [
     id: 'run-250',
     text: 'Run 250 m in one Fitness Adventure run',
     reward: 20,
+    // Best run of the day, not the last run: a shorter run after a 250 m
+    // run must not drag the mission back (Worker B keeps
+    // bestRunToday {distance, date} in the FA save; a stale date reads 0).
     progress: function (state) {
-      return state.lastRun && state.lastRun.distance
-        ? Math.min(250, state.lastRun.distance)
+      return state.bestRunToday &&
+        state.bestRunToday.date === state.today &&
+        state.bestRunToday.distance
+        ? Math.min(250, state.bestRunToday.distance)
         : 0;
     },
     target: 250,
     done: function (state) {
       return Boolean(
-        state.lastRun &&
-          state.lastRun.date === state.today &&
-          state.lastRun.distance >= 250
+        state.bestRunToday &&
+          state.bestRunToday.date === state.today &&
+          state.bestRunToday.distance >= 250
       );
     },
   },
@@ -680,6 +700,7 @@ function missionProgress() {
       totalReps: totalReps,
       coins: coins,
       lastRun: adv.lastRun || null,
+      bestRunToday: adv.bestRunToday || null,
       bbTrained: bbTrained,
       wcBest: wcBest,
     },
@@ -699,6 +720,8 @@ function renderMissions() {
     ctx.state.coins,
     ctx.state.lastRun ? ctx.state.lastRun.distance : 0,
     ctx.state.lastRun ? ctx.state.lastRun.date : '',
+    ctx.state.bestRunToday ? ctx.state.bestRunToday.distance : 0,
+    ctx.state.bestRunToday ? ctx.state.bestRunToday.date : '',
     ctx.state.bbTrained,
     ctx.state.wcBest,
     JSON.stringify(ctx.stored.claimed),
@@ -1058,6 +1081,7 @@ function markPlaying() {
   // gesture path. startMusic is a no-op without an AudioContext.
   audio.ensure();
   audio.startMusic(activeGame);
+  updateMusicIndicator();
   if (settings.fpsMeter) startFpsMeter();
 }
 
@@ -1070,9 +1094,16 @@ function syncPausedFromGame() {
     paused = true;
     show($('pause-overlay'));
     stopFpsMeter();
+    // WC's own Pause button: mirror pauseGame() — stop the music.
+    audio.stopMusic();
+    updateMusicIndicator();
   } else {
     paused = false;
     hide($('pause-overlay'));
+    // WC resumed from its own Pause button: mirror resumeGame().
+    audio.ensure();
+    audio.startMusic(activeGame);
+    updateMusicIndicator();
     if (settings.fpsMeter) startFpsMeter();
   }
 }
@@ -1273,6 +1304,7 @@ function pauseGame() {
     /* pause is best-effort */
   }
   audio.stopMusic();
+  updateMusicIndicator();
   paused = true;
   show($('pause-overlay'));
   stopFpsMeter();
@@ -1298,6 +1330,7 @@ function resumeGame() {
   paused = false;
   audio.ensure();
   audio.startMusic(activeGame);
+  updateMusicIndicator();
   if (settings.fpsMeter) startFpsMeter();
 }
 
@@ -1345,6 +1378,7 @@ function stopGameInstance() {
   stopFpsMeter();
   // Round 2 (X1): tab switch / quit / restart stops the music too.
   audio.stopMusic();
+  updateMusicIndicator();
   for (let i = 0; i < shellBound.length; i++) {
     try {
       shellBound[i].el.removeEventListener(shellBound[i].type, shellBound[i].fn);

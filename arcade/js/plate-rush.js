@@ -21,8 +21,8 @@
 // Kind framing: no food is ever called "bad". A wrong section is a gentle
 // bounce + hint ("Roti is grains!"). Junk is "sometimes food" — dodge it.
 
-import { drawAthlete } from './athlete2d.js?v=13';
-import { addCoins, getCoins } from './economy.js?v=13';
+import { drawAthlete } from './athlete2d.js?v=14';
+import { addCoins, getCoins } from './economy.js?v=14';
 
 // ---------------------------------------------------------------------------
 // Food data — curated, standard groups only. Ambiguous foods are EXCLUDED
@@ -1144,7 +1144,13 @@ export class PlateRushGame {
   }
 
   _plateDims() {
-    const plateW = clamp(this._w * 0.40, 140, 320);
+    // Wide plate: v13 used 0.40 of the width, so each of the 4 sections
+    // was only ~36 px on a 360 px canvas — too narrow to read a label
+    // or to land a food in the right section (the v13 live test saw
+    // correct-looking catches score nothing). 0.52 gives ~47 px
+    // sections at 360 px and ~95 px on desktop, while the plate+glass
+    // unit still travels far enough to reach most of the screen.
+    const plateW = clamp(this._w * 0.52, 180, 380);
     const plateH = clamp(this._h * 0.075, 34, 56);
     const plateY = this._h - plateH - 14;
     const glassR = plateH * 0.62;
@@ -1226,6 +1232,7 @@ export class PlateRushGame {
     this._roundEnded = false;
     this._result = null;
     this._hint = null;
+    this._flashSection = null; // { group, until } — correct section flash
     this._flash = 0;
     this._halfwayPlayed = false;
     this._chefPose = 'idle';
@@ -1416,7 +1423,7 @@ export class PlateRushGame {
       f.y += f.vy * dt;
       f.rot += f.vr * dt;
       if (f.y >= plateTop - f.r * 0.4 && f.y <= plateTop + d.plateH + f.r) {
-        const target = this._targetAt(f.x, f.y);
+        const target = this._targetAt(f.x, f.y, f.r);
         if (target) {
           const remove = this._resolveCatch(f, target);
           if (remove) this._foods.splice(i, 1);
@@ -1456,7 +1463,12 @@ export class PlateRushGame {
 
   // Which plate target (if any) sits under x at the catch band:
   // 'dairy' for the milk glass, else a plate-section group, else null.
-  _targetAt(x, _y) {
+  // `r` is the food's radius: a food whose circle visually overlaps
+  // the plate still resolves (to the section under its centre, clamped)
+  // instead of silently falling through — v13 required the food's
+  // CENTRE to be over the plate, so a food touching the plate edge
+  // scored nothing and looked like a broken catch.
+  _targetAt(x, _y, r) {
     const d = this._plateDims();
     const glass = this._sectionCenter('dairy');
     const gdx = x - glass.x;
@@ -1464,7 +1476,8 @@ export class PlateRushGame {
     if (gdx * gdx + gdy * gdy < Math.pow(d.glassR + 14, 2)) return 'dairy';
     const left = this._plateCX - d.plateW / 2;
     const right = this._plateCX + d.plateW / 2;
-    if (x < left - 6 || x > right + 6) return null;
+    const reach = (typeof r === 'number' ? r : 0) * 0.6;
+    if (x < left - 6 - reach || x > right + 6 + reach) return null;
     const idx = clamp(Math.floor((x - left) / (d.plateW / 4)), 0, 3);
     return GROUP_ORDER[idx];
   }
@@ -1520,6 +1533,10 @@ export class PlateRushGame {
       return true;
     }
     // Wrong section: gentle bounce + hint. No points, no harsh penalty.
+    // The rejection must be UNMISTAKABLE: v13 only showed a small hint
+    // toast, so a bounced food looked like a catch that scored nothing.
+    // Now the food pops "Wrong part!", and the section it BELONGS in
+    // flashes lime for ~1.2 s.
     this._wrong++;
     this.combo = 0;
     this._sfx('fail');
@@ -1529,6 +1546,8 @@ export class PlateRushGame {
     const hint = food.name + ' is ' + label + '!';
     this._hint = { text: hint, until: this._elapsed + 2.2 };
     this._toast(hint);
+    this._popup(food.x, d.plateY - 30, 'Wrong part!', '#f87171');
+    this._flashSection = { group: food.group, until: this._elapsed + 1.2 };
     // Bounce the food back up so the child sees it was not caught.
     // It stays in _foods (bounced) and fades out; _update does not
     // remove it — _resolveCatch returns false for this case.
@@ -1797,10 +1816,22 @@ export class PlateRushGame {
       ctx.fillStyle = g.color;
       ctx.fillRect(left + (d.plateW / 4) * i, top, d.plateW / 4, d.plateH);
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.font = 'bold 11px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      const label = g.label.length > 6 ? g.label.slice(0, 6) : g.label;
+      // Full group name, never truncated: v13 sliced labels to 6 chars
+      // ("Vegeta", "Protei"). The font shrinks until the whole name
+      // fits the section (min 8 px); sections are wide enough now that
+      // desktop shows 12 px and a 360 px canvas shows ~9 px.
+      const label = g.label;
+      let labelSize = 12;
+      ctx.font = 'bold ' + labelSize + 'px sans-serif';
+      const maxLabelW = d.plateW / 4 - 6;
+      try {
+        while (labelSize > 8 && ctx.measureText && ctx.measureText(label).width > maxLabelW) {
+          labelSize -= 1;
+          ctx.font = 'bold ' + labelSize + 'px sans-serif';
+        }
+      } catch (_e) { /* measureText unavailable: keep 12 px */ }
       ctx.fillText(label, left + (d.plateW / 4) * (i + 0.5), top + 10);
       // Mini icons of landed foods in this section.
       const landedHere = this._landed.filter(function (l) { return l.group === group; });
@@ -1814,6 +1845,16 @@ export class PlateRushGame {
     ctx.strokeStyle = '#b7f34a';
     ctx.lineWidth = 3;
     ctx.strokeRect(left, top, d.plateW, d.plateH);
+    // Correct-section flash: after a wrong-section bounce, outline the
+    // section the food belonged in so the child sees where it goes.
+    if (this._flashSection && this._elapsed < this._flashSection.until) {
+      const fi = GROUP_ORDER.indexOf(this._flashSection.group);
+      if (fi >= 0) {
+        ctx.strokeStyle = '#b7f34a';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(left + (d.plateW / 4) * fi, top, d.plateW / 4, d.plateH);
+      }
+    }
     // Dairy milk glass beside the plate (5th target from level 4).
     const glass = this._sectionCenter('dairy');
     const dairyOn = this.level >= 4;
@@ -1887,13 +1928,17 @@ export class PlateRushGame {
     ctx.fillText(this._hint.text, W / 2, this._plateDims().plateY - 49);
   }
 
-  _overlayPanel(ctx, title, lines, buttons) {
+  // starRow: when true, the caller draws a row of stars at py+62, so
+  // the text lines start 26 px lower (py+92) instead of py+66 — v13
+  // drew stars ON the first line ("Score: 20" was hidden behind a star).
+  _overlayPanel(ctx, title, lines, buttons, starRow) {
     const W = this._w;
     const H = this._h;
     ctx.fillStyle = 'rgba(5,8,20,0.72)';
     ctx.fillRect(0, 0, W, H);
     const pw = Math.min(W - 32, 420);
-    const ph = Math.min(H - 40, 96 + lines.length * 24 + buttons.length * 0 + 150);
+    const lineTop = starRow ? 92 : 66;
+    const ph = Math.min(H - 40, 96 + lines.length * 24 + (starRow ? 26 : 0) + 150);
     const px = (W - pw) / 2;
     const py = (H - ph) / 2;
     ctx.fillStyle = '#16213a';
@@ -1909,7 +1954,7 @@ export class PlateRushGame {
     ctx.font = '14px sans-serif';
     ctx.fillStyle = '#cbd5e1';
     for (let i = 0; i < lines.length; i++) {
-      ctx.fillText(lines[i], W / 2, py + 66 + i * 22);
+      ctx.fillText(lines[i], W / 2, py + lineTop + i * 22);
     }
     return { px: px, py: py, pw: pw, ph: ph };
   }
@@ -1984,8 +2029,10 @@ export class PlateRushGame {
       bestGroupLabel ? 'You filled ' + bestGroupLabel + ' best!' : 'You filled your plate!',
       'Food fact: ' + r.fact,
     ];
-    const panel = this._overlayPanel(ctx, 'Round over!', lines, []);
-    // Stars (drawn, gold for earned, grey for missing).
+    const panel = this._overlayPanel(ctx, 'Round over!', lines, [], true);
+    // Stars (drawn, gold for earned, grey for missing). They sit in
+    // the reserved row at py+62 — the score line starts at py+92 now,
+    // so no star can cover any text.
     const starY = panel.py + 62;
     for (let i = 0; i < 3; i++) {
       this._drawStar(ctx, W / 2 + (i - 1) * 52, starY, 18, i < r.stars ? '#fbbf24' : 'rgba(255,255,255,0.2)');

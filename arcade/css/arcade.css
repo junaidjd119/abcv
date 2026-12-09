@@ -256,14 +256,17 @@
 .game-startbar-coins [data-coins-display] { color: var(--gold); }
 
 /* ---------- FPS meter ---------- */
-/* Top-right under the shared toolbar (the stage is the positioning
-   context, #arcade-stage). */
+/* Fixed to the bottom-left of the VIEWPORT, never inside the stage:
+   v13 anchored it absolute top-right of #arcade-stage, where it sat
+   on top of the Game details sidebar ("…is running — good luck!").
+   A debug pill at the viewport corner cannot cover game or sidebar
+   text at any width. */
 #fps-meter {
-  position: absolute;
-  top: 56px;
-  right: 10px;
-  left: auto;
-  bottom: auto;
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  top: auto;
+  right: auto;
   z-index: 45;
   display: flex;
   gap: 10px;
@@ -318,9 +321,7 @@
   #hud { padding: 8px; gap: 6px; }
   #hud-coins, #hud-level { font-size: 13px; padding: 5px 9px; }
   .hud-btn { padding: 6px 9px; font-size: 13px; min-height: 44px; min-width: 44px; }
-  /* FPS meter: top-right under the HUD so it cannot overlap the
-     start bar at the bottom. */
-  #fps-meter { top: 56px; left: auto; right: 8px; bottom: auto; }
+  /* FPS meter stays fixed bottom-left at every width (see above). */
   #toast, #achievement-toast { font-size: 13px; }
   .overlay h2 { font-size: 20px; }
   .game-objective { font-size: 13px; }

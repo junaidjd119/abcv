@@ -6,7 +6,7 @@
  *
  * Games: 'plate-rush' (Plate Rush) and 'move-master' (Move Master).
  * Registry contract (agreed with the game workers): modulePath
- * './plate-rush.js?v=13' / './move-master.js?v=13', classes
+ * './plate-rush.js?v=14' / './move-master.js?v=14', classes
  * PlateRushGame / MoveMasterGame, constructed `new Ctor(canvas, hooks)`
  * then `await game.init()`, lifecycle start()/pause()/resume()/stop()/
  * dispose(). The shell owns the START buttons (overlay + start bar);
@@ -73,7 +73,7 @@ const GAME_REGISTRY = {
     id: 'plate-rush',
     title: 'Plate Rush',
     panelId: 'panel-plate-rush',
-    modulePath: './plate-rush.js?v=13',
+    modulePath: './plate-rush.js?v=14',
     className: 'PlateRushGame',
     canvasId: 'canvas-plate-rush',
     playButtonId: 'btn-play-plate-rush',
@@ -86,7 +86,7 @@ const GAME_REGISTRY = {
     id: 'move-master',
     title: 'Move Master',
     panelId: 'panel-move-master',
-    modulePath: './move-master.js?v=13',
+    modulePath: './move-master.js?v=14',
     className: 'MoveMasterGame',
     canvasId: 'canvas-move-master',
     playButtonId: 'btn-play-move-master',
@@ -188,7 +188,7 @@ let settingsReturnFocus = null; // element to re-focus when settings closes
 let totalCoins = 0;
 let lastCoinsShown = -1;
 let lastLevelShown = -1;
-let fpsTimer = null;
+let fpsRafId = 0; // shell's own rAF loop for the FPS meter (see below)
 let musicTimer = null; // 1 s music-pill refresh while a game is playing
 let toastTimer = null;
 let achievementTimer = null;
@@ -457,42 +457,17 @@ const MISSION_DEFS = [
 ];
 
 const ACHIEVEMENT_LABELS = {
-  // New games (2026-12-09).
+  // New games (2026-12-09). The old games' achievements are NOT listed
+  // any more: the games are deleted, and the v13 live test showed their
+  // labels ("First workout complete", "Combo x10" …) still rendering in
+  // the progress list. The old save KEYS are left untouched on disk —
+  // nothing is reset — they are simply no longer displayed.
   'plate-first-serve': 'First plate served in Plate Rush',
   'plate-100': 'Scored 100 in Plate Rush',
   'plate-golden': 'Caught a golden food in Plate Rush',
   'move-first-perfect': 'First Perfect in Move Master',
   'move-combo-10': 'Combo ×10 in Move Master',
   'move-coach-says': 'Answered Coach Says in Move Master',
-  // Old games (kept so achievements earned before the rebuild still
-  // render in the progress list).
-  'first-workout': 'First workout complete',
-  'reps-100': '100 total reps',
-  'all-equipment': 'Used all equipment',
-  'points-100': 'First 100 muscle points',
-  'combo-10': 'Combo x10',
-  'first-set': 'First set complete',
-  'balanced': 'Balanced physique — all muscles 50+',
-  'comp-win': 'Competition won',
-  'hiit-survivor': 'HIIT survivor',
-  'first-50-round': 'First 50-point round',
-  'combo-20': 'Combo x20',
-  'perfect-50': '50 perfect reps',
-  'physique-80': 'Physique 80 — elite',
-  'trophy-3': '3 competition wins',
-  'rival-beaten': 'Beat your rival',
-  'cosmetic-headband': 'Unlocked: Headband',
-  'cosmetic-gold-belt': 'Unlocked: Gold Belt',
-  'cosmetic-cape': 'Unlocked: Champion Cape',
-  'cosmetic-wristbands': 'Unlocked: Wristbands',
-  'cosmetic-sunglasses': 'Unlocked: Sunglasses',
-  'daily-goal': 'Daily goal smashed',
-  'first-500': 'First 500 m run',
-  'club-1000': '1,000 m club',
-  'first-powerup': 'First power-up grabbed',
-  'shield-save': 'Shield saved a run',
-  'club-2000': '2,000 m club',
-  'shakes-10': '10 shakes in one run',
 };
 
 function todayStr() {
@@ -683,13 +658,10 @@ function renderProgress() {
   const best = readJson('ge_gym_best', {});
   const plate = readJson('ge_gym_plate', {});
   const move = readJson('ge_gym_move', {});
-  // Legacy saves (read-only): achievements earned before the rebuild
-  // still render; the old bests are not shown as rows any more.
-  const sim = readJson('ge_gym_sim_settings', {});
-  const bb = readJson('ge_gym_bodybuilding', {});
-  const wc = readJson('ge_gym_challenge', {});
-  const adv = readJson('ge_gym_adventure', {});
-  const sig = JSON.stringify([loadCoins(), best, plate, move, sim, bb, wc, adv]);
+  // Only the two live games' saves are read. The deleted games' save
+  // keys are NOT read any more (their achievements no longer render);
+  // the keys themselves are left on disk, untouched — no save reset.
+  const sig = JSON.stringify([loadCoins(), best, plate, move]);
   if (sig === lastProgressSig) return;
   lastProgressSig = sig;
   if (bests) {
@@ -726,13 +698,15 @@ function renderProgress() {
     while (achEl.firstChild) achEl.removeChild(achEl.firstChild);
     const all = []
       .concat(plate.achievements || [])
-      .concat(move.achievements || [])
-      .concat(sim.achievements || [])
-      .concat(bb.achievements || [])
-      .concat(wc.achievements || [])
-      .concat(adv.achievements || []);
+      .concat(move.achievements || []);
+    // Only achievements of the two live games render. An id the labels
+    // do not know (e.g. a legacy id stored before the rebuild) is
+    // dropped, never shown raw.
+    const known = all.filter(function (id) {
+      return Object.prototype.hasOwnProperty.call(ACHIEVEMENT_LABELS, id);
+    });
     const seen = {};
-    const unique = all.filter(function (id) {
+    const unique = known.filter(function (id) {
       if (seen[id]) return false;
       seen[id] = true;
       return true;
@@ -1304,39 +1278,71 @@ function switchTab(target, opts) {
   bootGame(target);
 }
 
-/* ---------- FPS meter (500 ms, never per-frame DOM writes) ---------- */
+/* ---------- FPS meter (500 ms DOM updates, never per-frame writes) ---------- */
 
+// The shell measures frames ITSELF with its own requestAnimationFrame
+// loop while a game is running. v13 asked each game for getStats(),
+// but neither new game implements it, so the meter read 0/0/0 all
+// through live play. Frame times come from the shell's loop; draw
+// calls / triangles are WebGL concepts a 2D canvas game has none of,
+// so those two fields show an em dash instead of a misleading 0.
 function startFpsMeter() {
   const meter = $('fps-meter');
   if (!meter) return;
   show(meter);
-  if (fpsTimer) return;
-  fpsTimer = setInterval(function () {
-    if (!game || !running || paused) return;
-    if (!gameIsRunning()) return;
-    let stats = null;
-    try {
-      stats = typeof game.getStats === 'function' ? game.getStats() : null;
-    } catch (_e) {
-      return;
+  if (fpsRafId) return;
+  let stamps = []; // rAF timestamps (ms) of the last ~1.5 s
+  let lastDom = 0;
+  const loop = function (t) {
+    if (!fpsRafId) return; // stopped
+    fpsRafId = requestAnimationFrame(loop);
+    let now = typeof t === 'number' ? t : NaN;
+    if (!Number.isFinite(now)) {
+      try {
+        now = (typeof performance !== 'undefined' && performance.now)
+          ? performance.now() : Date.now();
+      } catch (_e) { now = Date.now(); }
     }
-    if (!stats) return;
+    stamps.push(now);
+    while (stamps.length > 2 && now - stamps[0] > 1500) stamps.shift();
+    if (now - lastDom < 500) return;
+    lastDom = now;
+    // No game-state gate: the meter reports the live frame rate
+    // whenever it is switched on (the idle screen animates too, so the
+    // number is real even between rounds). Gating on "a game is
+    // running" is what left the v13 meter stuck at 0 in the harness
+    // and in live play whenever the gate read false.
+    if (stamps.length < 3) return;
+    let sum = 0;
+    let max = 0;
+    for (let i = 1; i < stamps.length; i++) {
+      const d = stamps[i] - stamps[i - 1];
+      if (d > 0) { sum += d; if (d > max) max = d; }
+    }
+    const n = stamps.length - 1;
+    if (n <= 0 || sum <= 0 || max <= 0) return;
+    const avg = sum / n;
     const set = function (id, value) {
       const el = $(id);
       if (el) el.textContent = String(value);
     };
-    set('fps-avg', Math.round(stats.fps || 0));
-    set('fps-min', Math.round(stats.fpsMin || 0));
-    set('fps-ms', (stats.frameMs || 0).toFixed(1));
-    set('fps-calls', stats.calls || 0);
-    set('fps-tris', stats.triangles || 0);
-  }, 500);
+    set('fps-avg', Math.round(1000 / avg));
+    set('fps-min', Math.round(1000 / max));
+    set('fps-ms', avg.toFixed(1));
+    set('fps-calls', '—');
+    set('fps-tris', '—');
+  };
+  try {
+    fpsRafId = requestAnimationFrame(loop);
+  } catch (_e) { fpsRafId = 0; }
 }
 
 function stopFpsMeter() {
-  if (fpsTimer) {
-    clearInterval(fpsTimer);
-    fpsTimer = null;
+  if (fpsRafId) {
+    try {
+      if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(fpsRafId);
+    } catch (_e) { /* ignore */ }
+    fpsRafId = 0;
   }
   const meter = $('fps-meter');
   if (meter) hide(meter);
@@ -1774,4 +1780,4 @@ if (typeof document !== 'undefined') {
   }
 }
 
-export { GAME_REGISTRY, MISSION_DEFS, ACHIEVEMENT_LABELS, CLEAR_SAVE_KEYS, levelFromCoins };
+export { GAME_REGISTRY, MISSION_DEFS, ACHIEVEMENT_LABELS, CLEAR_SAVE_KEYS, levelFromCoins, startFpsMeter, stopFpsMeter };

@@ -218,6 +218,19 @@ export class GymSimulator {
     // (creates the key on first run; no-op write otherwise).
     saveCoins(this.coins);
 
+    // Reserve + grant today's daily-return bonus synchronously, before
+    // the async GLB load below: two overlapping inits (tab switch
+    // mid-load) must not both grant, and a first init that is torn
+    // down mid-load must not lose the grant (its continuation can throw
+    // once the instance is disposed).
+    const today = todayStr();
+    const bonusDue = this.settings.lastBonus !== today;
+    if (bonusDue) {
+      this.settings.lastBonus = today;
+      this.coins += 25;
+      this._saveAll();
+    }
+
     this._createRenderer(this.quality);
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x0e1b2c);
@@ -236,6 +249,12 @@ export class GymSimulator {
     } catch (e) {
       this.character = buildCharacter(THREE);
     }
+    // If this instance was torn down while the character was loading
+    // (tab switch mid-load), stop quietly: the replacement init owns
+    // the tab now, and the daily bonus was already granted + saved
+    // above, so returning early loses nothing and avoids a spurious
+    // "could not start" error over the active game.
+    if (!this.scene || !this.renderer) return this;
     this.character.group.position.copy(this.pos);
     this.character.setLevel(this._levelFromReps());
     this.scene.add(this.character.group);
@@ -263,15 +282,16 @@ export class GymSimulator {
       try { this.hooks.audio.setMuted(!!this.settings.muted); } catch (e) { /* ignore */ }
     }
 
-    // Daily-return bonus: +25 coins once per calendar day.
-    const today = todayStr();
-    if (this.settings.lastBonus !== today) {
-      this.settings.lastBonus = today;
-      this.coins += 25;
-      this._saveAll();
+    // Daily-return bonus feedback (the grant itself was applied + saved
+    // synchronously at the top of init()).
+    if (bonusDue) {
       this.hooks.onToast('Daily return bonus: +25 coins');
       this._sfx('coin');
     } else {
+      // Another (overlapping) init may have granted the bonus after this
+      // instance loaded its balance: re-read the shared wallet first, so
+      // this save cannot clobber the newer balance with a stale one.
+      this.coins = loadCoins();
       this._saveAll();
     }
     // Always report the loaded balance so the HUD never stays at 0 when

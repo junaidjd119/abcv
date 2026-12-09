@@ -41,6 +41,26 @@
   "isPartOf": { "@type": "WebSite", "name": "GymTranning", "url": "https://gymtranning.com/" }
 }
 </script>
+<script type="application/ld+json" id="breadcrumb-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gymtranning.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Recipes",
+      "item": "https://gymtranning.com/recipes.html"
+    }
+  ]
+}
+</script>
 <script type="application/ld+json" id="faq-jsonld">
 {
   "@context": "https://schema.org",
@@ -309,6 +329,11 @@
             line-height: 1.65;
             margin-bottom: 0;
         }
+        .breadcrumb { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.875rem; color: #64748b; max-width: 72rem; margin: 0 auto; padding: 0.75rem 1rem 0; }
+        .breadcrumb a { color: #1D4ED8; text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb .sep { color: #94a3b8; }
+        .breadcrumb .current { color: #1e293b; font-weight: 600; }
     </style>
 <script defer="" src="layout.js"></script>
 <style>
@@ -324,6 +349,11 @@
 <a class="skip-link" href="#main-content" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#2563eb;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
 <div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/links.html">Partner Links</a></nav></noscript>
 </div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="/">Home</a>
+<span class="sep" aria-hidden="true">/</span>
+<span class="current" aria-current="page">Recipes</span>
+</nav>
 <header class="hero-section">
 <div class="hero-content">
 <h1>Healthy Recipes: 40 Diet Planner Meals</h1>

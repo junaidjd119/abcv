@@ -359,6 +359,15 @@
 <a href="#main-content" class="skip-link">Skip to main content</a>
 <div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/links.html">Partner Links</a></nav></noscript></div>
 <main id="main-content" class="center-page">
+<nav class="breadcrumb text-sm mb-6 flex gap-2" aria-label="Breadcrumb">
+<a href="/">Home</a>
+<span aria-hidden="true">/</span>
+<a href="/health-calculators.html">Health Calculators</a>
+<span aria-hidden="true">/</span>
+<a href="/pregnancy-calculators.html">Pregnancy Calculators</a>
+<span aria-hidden="true">/</span>
+<span class="text-gray-600">Pregnancy Calorie Needs by Trimester</span>
+</nav>
     <div class="container">
 
         
@@ -406,7 +415,7 @@
             <div id="tnResult" class="result-box text-left">
                 <div class="text-center mb-4">
                     <span class="text-xs font-bold text-pink-600 uppercase tracking-wider block">Total Daily Target</span>
-                    <strong id="tnTotalCalories" class="text-2xl font-bold text-slate-800">2,203 kcal/day</strong>
+                    <strong id="tnTotalCalories" class="text-2xl font-bold text-slate-800">2,201 kcal/day</strong>
                 </div>
                 <div class="grid grid-cols-3 gap-3 text-center">
                     <div class="p-3 bg-white rounded-lg border border-slate-200">
@@ -417,12 +426,12 @@
                     <div class="p-3 bg-white rounded-lg border border-slate-200">
                         <span class="text-xs text-gray-600 block uppercase font-bold">Carbs</span>
                         <strong id="tnCarbs" class="text-lg text-sky-600">308g</strong>
-                        <span class="text-xs text-slate-500 block">1,230 kcal</span>
+                        <span class="text-xs text-slate-500 block">1,232 kcal</span>
                     </div>
                     <div class="p-3 bg-white rounded-lg border border-slate-200">
                         <span class="text-xs text-gray-600 block uppercase font-bold">Healthy Fats</span>
                         <strong id="tnFats" class="text-lg text-amber-600">73g</strong>
-                        <span class="text-xs text-slate-500 block">661 kcal</span>
+                        <span class="text-xs text-slate-500 block">657 kcal</span>
                     </div>
                 </div>
             </div>
@@ -542,7 +551,12 @@ function calcTriNeeds(e) {
 
     const res = document.getElementById('tnResult');
     res.style.display = 'block';
-    document.getElementById('tnTotalCalories').textContent = total.toLocaleString() + ' kcal/day';
+    // Display total recomputed from the rounded grams so it always equals
+    // the sum of the macro calories as displayed (protein 4, carbs 4, fat 9 kcal/g).
+    // The formula total differs by a couple of kcal from the gram sum because
+    // of rounding; showing the gram sum keeps every number on the page adding up. See N-P1-2.
+    const displayTotal = proteinKcal + carbGrams * 4 + fatGrams * 9;
+    document.getElementById('tnTotalCalories').textContent = displayTotal.toLocaleString() + ' kcal/day';
     document.getElementById('tnProtein').textContent = proteinGrams + 'g';
     document.getElementById('tnCarbs').textContent = carbGrams + 'g';
     document.getElementById('tnFats').textContent = fatGrams + 'g';

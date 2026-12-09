@@ -35,97 +35,115 @@ function basePose() {
   return p;
 }
 
-function clipPose(name, phase) {
-  const p = basePose();
+// Write one joint's angles into a pose object in place (no allocation).
+function setJ(p, j, x, y, z) {
+  const a = p[j];
+  a[0] = x; a[1] = y; a[2] = z;
+}
+
+function clipPose(name, phase, out) {
+  const p = out || basePose();
+  // Reused target pose (rebuild 2026-12-09): reset every joint to rest
+  // first, then apply the clip's keys in place. The pose object + joint
+  // arrays are preallocated by the caller and reused every frame, so
+  // update() no longer allocates a fresh pose + 16 arrays per frame
+  // (GC churn on low-end phones).
+  for (const j of JOINT_NAMES) {
+    const a = p[j];
+    a[0] = 0; a[1] = 0; a[2] = 0;
+  }
+  p._bodyY = 0; p._pitch = 0; p._bar = 0;
   const TAU = Math.PI * 2;
   if (name === 'idle') {
     const s = Math.sin(phase * TAU);
-    p.spine = [0.03 * s, 0, 0];
-    p.shoulderL = [0.06 * s, 0, 0.07];
-    p.shoulderR = [-0.06 * s, 0, -0.07];
-    p.elbowL = [-0.12, 0, 0];
-    p.elbowR = [-0.12, 0, 0];
+    setJ(p, 'spine', 0.03 * s, 0, 0);
+    setJ(p, 'shoulderL', 0.06 * s, 0, 0.07);
+    setJ(p, 'shoulderR', -0.06 * s, 0, -0.07);
+    setJ(p, 'elbowL', -0.12, 0, 0);
+    setJ(p, 'elbowR', -0.12, 0, 0);
     p._bodyY = 0.012 * s;
   } else if (name === 'walk') {
     const a = phase * TAU;
     const sw = Math.sin(a);
-    p.hipL = [-0.55 * sw, 0, 0];
-    p.hipR = [0.55 * sw, 0, 0];
-    p.kneeL = [0.85 * Math.max(0, -sw), 0, 0];
-    p.kneeR = [0.85 * Math.max(0, sw), 0, 0];
-    p.ankleL = [0.25 * Math.max(0, sw), 0, 0];
-    p.ankleR = [0.25 * Math.max(0, -sw), 0, 0];
-    p.shoulderL = [0.5 * sw, 0, 0.06];
-    p.shoulderR = [-0.5 * sw, 0, -0.06];
-    p.elbowL = [-0.35, 0, 0];
-    p.elbowR = [-0.35, 0, 0];
-    p.spine = [0.06, 0, 0.03 * sw];
+    setJ(p, 'hipL', -0.55 * sw, 0, 0);
+    setJ(p, 'hipR', 0.55 * sw, 0, 0);
+    setJ(p, 'kneeL', 0.85 * Math.max(0, -sw), 0, 0);
+    setJ(p, 'kneeR', 0.85 * Math.max(0, sw), 0, 0);
+    setJ(p, 'ankleL', 0.25 * Math.max(0, sw), 0, 0);
+    setJ(p, 'ankleR', 0.25 * Math.max(0, -sw), 0, 0);
+    setJ(p, 'shoulderL', 0.5 * sw, 0, 0.06);
+    setJ(p, 'shoulderR', -0.5 * sw, 0, -0.06);
+    setJ(p, 'elbowL', -0.35, 0, 0);
+    setJ(p, 'elbowR', -0.35, 0, 0);
+    setJ(p, 'spine', 0.06, 0, 0.03 * sw);
     p._bodyY = 0.03 * Math.abs(Math.cos(a));
   } else if (name === 'curl') {
-    // One rep: elbow flexes 0 -> 130 deg -> 0. Dumbbell in right hand.
+    // One rep: BOTH elbows flex 0 -> 130 deg -> 0, a dumbbell in each
+    // hand. (Rebuild 2026-12-09: the old one-armed curl left the staged
+    // dumbbell pair bobbing in mid-air by the rack.)
     const rep = Math.sin(Math.PI * phase);
-    p.elbowR = [-130 * DEG * rep, 0, 0];
-    p.shoulderR = [-0.30 - 0.25 * rep, 0, -0.10];
-    p.shoulderL = [0.05, 0, 0.08];
-    p.elbowL = [-0.15, 0, 0];
-    p.spine = [0.04 * rep, 0, 0];
+    setJ(p, 'elbowR', -130 * DEG * rep, 0, 0);
+    setJ(p, 'elbowL', -130 * DEG * rep, 0, 0);
+    setJ(p, 'shoulderR', -0.30 - 0.25 * rep, 0, -0.10);
+    setJ(p, 'shoulderL', -0.30 - 0.25 * rep, 0, 0.10);
+    setJ(p, 'spine', 0.04 * rep, 0, 0);
     p._bodyY = 0.01 * rep;
   } else if (name === 'bench') {
     // Lying back on the bench; barbell descends to chest and presses up.
     const rep = Math.sin(Math.PI * phase);
     p._pitch = -1.35;
-    p.hipL = [1.30, 0, 0.05];
-    p.hipR = [1.30, 0, -0.05];
-    p.kneeL = [-1.05, 0, 0];
-    p.kneeR = [-1.05, 0, 0];
-    p.ankleL = [0.25, 0, 0];
-    p.ankleR = [0.25, 0, 0];
-    p.shoulderL = [-1.45, 0, 0.35];
-    p.shoulderR = [-1.45, 0, -0.35];
+    setJ(p, 'hipL', 1.30, 0, 0.05);
+    setJ(p, 'hipR', 1.30, 0, -0.05);
+    setJ(p, 'kneeL', -1.05, 0, 0);
+    setJ(p, 'kneeR', -1.05, 0, 0);
+    setJ(p, 'ankleL', 0.25, 0, 0);
+    setJ(p, 'ankleR', 0.25, 0, 0);
+    setJ(p, 'shoulderL', -1.45, 0, 0.35);
+    setJ(p, 'shoulderR', -1.45, 0, -0.35);
     // Elbows nearly straight at lockout (rep=1), flexed at chest (rep=0).
-    p.elbowL = [-(0.25 + 1.15 * (1 - rep)), 0, 0];
-    p.elbowR = [-(0.25 + 1.15 * (1 - rep)), 0, 0];
+    setJ(p, 'elbowL', -(0.25 + 1.15 * (1 - rep)), 0, 0);
+    setJ(p, 'elbowR', -(0.25 + 1.15 * (1 - rep)), 0, 0);
     p._bar = rep;
   } else if (name === 'squat') {
     // Hip + knee flexion to ~90 deg, torso near-upright.
     const d = Math.sin(Math.PI * phase);
-    p.hipL = [-1.50 * d, 0, 0.04];
-    p.hipR = [-1.50 * d, 0, -0.04];
-    p.kneeL = [1.55 * d, 0, 0];
-    p.kneeR = [1.55 * d, 0, 0];
-    p.ankleL = [-0.35 * d, 0, 0];
-    p.ankleR = [-0.35 * d, 0, 0];
-    p.spine = [0.22 * d, 0, 0];
-    p.shoulderL = [-0.85 * d, 0, 0.15];
-    p.shoulderR = [-0.85 * d, 0, -0.15];
-    p.elbowL = [-0.30 * d, 0, 0];
-    p.elbowR = [-0.30 * d, 0, 0];
+    setJ(p, 'hipL', -1.50 * d, 0, 0.04);
+    setJ(p, 'hipR', -1.50 * d, 0, -0.04);
+    setJ(p, 'kneeL', 1.55 * d, 0, 0);
+    setJ(p, 'kneeR', 1.55 * d, 0, 0);
+    setJ(p, 'ankleL', -0.35 * d, 0, 0);
+    setJ(p, 'ankleR', -0.35 * d, 0, 0);
+    setJ(p, 'spine', 0.22 * d, 0, 0);
+    setJ(p, 'shoulderL', -0.85 * d, 0, 0.15);
+    setJ(p, 'shoulderR', -0.85 * d, 0, -0.15);
+    setJ(p, 'elbowL', -0.30 * d, 0, 0);
+    setJ(p, 'elbowR', -0.30 * d, 0, 0);
     p._bodyY = -0.38 * d;
   } else if (name === 'jump') {
     // Crouch (0-0.4), extend + arms up (0.4-0.65), land soft (0.65-1).
     if (phase < 0.4) {
       const c = Math.sin((Math.PI / 2) * (phase / 0.4));
-      p.hipL = [-0.90 * c, 0, 0];
-      p.hipR = [-0.90 * c, 0, 0];
-      p.kneeL = [1.10 * c, 0, 0];
-      p.kneeR = [1.10 * c, 0, 0];
-      p.spine = [0.18 * c, 0, 0];
+      setJ(p, 'hipL', -0.90 * c, 0, 0);
+      setJ(p, 'hipR', -0.90 * c, 0, 0);
+      setJ(p, 'kneeL', 1.10 * c, 0, 0);
+      setJ(p, 'kneeR', 1.10 * c, 0, 0);
+      setJ(p, 'spine', 0.18 * c, 0, 0);
       p._bodyY = -0.26 * c;
     } else if (phase < 0.65) {
       const e = Math.sin(Math.PI * ((phase - 0.4) / 0.25));
-      p.shoulderL = [-2.60 * e, 0, 0.25];
-      p.shoulderR = [-2.60 * e, 0, -0.25];
-      p.hipL = [-0.15 * e, 0, 0];
-      p.hipR = [-0.15 * e, 0, 0];
-      p.kneeL = [0.10 * e, 0, 0];
-      p.kneeR = [0.10 * e, 0, 0];
+      setJ(p, 'shoulderL', -2.60 * e, 0, 0.25);
+      setJ(p, 'shoulderR', -2.60 * e, 0, -0.25);
+      setJ(p, 'hipL', -0.15 * e, 0, 0);
+      setJ(p, 'hipR', -0.15 * e, 0, 0);
+      setJ(p, 'kneeL', 0.10 * e, 0, 0);
+      setJ(p, 'kneeR', 0.10 * e, 0, 0);
       p._bodyY = 0.28 * e;
     } else {
       const l = 1 - (phase - 0.65) / 0.35;
-      p.hipL = [-0.55 * l, 0, 0];
-      p.hipR = [-0.55 * l, 0, 0];
-      p.kneeL = [0.70 * l, 0, 0];
-      p.kneeR = [0.70 * l, 0, 0];
+      setJ(p, 'hipL', -0.55 * l, 0, 0);
+      setJ(p, 'hipR', -0.55 * l, 0, 0);
+      setJ(p, 'kneeL', 0.70 * l, 0, 0);
+      setJ(p, 'kneeR', 0.70 * l, 0, 0);
       p._bodyY = -0.14 * l;
     }
   }
@@ -237,6 +255,20 @@ export function buildCharacter(THREE) {
   plateR.rotation.z = Math.PI / 2;
   dumbbell.visible = false;
 
+  // ---- Dumbbell in left hand (visible only during the curl clip) ----
+  // Rebuild 2026-12-09: the curl is now two-armed, so the left hand
+  // carries a matching dumbbell; the staged pair by the rack is gone.
+  const dumbbellL = new THREE.Group();
+  dumbbellL.position.set(0, -0.05, 0.02);
+  armL.wrist.add(dumbbellL);
+  const handleL = mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.22, 8), steelMat, 0, 0, 0, dumbbellL);
+  handleL.rotation.z = Math.PI / 2;
+  const plateLL = mesh(plateGeoL, plateMat, -0.11, 0, 0, dumbbellL);
+  plateLL.rotation.z = Math.PI / 2;
+  const plateLR = mesh(plateGeoL.clone(), plateMat, 0.11, 0, 0, dumbbellL);
+  plateLR.rotation.z = Math.PI / 2;
+  dumbbellL.visible = false;
+
   // ---- Barbell (visible only during the bench clip) ----
   const barbell = new THREE.Group();
   barbell.position.set(0, 0.42, 0.55);
@@ -262,8 +294,20 @@ export function buildCharacter(THREE) {
   let clip = 'idle';
   let phase = 0;
   let level = 1;
+  // Rep-driven motion (rebuild 2026-12-09): while paused, update() holds
+  // the clip at its rest pose instead of free-running — the game unpauses
+  // for exactly one rep cycle per Rep press, so the motion on screen is
+  // caused by the player's press (three.js webgl_animation_keyframes
+  // pattern: a clip plays when triggered, it does not loop by itself).
+  let paused = false;
+  // Phase-rate multiplier: >1 runs the clip faster (the treadmill run
+  // reuses the walk clip at 1.8x so it reads as running, not strolling).
+  let rate = 1;
   // Displayed (smoothed) pose; lerped toward the target pose every frame.
   const displayed = basePose();
+  // Preallocated target pose: clipPose fills this every frame instead of
+  // allocating a fresh pose object + 16 joint arrays per frame.
+  const targetPose = basePose();
 
   function applyPose(p) {
     for (const j of JOINT_NAMES) {
@@ -280,11 +324,24 @@ export function buildCharacter(THREE) {
     if (name === clip) return;
     clip = name;
     dumbbell.visible = name === 'curl';
+    dumbbellL.visible = name === 'curl';
     barbell.visible = name === 'bench';
   }
 
   function setPhase(p) {
     phase = ((p % 1) + 1) % 1;
+  }
+
+  // Hold the clip at its rest pose (phase 0) until the game unpauses it
+  // for one rep cycle. Pausing also resets the phase so the rest pose is
+  // exact, never a frozen mid-rep.
+  function setPaused(p) {
+    paused = Boolean(p);
+    if (paused) phase = 0;
+  }
+
+  function setRate(r) {
+    rate = Number.isFinite(r) && r > 0 ? r : 1;
   }
 
   function setLevel(lv) {
@@ -300,10 +357,13 @@ export function buildCharacter(THREE) {
 
   function update(dt) {
     const dur = DURATIONS[clip] || DURATIONS.idle;
-    phase = (phase + dt / dur) % 1;
-    const target = clipPose(clip, phase);
+    if (!paused) phase = (phase + dt / dur * rate) % 1;
+    const target = clipPose(clip, phase, targetPose);
     // Smooth toward the target pose (~0.15 s blend, no snapping).
     const k = 1 - Math.exp(-dt / 0.12);
+    // The bench lie-down is a big whole-body pitch: blend it slower
+    // (~0.3 s) so lying down reads as lying down, not flopping.
+    const kPitch = 1 - Math.exp(-dt / 0.3);
     for (const j of JOINT_NAMES) {
       const d = displayed[j];
       const t = target[j];
@@ -312,10 +372,10 @@ export function buildCharacter(THREE) {
       d[2] += (t[2] - d[2]) * k;
     }
     displayed._bodyY += (target._bodyY - displayed._bodyY) * k;
-    displayed._pitch += (target._pitch - displayed._pitch) * k;
+    displayed._pitch += (target._pitch - displayed._pitch) * kPitch;
     displayed._bar += (target._bar - displayed._bar) * k;
     applyPose(displayed);
   }
 
-  return { group, joints, setLevel, setClip, setPhase, update };
+  return { group, joints, setLevel, setClip, setPhase, setPaused, setRate, update };
 }

@@ -237,10 +237,17 @@ export class WorkoutChallengeGame {
     this._popups = []; // {x, y, text, color, life}
     this._particles = []; // {x, y, vx, vy, life, color, size}
     this._rings = []; // {x, y, r, maxR, life, color}
-    this._celebrateUntil = 0; // ms clock until combo celebration ends
+    // Rebuild 2026-12-09: _celebrateUntil was written and never read
+    // (dead), and the per-rep _save() is now a 200 ms trailing save —
+    // see _saveSoon(). The save timer is flushed on pause/end.
+    this._saveTimer = 0;
+    this._finalCount = 0; // final-5 s countdown digit (0 = not counting)
+    this._bgGrad = null; // cached background gradient (rebuilt on resize)
+    this._bgGradH = 0;
+    this._comboMeasure = null; // {label, right, labelW, rightW} — cached measureText
+    this._lastScoreShown = 0; // score at the last HUD sync (for the pop)
 
     this._keysDown = new Set();
-    this._hint = ''; // current contextual hint text ('' = none)
 
     // FPS stats.
     this._frameTimes = [];
@@ -335,13 +342,40 @@ export class WorkoutChallengeGame {
     });
   }
 
-  _updateStreak() {
+  // Daily rollover + broken-streak reset: safe to run at load. A new
+  // day resets today's points/target even before the first round, and
+  // if the last play day is older than yesterday the streak is already
+  // broken (the player missed at least a day), so it resets to 1 at
+  // load. The +1 for playing today is NOT given here — only
+  // _awardStreakForPlay (on the first completed real round) increments
+  // the streak. A brand-new save (lastPlayed unset) is left alone:
+  // streak starts at 0. Note _loadSave already normalises todayDate
+  // to today, so the rollover branch below only fires on a live
+  // midnight crossing — the streak branch is the one that matters at
+  // load, and it keys on lastPlayed, not todayDate.
+  _resetDailyIfNeeded() {
     const today = todayStr();
+    let changed = false;
     if (this.todayDate !== today) {
       this.todayDate = today;
       this.todayPoints = 0;
       this.dailyTarget = dailyTargetFor();
+      changed = true;
     }
+    if (this.lastPlayed && this.lastPlayed !== today && this.lastPlayed !== yesterdayStr() && this.streak !== 1) {
+      this.streak = 1;
+      changed = true;
+    }
+    if (changed) this._save();
+  }
+
+  // Rebuild 2026-12-09: the streak used to be awarded for OPENING the
+  // tab (this ran from init()). Now it is only awarded by
+  // _awardStreakForPlay(), called on the first completed real round of
+  // the day — a streak means "played", not "opened the tab".
+  _updateStreak() {
+    this._resetDailyIfNeeded();
+    const today = todayStr();
     if (this.lastPlayed === today) return; // already counted today
     if (this.lastPlayed === yesterdayStr()) this.streak += 1;
     else this.streak = 1;
@@ -412,12 +446,28 @@ export class WorkoutChallengeGame {
   // W1 bonus zone: half-width is 40% of the perfect zone's half-width,
   // so the zone itself is ~40% as wide as the perfect zone.
   // (Named _bonusHalfWidth — _bonusHalf is the stored half-width value.)
+  // Rebuild 2026-12-09: floored at 0.02 marker units (~14 px at 390 px,
+  // about one marker wide). Without the floor the zone collapsed to
+  // ~8 px / a 17 ms window by round 10 on hard — below one 60 fps
+  // frame, so aiming for red stopped being a skill and became luck.
   _bonusHalfWidth(round) {
-    return this._perfectHalf(round) * BONUS_WIDTH_FRACTION;
+    return Math.max(0.02, this._perfectHalf(round) * BONUS_WIDTH_FRACTION);
   }
 
   // Roll the bonus zone for a round: random side, a BONUS_GAP gap from
   // the perfect zone (never overlapping it), always inside the bar.
+  // Rebuild 2026-12-09: the centre formula is UNCHANGED from the base
+  // (ph + BONUS_GAP + bh) — an earlier draft clamped the centre so the
+  // whole zone stays inside the good zone, but that moves the zone's
+  // inner edge (round 1 normal: 0.630 → 0.616) and turns a "good"
+  // position (0.12 from centre) into a bonus — a scoring-boundary
+  // change, which this round does not make. The known wart stays: at
+  // low rounds the zone's outer edge overhangs the good edge by ~0.014
+  // (round 1 normal: outer 0.694 vs good 0.680), a red strip straddling
+  // the teal edge. Cosmetic only — hitting the strip still pays the
+  // bonus, since the strip itself is the target. The _bonusHalfWidth
+  // floor above is the late-round fix; at round 10 the floored zone
+  // still fits inside the good zone (outer 0.124 vs good 0.135).
   _rollBonusZone(round) {
     const ph = this._perfectHalf(round);
     const bh = this._bonusHalfWidth(round);
@@ -470,7 +520,7 @@ export class WorkoutChallengeGame {
 
   async init() {
     this._loadSave();
-    this._updateStreak();
+    this._resetDailyIfNeeded();
     if (!this.canvas) throw new Error('Workout Challenge canvas not found.');
     this.ctx = this.canvas.getContext('2d');
     if (!this.ctx) throw new Error('Canvas 2D is not available in this browser.');
@@ -582,6 +632,10 @@ export class WorkoutChallengeGame {
       if (typeof b.setAttribute === 'function') {
         b.setAttribute('aria-pressed', String(equipped));
       }
+      // Rebuild 2026-12-09: the button shows the kit's colour as a
+      // preview (border) — before, the button showed only a price, not
+      // the colour being bought.
+      try { b.style.borderColor = kit.color; } catch (e) { /* ignore */ }
     }
   }
 
@@ -694,7 +748,21 @@ export class WorkoutChallengeGame {
     this._applyOnboardingPulse();
     this._refreshPracticeUI();
     // Tapping the canvas itself is also a rep (thumb play on mobile).
-    this._on(this.canvas, 'pointerdown', () => { this.doRep(); });
+    // Rebuild 2026-12-09: ignore right-clicks (pointerdown has no
+    // button check) and taps in the top HUD strip — the HUD is
+    // pointer-events:none, so a tap aimed at the timer pill used to
+    // fall through to the canvas and score a phantom rep.
+    this._on(this.canvas, 'pointerdown', (e) => {
+      if (e && e.button !== undefined && e.button !== 0) return;
+      if (e && e.clientY !== undefined && this.canvas.getBoundingClientRect) {
+        try {
+          const rect = this.canvas.getBoundingClientRect();
+          const hudH = (this._hudEl && this._hudEl.offsetHeight) || 40;
+          if (e.clientY - rect.top < hudH + 8) return;
+        } catch (err) { /* fall through to the rep */ }
+      }
+      this.doRep();
+    });
     this._updateStartButton();
   }
 
@@ -757,6 +825,7 @@ export class WorkoutChallengeGame {
     this._pausedAt = this._now();
     if (this._rafId) cancelAnimationFrame(this._rafId);
     this._rafId = 0;
+    this._flushSave();
     this._updateStartButton();
     this._updateHud(true);
   }
@@ -904,14 +973,15 @@ export class WorkoutChallengeGame {
     this._roundCoins = 0;
     const hiit = this._isHiit(round);
     this.hooks.onExercise({ equipment: this.exercise.id, reps: 0, total: 0 });
+    // Rebuild 2026-12-09: one toast per round start. This used to fire
+    // two back-to-back (round/exercise/pattern, then 'Go!') and the shell
+    // has a single toast element — the informative one lived ~0 ms and
+    // the player only ever saw 'Go!'. One toast, one chirp.
     this.hooks.onToast(
       (hiit ? 'HIIT Round ' + round + ' — ' : 'Round ' + round + ' — ') +
-      this.exercise.name + ' • ' + this._patternLabel(round)
+      this.exercise.name + ' • ' + this._patternLabel(round) + ' — Go!'
     );
-    // W3 round-start cue: "Go!" toast + 'success' chirp.
-    this.hooks.onToast('Go!');
     this._sfx('success');
-    this._sfx('click');
     this._refreshHint();
     this._updateStartButton();
     this._updateHud(true);
@@ -919,8 +989,11 @@ export class WorkoutChallengeGame {
 
   // Start the pending next round now (from rest, or the Start Round button).
   // No-op while a round is playing or before the first Play.
+  // Rebuild 2026-12-09: refused while paused — before, pressing Start
+  // Round during pause armed a 'playing' round whose RAF was cancelled,
+  // so the player watched a round start and freeze until Resume.
   startNextRound() {
-    if (this.phase !== 'rest') return false;
+    if (this.phase !== 'rest' || this._paused) return false;
     this._startRound(this._nextRound);
     this.start();
     return true;
@@ -935,13 +1008,20 @@ export class WorkoutChallengeGame {
     this._restReason = completed ? 'complete' : 'gassed';
     this._nextRound = completed ? this.round + 1 : this.round;
 
-    // Daily challenge: every round's points count towards today.
+    // Daily challenge: every REAL round's points count towards today.
+    // Rebuild 2026-12-09: practice rounds used to count too — practice
+    // has no timer and no gas-out, so the daily target could be farmed
+    // risk-free, contradicting the "practice pays nothing" promise the
+    // game otherwise enforces twice. Only a round that never ran in
+    // practice contributes.
     if (this.todayDate !== todayStr()) {
       this.todayDate = todayStr();
       this.todayPoints = 0;
       this.dailyTarget = dailyTargetFor();
     }
-    this.todayPoints += this.score;
+    if (completed && !this.practice && !this._roundHadPractice) {
+      this.todayPoints += this.score;
+    }
 
     let coins = 0;
     // Coins + bests ONLY for a real (never-practice) completed round.
@@ -950,6 +1030,9 @@ export class WorkoutChallengeGame {
     // first half is the restart-on-toggle in the practice handler).
     const countsForRewards = completed && !this.practice && !this._roundHadPractice;
     if (countsForRewards) {
+      // Rebuild 2026-12-09: the day streak is awarded here — on the
+      // first completed REAL round of the day — not for opening the tab.
+      this._updateStreak();
       coins = Math.floor(this.score / 10) + COINS_PER_ROUND;
       this._roundCoins = coins;
       if (coins > 0) {
@@ -1039,6 +1122,10 @@ export class WorkoutChallengeGame {
     } else {
       kind = 'miss';
       this.missCount += 1;
+      // Rebuild 2026-12-09: losing a big combo now says so — before,
+      // the combo pill just flipped to 'Combo —' and a x9 loss read
+      // the same as a x1 loss.
+      if (this.combo >= 5) this._addPopup('Combo x' + this.combo + ' lost', '#ef4444');
       this.combo = 0;
       this._missStreak += 1;
       // W2: a miss ends POWER mode immediately.
@@ -1068,12 +1155,15 @@ export class WorkoutChallengeGame {
     if (kind !== 'miss') this._popCombo();
 
     // Hit feedback at the marker: an expanding ring + particles.
+    // Rebuild 2026-12-09: a bonus rep used to draw a RED ring — the
+    // same red as a miss ring — so the first 100 ms of a bonus read as
+    // a miss. Bonus now gets gold, matching its burst/coin language.
     const bar = this._barGeom();
     const mx = bar.x + this._marker * bar.w;
     const my = bar.y + bar.h / 2;
     this._rings.push({
       x: mx, y: my, r: 8, maxR: 42, life: 1,
-      color: kind === 'perfect' ? '#2dd4bf' : kind === 'good' ? '#5eead4' : '#ef4444',
+      color: kind === 'perfect' ? '#2dd4bf' : kind === 'good' ? '#5eead4' : kind === 'bonus' ? '#fbbf24' : '#ef4444',
     });
     if (kind === 'perfect') this._burst(mx, my, 6, '#2dd4bf');
     if (kind === 'bonus') this._burst(mx, my, 10, '#ef4444');
@@ -1083,7 +1173,6 @@ export class WorkoutChallengeGame {
     if (kind !== 'miss' && this.combo > 0 && this.combo % COMBO_BONUS_EVERY === 0) {
       bonus = COMBO_BONUS_POINTS;
       this.score += bonus;
-      this._celebrateUntil = now + 1200;
       this._addPopup('COMBO x' + this.combo + '! +' + bonus, '#fbbf24');
       this._burst(mx, my, 16, '#fbbf24');
       this.hooks.onToast('COMBO x' + this.combo + '! +' + bonus + ' bonus points');
@@ -1107,7 +1196,12 @@ export class WorkoutChallengeGame {
     else if (kind === 'good') this._addPopup('Good +' + gained, '#5eead4');
     else this._addPopup('Miss', '#ef4444');
 
-    this._sfx('rep');
+    // Rebuild 2026-12-09: a miss gets its own sound. doRep used to end
+    // with an unconditional 'rep' for perfect, good, bonus AND miss
+    // alike, so a player tapping by rhythm got no audible miss signal.
+    // 'thud' is already in the synth — no new SFX name.
+    if (kind === 'miss') this._sfx('thud');
+    else this._sfx('rep');
     this.hooks.onExercise({ equipment: this.exercise.id, reps: this.reps, total: 0 });
     if (this.combo >= 20) this._checkAchievement('combo-20', 'Combo x20');
     if (this.combo >= 10) this._checkAchievement('combo-10', 'Combo x10');
@@ -1128,11 +1222,11 @@ export class WorkoutChallengeGame {
     this._updateHud(true);
 
     if (!this.practice && this._missStreak >= this._gasOutLimit()) {
-      this._save();
+      this._saveSoon();
       this._endRound(false, 'gassed');
       return { kind: kind, gained: gained, bonus: bonus, combo: 0, score: this.score, powerLeft: this._powerLeft, powerDoubled: powerDoubled };
     }
-    this._save();
+    this._saveSoon();
     return { kind: kind, gained: gained, bonus: bonus, combo: this.combo, score: this.score, powerLeft: this._powerLeft, powerDoubled: powerDoubled };
   }
 
@@ -1159,8 +1253,14 @@ export class WorkoutChallengeGame {
     // Popups sit in the free band between the figure and the zone
     // label — NOT at the figure centre, where they collided with the
     // big PERFECT!/Good!/MISS flash word.
+    // Rebuild 2026-12-09: each live popup gets its own vertical slot
+    // (26 px per older popup) instead of one shared point — the combo
+    // milestone and the power announcement used to draw exactly on top
+    // of each other, and the round-end '+N coins' popup landed on the
+    // last rep's popup.
     const L = this._layout();
-    this._popups.push({ x: this._w / 2, y: L.labelY - 24, text: text, color: color, life: 1 });
+    const slot = this._popups.length;
+    this._popups.push({ x: this._w / 2, y: L.labelY - 24 - slot * 26, text: text, color: color, life: 1 });
     if (this._popups.length > 4) this._popups.shift();
   }
 
@@ -1189,9 +1289,30 @@ export class WorkoutChallengeGame {
       hint = 'Perfect reps build your combo — keep it going!';
       if (this.combo >= 5) { this._hintsSeen.combo = true; this._save(); hint = ''; }
     }
-    this._hint = hint;
     const el = this._els['wc-hint'];
     if (el) el.textContent = hint;
+  }
+
+  // Trailing save (rebuild 2026-12-09): doRep used to serialise and
+  // write the whole save on every rep — several times a second for a
+  // fast tapper. Reps now schedule one write 200 ms after the last
+  // rep; round-end / pause / achievements still save immediately, and
+  // _flushSave() is called on pause so nothing is lost to a tab close.
+  _saveSoon() {
+    if (typeof setTimeout !== 'function') { this._save(); return; }
+    if (this._saveTimer) clearTimeout(this._saveTimer);
+    this._saveTimer = setTimeout(() => {
+      this._saveTimer = 0;
+      this._save();
+    }, 200);
+  }
+
+  _flushSave() {
+    if (this._saveTimer) {
+      clearTimeout(this._saveTimer);
+      this._saveTimer = 0;
+    }
+    this._save();
   }
 
   // ---------- HUD (DOM, throttled — never per-frame writes) ----------
@@ -1214,7 +1335,18 @@ export class WorkoutChallengeGame {
       : this.phase === 'rest'
         ? Math.max(0, Math.ceil((this._restEndsAt - now) / 1000))
         : 0;
-    this._setText('wc-score', 'Score: ' + this.score + '  •  Total: ' + this.totalScore);
+    // Score pill pop (rebuild 2026-12-09): the combo pill popped on a
+    // scoring rep but the score itself — the number the player cares
+    // about — updated as plain text. Same re-trigger pattern as
+    // _popCombo(). The pop fires when the score grows, tracked here so
+    // the throttled HUD still pops exactly once per increase.
+    if (this.score > (this._lastScoreShown || 0)) this._popScore();
+    this._lastScoreShown = this.score;
+    // Mission target (rebuild 2026-12-09): the shell mission wc-score
+    // ("Score 50 in one round") was never surfaced inside the panel.
+    // The score pill now shows the live progress toward it.
+    this._setText('wc-score', 'Score: ' + this.score + '  •  Total: ' + this.totalScore +
+      (this.phase === 'playing' && this.score < 50 ? '  •  Mission: ' + this.score + '/50' : ''));
     // W2: the combo pill becomes the POWER meter while power is running.
     this._setText('wc-combo', this._powerLeft > 0
       ? 'POWER ×2 — ' + this._powerLeft + ' left'
@@ -1226,8 +1358,13 @@ export class WorkoutChallengeGame {
       '  •  Perfect: ' + this.perfectCount + '  •  Good: ' + this.goodCount);
     this._setText('wc-round', 'Round ' + Math.max(1, this.round) +
       ' — ' + this.exercise.name + (this._isHiit(this.round) ? ' (HIIT)' : ''));
+    // Daily progress (rebuild 2026-12-09): 'Daily: X/Y pts' used to
+    // live only in #wc-best-line, inside the instructions overlay —
+    // hidden the moment a session starts. The streak pill carries it
+    // now, so the player can see how close today is at all times.
     this._setText('wc-streak', 'Day streak: ' + this.streak +
-      (this.bestStreak > this.streak ? '  •  Best: ' + this.bestStreak : ''));
+      (this.bestStreak > this.streak ? '  •  Best: ' + this.bestStreak : '') +
+      '  •  Daily: ' + this.todayPoints + '/' + this.dailyTarget);
     this._setText('wc-exercise', this.exercise.name);
     this._setText('wc-best-line',
       'Best round: ' + this.bestRound + ' pts  •  Best total: ' + this.bestTotal +
@@ -1249,9 +1386,21 @@ export class WorkoutChallengeGame {
           this._exerciseForRound(this._nextRound).name;
     }
     // W1: the bonus zone is labelled in the HUD status while playing.
-    if (this.phase === 'playing') status += ' Red BONUS ×2 zone pays +4.';
+    // Rebuild 2026-12-09: the 'Red BONUS ×2 zone pays +4.' suffix is
+    // dropped — the canvas now labels the bonus zone itself (see
+    // _render), and the suffix was the first thing cut off by the
+    // pill's ellipsis at 390 px.
     this._setText('wc-status', status);
     this._updateStartButton();
+  }
+
+  // Score pill pop — same re-trigger pattern as _popCombo().
+  _popScore() {
+    const el = this._els['wc-score'];
+    if (!el || !el.classList) return;
+    el.classList.remove('wc-pop');
+    void el.offsetWidth; // reflow: re-adding the class restarts the animation
+    el.classList.add('wc-pop');
   }
 
   // ---------- frame loop ----------
@@ -1287,21 +1436,28 @@ export class WorkoutChallengeGame {
       this._figPhase += dt * (this._isHiit(this.round) ? 2.2 : 1.6);
       if (this._repFlash > 0) this._repFlash = Math.max(0, this._repFlash - dt * 2.5);
       // W3 beat cues (timed rounds only — practice has no timer).
-      // Halfway (15 s of 30 s, 10 s of 20 s HIIT): "Half time!" + click.
-      // Final 5 s: one short click per second.
+      // Halfway (15 s of 30 s, 10 s of 20 s HIIT): "Half time!" + a
+      // distinct blip. Final 5 s: one short click per second + a big
+      // canvas countdown (see _render). Rebuild 2026-12-09: all three
+      // cues used to share the same 'click' as every UI button, so a
+      // half-time cue was indistinguishable by ear from tapping a
+      // button; half-time now gets 'coin' and the last 5 s are visible.
       if (!this.practice) {
         const totalMs = this._roundSeconds(this.round) * 1000;
         const remainMs = this._roundEndsAt - now;
         if (!this._halfCueFired && remainMs <= totalMs / 2) {
           this._halfCueFired = true;
           this.hooks.onToast('Half time!');
-          this._sfx('click');
+          this._sfx('coin');
         }
         const remainSec = Math.ceil(remainMs / 1000);
+        this._finalCount = (remainSec >= 1 && remainSec <= 5) ? remainSec : 0;
         if (remainSec >= 1 && remainSec <= 5 && remainSec !== this._lastFinalSecond) {
           this._lastFinalSecond = remainSec;
           this._sfx('click');
         }
+      } else {
+        this._finalCount = 0;
       }
       // Round timer (practice mode has no timer — the round never ends).
       if (!this.practice && now >= this._roundEndsAt) {
@@ -1315,20 +1471,28 @@ export class WorkoutChallengeGame {
       this._figPhase += dt * 0.8; // idle demo figure keeps moving
     }
 
-    for (const p of this._popups) p.life -= dt * 0.8;
-    this._popups = this._popups.filter((p) => p.life > 0);
-    for (const pt of this._particles) {
+    // Rebuild 2026-12-09: in-place splice instead of per-frame
+    // Array.filter (which allocated a fresh array every frame for each
+    // of the three lists).
+    for (let i = this._popups.length - 1; i >= 0; i--) {
+      const p = this._popups[i];
+      p.life -= dt * 0.8;
+      if (p.life <= 0) this._popups.splice(i, 1);
+    }
+    for (let i = this._particles.length - 1; i >= 0; i--) {
+      const pt = this._particles[i];
       pt.x += pt.vx * dt;
       pt.y += pt.vy * dt;
       pt.vy += 260 * dt;
       pt.life -= dt * 1.4;
+      if (pt.life <= 0) this._particles.splice(i, 1);
     }
-    this._particles = this._particles.filter((pt) => pt.life > 0);
-    for (const r of this._rings) {
+    for (let i = this._rings.length - 1; i >= 0; i--) {
+      const r = this._rings[i];
       r.r += (r.maxR - r.r) * dt * 8;
       r.life -= dt * 2.2;
+      if (r.life <= 0) this._rings.splice(i, 1);
     }
-    this._rings = this._rings.filter((r) => r.life > 0);
 
     this._updateHud(false);
     this._render(now);
@@ -1352,6 +1516,10 @@ export class WorkoutChallengeGame {
     this.canvas.width = Math.max(1, Math.round(cssW * dpr));
     this.canvas.height = Math.max(1, Math.round(cssH * dpr));
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Rebuild 2026-12-09: the background gradient is cached per resize
+    // instead of created every frame.
+    this._bgGrad = null;
+    this._bgGradH = 0;
   }
 
   // ---------- layout ----------
@@ -1431,9 +1599,26 @@ export class WorkoutChallengeGame {
     };
   }
 
-  _barGeom() {
-    const L = this._layout();
-    return { x: L.barX, y: L.barY, w: L.barW, h: L.barH };
+  _barGeom(L) {
+    // Rebuild 2026-12-09: _render used to call _layout() and then
+    // _barGeom() called it again — twice per frame. Pass the layout
+    // through when the caller already has it.
+    const lay = L || this._layout();
+    return { x: lay.barX, y: lay.barY, w: lay.barW, h: lay.barH };
+  }
+
+  // Centred canvas text that never clips: shrink the font (down to 9 px)
+  // until the text fits maxW. Used for the instruction / rest / idle
+  // lines, which used to be unwrapped fillText and were cut off at
+  // 390 px (the 82-char instruction was ~515 px wide on a 390 px canvas).
+  _drawFitText(g, text, cx, y, maxW, px, weight) {
+    let size = px;
+    g.font = weight + ' ' + size + 'px system-ui, sans-serif';
+    while (size > 9 && g.measureText(text).width > maxW) {
+      size -= 1;
+      g.font = weight + ' ' + size + 'px system-ui, sans-serif';
+    }
+    g.fillText(text, cx, y);
   }
 
   // ---------- rendering (Canvas 2D paths only) ----------
@@ -1448,10 +1633,16 @@ export class WorkoutChallengeGame {
     const hiit = this.phase === 'playing' && this._isHiit(this.round);
 
     // Background: navy gradient + subtle floor under the figure.
-    const bg = g.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#0a1628');
-    bg.addColorStop(1, '#0f2240');
-    g.fillStyle = bg;
+    // Rebuild 2026-12-09: gradient cached per resize, not created
+    // every frame.
+    if (!this._bgGrad || this._bgGradH !== h) {
+      const grad = g.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#0a1628');
+      grad.addColorStop(1, '#0f2240');
+      this._bgGrad = grad;
+      this._bgGradH = h;
+    }
+    g.fillStyle = this._bgGrad;
     g.fillRect(0, 0, w, h);
     this._drawCalls++;
     const floorY = L.figCy + L.figS * 0.58;
@@ -1496,13 +1687,23 @@ export class WorkoutChallengeGame {
     g.fillStyle = powerOn ? '#fbbf24' : this.combo > 1 ? '#2dd4bf' : '#94a3b8';
     const comboLabel = powerOn ? 'POWER ×2 — ' + this._powerLeft + ' left'
       : this.combo > 1 ? 'Combo x' + this.combo : 'Combo —';
-    const labelW = g.measureText(comboLabel).width;
-    g.fillText(comboLabel, 16, L.comboRowY + 11);
+    // Rebuild 2026-12-09: the two measureText calls ran every frame —
+    // cached here and re-measured only when the text changes.
     const rightText = powerOn ? 'double points!'
       : toBonus === COMBO_BONUS_EVERY && this.combo === 0
         ? '10 reps to +5'
         : toBonus + ' to +5';
-    const rightW = g.measureText(rightText).width;
+    let labelW;
+    let rightW;
+    if (this._comboMeasure && this._comboMeasure.label === comboLabel && this._comboMeasure.right === rightText) {
+      labelW = this._comboMeasure.labelW;
+      rightW = this._comboMeasure.rightW;
+    } else {
+      labelW = g.measureText(comboLabel).width;
+      rightW = g.measureText(rightText).width;
+      this._comboMeasure = { label: comboLabel, right: rightText, labelW: labelW, rightW: rightW };
+    }
+    g.fillText(comboLabel, 16, L.comboRowY + 11);
     g.textAlign = 'right';
     g.fillStyle = '#94a3b8';
     g.fillText(rightText, w - 16, L.comboRowY + 11);
@@ -1534,6 +1735,20 @@ export class WorkoutChallengeGame {
       this._drawCalls++;
     }
 
+    // Final-5 s countdown (rebuild 2026-12-09): the last 5 seconds get
+    // a big gold digit over the figure (unless a rep flash word is
+    // showing — the flash takes priority that frame). The clicks alone
+    // were the only signal before.
+    if (this.phase === 'playing' && !this.practice && this._finalCount > 0 && this._repFlash <= 0) {
+      g.globalAlpha = 0.9;
+      g.textAlign = 'center';
+      g.font = '800 40px system-ui, sans-serif';
+      g.fillStyle = '#fbbf24';
+      g.fillText(String(this._finalCount), w / 2, L.figCy);
+      g.globalAlpha = 1;
+      this._drawCalls++;
+    }
+
     // Hit rings + particles.
     for (const r of this._rings) {
       g.globalAlpha = clamp(r.life, 0, 1);
@@ -1551,7 +1766,7 @@ export class WorkoutChallengeGame {
     g.globalAlpha = 1;
 
     // Timing bar (only meaningful while playing; dimmed otherwise).
-    const bar = this._barGeom();
+    const bar = this._barGeom(L);
     g.globalAlpha = this.phase === 'playing' ? 1 : 0.45;
     const goodHalf = this._goodHalf(Math.max(1, this.round));
     const perfectHalf = this._perfectHalf(Math.max(1, this.round));
@@ -1574,10 +1789,20 @@ export class WorkoutChallengeGame {
     g.globalAlpha = this.phase === 'playing' ? 1 : 0.45;
     this._drawCalls += 3;
     // W1: the narrow red BONUS ×2 zone, drawn over the good zone (it
-    // sits inside it by construction) but never over the perfect zone.
+    // sits inside it by construction — see _rollBonusZone's clamp) but
+    // never over the perfect zone.
     g.fillStyle = '#dc2626';
     g.fillRect(bar.x + (this._bonusCenter - this._bonusHalf) * bar.w, bar.y,
       this._bonusHalf * 2 * bar.w, bar.h);
+    this._drawCalls++;
+    // Rebuild 2026-12-09: the red strip now carries its own label
+    // ('BONUS ×2') above the bar at the zone's position — before, the
+    // only explanations were the clipped canvas line and a status-pill
+    // suffix that was the first thing cut off at 390 px.
+    g.textAlign = 'center';
+    g.font = '800 10px system-ui, sans-serif';
+    g.fillStyle = '#fca5a5';
+    g.fillText('BONUS ×2', bar.x + this._bonusCenter * bar.w, bar.y - 24);
     this._drawCalls++;
     // Marker.
     const mx = bar.x + this._marker * bar.w;
@@ -1593,14 +1818,17 @@ export class WorkoutChallengeGame {
     g.fill(); g.stroke();
     this._drawCalls += 2;
     g.globalAlpha = 1;
-    // Zone labels.
+    // Zone labels. Rebuild 2026-12-09: the line is shortened and drawn
+    // with _drawFitText (auto-shrink, never clips) — the old 82-char
+    // line was ~515 px wide on a 390 px canvas and unreadable on a
+    // phone. The bonus explanation lives on the bar label above.
     g.textAlign = 'center';
     g.font = '600 12px system-ui, sans-serif';
     g.fillStyle = '#94a3b8';
-    g.fillText(
-      hiit ? 'HIIT — double points! Tap REP (or SPACE) in the green zone — red BONUS ×2 pays +4'
-        : 'Tap REP (or SPACE) when the marker is in the green zone — red BONUS ×2 pays +4',
-      w / 2, L.labelY
+    this._drawFitText(g,
+      hiit ? 'HIIT — double points! Tap REP in the green zone'
+        : 'Tap REP (or SPACE) in the green zone',
+      w / 2, L.labelY, w - 32, 12, '600'
     );
     this._drawCalls++;
 
@@ -1636,17 +1864,21 @@ export class WorkoutChallengeGame {
       );
       g.font = '600 14px system-ui, sans-serif';
       g.fillStyle = '#94a3b8';
-      g.fillText(
+      // Rebuild 2026-12-09: shortened + auto-fit — the old line
+      // ('…in 5s (or tap Start Round)') was ~420 px and its tail was
+      // cut at 390 px. The Start Round button is visible in the DOM
+      // controls, so the parenthetical is dropped.
+      this._drawFitText(g,
         'Next: ' + this._exerciseForRound(this._nextRound).name +
-        '  •  Round ' + this._nextRound + ' in ' + remain + 's (or tap Start Round)',
-        w / 2, L.restY + 22
+        '  •  Round ' + this._nextRound + ' in ' + remain + 's',
+        w / 2, L.restY + 22, w - 32, 14, '600'
       );
       this._drawCalls += 2;
     } else if (this.phase === 'idle') {
       g.textAlign = 'center';
       g.fillStyle = '#94a3b8';
       g.font = '600 14px system-ui, sans-serif';
-      g.fillText('Press Play, then hit SPACE / REP in the green zone.', w / 2, L.restY);
+      this._drawFitText(g, 'Press Play, then hit SPACE / REP in the green zone.', w / 2, L.restY, w - 32, 14, '600');
       this._drawCalls++;
     }
     // First-time hint: shown in the DOM (#wc-hint) only, so it never
@@ -1659,7 +1891,14 @@ export class WorkoutChallengeGame {
   // slightly (scale 1 + flash*0.06).
   _drawFigure(g, cx, cy, s, t) {
     const ex = this.exercise.id;
-    const color = this._kitColor(); // X5: the equipped kit colours the figure
+    // Rebuild 2026-12-09: the figure keeps its PER-EXERCISE colour
+    // (teal/orange/green/pink/blue coding from the per-game report) and
+    // the equipped kit colours an accent — a headband — instead of
+    // replacing the figure colour entirely, which erased the exercise
+    // coding the moment a kit was equipped.
+    const exDef = EXERCISES.filter(function (e) { return e.id === ex; })[0];
+    const color = exDef ? exDef.color : '#5eead4';
+    const kitColor = this._kitColor(); // X5 accent colour
     const pump = 1 + this._repFlash * 0.06;
     s = s * pump;
     const u = s / 100; // unit
@@ -1686,6 +1925,12 @@ export class WorkoutChallengeGame {
       const y = cy + 6 * u + dip * 8 * u;
       const x0 = cx - 34 * u, x1 = cx + 34 * u;
       g.beginPath(); g.arc(x1, y - 6 * u, 9 * u, 0, Math.PI * 2); g.fill();
+      // Kit accent: headband in the equipped kit's colour.
+      g.strokeStyle = kitColor;
+      g.lineWidth = Math.max(3, 4 * u);
+      g.beginPath(); g.moveTo(x1 - 8 * u, y - 9 * u); g.lineTo(x1 + 8 * u, y - 9 * u); g.stroke();
+      g.strokeStyle = color;
+      g.lineWidth = Math.max(4, 6 * u);
       g.beginPath(); g.moveTo(x1 - 6 * u, y - 2 * u); g.lineTo(x0 + 8 * u, y); g.stroke();
       // Arms: straight at the top of the rep, bent at the bottom.
       const elbowY = y + 8 * u + dip * 10 * u;
@@ -1700,6 +1945,12 @@ export class WorkoutChallengeGame {
     if (ex !== 'burpees') {
       g.beginPath(); g.arc(head.x, head.y, 10 * u, 0, Math.PI * 2); g.fill();
       this._drawCalls++;
+      // Kit accent: headband in the equipped kit's colour.
+      g.strokeStyle = kitColor;
+      g.lineWidth = Math.max(3, 4 * u);
+      g.beginPath(); g.moveTo(head.x - 9 * u, head.y - 3 * u); g.lineTo(head.x + 9 * u, head.y - 3 * u); g.stroke();
+      g.strokeStyle = color;
+      g.lineWidth = Math.max(4, 6 * u);
     }
 
     if (ex === 'jumping-jacks') {
@@ -1733,6 +1984,12 @@ export class WorkoutChallengeGame {
       const hy = hip.y - jump + (1 - cyc) * 10 * u;
       const headY = head.y - jump;
       g.beginPath(); g.arc(head.x, headY, 10 * u, 0, Math.PI * 2); g.fill();
+      // Kit accent: headband in the equipped kit's colour.
+      g.strokeStyle = kitColor;
+      g.lineWidth = Math.max(3, 4 * u);
+      g.beginPath(); g.moveTo(head.x - 9 * u, headY - 3 * u); g.lineTo(head.x + 9 * u, headY - 3 * u); g.stroke();
+      g.strokeStyle = color;
+      g.lineWidth = Math.max(4, 6 * u);
       g.beginPath(); g.moveTo(cx, headY + 10 * u); g.lineTo(cx, hy); g.stroke();
       if (cyc > 0.6) {
         // Arms up in the jump.

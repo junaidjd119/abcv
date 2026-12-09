@@ -92,33 +92,33 @@
 
     <!-- Local Tailwind v4.3.3 + arcade styles (no CDN CSS) -->
     <link rel="stylesheet" href="css/tailwind.min.css">
-    <link rel="stylesheet" href="arcade/css/arcade.css?v=10">
-    <link rel="stylesheet" href="arcade/css/games.css?v=10">
+    <link rel="stylesheet" href="arcade/css/arcade.css?v=11">
+    <link rel="stylesheet" href="arcade/css/games.css?v=11">
     <script type="importmap">
     {
         "imports": {
             "three": "./arcade/vendor/three/three.module.js",
             "three/addons/": "./arcade/vendor/three/examples/jsm/",
-            "./arcade/js/arcade-shell.js": "./arcade/js/arcade-shell.js?v=10",
-            "./arcade/js/gym-simulator.js": "./arcade/js/gym-simulator.js?v=10",
-            "./arcade/js/bodybuilding.js": "./arcade/js/bodybuilding.js?v=10",
-            "./arcade/js/workout-challenge.js": "./arcade/js/workout-challenge.js?v=10",
-            "./arcade/js/fitness-adventure.js": "./arcade/js/fitness-adventure.js?v=10",
-            "./arcade/js/character.js": "./arcade/js/character.js?v=10",
-            "./arcade/js/glb-character.js": "./arcade/js/glb-character.js?v=10",
-            "./arcade/js/economy.js": "./arcade/js/economy.js?v=10",
-            "./arcade/js/audio-synth.js": "./arcade/js/audio-synth.js?v=10"
+            "./arcade/js/arcade-shell.js": "./arcade/js/arcade-shell.js?v=11",
+            "./arcade/js/gym-simulator.js": "./arcade/js/gym-simulator.js?v=11",
+            "./arcade/js/bodybuilding.js": "./arcade/js/bodybuilding.js?v=11",
+            "./arcade/js/workout-challenge.js": "./arcade/js/workout-challenge.js?v=11",
+            "./arcade/js/fitness-adventure.js": "./arcade/js/fitness-adventure.js?v=11",
+            "./arcade/js/character.js": "./arcade/js/character.js?v=11",
+            "./arcade/js/glb-character.js": "./arcade/js/glb-character.js?v=11",
+            "./arcade/js/economy.js": "./arcade/js/economy.js?v=11",
+            "./arcade/js/audio-synth.js": "./arcade/js/audio-synth.js?v=11"
         }
     }
     </script>
     <!-- NOTE (per-game upgrade, 2026-12-09): the import-map entries above
-         version every arcade module (?v=10). The service worker is
+         version every arcade module (?v=11). The service worker is
          cache-first, and unversioned module URLs let a new HTML page run
          stale JS indefinitely after a deploy (seen live after PR #98:
          new title/H1 but the old Gym module with "coming soon" treadmill).
          A new deploy bumps ?v= in this map, the script/CSS links below
          and sw.js together, so old and new code can never mix. -->
-    <script type="module" src="arcade/js/arcade-shell.js?v=10"></script>
+    <script type="module" src="arcade/js/arcade-shell.js?v=11"></script>
 
 <script type="application/ld+json">
 {
@@ -208,9 +208,13 @@
 </nav>
 
 <main id="arcade-stage">
-<section id="panel-gym-simulator" class="game-panel panel-active" role="tabpanel" aria-labelledby="tab-gym-simulator" aria-label="Gym Simulator">
-<div id="game-frame">
-<canvas id="game-canvas"></canvas>
+<!-- Shared HUD (rebuild 2026-12-09): this used to live inside the Gym
+     panel's #game-frame, so the Bodybuilding / Workout Challenge /
+     Fitness Adventure tabs had no coins, level, music pill, mute,
+     settings or fullscreen. It now sits above the active panel as a
+     shared toolbar (static, not overlaid on the frame, so it can never
+     cover a game's own HUD pills). The "?" Help button reopens the
+     active game's instructions overlay. -->
 <div id="hud">
 <span id="hud-coins">0</span>
 <span id="hud-level">Level 1</span>
@@ -219,7 +223,11 @@
 <button type="button" id="btn-mute" class="hud-btn" aria-label="Mute sound" title="Mute"><i class="fas fa-volume-up" aria-hidden="true"></i></button>
 <button type="button" id="btn-fullscreen" class="hud-btn" aria-label="Toggle fullscreen" title="Fullscreen"><i class="fas fa-expand" aria-hidden="true"></i></button>
 <button type="button" id="btn-settings" class="hud-btn" aria-label="Open settings" title="Settings"><i class="fas fa-cog" aria-hidden="true"></i></button>
+<button type="button" id="btn-help" class="hud-btn" aria-label="Show instructions" title="Help">?</button>
 </div>
+<section id="panel-gym-simulator" class="game-panel panel-active" role="tabpanel" aria-labelledby="tab-gym-simulator" aria-label="Gym Simulator">
+<div id="game-frame">
+<canvas id="game-canvas"></canvas>
 <div id="loading-screen" class="overlay">
 <div>
 <p id="loading-text">Loading Gym Empire Arcade&hellip;</p>
@@ -239,9 +247,9 @@
 </ul>
 <div id="gym-challenges">
 <p>Daily challenges &mdash; finish a set on the named machine:</p>
-<button type="button" class="btn-ghost" data-challenge-tier="1">Start: 30 Dumbbell Curls</button>
-<button type="button" class="btn-ghost" data-challenge-tier="2">Start: 30 Bench Presses</button>
-<button type="button" class="btn-ghost" data-challenge-tier="3">Start: 30 Squats</button>
+<button type="button" class="btn-ghost" data-challenge-tier="1">Start: 10 curls in 30 s</button>
+<button type="button" class="btn-ghost" data-challenge-tier="2">Start: 10 bench presses in 25 s</button>
+<button type="button" class="btn-ghost" data-challenge-tier="3">Start: 10 squats in 25 s</button>
 </div>
 <button type="button" id="btn-play" class="btn-primary">Play</button>
 </div>
@@ -251,8 +259,17 @@
 <div class="rep-col">
 <p><span id="rep-count">Reps: 0 / 10</span></p>
 <p id="rep-feedback" aria-live="polite"></p>
+<!-- Rhythm window (rebuild 2026-12-09): the green zone is the 0.4–1.8 s
+     rhythm window, the gold marker is the gap before the last rep. -->
+<div id="rep-timing" class="overlay-hidden"><div id="rep-timing-bar"><span id="rep-timing-window"></span><span id="rep-timing-marker"></span></div><span id="rep-timing-streak"></span></div>
+<!-- Timed-challenge countdown (rebuild 2026-12-09). -->
+<p id="challenge-countdown" class="overlay-hidden"></p>
 </div>
-<svg id="rep-ring" viewBox="0 0 120 120" role="img" aria-label="Rep progress ring"><circle cx="60" cy="60" r="52"></circle><circle cx="60" cy="60" r="52"></circle></svg>
+<!-- Rep progress ring (rebuild 2026-12-09): the two circles now carry
+     ids — the old markup had the id on the <svg>, so the shell's
+     getTotalLength() call hit the svg (no such method) and the ring
+     never filled. -->
+<div id="rep-ring-wrap"><svg id="rep-ring-svg" viewBox="0 0 120 120" role="img" aria-label="Rep progress ring"><circle id="rep-ring-bg" cx="60" cy="60" r="52"></circle><circle id="rep-ring-fg" cx="60" cy="60" r="52"></circle></svg></div>
 <button type="button" id="btn-rep" class="btn-primary">Rep</button>
 <button type="button" id="btn-finish-set" class="btn-ghost">Finish set</button>
 </div>
@@ -285,6 +302,11 @@
   </div>
 
 </div>
+<!-- Daily goals bar (rebuild 2026-12-09): the Calories/Sets goal rows
+     used to be appended inside #exercise-panel, whose no-wrap flex
+     overflowed at 390 px and pushed the rep counter off-frame. They
+     now live in their own bar below the frame, full width. -->
+<div id="gym-goals-bar"></div>
 </section>
 
 <section id="panel-bodybuilding" class="game-panel" role="tabpanel" aria-labelledby="tab-bodybuilding" aria-label="Bodybuilding">
@@ -356,7 +378,7 @@
   <div class="game-frame wc-frame" id="wc-frame">
     <canvas id="canvas-workout-challenge" class="wc-canvas" aria-label="Extreme Workout Challenge game area"></canvas>
 
-    <div class="wc-hud" aria-live="polite">
+    <div class="wc-hud">
       <span class="wc-hud-item wc-score" id="wc-score">Score: 0 &bull; Total: 0</span>
       <span class="wc-hud-item wc-combo" id="wc-combo">Combo &mdash;</span>
       <span class="wc-hud-item wc-timer" id="wc-timer">&mdash;</span>
@@ -407,9 +429,9 @@
   <div class="game-frame fa-frame">
     <canvas id="canvas-fitness-adventure" aria-label="Fitness Adventure game area"></canvas>
 
-    <div class="fa-hud" aria-live="polite">
+    <div class="fa-hud">
       <span class="fa-pill fa-distance-pill" title="Distance run">🏃 <span id="fa-distance">0 m</span></span>
-      <span class="fa-pill fa-milestone-pill" title="Next distance milestone"><span id="fa-milestone">Next: 250 m</span></span>
+      <span class="fa-pill" title="Next distance milestone"><span id="fa-milestone">Next: 250 m</span></span>
       <span class="fa-pill fa-coins-pill" title="Coins collected this run">🪙 <span id="fa-coins">0</span></span>
       <span class="fa-pill fa-hearts-pill" title="Hearts left" aria-label="Hearts left"><span id="fa-hearts">♥♥♥</span></span>
       <span class="fa-pill fa-theme-pill" title="Course theme"><span id="fa-theme">Park</span></span>
@@ -425,6 +447,7 @@
       <h2 id="fa-instructions-title">Fitness Adventure</h2>
       <p><strong>Goal:</strong> run as far as you can through the park, the gym street and the track. Jump the cones, hurdles, benches, puddles, dumbbell racks and kettlebells — 3 hits and the run is over.</p>
       <p><strong>Coins:</strong> gold coins are worth +1 coin each, protein shakes +5 coins. Coins go straight into your shared arcade wallet.</p>
+      <p><strong>Power-ups:</strong> grab the discs after 200 m — <strong>Shield</strong> absorbs one hit, <strong>Magnet</strong> pulls coins to you for 8 s, <strong>&times;2</strong> doubles every coin for 10 s.</p>
       <p><strong>Desktop:</strong> Space / ↑ / W to jump. <strong>Mobile:</strong> tap the JUMP button or tap the game area.</p>
       <p class="fa-howto-note">Every 250 m the course changes and the pace picks up. Grab shakes for a speed glow!</p>
       <button id="btn-play-fitness-adventure" class="fa-btn-primary" type="button">▶ Start running</button>

@@ -23,7 +23,9 @@ import { loadCoins, addCoins } from './economy.js';
 const SAVE_KEY = 'ge_gym_adventure';
 const LEADERBOARD_KEY = 'ge_gym_fa_leaderboard'; // top 5 runs (additive, round 2)
 const LEADERBOARD_MAX = 5;
-const POWERUP_AFTER_M = 300; // power-ups only after 300 m
+const POWERUP_AFTER_M = 200; // power-ups only after 200 m (was 300 m —
+// the PR #103 live test's best run was 148 m, so a 300 m gate made the
+// guaranteed first power-up unreachable in a typical run)
 const POWERUP_CHANCE = 0.125; // ~1 in 8 coin-arc spawns
 const MAGNET_MS = 8000;
 const DOUBLE_MS = 10000;
@@ -43,7 +45,10 @@ const INVULN_MS = 1200;
 const SHAKE_GLOW_MS = 3000;
 const MAX_PARTICLES = 140;
 const DOUBLE_LANDING_MARGIN = 60; // px of landing room beyond the jump range
+const JUMP_BUFFER_MS = 120; // a jump pressed this long before landing still fires on touchdown
+const COYOTE_MS = 80; // (reserved — the runner never leaves the ground except by jumping, so the buffer covers the real case)
 const MIN_SPAWN_INTERVAL_S = 0.75; // seconds of travel between spawns, min
+const ENDGAME_AT_M = 2000; // past here the spawn interval tightens one more step (see _nextSpawnDelay)
 
 // Course themes, cycled every 250 m: park -> gym street -> track.
 const THEMES = [
@@ -75,6 +80,11 @@ const STAGES = [
   { name: 'Steady Pace', min: 250, doubles: false, hardTypes: true, interval: 0.95 },
   { name: 'Tempo', min: 750, doubles: true, hardTypes: true, interval: 0.85 },
   { name: 'Sprint Finish', min: 1500, doubles: true, hardTypes: true, interval: 0.75 },
+  // Rebuild 2026-12-09 (F-10): the curve was flat past 1500 m — a 2000 m+
+  // run (needed to unlock Iron) played identically to a 1500 m run.
+  // Iron Pace tightens the spawn interval one more step (via
+  // _nextSpawnDelay's endgame factor) so the endgame keeps escalating.
+  { name: 'Iron Pace', min: 2500, doubles: true, hardTypes: true, interval: 0.75 },
 ];
 
 // Unlockable runners — cosmetic only (no speed/stat advantage, so a
@@ -199,9 +209,20 @@ export class FitnessAdventureGame {
     this._magnetUntil = 0;
     this._doubleUntil = 0;
     // Round 2 enhancement: the first power-up of a run is guaranteed —
-    // the first coin-arc spawn after 300 m is a power-up, not coins
+    // the first coin-arc spawn after 200 m is a power-up, not coins
     // (see _spawnPattern). Reset per run in _resetRun.
     this._powerUpGiven = false;
+    // Rebuild 2026-12-09 (F-01): jump input buffer — timestamp of the
+    // last jump press, fired on landing if it arrived within
+    // JUMP_BUFFER_MS. 0 = no press buffered.
+    this._jumpBufferAt = 0;
+    // Rebuild 2026-12-09 (F-10): set when a shield absorbs a hit — the
+    // 'shield-save' achievement reads it at run end.
+    this._shieldSaved = false;
+    // Rebuild 2026-12-09 (D-05): cached sky gradient, rebuilt only when
+    // the theme or the canvas height changes (was one allocation/frame).
+    this._bgGrad = null;
+    this._bgGradKey = '';
 
     // Reused scratch boxes — no per-frame allocation in the hot loop.
     this._pbox = { x: 0, y: 0, w: 0, h: 0 };
@@ -474,8 +495,11 @@ export class FitnessAdventureGame {
         (this.shakesRun > 0 ? ' (' + this.shakesRun + (this.shakesRun === 1 ? ' shake' : ' shakes') + ')' : '');
     }
     if (this._els['fa-go-best']) {
+      // Rebuild 2026-12-09 (D-04): getState().score was computed every
+      // frame but never displayed anywhere — it now reads on the
+      // game-over line (distance + coins × 10).
       this._els['fa-go-best'].textContent = 'Best: ' + Math.floor(this.save.best) + ' m · Stage: ' +
-        STAGES[this.stageIndex].name;
+        STAGES[this.stageIndex].name + ' · Score: ' + Math.floor(this.score);
     }
     if (this._els['fa-new-best']) {
       const isNew = this._lastRunWasBest;
@@ -592,6 +616,10 @@ export class FitnessAdventureGame {
     this._magnetUntil = 0;
     this._doubleUntil = 0;
     this._powerUpGiven = false; // round 2 enhancement: first power-up of the run not yet given
+    this._jumpBufferAt = 0; // rebuild 2026-12-09 (F-01): no press buffered at run start
+    this._shieldSaved = false; // rebuild 2026-12-09 (F-10): no shield save yet this run
+    this._bgGrad = null; // rebuild 2026-12-09 (D-05): gradient cache reset with the run
+    this._bgGradKey = '';
     this.player.x = Math.max(56 * s, w * 0.18);
     this.player.w = 40 * s;
     this.player.h = 58 * s;
@@ -643,10 +671,24 @@ export class FitnessAdventureGame {
 
   jump() {
     if (this.state !== 'running' || this.paused) return false;
+    // Rebuild 2026-12-09 (F-01): input buffer (general runner practice;
+    // no Phaser 3 example demonstrates it — verified by grep). A press
+    // up to JUMP_BUFFER_MS before landing is remembered and fires on
+    // touchdown instead of being swallowed — the classic "I pressed it!"
+    // case, which used to waste the jump entirely.
+    this._jumpBufferAt = this._now || 0;
     if (!this.player.grounded) return false; // single jump only — no double jump
+    return this._doJump();
+  }
+
+  // The actual jump, shared by the immediate press and the buffered
+  // landing fire. Returns false if the run ended between press and fire.
+  _doJump() {
+    if (this.state !== 'running' || this.paused) return false;
     this.player.vy = -JUMP_VELOCITY * this._s;
     this.player.grounded = false;
-    this._sfx('rep');
+    this._jumpBufferAt = 0;
+    this._sfx('jump');
     this._burst(this.player.x + this.player.w / 2, this._groundY, '#d6d3d1', 8);
     if (this._hintJumpActive) {
       this._hintJumpActive = false;
@@ -744,14 +786,21 @@ export class FitnessAdventureGame {
   // always has time to land and jump again.
   _nextSpawnDelay() {
     const stage = STAGES[this.stageIndex];
-    const interval = Math.max(stage.interval, MIN_SPAWN_INTERVAL_S);
+    let interval = Math.max(stage.interval, MIN_SPAWN_INTERVAL_S);
+    // Rebuild 2026-12-09 (F-10): endgame step — past 2000 m the
+    // interval tightens 10% (0.75 s → 0.675 s), so the run to unlock
+    // Iron keeps getting denser instead of playing flat from 1500 m.
+    if (this.distance >= ENDGAME_AT_M) interval *= 0.9;
     return rand(interval, interval + 0.45) * this.speed;
   }
 
   _spawnPattern() {
     const s = this._s;
     const w = this._cssW();
-    const x = w + 80;
+    // Rebuild 2026-12-09 (F-11c): wider spawn offset on narrow screens —
+    // at 390 px the approach was ~400 px (≈1.06 s warning at max mobile
+    // speed vs ≈1.6 s on desktop); +200 px brings it to ≈1.4 s.
+    const x = w + (w < 500 ? 200 : 80);
     const stage = STAGES[this.stageIndex];
     const roll = Math.random();
     if (roll < 0.52) {
@@ -765,7 +814,7 @@ export class FitnessAdventureGame {
         // through it on the way up and down at every speed).
         const top = Math.max(this._groundY - def.h * s - 96 * s, this._groundY - 150 * s);
         // Round 2 (F1): ~1 in 8 coin arcs is a power-up instead, only
-        // after 300 m, never two on screen at once. It sits at the arc
+        // after 200 m, never two on screen at once. It sits at the arc
         // centre, so the same reachability rules apply as for coins.
         // Round 2 enhancement: the FIRST power-up of a run is
         // guaranteed — the first coin-arc spawn after 300 m is always a
@@ -903,22 +952,34 @@ export class FitnessAdventureGame {
     // Round 2 (F2): every 500 m (every second 250 m milestone) also pays
     // +10 coins, with the banner sub naming the bonus. The 250 m steps
     // keep the banner/confetti only — no coins.
+    // Rebuild 2026-12-09 (F-06): the bonus used to REPLACE the sub-line,
+    // so the player lost the theme/stage name exactly on bonus
+    // milestones, and the toast just said "500 m!" with no "+10". The
+    // banner sub now keeps the theme/stage name AND names the bonus,
+    // and the toast says "+10 coins". Milestones also get a sound —
+    // 'success' for a plain 250 m theme change, 'perfect' for a 500 m
+    // bonus (the 500 m step used to reuse the single-coin 'coin' cue,
+    // which reads as "one coin", not "bonus").
     while (this.distance >= this._nextMilestone) {
       const m = this._nextMilestone;
       this._nextMilestone += MILESTONE_EVERY;
       this._themeIndex = (this._themeIndex + 1) % THEMES.length;
       let sub = THEMES[this._themeIndex].name + ' · ' + STAGES[this.stageIndex].name;
+      let toast = m + ' m!';
       if (m % 500 === 0) {
         this.coinsRun += 10;
         this.save.totalCoinsEarned += 10;
         const total = addCoins(10);
         this.hooks.onCoins(total);
-        this._sfx('coin');
-        sub = 'Milestone bonus +10 coins';
+        this._sfx('perfect');
+        sub = 'Milestone bonus +10 coins · ' + sub;
+        toast = m + ' m! +10 coins';
+      } else {
+        this._sfx('success');
       }
       this._banner = { text: m + ' m!', sub: sub, until: now + 1600 };
       this._confetti();
-      this._toast(m + ' m!');
+      this._toast(toast);
       if (this._els['fa-theme']) this._els['fa-theme'].textContent = THEMES[this._themeIndex].name;
     }
     this._checkAchievements();
@@ -954,6 +1015,12 @@ export class FitnessAdventureGame {
         this._landAt = now;
         this._sfx('thud');
         this._burst(p.x + p.w / 2, this._groundY, '#d6d3d1', 8);
+        // Rebuild 2026-12-09 (F-01): consume a buffered jump press —
+        // a press that arrived up to JUMP_BUFFER_MS before this landing
+        // fires now, so an early press is never wasted.
+        if (this._jumpBufferAt && now - this._jumpBufferAt <= JUMP_BUFFER_MS) {
+          this._doJump();
+        }
       }
     }
 
@@ -1027,10 +1094,13 @@ export class FitnessAdventureGame {
           this._hitObstacle(now);
         }
       } else if (!e.taken) {
-        const cx = e.x + e.w / 2;
-        const cy = e.y + e.h / 2;
-        const near = cx > box.x - 6 && cx < box.x + box.w + 6 &&
-          cy > box.y - 6 && cy < box.y + box.h + 6;
+        // Rebuild 2026-12-09 (F-08): AABB overlap (the same _overlaps
+        // helper the obstacles use), not a centre-point test — a coin
+        // whose edge visibly touches the runner now counts, with a
+        // 6 px grace so grazing still feels fair.
+        const ex = e.x - 6, ey = e.y - 6, ew = e.w + 12, eh = e.h + 12;
+        const near = ex < box.x + box.w && ex + ew > box.x &&
+          ey < box.y + box.h && ey + eh > box.y;
         if (near) {
           e.taken = true;
           if (e.kind === 'coin') this._collectCoin(e, now);
@@ -1049,8 +1119,11 @@ export class FitnessAdventureGame {
     // cannot hit twice.
     if (this._shield) {
       this._shield = false;
+      this._shieldSaved = true; // Rebuild 2026-12-09 (F-10): 'shield-save' achievement
       this._invulnUntil = now + INVULN_MS;
-      this._sfx('thud');
+      // Rebuild 2026-12-09 (F-03): a shield absorb is a good event — it
+      // gets the 'perfect' chime, not the same 'thud' as losing a heart.
+      this._sfx('perfect');
       this._burst(this.player.x + this.player.w / 2, this.player.y + this.player.h / 2, '#38bdf8', 12);
       this._toast('Shield absorbed the hit!');
       this._updateHud(true);
@@ -1058,7 +1131,11 @@ export class FitnessAdventureGame {
     }
     this.hearts -= 1;
     this._invulnUntil = now + INVULN_MS;
-    this._sfx('thud');
+    // Rebuild 2026-12-09 (F-03): losing a heart gets its own 'hurt' cue
+    // — landing also plays 'thud', so the two were indistinguishable
+    // by ear (audio/Web Audio/play sound on keypress.js: one distinct
+    // sound per action).
+    this._sfx('hurt');
     this._burst(this.player.x + this.player.w / 2, this.player.y + this.player.h / 2, '#ef4444', 10);
     this._toast(this.hearts > 0 ? 'Ouch! ' + this.hearts + (this.hearts === 1 ? ' heart' : ' hearts') + ' left' : 'Run over!');
     this._updateHud(true);
@@ -1078,26 +1155,42 @@ export class FitnessAdventureGame {
     this._ring(e.x + e.w / 2, e.y + e.h / 2, '#fbbf24');
     // Round 2 (X3): the first coin completes onboarding (+5, once).
     this._onboardingSuccess('coin');
+    this._popCoins();
     this._updateHud(true);
+  }
+
+  // Rebuild 2026-12-09 (F-09): coin-pill pop on collect, matching the
+  // juice WC's combo pill and BB's points got in PR #103 (same ge-pop
+  // keyframes; the reduced-motion query already disables it).
+  _popCoins() {
+    const el = this._els['fa-coins'];
+    if (!el) return;
+    el.classList.remove('ge-pop');
+    void el.offsetWidth; // restart the animation
+    el.classList.add('ge-pop');
   }
 
   // Round 2 (F1): shield / magnet / double-coins pickup.
   _collectPowerUp(e, now) {
+    // Rebuild 2026-12-09 (F-05/F-10): power-ups get the distinct
+    // 'perfect' chime instead of 'success' (which shake and heart also
+    // use), and the first power-up of a run earns its own achievement.
+    this._earn('first-powerup', 'First power-up');
     if (e.type === 'shield') {
       this._shield = true;
-      this._sfx('success');
+      this._sfx('perfect');
       this._burst(e.x + e.w / 2, e.y + e.h / 2, '#38bdf8', 12);
       this._ring(e.x + e.w / 2, e.y + e.h / 2, '#38bdf8');
       this._toast('Shield up — absorbs one hit!');
     } else if (e.type === 'magnet') {
       this._magnetUntil = now + MAGNET_MS;
-      this._sfx('success');
+      this._sfx('perfect');
       this._burst(e.x + e.w / 2, e.y + e.h / 2, '#f43f5e', 12);
       this._ring(e.x + e.w / 2, e.y + e.h / 2, '#f43f5e');
       this._toast('Coin magnet — 8 s!');
     } else { // 'double'
       this._doubleUntil = now + DOUBLE_MS;
-      this._sfx('success');
+      this._sfx('perfect');
       this._burst(e.x + e.w / 2, e.y + e.h / 2, '#f59e0b', 12);
       this._ring(e.x + e.w / 2, e.y + e.h / 2, '#f59e0b');
       this._toast('Double coins — 10 s!');
@@ -1138,21 +1231,34 @@ export class FitnessAdventureGame {
     this.state = 'over';
     this._resolveRun('over');
     this._sfx('fail');
+    // Rebuild 2026-12-09: stop the music behind the game-over overlay —
+    // the run is over, so the 132 BPM tune should not keep looping
+    // under the panel (and the ♪ pill should not claim music is
+    // playing). Run again / tab switch restarts it via the shell.
+    const audio = this.hooks.audio;
+    if (audio && typeof audio.stopMusic === 'function') {
+      try { audio.stopMusic(); } catch (err) { /* ignore */ }
+    }
     this.hooks.onCoins(loadCoins());
     this._showGameOver();
     this.pause();
   }
 
+  // Rebuild 2026-12-09 (F-10): achievement earning, shared by the
+  // per-frame check below and by one-off events (_collectPowerUp).
+  _earn(id, text) {
+    if (this._achieved.has(id)) return;
+    this._achieved.add(id);
+    this._saveAll();
+    if (!this._disposed) this.hooks.onAchievement(id, text);
+  }
+
   _checkAchievements() {
-    const earn = (id, text) => {
-      if (this._achieved.has(id)) return;
-      this._achieved.add(id);
-      this._saveAll();
-      if (!this._disposed) this.hooks.onAchievement(id, text);
-    };
-    if (this.distance >= 500) earn('first-500', 'First 500 m run');
-    if (this.distance >= 1000) earn('club-1000', '1,000 m club');
-    if (this.shakesRun >= 10) earn('shakes-10', '10 shakes in one run');
+    if (this.distance >= 500) this._earn('first-500', 'First 500 m run');
+    if (this.distance >= 1000) this._earn('club-1000', '1,000 m club');
+    if (this.distance >= 2000) this._earn('club-2000', '2,000 m club');
+    if (this.shakesRun >= 10) this._earn('shakes-10', '10 shakes in one run');
+    if (this._shieldSaved) this._earn('shield-save', 'Shield save');
   }
 
   _pushParticle(pt) {
@@ -1217,7 +1323,14 @@ export class FitnessAdventureGame {
       this._lastHudDistance = d;
       if (this._els['fa-distance']) this._els['fa-distance'].textContent = d + ' m';
       if (this._els['fa-milestone']) {
-        this._els['fa-milestone'].textContent = 'Next: ' + Math.floor(this._nextMilestone) + ' m';
+        // Rebuild 2026-12-09 (F-07): the run-250 mission only moved
+        // when a run ended — mid-run the pill now shows live progress
+        // ("Next: 250 m · 137/250") so the daily mission feels live.
+        // No mission-rule change: progress still resolves at run end.
+        const next = Math.floor(this._nextMilestone);
+        this._els['fa-milestone'].textContent = this.state === 'running'
+          ? 'Next: ' + next + ' m · ' + d + '/' + next
+          : 'Next: ' + next + ' m';
       }
     }
     if (force || this.coinsRun !== this._lastHudCoins) {
@@ -1285,10 +1398,17 @@ export class FitnessAdventureGame {
     const h = this._cssH();
     const s = this._s;
     const theme = THEMES[this._themeIndex];
-    const sky = ctx.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, theme.skyTop);
-    sky.addColorStop(1, theme.skyBottom);
-    ctx.fillStyle = sky;
+    // Rebuild 2026-12-09 (D-05): cache the sky gradient per theme +
+    // height — it was one createLinearGradient allocation per frame.
+    const gradKey = this._themeIndex + ':' + h;
+    if (!this._bgGrad || this._bgGradKey !== gradKey) {
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, theme.skyTop);
+      sky.addColorStop(1, theme.skyBottom);
+      this._bgGrad = sky;
+      this._bgGradKey = gradKey;
+    }
+    ctx.fillStyle = this._bgGrad;
     ctx.fillRect(0, 0, w, h);
     this._calls++;
 
@@ -1678,7 +1798,12 @@ export class FitnessAdventureGame {
       ctx.font = 'bold ' + Math.round(10 * s) + 'px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'bottom';
-      ctx.fillText('SHAKE ' + Math.ceil(frac * SHAKE_GLOW_MS / 1000) + 's', x + w / 2, topY - 6 * s);
+      // Rebuild 2026-12-09 (F-11a): clamp the label below the HUD band —
+      // at full jump on a short frame the runner's head passes ~10 px
+      // from the canvas top and the label went behind the HUD pills.
+      // (The 3/4 portrait frame at ≤480 px is the main fix; this is the
+      // safety net for the 16:9 frame.)
+      ctx.fillText('SHAKE ' + Math.ceil(frac * SHAKE_GLOW_MS / 1000) + 's', x + w / 2, Math.max(topY - 6 * s, 56 * s));
       this._calls += 3;
     }
 
@@ -1768,12 +1893,21 @@ export class FitnessAdventureGame {
   }
 
   // Round 2 (F1): HUD timer chips for the timed power-ups, same pattern
-  // as the shake SHAKE Ns timer (canvas-drawn, top-left). Shield has no
-  // timer — its ring on the runner is the indicator.
+  // as the shake SHAKE Ns timer (canvas-drawn).
+  // Rebuild 2026-12-09 (F-02): the chips were drawn at y = 10*s — the
+  // exact band the .fa-hud pills cover (z-index 20 over the canvas) —
+  // so magnet/double time was invisible. They now draw at y = 56*s,
+  // below the HUD band, and the shield gets a chip too (its ring on the
+  // runner used to be the only indicator). The dead DOM .fa-power-chips
+  // rules in games.css were deleted with this change — the canvas chips
+  // are the one implementation.
   _drawPowerTimers(ctx) {
     const s = this._s;
     const now = this._now || 0;
     const chips = [];
+    if (this._shield) {
+      chips.push({ label: '🛡 Shield', color: '#38bdf8' });
+    }
     if (now < this._magnetUntil) {
       chips.push({ label: '🧲 ' + Math.ceil((this._magnetUntil - now) / 1000) + 's', color: '#f43f5e' });
     }
@@ -1781,7 +1915,7 @@ export class FitnessAdventureGame {
       chips.push({ label: '✖2 ' + Math.ceil((this._doubleUntil - now) / 1000) + 's', color: '#f59e0b' });
     }
     let cx = 10 * s;
-    const cy = 10 * s;
+    const cy = 56 * s;
     for (const chip of chips) {
       const w = (chip.label.length * 8 + 16) * s;
       const h = 24 * s;
@@ -1839,16 +1973,21 @@ export class FitnessAdventureGame {
     ctx.fillStyle = 'rgba(10,22,40,0.85)';
     const bw = 260 * s;
     const bh = 64 * s;
-    this._rr(ctx, w / 2 - bw / 2, this._cssH() * 0.22, bw, bh, 12 * s);
+    // Rebuild 2026-12-09 (F-11a): the banner sat at 0.22 × h — on a
+    // 219 px-tall 16:9 phone frame that is ~48 px, inside the two-row
+    // HUD band. Floor it at 66 px so it clears the HUD (and the toast)
+    // on short frames; on tall frames 0.22 × h still wins.
+    const by = Math.max(this._cssH() * 0.22, 66);
+    this._rr(ctx, w / 2 - bw / 2, by, bw, bh, 12 * s);
     ctx.fill();
     ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold ' + Math.round(26 * s) + 'px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(b.text, w / 2, this._cssH() * 0.22 + bh * 0.36);
+    ctx.fillText(b.text, w / 2, by + bh * 0.36);
     ctx.fillStyle = '#e2e8f0';
     ctx.font = Math.round(13 * s) + 'px sans-serif';
-    ctx.fillText(b.sub, w / 2, this._cssH() * 0.22 + bh * 0.72);
+    ctx.fillText(b.sub, w / 2, by + bh * 0.72);
     ctx.globalAlpha = 1;
     this._calls += 3;
   }

@@ -37,8 +37,8 @@ const CAL_PER_REP = 0.4; // kcal credited per counted rep (game estimate)
 const CAL_GOAL_KCAL = 100; // daily calorie goal for the HUD bar (G3)
 const SETS_GOAL_N = 5; // daily sets goal for the HUD bar (G3)
 const CONFETTI_MAX = 120; // preallocated confetti pool (G2)
-const CONFETTI_BURST = 60; // particles fired per celebration
-const CONFETTI_LIFE = 1.5; // seconds each particle lives (G2)
+const CONFETTI_BURST = 80; // particles fired per celebration (rebuild: bigger/longer so a set-complete burst is visible in screenshots, not gone in 1.5 s)
+const CONFETTI_LIFE = 2.5; // seconds each particle lives (G2)
 const SPRINT_MULT = 1.6; // double-tap sprint speed multiplier (G5)
 const SPRINT_MS = 3000; // sprint duration
 const SPRINT_COOLDOWN_MS = 5000; // cooldown after a sprint ends
@@ -129,22 +129,35 @@ export class GymSimulator {
     this._rafId = 0;
     this._lastT = 0;
 
-    // Player state
+    // Player state — spawn facing north-west (benches, squat rack,
+    // dumbbell rack): the first thing a new player sees is usable
+    // equipment, not the yoga mat and the south wall. camYaw -3π/4 looks
+    // NW (camYaw 0 looks +z/south). Rebuild 2026-12-09.
     this.pos = new THREE.Vector3(0, 0, 1.6);
-    this.charYaw = 0;
-    this.camYaw = 0;
+    this.charYaw = -Math.PI * 3 / 4;
+    this.camYaw = -Math.PI * 3 / 4;
     this.camPitch = 0.18;
     this.moveVec = { x: 0, y: 0 };
     this._keys = new Set();
     this._vy = 0;
     this._grounded = true;
     this._wasJumping = false;
+    this._moveEase = 0; // eased speed factor (0..1) — see _updateMovement
+    this._lastMX = 0; // last movement direction (for the glide-out)
+    this._lastMZ = 0;
 
     // Exercise / challenge state
     this.exercising = null; // { equipment, clip, reps, total, anchor }
     this.challenge = null;  // { tier, def, startedAt }
     this.pendingChallenge = null;
     this._achieved = new Set();
+    this._activeAnchor = null; // anchor of the set in progress (bench 1 vs 2)
+    this._repAnimUntil = 0; // end of the one rep cycle a Rep press starts
+    this._tmSprintUntil = 0; // end of the treadmill sprint-burst rate
+    this._tmRate = 0; // current treadmill clip rate (1.8 run / 2.6 sprint)
+    this._lastRepGapMs = 0; // gap before the last rep (rhythm window UI)
+    this._challengeRemainingShown = -1;
+    this._lastEmptyInteractAt = 0; // throttle for the E-in-empty-space hint
 
     // Interaction / zones
     this._anchors = [];
@@ -152,9 +165,17 @@ export class GymSimulator {
     this._promptKey = null;
     this._lastZoneToast = 0;
     this._benchPadGroup = null;
+    this._benchBarbell = null;
+    this._bench2Barbell = null;
+    this._squatBarbell = null;
+    this._beltTex = null; // scrolling treadmill-belt texture (or null)
+    this._anchorMarkers = null; // beacon rings + floating markers
 
-    // FPS stats
-    this._frameTimes = []; // ms, last ~5 s
+    // FPS stats: fixed 256-slot ring (no per-frame allocation, no
+    // Array.shift() trim) — the rolling window for adaptive quality.
+    this._frameTimes = new Array(256).fill(0); // ms, last ~256 frames
+    this._frameTimeCount = 0; // valid slots in the ring
+    this._frameTimeIdx = 0; // next slot to overwrite
     this._frameTimeSum = 0; // running sum — no per-frame reduce()
     this._lastFrameMs = 16.7;
     this._lowFpsSince = 0; // rAF timestamp when avg FPS first dropped < 28
@@ -181,8 +202,7 @@ export class GymSimulator {
     // G1: refs to the moving weight groups (built in _buildEquipment).
     this._benchBarbell = null; // bench-1 barbell group
     this._squatBarbell = null; // squat-rack barbell group
-    this._dumbbellPair = null; // dumbbell pair staged at the rack
-    this._weightsBaseY = { bench: 0.98, squat: 1.45, dumbbell: 0.32 };
+    this._weightsBaseY = { bench: 0.98, squat: 1.45 };
     this._repPhase = 0; // 0..1 phase of the current rep clip
     this._repClipDur = 1.5; // seconds per rep of the current clip
     // G2: preallocated confetti pool (InstancedMesh + fixed records).
@@ -253,11 +273,13 @@ export class GymSimulator {
       // save) loads as 0 for today, never as an error.
       if (st.calToday && typeof st.calToday === 'object') this.settings.calToday = st.calToday;
       if (st.setsToday && typeof st.setsToday === 'object') this.settings.setsToday = st.setsToday;
-      // G6: old saves (a settings record with no tutorialDone field) skip
-      // the tutorial — only a brand-new player (no settings record at all)
-      // gets the guided intro. A stored boolean is honoured as-is.
+      // G6: a settings record with no tutorialDone field means the
+      // player never finished the intro (not that they skipped it) —
+      // run the guided intro. It completes in seconds by playing
+      // normally (move → interact → first rep). A stored boolean is
+      // honoured as-is.
       if (typeof st.tutorialDone === 'boolean') this.settings.tutorialDone = st.tutorialDone;
-      else this.settings.tutorialDone = true;
+      else this.settings.tutorialDone = false;
     } else {
       // No settings record yet: brand-new player, tutorial runs (G6).
       this.settings.tutorialDone = false;
@@ -412,18 +434,24 @@ export class GymSimulator {
         note.textContent = 'Game estimate, not a real measurement.';
         try { note.style.cssText = 'font-size:11px;opacity:.75;margin:2px 0 0;'; calRow.appendChild(note); } catch (e) { /* ignore */ }
       }
-      const panel = this._el('exercise-panel');
-      if (panel) {
+      const bar = this._el('gym-goals-bar');
+      if (bar) {
         try {
           const wrap = this._makeEl('div');
           if (wrap) {
             wrap.id = 'gym-goals';
             wrap.appendChild(calRow);
             wrap.appendChild(setsRow);
-            panel.appendChild(wrap);
+            bar.appendChild(wrap);
           }
-        } catch (e) { /* panel append failed — objectives rows below still work */ }
+        } catch (e) { /* goals-bar append failed — objectives rows below still work */ }
       }
+      // Rebuild 2026-12-09: the goal rows used to be appended INSIDE
+      // #exercise-panel, whose min-content (~640 px) overflowed a 390 px
+      // frame and pushed the rep counter off-frame. They now live in the
+      // goals bar under the frame; the panel keeps only the rep counter,
+      // ring and buttons. The overlay's objectives list carries the same
+      // rows (separate nodes) for the instructions screen.
       const list = this._el('gym-objectives');
       if (list) {
         try {
@@ -485,10 +513,21 @@ export class GymSimulator {
     el.id = 'gym-streak-countdown';
     el.textContent = '';
     try {
-      el.style.cssText = 'display:none;position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(251,191,36,.92);color:#111827;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;z-index:5;pointer-events:none;white-space:nowrap;';
-      const host = (this.canvas && this.canvas.parentElement) || (typeof document !== 'undefined' ? document.body : null);
-      if (host && host.appendChild) host.appendChild(el);
-      else return;
+      // Rebuild 2026-12-09: the pill used to sit at the top of the frame
+      // under the HUD (z 5 vs HUD z 20) — on a phone it hid behind the
+      // wrapped HUD buttons. It now lives in the goals bar under the
+      // frame, where it is always visible; the frame-absolute position
+      // is only a fallback if the goals bar is missing.
+      const bar = this._el('gym-goals-bar');
+      if (bar && bar.appendChild) {
+        el.style.cssText = 'display:none;background:rgba(251,191,36,.92);color:#111827;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap;';
+        bar.appendChild(el);
+      } else {
+        el.style.cssText = 'display:none;position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(251,191,36,.92);color:#111827;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;z-index:5;pointer-events:none;white-space:nowrap;';
+        const host = (this.canvas && this.canvas.parentElement) || (typeof document !== 'undefined' ? document.body : null);
+        if (host && host.appendChild) host.appendChild(el);
+        else return;
+      }
     } catch (e) { return; }
     this._streakEl = el;
   }
@@ -520,6 +559,13 @@ export class GymSimulator {
 
   _trySprint(now) {
     if (now < this._sprintCooldownUntil) return false;
+    // Deliberate sprint only (rebuild 2026-12-09): never within 3 m of a
+    // machine — the accidental case is repositioning taps at an anchor,
+    // which used to fire a 3 s 1.6x sprint into/through the machine.
+    // Sprinting is for crossing the open hall, not for fine positioning.
+    for (const a of this._anchors) {
+      if (Math.hypot(this.pos.x - a.pos.x, this.pos.z - a.pos.z) < 3) return false;
+    }
     this._sprintUntil = now + SPRINT_MS;
     this._sprintCooldownUntil = now + SPRINT_MS + SPRINT_COOLDOWN_MS;
     this._sfx('click');
@@ -678,12 +724,17 @@ export class GymSimulator {
     this._buildGoalRows(); // G3
     this._buildStreakEl(); // G4
     this._buildSprintBar(); // G5
+    this._buildAnchorBeacons(); // Rebuild 2026-12-09: machines really glow now
     // G5: joystick double-tap listener (second listener; the shell owns
     // the joystick's movement handling and is untouched by this).
+    // Stored on the instance so stop() can remove it — the old anonymous
+    // listener accumulated one per re-boot and a single tap fired N times.
     try {
       const joy = this._el('joystick');
       if (joy && joy.addEventListener) {
-        joy.addEventListener('touchstart', () => { this.onJoystickTap(); }, { passive: true });
+        this._joystickEl = joy;
+        this._onJoystickTapBound = function () { this.onJoystickTap(); }.bind(this);
+        joy.addEventListener('touchstart', this._onJoystickTapBound, { passive: true });
       }
     } catch (e) { /* no joystick in this DOM — desktop path still works */ }
 
@@ -774,7 +825,13 @@ export class GymSimulator {
   // ---------- scene ----------
 
   _buildLights() {
-    // 1 directional shadow light + 1 hemisphere light. Nothing else.
+    // Layered lighting (rebuild 2026-12-09): a warm point light over the
+    // bench area + a cool fill from the windows, on top of the directional
+    // + hemisphere base (three.js webgl_lights_physical pattern: point +
+    // hemisphere + directional together). The ceiling strips and windows
+    // are MeshBasic planes that only *look* emissive, so these point
+    // lights do the actual shaping. Kept modest so the hall cannot blow
+    // out — the base lights already carry the exposure.
     this.dirLight = new THREE.DirectionalLight(0xfff2dd, 2.2);
     this.dirLight.position.set(4, 6.5, 2.5);
     this.dirLight.castShadow = true;
@@ -787,6 +844,12 @@ export class GymSimulator {
     this.dirLight.shadow.bias = -0.0005;
     this.scene.add(this.dirLight);
     this.scene.add(new THREE.HemisphereLight(0xdfeaf2, 0x3a3f45, 1.0));
+    const benchLight = new THREE.PointLight(0xffd9a0, 8, 7, 2);
+    benchLight.position.set(-3.5, 3.2, -2);
+    this.scene.add(benchLight);
+    const windowLight = new THREE.PointLight(0x9fd8ff, 6, 8, 2);
+    windowLight.position.set(4.5, 3.0, 0.5);
+    this.scene.add(windowLight);
   }
 
   _floorTexture() {
@@ -933,6 +996,23 @@ export class GymSimulator {
     const plateMat = new THREE.MeshStandardMaterial({ color: 0x2b3440, roughness: 0.5, metalness: 0.6 });
     const padMat = new THREE.MeshStandardMaterial({ color: 0x22364f, roughness: 0.8 });
     const beltMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.9 });
+    // Treadmill belt scroll (rebuild 2026-12-09): a striped canvas
+    // texture on the belt; _updateTreadmill offsets it with the distance
+    // so the belt visibly moves under the runner instead of standing
+    // still while the character "runs". beltMat is used only by the belt.
+    try {
+      const bc = document.createElement('canvas');
+      bc.width = 16; bc.height = 64;
+      const bctx = bc.getContext('2d');
+      bctx.fillStyle = '#111827'; bctx.fillRect(0, 0, 16, 64);
+      bctx.fillStyle = '#243449'; bctx.fillRect(0, 0, 16, 10);
+      const beltTex = new THREE.CanvasTexture(bc);
+      beltTex.wrapS = THREE.RepeatWrapping;
+      beltTex.wrapT = THREE.RepeatWrapping;
+      beltTex.repeat.set(1, 4);
+      beltMat.map = beltTex;
+      this._beltTex = beltTex;
+    } catch (e) { /* canvas unavailable — belt stays static */ }
 
     const addMesh = (geo, mat, shadow) => {
       const m = new THREE.Mesh(geo, mat);
@@ -1054,28 +1134,21 @@ export class GymSimulator {
     }
     rack.castShadow = true;
     this.scene.add(rack);
-    // G1: a dumbbell pair staged just in front of the rack, in its own
-    // group so curls can lift it ~0.25 m on the rep phase.
-    this._dumbbellPair = new THREE.Group();
-    this._dumbbellPair.position.set(-5.15, this._weightsBaseY.dumbbell, 1.13);
-    const pairGeo = mergeGeometries([
-      cyl(0.02, 0.02, 0.34, 8, 0, 0, 0, 0, 0, Math.PI / 2),
-      cyl(0.09, 0.09, 0.05, 12, -0.16, 0, 0, 0, 0, Math.PI / 2),
-      cyl(0.09, 0.09, 0.05, 12, 0.16, 0, 0, 0, 0, Math.PI / 2),
-    ]);
-    for (const pz of [-0.13, 0.13]) {
-      const db = new THREE.Mesh(pairGeo, plateMat);
-      db.position.z = pz;
-      db.castShadow = true;
-      this._dumbbellPair.add(db);
-    }
-    this.scene.add(this._dumbbellPair);
+    // Rebuild 2026-12-09: the staged dumbbell pair that used to float
+    // here (~0.9 m from the character, bobbing in mid-air on curls) is
+    // gone — the character now holds a dumbbell in each hand during
+    // curls (character.js / glb-character.js), so the rack keeps only
+    // its 12 instanced dumbbells.
     this._addCollider(-5.9, -4.7, 0.7, 2.3);
     this._anchors.push({
       id: 'dumbbell', equipment: 'dumbbell', clip: 'curl',
       pos: new THREE.Vector3(-4.3, 0, 1.5),
       exercisePos: new THREE.Vector3(-4.3, 0, 1.5), facingYaw: -Math.PI / 2,
       prompt: 'Press E — Dumbbell Curl',
+      // Wider prompt radius than the other machines (rebuild 2026-12-09):
+      // the rack is against the west wall, so the extra range is all
+      // usable floor — and the live test never saw the prompt at 1.6 m.
+      promptDist: 2.0,
     });
 
     // ---- Plate tree (instanced plates), east wall ----
@@ -1110,12 +1183,24 @@ export class GymSimulator {
       prompt: 'Treadmill — run!',
     });
 
-    // ---- Bench 2 barbell + plates (visual parity with bench 1) ----
-    addMesh(cyl(0.025, 0.025, 1.8, 8, 3.5, 0.98, -2, 0, 0, Math.PI / 2), steel);
-    addMesh(mergeGeometries([
-      cyl(0.16, 0.16, 0.05, 14, 3.5 - 0.72, 0.98, -2, 0, 0, Math.PI / 2),
-      cyl(0.16, 0.16, 0.05, 14, 3.5 + 0.72, 0.98, -2, 0, 0, Math.PI / 2),
-    ]), plateMat);
+    // ---- Bench 2 barbell in its own group (rebuild 2026-12-09) ----
+    // Bench 1's barbell already lived in a group; bench 2's was static
+    // geometry, so a set on bench 2 dipped the barbell on bench 1, 7 m
+    // away, while the bar over the player's chest never moved.
+    this._bench2Barbell = new THREE.Group();
+    this._bench2Barbell.position.set(3.5, this._weightsBaseY.bench, -2);
+    const bench2Bar = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.8, 8), steel);
+    bench2Bar.rotation.z = Math.PI / 2;
+    bench2Bar.castShadow = true;
+    this._bench2Barbell.add(bench2Bar);
+    for (const px of [-0.72, 0.72]) {
+      const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.05, 14), plateMat);
+      plate.rotation.z = Math.PI / 2;
+      plate.position.x = px;
+      plate.castShadow = true;
+      this._bench2Barbell.add(plate);
+    }
+    this.scene.add(this._bench2Barbell);
 
     // ---- Kettlebell row (east wall) + medicine balls (yoga mat) ----
     const tealMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.7 });
@@ -1252,12 +1337,15 @@ export class GymSimulator {
     posingSign.rotation.y = Math.PI;
     this.scene.add(posingSign);
     const cardioTint = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.6, 2.0),
+      new THREE.PlaneGeometry(1.2, 1.0),
       new THREE.MeshStandardMaterial({ color: 0x2dd4bf, transparent: true, opacity: 0.18, roughness: 0.9 })
     );
     cardioTint.name = 'zone-tint-cardio';
     cardioTint.rotation.x = -Math.PI / 2;
-    cardioTint.position.set(4.7, 0.009, 2.5);
+    // Rebuild 2026-12-09: the tint marks the locked bike corner only
+    // (same rect as _zones), not the whole annex — the treadmill belt
+    // under the old tint is a free machine.
+    cardioTint.position.set(3.85, 0.009, 2.95);
     cardioTint.receiveShadow = true;
     this.scene.add(cardioTint);
     const posingTint = new THREE.Mesh(
@@ -1270,7 +1358,14 @@ export class GymSimulator {
     posingTint.receiveShadow = true;
     this.scene.add(posingTint);
     this._zones = [
-      { id: 'cardio', minX: 3.5, maxX: 5.9, minZ: 1.7, maxZ: 3.3, price: 500, label: 'Cardio Zone' },
+      // Rebuild 2026-12-09: the cardio rect used to cover the whole east
+      // annex (3.5–5.9 × 1.7–3.3), including the treadmill belt and its
+      // approach — so the "Cardio Zone is locked" toast fired on the walk
+      // to a free machine. It now hugs the bike corner only (the bike is
+      // the locked thing, at 3.9, 2.9); the treadmill approach (4.2, 2.5)
+      // and belt (x ≥ 4.7) are outside it. The floor text + wall sign
+      // still label the whole annex as the cardio zone.
+      { id: 'cardio', minX: 3.5, maxX: 4.2, minZ: 2.6, maxZ: 3.3, price: 500, label: 'Cardio Zone' },
       { id: 'posing', minX: -5.9, maxX: -3.5, minZ: 2.2, maxZ: 3.8, price: 1000, label: 'Posing Room' },
     ];
   }
@@ -1278,6 +1373,44 @@ export class GymSimulator {
   // Visual payoff for unlocked zones: a stationary bike appears in the
   // cardio zone, a mirror + platform in the posing room. Built once per
   // unlock, including for saves that already own the unlock at init.
+  // Anchor beacons (rebuild 2026-12-09): a pulsing floor ring + a
+  // floating marker above every machine anchor. The tutorial used to say
+  // "walk to the glowing rack" but nothing glowed — now the racks really
+  // do glow, and a pending challenge brightens its target's beacon so the
+  // player can find the machine instead of timing out (live-test P0:
+  // the dumbbell challenge was never reached because the rack could not
+  // be found). Markers are unlit MeshBasic so they read in any light.
+  _buildAnchorBeacons() {
+    if (!this.scene) return;
+    this._anchorMarkers = [];
+    const ringGeo = new THREE.RingGeometry(0.42, 0.55, 32);
+    const markGeo = new THREE.OctahedronGeometry(0.12);
+    for (const a of this._anchors) {
+      const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x14b8a6, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(a.pos.x, 0.02, a.pos.z);
+      this.scene.add(ring);
+      const mark = new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.85 }));
+      mark.position.set(a.pos.x, 2.0, a.pos.z);
+      this.scene.add(mark);
+      this._anchorMarkers.push({ anchor: a, ring: ring, mark: mark, phase: Math.random() * Math.PI * 2 });
+    }
+  }
+
+  _updateAnchorBeacons(t) {
+    if (!this._anchorMarkers) return;
+    const now = t / 1000;
+    for (const m of this._anchorMarkers) {
+      const target = this.pendingChallenge && this.pendingChallenge.equipment === m.anchor.equipment;
+      const tutorial = !this.pendingChallenge && this._tutorialStep === 2;
+      const boost = target ? 1.6 : (tutorial ? 1.4 : 1);
+      const pulse = 0.5 + 0.3 * Math.sin(now * 2.4 + m.phase);
+      m.ring.material.opacity = Math.min(0.95, pulse * boost);
+      m.mark.position.y = 2.0 + 0.12 * Math.sin(now * 2.4 + m.phase);
+      m.mark.material.opacity = Math.min(1, (0.65 + 0.25 * Math.sin(now * 2.4 + m.phase)) * boost);
+    }
+  }
+
   _applyUnlockVisuals() {
     if (!this.scene) return;
     if (!this._unlockGroup) {
@@ -1329,20 +1462,30 @@ export class GymSimulator {
 
   // Motion follows the existing exercise clip phase — no new animation
   // system. phase 0/1 = rest; phase 0.5 = the middle of the rep.
-  // Bench/squat barbells dip 0.15 m; the dumbbell pair rises 0.25 m.
-  // With no equipment (or an unknown one) every weight returns to rest.
+  // Bench barbells dip 0.25 m (a real press, not the old 0.15 m bob);
+  // the squat barbell tracks the body's dip. With no equipment (or an
+  // unknown one) every weight returns to rest.
   _animateWeights(phase, equipment) {
     const p = Number.isFinite(phase) ? phase : 0;
     const s = Math.sin(Math.PI * Math.max(0, Math.min(1, p)));
+    // Bench: dip only the barbell over the bench being used (rebuild
+    // 2026-12-09 — bench 2 used to move bench 1's barbell). The active
+    // anchor is recorded by _startExercise.
+    const onBench2 = this._activeAnchor && this._activeAnchor.id === 'bench2';
     if (this._benchBarbell) {
-      this._benchBarbell.position.y = this._weightsBaseY.bench + (equipment === 'bench' ? -0.15 * s : 0);
+      this._benchBarbell.position.y = this._weightsBaseY.bench + (equipment === 'bench' && !onBench2 ? -0.25 * s : 0);
+    }
+    if (this._bench2Barbell) {
+      this._bench2Barbell.position.y = this._weightsBaseY.bench + (equipment === 'bench' && onBench2 ? -0.25 * s : 0);
     }
     if (this._squatBarbell) {
-      this._squatBarbell.position.y = this._weightsBaseY.squat + (equipment === 'squat' ? -0.15 * s : 0);
+      // The bar tracks the body's dip (-0.38 m at the bottom of the
+      // squat, the same value as character.js) instead of a fixed
+      // 0.15 m, so it stays on the shoulders through the whole rep.
+      this._squatBarbell.position.y = this._weightsBaseY.squat + (equipment === 'squat' ? -0.38 * s : 0);
     }
-    if (this._dumbbellPair) {
-      this._dumbbellPair.position.y = this._weightsBaseY.dumbbell + (equipment === 'dumbbell' ? 0.25 * s : 0);
-    }
+    // The staged dumbbell pair is gone (rebuild 2026-12-09): the
+    // character now holds a dumbbell in each hand during curls.
   }
 
   // ---------- G2: set-complete confetti ----------
@@ -1356,7 +1499,7 @@ export class GymSimulator {
     for (let i = 0; i < CONFETTI_MAX; i++) {
       this._confettiParts.push({ x: 0, y: -10, z: 0, vx: 0, vy: 0, vz: 0, life: 0, active: false });
     }
-    const geo = new THREE.PlaneGeometry(0.06, 0.09);
+    const geo = new THREE.PlaneGeometry(0.09, 0.13);
     const mat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide });
     const mesh = new THREE.InstancedMesh(geo, mat, CONFETTI_MAX);
     mesh.frustumCulled = false;
@@ -1481,6 +1624,14 @@ export class GymSimulator {
   stop() {
     this.pause();
     this._clearTutorialPulse();
+    // Remove the joystick double-tap listener added by init() (rebuild
+    // 2026-12-09: the old anonymous listener was never removed, so one
+    // accumulated per re-boot and a single tap fired N times).
+    if (this._joystickEl && this._onJoystickTapBound && this._joystickEl.removeEventListener) {
+      try { this._joystickEl.removeEventListener('touchstart', this._onJoystickTapBound); } catch (e) { /* ignore */ }
+    }
+    this._joystickEl = null;
+    this._onJoystickTapBound = null;
     this.canvas.removeEventListener('pointerdown', this._onPointerDown);
     window.removeEventListener('pointermove', this._onPointerMove);
     window.removeEventListener('pointerup', this._onPointerUp);
@@ -1605,24 +1756,17 @@ export class GymSimulator {
 
   setQuality(q) {
     const next = q === 'low' || q === 'medium' ? q : 'high';
-    const prevAntialias = this._antialias;
     this.quality = next;
     this.settings.quality = next;
     this._saveAll();
-    // Antialias is fixed at renderer creation: recreate only if it changes.
-    if (this.renderer && (next === 'low') !== !prevAntialias) {
-      try {
-        const old = this.renderer;
-        this._createRenderer(next);
-        old.dispose();
-        this._applyQuality();
-        this._onResize();
-      } catch (e) {
-        this.quality = prevAntialias ? 'high' : 'low';
-      }
-    } else {
-      this._applyQuality();
-    }
+    // Rebuild 2026-12-09: no renderer re-creation here. The old code
+    // rebuilt the whole WebGLRenderer whenever antialias changed — i.e.
+    // exactly when the adaptive step-down fires on a struggling phone,
+    // the heaviest possible quality switch mid-game. _applyQuality
+    // (pixel-ratio cap + shadow toggle) is the cheap step-down and is all
+    // the adaptive path needs; antialias stays as created.
+    this._antialias = next !== 'low';
+    this._applyQuality();
   }
 
   _applyQuality() {
@@ -1650,8 +1794,8 @@ export class GymSimulator {
   // step down one level (high → medium → low), persist it and toast.
   // Never auto-raises.
   _adaptQuality(now) {
-    if (this.quality === 'low' || this._frameTimes.length < 10) return;
-    const avg = this._frameTimeSum / this._frameTimes.length;
+    if (this.quality === 'low' || this._frameTimeCount < 10) return;
+    const avg = this._frameTimeSum / this._frameTimeCount;
     const fps = 1000 / Math.max(avg, 0.01);
     if (fps < 28) {
       if (!this._lowFpsSince) {
@@ -1661,8 +1805,10 @@ export class GymSimulator {
       if (now - this._lowFpsSince >= 4000) {
         const next = this.quality === 'high' ? 'medium' : 'low';
         this._lowFpsSince = 0;
-        this._frameTimes.length = 0; // drop stale slow frames after stepping down
+        this._frameTimeCount = 0; // drop stale slow frames after stepping down
         this._frameTimeSum = 0;
+        this._frameTimes.fill(0);
+        this._frameTimeIdx = 0;
         this.setQuality(next);
         this.hooks.onToast('Graphics lowered to keep play smooth');
       }
@@ -1692,11 +1838,33 @@ export class GymSimulator {
     if (this._keys.has('KeyD') || this._keys.has('ArrowRight')) ix += 1;
     const len = Math.hypot(ix, iy);
     if (len > 1) { ix /= len; iy /= len; }
-    if (len < 0.01) {
+    const moving = len >= 0.01;
+    const sin = Math.sin(this.camYaw);
+    const cos = Math.cos(this.camYaw);
+    // fwd = (sin, cos); camera-right is -x at camYaw 0 (camera looks
+    // +z): the strafe vector must point screen-right, so D moves right,
+    // A moves left. Scalar math — no per-frame object allocations.
+    let mx = 0;
+    let mz = 0;
+    if (moving) {
+      mx = sin * iy - cos * ix;
+      mz = cos * iy + sin * ix;
+      this._lastMX = mx;
+      this._lastMZ = mz;
+    }
+    // Ease the speed toward its target (three.js pointer-lock damping
+    // pattern, misc_controls_pointerlock): movement accelerates out of
+    // rest and glides to a stop along the last direction instead of
+    // starting/stopping instantly. The old code applied full speed the
+    // frame a key was pressed and zero the frame it was released.
+    const target = moving ? 1 : 0;
+    this._moveEase += (target - this._moveEase) * (1 - Math.exp(-dt / 0.09));
+    if (this._moveEase < 0.02) {
+      this._moveEase = 0;
       if (this._grounded) this.character.setClip('idle');
       return;
     }
-    if (!this._moved) {
+    if (moving && !this._moved) {
       this._moved = true;
       this._tutorialHint('moved');
       // G6 step 1 completes on the real action: actually moving.
@@ -1708,22 +1876,19 @@ export class GymSimulator {
     const slow = (this._keys.has('ShiftLeft') || this._keys.has('ShiftRight')) ? 0.55 : 1;
     const sprinting = slow === 1 && this._isSprinting(performance.now());
     const speedMult = slow !== 1 ? slow : (sprinting ? SPRINT_MULT : 1);
-    const sin = Math.sin(this.camYaw);
-    const cos = Math.cos(this.camYaw);
-    // fwd = (sin, cos); camera-right is -x at camYaw 0 (camera looks
-    // +z): the strafe vector must point screen-right, so D moves right,
-    // A moves left. Scalar math — no per-frame object allocations.
-    const mx = sin * iy - cos * ix;
-    const mz = cos * iy + sin * ix;
-    this.pos.x += mx * WALK_SPEED * speedMult * dt;
-    this.pos.z += mz * WALK_SPEED * speedMult * dt;
+    // Gliding out after release: keep the last direction, eased down.
+    if (!moving) { mx = this._lastMX; mz = this._lastMZ; }
+    this.pos.x += mx * WALK_SPEED * speedMult * this._moveEase * dt;
+    this.pos.z += mz * WALK_SPEED * speedMult * this._moveEase * dt;
     this._resolveCollisions();
-    const targetYaw = Math.atan2(mx, mz);
-    let diff = targetYaw - this.charYaw;
-    while (diff > Math.PI) diff -= Math.PI * 2;
-    while (diff < -Math.PI) diff += Math.PI * 2;
-    this.charYaw += diff * Math.min(1, dt * 12);
-    if (this._grounded) this.character.setClip('walk');
+    if (moving) {
+      const targetYaw = Math.atan2(mx, mz);
+      let diff = targetYaw - this.charYaw;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      this.charYaw += diff * Math.min(1, dt * 12);
+      if (this._grounded) this.character.setClip('walk');
+    }
   }
 
   _resolveCollisions() {
@@ -1811,18 +1976,51 @@ export class GymSimulator {
     s = Math.max(0.05, Math.min(1, s));
     let px = tx + ox * s;
     let py = ty + oy * s;
-    const pz = tz + oz * s;
+    let pz = tz + oz * s; // let: the min-distance slide below may move it sideways
     // Min-distance guard: if the scaled camera is closer than 2.0 m to
-    // the target, raise it so the character stays fully framed.
+    // the target, the character no longer fits the frame. Raising the
+    // camera straight up (the old code, up to y≈3.5) gives a bird's-eye
+    // view against a wall — so instead slide the camera sideways along
+    // the wall, perpendicular to the view ray, until it is 2.0 m from
+    // the target. The camera still looks at the target, so the view
+    // swings slightly instead of going overhead (the standard
+    // third-person "slide along the obstruction" response). If neither
+    // slide direction fits (deep corner), fall back to a small raise
+    // plus a narrower FOV. The FOV eases toward its target so the zoom
+    // never snaps.
     const dx = px - tx;
     const dz = pz - tz;
     const dy = py - ty;
-    if (Math.hypot(dx, dy, dz) < 2.0) {
-      const horiz = Math.hypot(dx, dz);
-      const needY = Math.sqrt(Math.max(0, 2.0 * 2.0 - horiz * horiz));
-      py = Math.min(HALL.h - 0.45, ty + needY);
+    let d = Math.hypot(dx, dy, dz);
+    let close = d < 2.0;
+    if (close) {
+      const hl = Math.hypot(ox, oz) || 1;
+      const vx = -oz / hl;
+      const vz = ox / hl;
+      const need = Math.sqrt(Math.max(0, 2.0 * 2.0 - d * d));
+      for (const sign of [1, -1]) {
+        const cx = px + vx * need * sign;
+        const cz = pz + vz * need * sign;
+        if (Math.abs(cx) <= mx && Math.abs(cz) <= mz) {
+          px = cx;
+          pz = cz;
+          break;
+        }
+      }
+      d = Math.hypot(px - tx, py - ty, pz - tz);
+      close = d < 2.0;
+      if (close) {
+        py = Math.min(py + 0.5, HALL.h - 0.45);
+      }
     }
     py = Math.max(0.5, py);
+    if (this._fovCur === undefined) this._fovCur = this.camera.fov;
+    const wantFov = close ? 50 : 62;
+    this._fovCur += (wantFov - this._fovCur) * 0.2;
+    if (Math.abs(this.camera.fov - this._fovCur) > 0.05) {
+      this.camera.fov = this._fovCur;
+      this.camera.updateProjectionMatrix();
+    }
     this.camera.position.set(px, py, pz);
     this.camera.lookAt(tx, ty, tz);
   }
@@ -1873,6 +2071,18 @@ export class GymSimulator {
     if (a) {
       key = a.id;
       text = this._anchorPrompt(a);
+    } else if (this.pendingChallenge) {
+      // A challenge is waiting but no machine is near: point the player
+      // at it. Live test (PR #103): the dumbbell challenge "timed out"
+      // because the tester never found the rack — now the prompt shows
+      // the live distance and the beacon marks the machine.
+      const def = CHALLENGES[this.pendingChallenge.tier];
+      const target = def ? this._anchors.find(function (an) { return an.equipment === def.equipment; }) : null;
+      if (def && target) {
+        key = 'challenge-' + def.id;
+        const d = Math.hypot(this.pos.x - target.pos.x, this.pos.z - target.pos.z);
+        text = '🎯 Go to the ' + def.goTo + ' — ' + d.toFixed(1) + ' m';
+      }
     }
     if (key !== this._promptKey) {
       this._promptKey = key;
@@ -1884,17 +2094,10 @@ export class GymSimulator {
 
   _updateZones(now) {
     if (!this._zones) return;
-    // No locked-zone toast while exercising: the treadmill belt sits
-    // inside the cardio zone rect, so the toast fired every 4 s for the
-    // whole 30 s run (and the player stands still on the belt). That was
-    // the false toast seen live when a treadmill run started.
-    // NOTE: no proximity guard here — the whole cardio rect lies within
-    // the treadmill anchor's prompt radius (farthest corner 1.88 m <
-    // 1.9 m), so skipping the toast near the treadmill would silence
-    // the cardio upsell entirely. Standing in the locked zone (including
-    // on the walk up to the treadmill) still toasts, throttled to 4 s:
-    // the zone IS locked (the bike is not usable), so that toast is a
-    // genuine upsell, not a false one.
+    // No locked-zone toast while exercising: the treadmill run used to
+    // toast every 4 s for the whole 30 s (the old cardio rect contained
+    // the belt). The rect now hugs the bike corner only, and this guard
+    // stays as a backstop.
     if (this.exercising) return;
     for (const z of this._zones) {
       if (this.upgrades[z.id]) continue;
@@ -1910,7 +2113,17 @@ export class GymSimulator {
   interact() {
     if (this.exercising) return false;
     const a = this._nearestAnchor();
-    if (!a) return false;
+    if (!a) {
+      // Answer E in empty space (throttled to one hint per 2 s): silence
+      // teaches nothing, and a new player mashing E in the middle of the
+      // hall needs to know the teal rings mark the machines.
+      const now = performance.now();
+      if (now - (this._lastEmptyInteractAt || 0) > 2000) {
+        this._lastEmptyInteractAt = now;
+        this.hooks.onToast('Walk closer to a machine to train — the teal rings mark the spots');
+      }
+      return false;
+    }
     this._tutorialHint('interacted');
     // G6 step 2 completes on the real action: starting an exercise.
     if (this._tutorialStep === 2) this._advanceTutorial(3);
@@ -1930,6 +2143,11 @@ export class GymSimulator {
     // put them back (the belt spot is inside the treadmill collider).
     this._savedPos = this.pos.clone();
     this._savedCamYaw = this.camYaw;
+    // Rebuild 2026-12-09: mounting the belt stops all momentum (same
+    // glide-out reset as _startExercise).
+    this._moveEase = 0;
+    this._lastMX = 0;
+    this._lastMZ = 0;
     // Stand on the belt (belt centre x 5.0, top y 0.18), facing the room.
     this.pos.set(5.0, 0.18, 2.5);
     this.charYaw = anchor.facingYaw;
@@ -1938,14 +2156,24 @@ export class GymSimulator {
     this._treadmillStartedAt = performance.now();
     this._setStartedAt = this._treadmillStartedAt;
     this._tmNextMilestone = 50;
-    this.exercising = { equipment: 'treadmill', clip: 'walk', reps: 0, total: 100, label: 'Distance' };
+    // 30 s × 3.5 m/s = 105 m (rebuild 2026-12-09: the old total 100 made
+    // the panel read "Distance: 105 / 100" with ~1.5 s of the run left).
+    this.exercising = { equipment: 'treadmill', clip: 'walk', reps: 0, total: 105, label: 'Distance' };
     this.character.setClip('walk');
     this.character.setPhase(0);
+    // The treadmill "run" is a run, not a stroll (rebuild 2026-12-09):
+    // the walk clip plays at 1.8x so the legs read as running, and the
+    // belt texture scrolls with the distance (see _updateTreadmill).
+    if (typeof this.character.setPaused === 'function') this.character.setPaused(false);
+    if (typeof this.character.setRate === 'function') this.character.setRate(1.8);
+    this._tmRate = 1.8;
+    this._tmSprintUntil = 0;
     this._sfx('click');
     this.settings.usedEquipment.treadmill = true;
     this._saveAll();
     this._checkAchievement('all-equipment');
-    this.hooks.onExercise({ equipment: 'treadmill', label: 'Distance', reps: 0, total: 100, goals: this.getGoals() });
+    const tmPayload = this._exercisePayload();
+    if (tmPayload) this.hooks.onExercise(tmPayload);
   }
 
   _updateTreadmill(now) {
@@ -1953,9 +2181,16 @@ export class GymSimulator {
     if (!ex || ex.equipment !== 'treadmill') return;
     const elapsed = (now - this._treadmillStartedAt) / 1000;
     const distance = Math.floor(elapsed * 3.5 + (this._treadmillBonus || 0));
-    if (distance !== ex.reps) {
-      ex.reps = distance;
-      this.hooks.onExercise({ equipment: 'treadmill', label: 'Distance', reps: distance, total: 100, goals: this.getGoals() });
+    // The panel clamps at the 105 m total (sprint bursts can push the
+    // true distance past it; the reward still uses the true distance).
+    const shown = Math.min(distance, 105);
+    // Scroll the belt texture with the distance (one texture cycle per
+    // 1.4 m of belt, the belt's length).
+    if (this._beltTex) this._beltTex.offset.y = (distance / 1.4) % 1;
+    if (shown !== ex.reps) {
+      ex.reps = shown;
+      const tmPayload = this._exercisePayload();
+      if (tmPayload) this.hooks.onExercise(tmPayload);
     }
     if (distance >= this._tmNextMilestone) {
       this.hooks.onToast(this._tmNextMilestone + ' m — keep going!');
@@ -1974,12 +2209,37 @@ export class GymSimulator {
     }
   }
 
+  // Shared onExercise payload (rebuild 2026-12-09): the rhythm window
+  // and the challenge countdown ride along so the shell can show them —
+  // a timing mechanic the player cannot see is one they cannot use.
+  // repWindowMs is the 0.4–1.8 s rhythm window; repGapMs is the gap
+  // before the last rep; repStreak is the current rhythm streak.
+  _exercisePayload() {
+    const ex = this.exercising;
+    if (!ex) return null;
+    const p = { equipment: ex.equipment, reps: ex.reps, total: ex.total, goals: this.getGoals() };
+    if (ex.label) p.label = ex.label;
+    if (this.challenge) p.challengeRemainingS = Math.max(0, Math.ceil(this.challenge.def.seconds - (performance.now() - this.challenge.startedAt) / 1000));
+    if (ex.equipment !== 'treadmill') {
+      p.repWindowMs = [400, 1800];
+      p.repGapMs = this._lastRepGapMs || 0;
+      p.repStreak = this._repStreak || 0;
+    }
+    return p;
+  }
+
   _startExercise(anchor) {
     // P0: remember where the player stood / looked before the set. The
     // bench spot is INSIDE the bench collider, and camYaw is rotated to
     // frame the machine — both are restored by _endExercise.
     this._savedPos = this.pos.clone();
     this._savedCamYaw = this.camYaw;
+    // Rebuild 2026-12-09: mounting a machine stops all momentum — the
+    // eased glide-out must not carry the player after the set ends
+    // (it used to slide them back toward the machine they just left).
+    this._moveEase = 0;
+    this._lastMX = 0;
+    this._lastMZ = 0;
     this._setStartedAt = performance.now();
     this.pos.copy(anchor.exercisePos);
     this.pos.y = anchor.equipment === 'bench' ? 0.42 : 0;
@@ -1988,6 +2248,13 @@ export class GymSimulator {
     this.exercising = { equipment: anchor.equipment, clip: anchor.clip, reps: 0, total: SET_REPS, anchor: anchor };
     this.character.setClip(anchor.clip);
     this.character.setPhase(0);
+    // Rep-driven motion (rebuild 2026-12-09): hold the clip at its rest
+    // pose until the first Rep press — doRep unpauses it for exactly one
+    // rep cycle. _tick re-pauses at the end of the cycle.
+    if (typeof this.character.setPaused === 'function') this.character.setPaused(true);
+    this._activeAnchor = anchor;
+    this._repAnimUntil = 0;
+    this._lastRepGapMs = 0;
     // G1: the weight animation follows this clip's rep duration.
     this._repPhase = 0;
     this._repClipDur = CLIP_DUR[anchor.clip] || 1.5;
@@ -1999,11 +2266,13 @@ export class GymSimulator {
       this.challenge = { tier: this.pendingChallenge.tier, def: CHALLENGES[this.pendingChallenge.tier], startedAt: performance.now() };
       this.pendingChallenge = null;
       this._challengeWarned = false;
+      this._challengeRemainingShown = -1;
       this.hooks.onToast('Challenge started: ' + this.challenge.def.label);
     } else if (this.pendingChallenge) {
       this.hooks.onToast('Challenge needs the ' + CHALLENGES[this.pendingChallenge.tier].goTo + ' — this is the ' + (EQUIPMENT_LABEL[anchor.equipment] || anchor.equipment));
     }
-    this.hooks.onExercise({ equipment: anchor.equipment, reps: 0, total: SET_REPS, goals: this.getGoals() });
+    const startPayload = this._exercisePayload();
+    if (startPayload) this.hooks.onExercise(startPayload);
   }
 
   doRep() {
@@ -2012,6 +2281,9 @@ export class GymSimulator {
     // Treadmill: Rep is a sprint burst, not a counted rep.
     if (ex.equipment === 'treadmill') {
       this._treadmillBonus = (this._treadmillBonus || 0) + 3;
+      // Sprint burst: the run clip speeds up to 2.6x for 1 s (the _tick
+      // rate switch), so the burst is visible, not just +3 m.
+      this._tmSprintUntil = performance.now() + 1000;
       this._sfx('rep');
       return;
     }
@@ -2025,11 +2297,21 @@ export class GymSimulator {
     // streak; too fast or too slow restarts it at 1.
     const nowMs = performance.now();
     const gap = this._lastRepAt ? nowMs - this._lastRepAt : 0;
+    this._lastRepGapMs = gap;
     this._repStreak = (this._lastRepAt && gap >= 400 && gap <= 1800) ? this._repStreak + 1 : 1;
     this._lastRepAt = nowMs;
-    this.character.setPhase(0); // restart the rep animation
-    this._sfx('rep');
-    this.hooks.onExercise({ equipment: ex.equipment, reps: ex.reps, total: SET_REPS, goals: this.getGoals() });
+    // Rep-driven motion (rebuild 2026-12-09): unpause the clip for
+    // exactly one rep cycle — the motion is caused by this press, and
+    // the weights follow the same clock (_tick re-pauses at the end of
+    // the cycle). Between reps the character holds the rest pose.
+    this.character.setPhase(0);
+    if (typeof this.character.setPaused === 'function') this.character.setPaused(false);
+    this._repAnimUntil = nowMs + (this._repClipDur || 1.5) * 1000;
+    // Rhythmic reps rise in pitch with the streak (rebuild 2026-12-09):
+    // a steady rhythm sounds rewarding instead of identical every rep.
+    this._sfx('rep', { pitch: 1 + Math.min(0.5, Math.max(0, this._repStreak - 1) * 0.05) });
+    const repPayload = this._exercisePayload();
+    if (repPayload) this.hooks.onExercise(repPayload);
     this._checkAchievement('reps-100');
     // G6 step 3 completes on the real action: the first counted rep.
     // One-time +2 bonus coins immediately, via the existing coin path.
@@ -2090,12 +2372,13 @@ export class GymSimulator {
       this._fireConfetti();
       this._sfx('success');
       this.hooks.onCoins(this.coins);
+      // Short enough to read inside its 2.5 s life (rebuild 2026-12-09):
+      // reward + double-coins + best time. The rhythm/window detail lives
+      // in the panel and the streak pill, not in this toast.
       let setMsg = 'Set complete: +' + reward + ' coins';
-      if (rhythm) setMsg += ' (incl. +2 steady-rhythm bonus)';
-      if (doubled) setMsg += ' — double coins for switching machines!';
-      else if (windowOpen && ex.equipment === this._streakWindow.machine) setMsg += ' — same machine, normal coins';
-      else setMsg += ' — Double-coin window: 60 s — switch machines!';
-      if (isBest) setMsg += ' — new best ' + (EQUIPMENT_LABEL[ex.equipment] || ex.equipment) + ' set: ' + (setMs / 1000).toFixed(1) + ' s';
+      if (rhythm) setMsg += ' (incl. +2 steady-rhythm)';
+      if (doubled) setMsg += ' — double coins!';
+      if (isBest) setMsg += ' — new best ' + (setMs / 1000).toFixed(1) + ' s';
       this.hooks.onToast(setMsg);
       this.character.setLevel(this._levelFromReps());
       this._checkAchievement('first-workout');
@@ -2107,6 +2390,12 @@ export class GymSimulator {
 
   finishSet() {
     if (!this.exercising) return;
+    if (this.exercising.equipment === 'treadmill') {
+      // Ending a run early forfeits it: say so instead of silently
+      // paying nothing (the shell relabels the button "End run" while a
+      // treadmill run is live, so the player knows it is a run, not a set).
+      this.hooks.onToast('Run ended early — no coins for an unfinished run');
+    }
     if (this.challenge) {
       this.challenge = null;
       this.hooks.onToast('Challenge ended');
@@ -2120,6 +2409,21 @@ export class GymSimulator {
     // G1: every weight returns to its rest position on any exit path.
     this._repPhase = 0;
     this._animateWeights(0, null);
+    // Rebuild 2026-12-09: release the rep-driven hold and the treadmill
+    // run rate on every exit path, so the character never stays frozen
+    // in a rest pose or running at 1.8x after the set ends. Also stop
+    // all momentum: the player is put back where they stood, standing
+    // still — the glide-out must not slide them away from the spot.
+    this._repAnimUntil = 0;
+    this._tmSprintUntil = 0;
+    this._tmRate = 0;
+    this._moveEase = 0;
+    this._lastMX = 0;
+    this._lastMZ = 0;
+    this._activeAnchor = null;
+    this._challengeRemainingShown = -1;
+    if (typeof this.character.setPaused === 'function') this.character.setPaused(false);
+    if (typeof this.character.setRate === 'function') this.character.setRate(1);
     // P0 fix (all exit paths — set complete, Finish set, challenge
     // timeout, challenge complete): restore the pre-exercise position
     // and camera yaw saved by _startExercise/_startTreadmill. Without
@@ -2185,6 +2489,15 @@ export class GymSimulator {
   _updateChallenge(now) {
     if (!this.challenge) return;
     const elapsed = (now - this.challenge.startedAt) / 1000;
+    // Visible countdown (rebuild 2026-12-09): push the remaining seconds
+    // to the shell once per second so the player can pace the set instead
+    // of guessing from a "10 seconds left!" toast.
+    const remaining = Math.max(0, Math.ceil(this.challenge.def.seconds - elapsed));
+    if (remaining !== this._challengeRemainingShown) {
+      this._challengeRemainingShown = remaining;
+      const payload = this._exercisePayload();
+      if (payload) this.hooks.onExercise(payload);
+    }
     if (!this._challengeWarned && elapsed > this.challenge.def.seconds - 10) {
       this._challengeWarned = true;
       this.hooks.onToast('10 seconds left!');
@@ -2322,9 +2635,12 @@ export class GymSimulator {
   // ---------- stats / frame loop ----------
 
   getStats() {
-    const times = this._frameTimes;
-    const avg = times.length ? this._frameTimeSum / times.length : 16.7;
-    const worst = times.length ? Math.max.apply(null, times) : 16.7;
+    const n = this._frameTimeCount;
+    const avg = n ? this._frameTimeSum / n : 16.7;
+    let worst = 16.7;
+    for (let i = 0; i < n; i++) {
+      if (this._frameTimes[i] > worst) worst = this._frameTimes[i];
+    }
     return {
       fps: Math.round(1000 / Math.max(avg, 0.01)),
       fpsMin: Math.round(1000 / Math.max(worst, 0.01)),
@@ -2334,10 +2650,10 @@ export class GymSimulator {
     };
   }
 
-  _sfx(name) {
+  _sfx(name, opts) {
     const audio = this.hooks.audio;
     if (audio && typeof audio.play === 'function') {
-      try { audio.play(name); } catch (e) { /* ignore */ }
+      try { audio.play(name, opts); } catch (e) { /* ignore */ }
     }
   }
 
@@ -2351,14 +2667,22 @@ export class GymSimulator {
     // respawns the player at the hall entrance instead of freezing.
     if (!Number.isFinite(this.pos.x) || !Number.isFinite(this.pos.z)) {
       this.pos.set(0, 0, 1.6);
-      this.camYaw = 0;
+      this.camYaw = -Math.PI * 3 / 4; // same NW facing as the spawn
+      // Rebuild 2026-12-09: respawning also stops all momentum — the
+      // glide-out from before the bad position must not carry the
+      // player away from the entrance on the respawn frame.
+      this._moveEase = 0;
+      this._lastMX = 0;
+      this._lastMZ = 0;
     }
     this._lastFrameMs = dtMs;
-    this._frameTimes.push(dtMs);
-    this._frameTimeSum += dtMs;
-    while (this._frameTimes.length > 0 && this._frameTimeSum > 5000) {
-      this._frameTimeSum -= this._frameTimes.shift();
-    }
+    // Fixed ring buffer: overwrite the oldest slot, keep the running sum
+    // exact — no Array.shift() trim, no per-frame allocation.
+    const oldFt = this._frameTimes[this._frameTimeIdx];
+    this._frameTimes[this._frameTimeIdx] = dtMs;
+    this._frameTimeIdx = (this._frameTimeIdx + 1) % this._frameTimes.length;
+    if (this._frameTimeCount < this._frameTimes.length) this._frameTimeCount++;
+    this._frameTimeSum += dtMs - oldFt;
     this._adaptQuality(t);
 
     this._updateMovement(dt);
@@ -2369,10 +2693,35 @@ export class GymSimulator {
     this._updateZones(t);
     // G1: weights follow the current rep clip's phase (same clock as the
     // character's clip — rep duration per clip, phase reset by doRep).
+    // Rebuild 2026-12-09: the phase only advances during the one rep
+    // cycle a Rep press starts; between reps it holds at 0 (rest pose),
+    // so the motion on screen is caused by the press, not a free-running
+    // loop. The weights follow the same gate.
     if (this.exercising && this.exercising.equipment !== 'treadmill') {
-      this._repPhase = (this._repPhase + dt / (this._repClipDur || 1.5)) % 1;
-      this._animateWeights(this._repPhase, this.exercising.equipment);
+      const nowMs = performance.now();
+      if (this._repAnimUntil && nowMs < this._repAnimUntil) {
+        this._repPhase = (this._repPhase + dt / (this._repClipDur || 1.5)) % 1;
+        this._animateWeights(this._repPhase, this.exercising.equipment);
+      } else {
+        if (this._repAnimUntil) {
+          this._repAnimUntil = 0;
+          if (typeof this.character.setPaused === 'function') this.character.setPaused(true);
+        }
+        this._repPhase = 0;
+        this._animateWeights(0, this.exercising.equipment);
+      }
     }
+    // Treadmill: the run clip rate follows the sprint burst (1.8x run,
+    // 2.6x while a Rep burst is live), so a burst is visible.
+    if (this.exercising && this.exercising.equipment === 'treadmill') {
+      const rate = performance.now() < (this._tmSprintUntil || 0) ? 2.6 : 1.8;
+      if (rate !== this._tmRate) {
+        this._tmRate = rate;
+        if (typeof this.character.setRate === 'function') this.character.setRate(rate);
+      }
+    }
+    // Anchor beacons pulse (a pending challenge brightens its target).
+    this._updateAnchorBeacons(t);
     // G2/G4/G5: per-frame updates with no allocation.
     this._updateConfetti(dt);
     this._updateStreak(t);

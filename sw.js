@@ -1,5 +1,5 @@
 // Service Worker for GymTranning - Offline Caching
-const CACHE_NAME = 'gymtranning-v10';  // bumped: arcade enhancement round (versioned arcade assets ?v=10 — a new deploy can never serve mixed old/new code); old v9 cache is evicted on activate
+const CACHE_NAME = 'gymtranning-v11';  // bumped: arcade game-1 rebuild round (versioned arcade assets ?v=11 — a new deploy can never serve mixed old/new code); old v10 cache is evicted on activate
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -27,25 +27,25 @@ const STATIC_ASSETS = [
   '/logo_cropped.png',
   // Arcade Game 1 (precached so a fixed shell/game/CSS is never stale;
   // the ~2 MB Three.js vendor is NOT precached — it caches on demand).
-  // All arcade assets are versioned (?v=10, matching the import map in
+  // All arcade assets are versioned (?v=11, matching the import map in
   // gym-empire-arcade.html): the worker is cache-first, so only immutable
   // versioned URLs are safe to precache — unversioned URLs let a new HTML
   // page run stale JS indefinitely after a deploy (seen live after PR #98).
   '/gym-empire-arcade.html',
-  '/arcade/js/arcade-shell.js?v=10',
-  '/arcade/js/gym-simulator.js?v=10',
-  '/arcade/js/character.js?v=10',
-  '/arcade/js/economy.js?v=10',
-  '/arcade/js/audio-synth.js?v=10',
-  '/arcade/css/arcade.css?v=10',
+  '/arcade/js/arcade-shell.js?v=11',
+  '/arcade/js/gym-simulator.js?v=11',
+  '/arcade/js/character.js?v=11',
+  '/arcade/js/economy.js?v=11',
+  '/arcade/js/audio-synth.js?v=11',
+  '/arcade/css/arcade.css?v=11',
   // Arcade Games 2-4 + GLB character (precached so all four games work
   // offline on first load; the ~2 MB Three.js vendor still caches on demand).
-  '/arcade/js/bodybuilding.js?v=10',
-  '/arcade/js/workout-challenge.js?v=10',
-  '/arcade/js/fitness-adventure.js?v=10',
-  '/arcade/js/glb-character.js?v=10',
-  '/arcade/css/games.css?v=10',
-  '/arcade/models/casual-character.glb?v=10',
+  '/arcade/js/bodybuilding.js?v=11',
+  '/arcade/js/workout-challenge.js?v=11',
+  '/arcade/js/fitness-adventure.js?v=11',
+  '/arcade/js/glb-character.js?v=11',
+  '/arcade/css/games.css?v=11',
+  '/arcade/models/casual-character.glb?v=11',
   '/arcade/vendor/three/examples/jsm/loaders/GLTFLoader.js',
   '/arcade/vendor/three/examples/jsm/utils/SkeletonUtils.js',
   'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap',

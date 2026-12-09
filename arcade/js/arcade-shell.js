@@ -35,6 +35,11 @@ const CLEAR_SAVE_KEYS = [
   'ge_gym_adventure',
   'ge_gym_missions',
   'ge_gym_missions_meta',
+  // Rebuild 2026-12-09: the Fitness Adventure leaderboard and the Gym
+  // fastest-set records were missing — Clear Save left them behind, so
+  // a "cleared" save still showed old bests.
+  'ge_gym_fa_leaderboard',
+  'ge_gym_setstats',
 ];
 // Never cleared by "Clear save": ge_points, ge_best_fs, ge_best_fb.
 
@@ -156,6 +161,9 @@ let running = false; // a game was started (Play pressed) and not stopped
 let paused = false;
 let wasPlayingBeforeSettings = false;
 let exercising = false;
+let lastGymRepCount = -1; // rep count of the last onExercise pop (pop only on a new rep)
+let gymInstructionsShownThisSession = false; // Gym overlay: first boot only
+let settingsReturnFocus = null; // element to re-focus when settings closes
 let totalCoins = 0;
 let lastCoinsShown = -1;
 let lastLevelShown = -1;
@@ -375,14 +383,16 @@ function renderGymShop() {
 }
 
 // Enhancement (Worker A): subtle "♪ Music" pill in the HUD, visible
-// only while a background music loop is actually playing. Called from
-// updateHudCoins (runs on every coin change and on init) and from the
-// play/pause paths, so it never goes stale.
+// only while a background music loop is actually playing and not muted.
+// Called from updateHudCoins (runs on every coin change and on init) and
+// from the play/pause paths, so it never goes stale.
 function updateMusicIndicator() {
   const el = $('hud-music');
   if (!el) return;
   try {
-    el.hidden = !audio.isMusicPlaying();
+    // Rebuild 2026-12-09: the pill used to stay on while muted (the loop
+    // keeps "playing" with the master gain at 0) — hide it when muted.
+    el.hidden = !audio.isMusicPlaying() || audio.muted;
   } catch (_e) {
     el.hidden = true;
   }
@@ -654,6 +664,10 @@ function loadMissionState() {
       /* missions still render; progress clamps below */
     }
   }
+  // A truncated save (or an old one) can lack `claimed` entirely — default
+  // it before anything reads it, or every coin update that touches
+  // mission state throws.
+  if (!stored.claimed || typeof stored.claimed !== 'object') stored.claimed = {};
   return stored;
 }
 
@@ -804,7 +818,7 @@ function renderProgress() {
       ['Gym Simulator total reps', String(sim.totalReps || 0)],
       ['Gym Simulator best set times', setTimes || '—'],
       ['Bodybuilding best score', String(bb.bestScore || 0)],
-      ['Bodybuilding competitions won', String(bb.bestWin || 0)],
+      ['Bodybuilding competitions won', String(bb.compWins || 0)],
       ['Workout Challenge best round', String(wc.bestRound || 0) + ' pts'],
       ['Workout Challenge best total', String(wc.bestTotal || 0) + ' pts'],
       ['Workout Challenge day streak', String(wc.streak || 0)],
@@ -925,7 +939,10 @@ function makeHooks() {
       if (!panel) return;
       if (!state) {
         exercising = false;
+        lastGymRepCount = -1;
         hide(panel);
+        hide($('rep-timing'));
+        hide($('challenge-countdown'));
         updateGymObjectives();
         showGymChallenges();
         return;
@@ -936,7 +953,26 @@ function makeHooks() {
       const total = state.total || state.target || REPS_PER_SET;
       const label = state.label || 'Reps';
       const count = $('rep-count');
-      if (count) count.textContent = label + ': ' + reps + ' / ' + total;
+      if (count) {
+        count.textContent = label + ': ' + reps + ' / ' + total;
+        // Per-rep pop (rebuild 2026-12-09): the same scale-yoyo pop WC
+        // and BB got in PR #103 — the most-pressed button in the game
+        // finally answers visibly. Only on a new rep (the game also
+        // pushes onExercise once per second for the challenge countdown
+        // and per metre on the treadmill — those must not pop).
+        if (label !== 'Distance' && reps > lastGymRepCount) {
+          try {
+            count.classList.remove('ge-pop');
+            void count.offsetWidth;
+            count.classList.add('ge-pop');
+          } catch (_e) { /* ignore */ }
+        }
+        lastGymRepCount = reps;
+      }
+      // Finish-set relabel: on the treadmill the button ends a run, and
+      // the game says so instead of silently forfeiting it.
+      const finishBtn = $('btn-finish-set');
+      if (finishBtn) finishBtn.textContent = label === 'Distance' ? 'End run' : 'Finish set';
       const feedback = $('rep-feedback');
       if (feedback) {
         const remaining = total - reps;
@@ -954,20 +990,60 @@ function makeHooks() {
         }
       }
       updateGymObjectives();
-      const ring = $('rep-ring');
-      if (ring) {
+      // Rep progress ring (rebuild 2026-12-09): the old code called
+      // getTotalLength() on the <svg> itself (no such method) and read an
+      // 'r' attribute the svg lacks, so the ring never filled. The
+      // foreground circle now carries the id and the length comes from it.
+      const ringFg = $('rep-ring-fg');
+      if (ringFg) {
         let circumference = 0;
         try {
-          circumference = ring.getTotalLength();
+          circumference = ringFg.getTotalLength();
         } catch (_e) {
-          const r = parseFloat(ring.getAttribute('r') || '0');
+          const r = parseFloat(ringFg.getAttribute('r') || '0');
           circumference = 2 * Math.PI * r;
         }
         if (circumference > 0) {
-          ring.style.strokeDasharray = String(circumference);
-          ring.style.strokeDashoffset = String(
+          ringFg.style.strokeDasharray = String(circumference);
+          ringFg.style.strokeDashoffset = String(
             circumference * (1 - Math.min(1, reps / total))
           );
+        }
+      }
+      // Rhythm window (rebuild 2026-12-09): a thin timing bar under the
+      // rep count — the green zone is the 0.4–1.8 s rhythm window, the
+      // gold marker is the gap before the last rep, and the streak counts
+      // consecutive in-window reps. Hidden on the treadmill.
+      const timing = $('rep-timing');
+      if (timing) {
+        if (state.repWindowMs && state.repWindowMs.length === 2) {
+          show(timing);
+          const scale = 2000; // ms across the whole bar
+          const win = $('rep-timing-window');
+          if (win) {
+            win.style.left = (state.repWindowMs[0] / scale * 100) + '%';
+            win.style.width = ((state.repWindowMs[1] - state.repWindowMs[0]) / scale * 100) + '%';
+          }
+          const marker = $('rep-timing-marker');
+          if (marker) {
+            const gap = typeof state.repGapMs === 'number' ? state.repGapMs : 0;
+            marker.style.left = (Math.max(0, Math.min(scale, gap)) / scale * 100) + '%';
+          }
+          const streakEl = $('rep-timing-streak');
+          if (streakEl) streakEl.textContent = (state.repStreak || 0) >= 2 ? 'Rhythm ×' + state.repStreak : '';
+        } else {
+          hide(timing);
+        }
+      }
+      // Challenge countdown (rebuild 2026-12-09): the remaining seconds
+      // of a timed challenge, pushed once per second by the game.
+      const cd = $('challenge-countdown');
+      if (cd) {
+        if (typeof state.challengeRemainingS === 'number') {
+          cd.textContent = '⏱ Challenge: ' + state.challengeRemainingS + ' s left';
+          show(cd);
+        } else {
+          hide(cd);
         }
       }
     },
@@ -1222,7 +1298,17 @@ async function bootGym() {
       '<p><strong>Desktop:</strong> WASD / arrow keys to move, mouse to look around (click the game to capture the mouse), E to interact, Space to jump (or REP while exercising), Esc to pause, F for fullscreen.</p>' +
       '<p><strong>Mobile:</strong> left joystick to move, drag the right side of the screen to look around, Interact when prompted, Jump button to jump.</p>';
   }
-  show(instructions);
+  // Rebuild 2026-12-09: the instructions overlay used to re-appear on
+  // every return to the Gym tab (the game is torn down and re-booted on
+  // each tab switch). Show it only on the first boot of the session;
+  // returning players go straight to play, and the "?" Help button in
+  // the HUD reopens it any time.
+  if (!gymInstructionsShownThisSession) {
+    gymInstructionsShownThisSession = true;
+    show(instructions);
+  } else {
+    hide(instructions);
+  }
   updateGymObjectives();
   bindGymChallenges();
   renderGymShop();
@@ -1307,6 +1393,13 @@ function pauseGame() {
   updateMusicIndicator();
   paused = true;
   show($('pause-overlay'));
+  // Rebuild 2026-12-09: hide the exercise panel while paused. The panel
+  // (which carries the Calories/Sets goal rows) used to stay visible
+  // under the semi-transparent pause overlay, so the goal bars showed
+  // twice. The prompt pill is left alone: the game only re-fires it on
+  // change, so hiding it here would leave it missing after resume until
+  // the player steps away and back.
+  hide($('exercise-panel'));
   stopFpsMeter();
   if (document.pointerLockElement) {
     try {
@@ -1328,6 +1421,10 @@ function resumeGame() {
     /* resume is best-effort */
   }
   paused = false;
+  // Restore the exercise panel if a set was in progress when paused
+  // (pauseGame hid it; the game re-pushes its state on the next rep,
+  // but the panel must be visible immediately, not only after a rep).
+  if (exercising && activeGame === 'gym-simulator') show($('exercise-panel'));
   audio.ensure();
   audio.startMusic(activeGame);
   updateMusicIndicator();
@@ -1543,6 +1640,13 @@ function toggleFullscreen() {
 
 function openSettings() {
   wasPlayingBeforeSettings = running && !paused;
+  // Remember where focus was so closing settings puts it back (keyboard
+  // users otherwise land at the top of the page).
+  try {
+    settingsReturnFocus = document.activeElement;
+  } catch (_e) {
+    settingsReturnFocus = null;
+  }
   if (wasPlayingBeforeSettings) pauseGame();
   // pauseGame() shows the pause overlay; settings sits alone on top.
   hide($('pause-overlay'));
@@ -1558,6 +1662,13 @@ function openSettings() {
 
 function closeSettings() {
   hide($('settings-panel'));
+  // Return focus to the control that opened settings.
+  if (settingsReturnFocus && typeof settingsReturnFocus.focus === 'function') {
+    try {
+      if (document.contains(settingsReturnFocus)) settingsReturnFocus.focus();
+    } catch (_e) { /* ignore */ }
+  }
+  settingsReturnFocus = null;
   if (wasPlayingBeforeSettings) {
     wasPlayingBeforeSettings = false;
     resumeGame();
@@ -1566,6 +1677,44 @@ function closeSettings() {
     // do NOT auto-resume.
     show($('pause-overlay'));
   }
+}
+
+/* ---------- cross-tab sync (rebuild 2026-12-09) ----------
+   The shared wallet, missions and progress live in localStorage, but
+   nothing listened for another tab changing them — two open tabs could
+   show different coin totals, and a mission claimed in one tab stayed
+   claimable in the other until a reload. The storage event fires in
+   every OTHER tab when a key changes: re-read the wallet + missions +
+   progress from storage (fresh reads, never the stale in-memory copy)
+   and re-render. The remaining microsecond race (two tabs claiming the
+   same mission in the same instant) is left as-is: claimMission already
+   re-reads the state from storage before writing, so the window is one
+   synchronous check-then-act per tab. */
+const STORAGE_SYNC_KEYS = [
+  'ge_gym_coins',
+  'ge_gym_missions',
+  'ge_gym_missions_meta',
+  'ge_gym_sim_settings',
+  'ge_gym_bodybuilding',
+  'ge_gym_challenge',
+  'ge_gym_adventure',
+  'ge_gym_best',
+  'ge_gym_upgrades',
+  'ge_gym_setstats',
+  'ge_gym_fa_leaderboard',
+];
+
+function bindStorageSync() {
+  try {
+    window.addEventListener('storage', function (e) {
+      if (!e || STORAGE_SYNC_KEYS.indexOf(e.key) === -1) return;
+      try {
+        updateHudCoins(loadCoins());
+        renderMissions();
+        renderProgress();
+      } catch (_err) { /* sync is best-effort */ }
+    });
+  } catch (_e) { /* storage events unavailable — tabs sync on reload */ }
 }
 
 /* ---------- wire up all controls ---------- */
@@ -1632,6 +1781,14 @@ function bindUI() {
     audio.ensure();
     audio.play('click');
     openSettings();
+  });
+  on('btn-help', 'click', function () {
+    // Rebuild 2026-12-09: the "?" Help button reopens the active game's
+    // instructions overlay (the Gym overlay no longer re-appears on every
+    // tab return, so players need a way back to it).
+    audio.ensure();
+    audio.play('click');
+    showInstructions(activeGame);
   });
   on('btn-close-settings', 'click', function () {
     audio.ensure();
@@ -1896,13 +2053,30 @@ function bindUI() {
   const joystick = $('joystick');
   const knob = $('joystick-knob');
   if (joystick && knob) {
-    const RADIUS = 48;
+    // Knob travel from the LIVE size (rebuild 2026-12-09): the old fixed
+    // RADIUS 48 overflowed the 50 px ring on a 390 px phone by ~22 px
+    // (the ring is 100 px wide there, 112 px on desktop, and the knob is
+    // 48 px). Travel = ring radius - knob radius, so the knob's edge
+    // stays inside the ring at full deflection; the move vector is
+    // normalised by the same radius, so full deflection still means
+    // full speed.
+    const joyRadius = function () {
+      try {
+        const jr = joystick.getBoundingClientRect();
+        const kr = knob.getBoundingClientRect();
+        const r = jr.width / 2 - kr.width / 2;
+        return r > 8 ? r : 26;
+      } catch (_e) {
+        return 26;
+      }
+    };
     let joyId = null;
     let joyCenter = { x: 0, y: 0 };
     const setKnob = function (dx, dy) {
       knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
     };
     const applyTouch = function (touch) {
+      const RADIUS = joyRadius();
       let dx = touch.clientX - joyCenter.x;
       let dy = touch.clientY - joyCenter.y;
       const len = Math.sqrt(dx * dx + dy * dy);
@@ -2024,6 +2198,7 @@ function bindUI() {
 function boot() {
   try {
     bindUI();
+    bindStorageSync();
     renderMissions();
     renderProgress();
     // Games 2-4 are Canvas 2D and do not need WebGL: if WebGL is missing

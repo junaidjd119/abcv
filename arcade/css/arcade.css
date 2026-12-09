@@ -122,6 +122,12 @@
   color: var(--text);
   text-align: center;
   z-index: 30;
+  /* Rebuild 2026-12-09: the instructions overlay is taller than the
+     frame on a phone — without scrolling, its Play button was out of
+     reach. (On narrow screens the media query below also switches the
+     packing to flex-start: with centred packing, an overflowing flex
+     column clips its top edge out of reach.) */
+  overflow-y: auto;
 }
 .overlay-hidden { display: none !important; }
 .overlay h2 { margin: 0; font-size: 24px; color: var(--teal-soft); }
@@ -244,6 +250,11 @@
 /* Subtle "♪ Music" pill, shown only while a music loop is playing. */
 #hud-music { color: var(--teal-soft); font-weight: 600; opacity: 0.85; }
 #hud .hud-spacer { flex: 1 1 auto; }
+/* Rebuild 2026-12-09: the HUD is now a direct child of #arcade-stage
+   (shared toolbar above the active panel), not an overlay inside the
+   Gym frame — so it can never cover a game's own HUD pills, and every
+   tab gets coins / level / music / mute / settings / fullscreen. */
+#arcade-stage > #hud { position: static; margin-bottom: 8px; }
 
 /* ---------- prompt ---------- */
 #prompt {
@@ -280,14 +291,73 @@
   background: rgba(10, 22, 40, 0.9);
   border: 1px solid var(--teal-dark);
   z-index: 22;
+  /* Rebuild 2026-12-09: the no-wrap panel's min-content (~640 px with
+     the goal rows) overflowed the ~366 px frame at 390 px and pushed
+     the rep counter off-frame. The goal rows moved to #gym-goals-bar
+     below the frame; the panel itself now wraps inside the frame. */
+  max-width: calc(100% - 16px);
+  flex-wrap: wrap;
+  justify-content: center;
 }
 #rep-ring-wrap { position: relative; width: 64px; height: 64px; flex: 0 0 auto; }
 #rep-ring-wrap svg { width: 64px; height: 64px; transform: rotate(-90deg); }
 #rep-ring-bg { fill: none; stroke: #1e3a5f; stroke-width: 6; }
-#rep-ring { fill: none; stroke: var(--teal); stroke-width: 6; stroke-linecap: round; }
-#rep-count { font-size: 16px; font-weight: 700; white-space: nowrap; }
+#rep-ring-fg { fill: none; stroke: var(--teal); stroke-width: 6; stroke-linecap: round; }
+#rep-count { display: inline-block; font-size: 16px; font-weight: 700; white-space: nowrap; }
 .rep-col { display: flex; flex-direction: column; gap: 2px; }
 #rep-feedback { margin: 0; font-size: 13px; color: var(--muted); min-height: 16px; }
+/* Rhythm window (rebuild 2026-12-09): a thin timing bar under the rep
+   count — the green zone is the 0.4–1.8 s rhythm window, the gold
+   marker is the gap before the last rep. */
+#rep-timing { display: flex; align-items: center; gap: 8px; }
+#rep-timing-bar {
+  position: relative;
+  width: 140px;
+  height: 8px;
+  border-radius: 999px;
+  background: #1e3a5f;
+  overflow: hidden;
+}
+#rep-timing-window {
+  position: absolute;
+  top: 0; bottom: 0;
+  background: rgba(45, 212, 191, 0.55);
+}
+#rep-timing-marker {
+  position: absolute;
+  top: -2px;
+  width: 3px;
+  height: 12px;
+  margin-left: -1px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+#rep-timing-streak { font-size: 12px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+#challenge-countdown { margin: 0; font-size: 13px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+/* Daily goals bar (rebuild 2026-12-09): the Calories/Sets goal rows
+   live here now, below the frame, full width — see _buildGoalRows. */
+#gym-goals-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  max-width: 960px;
+  margin: 12px auto 0;
+  padding: 0 4px;
+}
+#gym-goals-bar .gym-goal { margin: 0; font-size: 14px; color: var(--text); }
+#gym-goals-bar .gym-goal .bar {
+  display: inline-block;
+  width: 120px;
+  height: 8px;
+  margin: 0 6px;
+  vertical-align: middle;
+  border-radius: 999px;
+  background: #1e3a5f;
+  overflow: hidden;
+}
+#gym-goals-bar .gym-goal .fill { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
+#gym-goals-bar .gym-streak { margin: 0; font-size: 14px; font-weight: 700; color: var(--gold); }
 #btn-rep {
   padding: 14px 26px;
   border: none;
@@ -345,11 +415,17 @@
 #btn-jump { bottom: 16px; }
 
 /* ---------- FPS meter ---------- */
+/* Rebuild 2026-12-09: top-right under the shared toolbar (the stage is
+   the positioning context, games.css #arcade-stage). It used to sit
+   bottom-left of the stage, where it was clipped at the left edge on
+   the Fitness Adventure run-over screen. */
 #fps-meter {
   position: absolute;
-  left: 10px;
-  bottom: 10px;
-  z-index: 21;
+  top: 56px;
+  right: 10px;
+  left: auto;
+  bottom: auto;
+  z-index: 45;
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
@@ -408,17 +484,28 @@
   .mobile-only { display: block; }
 }
 @media (max-width: 480px) {
-  .arcade-tab { min-width: 44%; font-size: 14px; padding: 9px 10px; }
+  /* Rebuild 2026-12-09: a tall portrait frame (3/4) so the Gym and FA
+     instructions overlays fit — the 16:9 frame was ~206 px tall at
+     390 px with ~700 px of overlay content and no way to reach Play. */
+  #game-frame { aspect-ratio: 3 / 4; }
+  /* Overlays pack from the top on phones so a tall overlay's start is
+     reachable; the overlay itself scrolls (see .overlay). */
+  .overlay { justify-content: flex-start; }
+  .arcade-tab { min-width: 44%; font-size: 14px; padding: 9px 10px; min-height: 44px; }
   #hud { padding: 8px; gap: 6px; }
   #hud-coins, #hud-level { font-size: 13px; padding: 5px 9px; }
-  .hud-btn { padding: 6px 9px; font-size: 13px; }
-  #prompt { font-size: 13px; bottom: 148px; }
+  .hud-btn { padding: 6px 9px; font-size: 13px; min-height: 44px; min-width: 44px; }
+  #prompt { font-size: 13px; bottom: 170px; max-width: 72%; }
   /* FPS meter: top-right under the HUD so it cannot overlap the
      exercise panel at the bottom. */
   #fps-meter { top: 56px; left: auto; right: 8px; bottom: auto; }
   #exercise-panel { gap: 10px; padding: 10px 12px; bottom: 128px; }
-  #rep-ring { display: none; }
+  /* Compact rep ring (48 px) instead of hidden — the ring is the
+     set-progress feedback on the smallest screens too. */
+  #rep-ring-wrap { width: 48px; height: 48px; }
+  #rep-ring-wrap svg { width: 48px; height: 48px; }
   #btn-rep { padding: 12px 20px; font-size: 16px; }
+  #btn-finish-set { min-height: 44px; }
   #rep-count { font-size: 14px; }
   #joystick { width: 100px; height: 100px; left: 12px; bottom: 12px; }
   #btn-interact, #btn-jump { width: 60px; height: 60px; right: 12px; }

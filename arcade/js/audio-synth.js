@@ -2,8 +2,10 @@
  * audio-synth.js — GymTranning Arcade, Game 1 (Gym Simulator)
  * Procedural WebAudio sound effects. Zero audio files, zero external URLs.
  *
- * Sounds: click, coin, rep, thud, success, fail.
- * Lazy AudioContext: created only on first user gesture via ensure().
+ * Sounds: click, coin, rep, thud, success, fail, good, perfect, hurt, jump.
+ * play(name, opts): opts.pitch multiplies the rep tone (the Gym rhythm
+ * streak rises in pitch as it builds). Lazy AudioContext: created only
+ * on first user gesture via ensure().
  * Mute state persists in localStorage key `ge_gym_settings`
  * (JSON { muted, quality, fpsMeter }) — this module reads/writes only
  * that one key and never touches any other storage key.
@@ -255,7 +257,7 @@ export class AudioSynth {
     src.stop(t0 + opts.dur + 0.05);
   }
 
-  play(name) {
+  play(name, opts) {
     if (this._muted) return;
     if (!this._ctx) return; // ensure() must be called from a user gesture first.
     if (this._ctx.state === 'suspended') {
@@ -263,6 +265,9 @@ export class AudioSynth {
       if (p && typeof p.catch === 'function') p.catch(function () {});
       return;
     }
+    // Optional pitch multiplier (the Gym rep tone rises with the rhythm
+    // streak so a steady rhythm sounds rewarding, not identical).
+    const pitch = opts && Number.isFinite(opts.pitch) && opts.pitch > 0 ? opts.pitch : 1;
     switch (name) {
       case 'click':
         this._tone({ type: 'square', freq: 880, dur: 0.05, vol: 0.18 });
@@ -273,7 +278,7 @@ export class AudioSynth {
         break;
       case 'rep':
         // Short effort "pop": triangle sweep up + a soft noise puff. No grunts.
-        this._tone({ type: 'triangle', freq: 180, freqEnd: 320, dur: 0.12, vol: 0.45 });
+        this._tone({ type: 'triangle', freq: 180 * pitch, freqEnd: 320 * pitch, dur: 0.12, vol: 0.45 });
         this._noiseHit({ dur: 0.08, vol: 0.12, filterType: 'bandpass', freq: 500 });
         break;
       case 'thud':
@@ -287,6 +292,28 @@ export class AudioSynth {
         break;
       case 'fail':
         this._tone({ type: 'square', freq: 300, freqEnd: 140, dur: 0.3, vol: 0.22 });
+        break;
+      case 'good':
+        // Bodybuilding Good rep: a soft mid blip, distinct from the
+        // Perfect chime below and from the plain 'rep' pop.
+        this._tone({ type: 'sine', freq: 660, dur: 0.1, vol: 0.35 });
+        break;
+      case 'perfect':
+        // Bodybuilding Perfect rep / Fitness Adventure power-up: a bright
+        // two-note chime, clearly better than 'good'.
+        this._tone({ type: 'sine', freq: 1047, dur: 0.1, vol: 0.4 });
+        this._tone({ type: 'sine', freq: 1568, at: 0.07, dur: 0.18, vol: 0.4 });
+        break;
+      case 'hurt':
+        // Fitness Adventure hit: a descending square + low thud, distinct
+        // from the landing 'thud' (which is only a low sine + noise).
+        this._tone({ type: 'square', freq: 220, freqEnd: 70, dur: 0.22, vol: 0.35 });
+        this._noiseHit({ dur: 0.16, vol: 0.3, filterType: 'lowpass', freq: 300, freqEnd: 80 });
+        break;
+      case 'jump':
+        // Fitness Adventure jump: a short airy whoosh up, distinct from
+        // the landing 'thud'.
+        this._noiseHit({ dur: 0.14, vol: 0.2, filterType: 'bandpass', freq: 400, freqEnd: 1400 });
         break;
       default:
         break;

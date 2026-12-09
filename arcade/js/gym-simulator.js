@@ -2,13 +2,19 @@
 // One enclosed 3D gym hall (Three.js r187, vendored locally). ES module.
 // No external URLs, no fetches, no models, no audio files: sound comes
 // from the AudioSynth instance passed in as hooks.audio (play(name)).
-// Save keys (localStorage): ge_gym_coins, ge_gym_upgrades, ge_gym_best,
-// ge_gym_settings. Migration reads the legacy points key exactly once and never
+// Save keys (localStorage): ge_gym_coins (via economy.js only — this
+// module never reads/writes it directly except the legacy migration in
+// _runMigration), ge_gym_upgrades, ge_gym_best, ge_gym_sim_settings.
+// The shell owns ge_gym_settings (muted/quality/fpsMeter/lastBonus);
+// this game only READS its muted flag at init, never writes that key.
+// Migration reads the legacy points key exactly once and never
 // writes or deletes it. Old best-score keys from the 2D games are never touched.
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildCharacter } from './character.js';
+import { buildCharacterAsync } from './glb-character.js';
+import { loadCoins, saveCoins } from './economy.js';
 
 const HALL = { w: 12, d: 8, h: 4 };
 const WALK_SPEED = 3.5;
@@ -98,7 +104,7 @@ export class GymSimulator {
     this._lastT = 0;
 
     // Player state
-    this.pos = new THREE.Vector3(0, 0, 2.6);
+    this.pos = new THREE.Vector3(0, 0, 1.6);
     this.charYaw = 0;
     this.camYaw = 0;
     this.camPitch = 0.18;
@@ -124,9 +130,16 @@ export class GymSimulator {
     // FPS stats
     this._frameTimes = []; // ms, last ~5 s
     this._lastFrameMs = 16.7;
+    this._lowFpsSince = 0; // rAF timestamp when avg FPS first dropped < 28
 
-    this._onKeyDown = this._onKeyDown.bind(this);
-    this._onKeyUp = this._onKeyUp.bind(this);
+    // Pointer-drag look state (pointer lock is requested by the shell).
+    this._dragging = false;
+    this._lastPX = 0;
+    this._lastPY = 0;
+
+    this._onPointerDown = this._onPointerDown.bind(this);
+    this._onPointerMove = this._onPointerMove.bind(this);
+    this._onPointerUp = this._onPointerUp.bind(this);
     this._onResize = this._onResize.bind(this);
     this._tick = this._tick.bind(this);
   }
@@ -134,8 +147,8 @@ export class GymSimulator {
   // ---------- save / load / migration ----------
 
   _loadSave() {
-    const coinsRaw = localStorage.getItem('ge_gym_coins');
-    this.coins = coinsRaw === null ? 0 : (Number(coinsRaw) || 0);
+    // Coins go through the shared wallet (economy.js) — never direct.
+    this.coins = loadCoins();
     const up = loadJSON('ge_gym_upgrades', null);
     if (up && typeof up === 'object') {
       this.upgrades.dumbbell = up.dumbbell | 0;
@@ -145,27 +158,32 @@ export class GymSimulator {
       this.upgrades.posing = !!up.posing;
     }
     this.best = loadJSON('ge_gym_best', {});
-    const st = loadJSON('ge_gym_settings', null);
+    // Game-only settings live under their own key so a game save can never
+    // wipe the shell's settings (fpsMeter, lastBonus) in ge_gym_settings.
+    const st = loadJSON('ge_gym_sim_settings', null);
     if (st && typeof st === 'object') {
       if (st.quality) this.settings.quality = st.quality;
-      if (typeof st.muted === 'boolean') this.settings.muted = st.muted;
-      if (typeof st.lastBonus === 'string') this.settings.lastBonus = st.lastBonus;
       if (Array.isArray(st.achievements)) this.settings.achievements = st.achievements;
       if (typeof st.totalReps === 'number') this.settings.totalReps = st.totalReps;
       if (st.usedEquipment && typeof st.usedEquipment === 'object') this.settings.usedEquipment = st.usedEquipment;
       if (typeof st.level === 'number') this.settings.level = st.level;
+      if (typeof st.lastBonus === 'string') this.settings.lastBonus = st.lastBonus;
     }
+    // Mute is owned by the shell / audio-synth (ge_gym_settings): read it
+    // once for the initial audio state, never write that key.
+    const shellSt = loadJSON('ge_gym_settings', null);
+    if (shellSt && typeof shellSt.muted === 'boolean') this.settings.muted = shellSt.muted;
     this._achieved = new Set(this.settings.achievements);
     this.quality = this.settings.quality === 'low' || this.settings.quality === 'medium' ? this.settings.quality : 'high';
   }
 
   _saveAll() {
-    try { localStorage.setItem('ge_gym_coins', String(this.coins)); } catch (e) { /* ignore */ }
+    saveCoins(this.coins);
     saveJSON('ge_gym_upgrades', this.upgrades);
     saveJSON('ge_gym_best', this.best);
     this.settings.achievements = Array.from(this._achieved);
     this.settings.level = this._levelFromReps();
-    saveJSON('ge_gym_settings', this.settings);
+    saveJSON('ge_gym_sim_settings', this.settings);
   }
 
   _runMigration() {
@@ -196,9 +214,9 @@ export class GymSimulator {
   async init() {
     this._loadSave();
     const migrated = this._runMigration();
-    if (localStorage.getItem('ge_gym_coins') === null) {
-      try { localStorage.setItem('ge_gym_coins', String(this.coins)); } catch (e) { /* ignore */ }
-    }
+    // Persist the loaded/migrated balance through the shared wallet
+    // (creates the key on first run; no-op write otherwise).
+    saveCoins(this.coins);
 
     this._createRenderer(this.quality);
     this.scene = new THREE.Scene();
@@ -210,7 +228,14 @@ export class GymSimulator {
     this._buildEquipment();
     this._buildZones();
 
-    this.character = buildCharacter(THREE);
+    // GLB player character (Quaternius "Casual Character", CC0). Falls back
+    // to the procedural character if the model fails to load, so the game
+    // never ships a broken or T-posed character.
+    try {
+      this.character = await buildCharacterAsync(THREE);
+    } catch (e) {
+      this.character = buildCharacter(THREE);
+    }
     this.character.group.position.copy(this.pos);
     this.character.setLevel(this._levelFromReps());
     this.scene.add(this.character.group);
@@ -228,8 +253,11 @@ export class GymSimulator {
     this._applyQuality();
     this._onResize();
 
-    window.addEventListener('keydown', this._onKeyDown);
-    window.addEventListener('keyup', this._onKeyUp);
+    // Keyboard is owned by the SHELL (single owner — it dispatches to
+    // onKeyDown/onKeyUp). This game only listens for pointer look + resize.
+    this.canvas.addEventListener('pointerdown', this._onPointerDown);
+    window.addEventListener('pointermove', this._onPointerMove);
+    window.addEventListener('pointerup', this._onPointerUp);
     window.addEventListener('resize', this._onResize);
     if (this.hooks.audio && typeof this.hooks.audio.setMuted === 'function') {
       try { this.hooks.audio.setMuted(!!this.settings.muted); } catch (e) { /* ignore */ }
@@ -242,11 +270,13 @@ export class GymSimulator {
       this.coins += 25;
       this._saveAll();
       this.hooks.onToast('Daily return bonus: +25 coins');
-      this.hooks.onCoins(this.coins);
       this._sfx('coin');
     } else {
       this._saveAll();
     }
+    // Always report the loaded balance so the HUD never stays at 0 when
+    // the bonus was already claimed today.
+    this.hooks.onCoins(this.coins);
     if (migrated > 0) this.hooks.onToast('Migrated ' + migrated + ' Muscle Points to coins');
     return this;
   }
@@ -649,8 +679,9 @@ export class GymSimulator {
 
   stop() {
     this.pause();
-    window.removeEventListener('keydown', this._onKeyDown);
-    window.removeEventListener('keyup', this._onKeyUp);
+    this.canvas.removeEventListener('pointerdown', this._onPointerDown);
+    window.removeEventListener('pointermove', this._onPointerMove);
+    window.removeEventListener('pointerup', this._onPointerUp);
     window.removeEventListener('resize', this._onResize);
     this._disposeScene();
   }
@@ -688,21 +719,56 @@ export class GymSimulator {
     this.camera.updateProjectionMatrix();
   }
 
-  _onKeyDown(e) {
-    if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
-    if (e.repeat) return;
-    this._keys.add(e.code);
-    if (e.code === 'Space') {
+  // Keyboard input arrives here from the SHELL (the single keyboard
+  // owner). The shell filters repeats and preventDefaults Space/arrows;
+  // this game only records held keys and fires the one-shot actions.
+  // Called exactly once per physical keydown, so one Space press = 1 rep.
+  onKeyDown(code) {
+    this._keys.add(code);
+    if (code === 'Space') {
       if (this.exercising) this.doRep();
       else this.jump();
-    } else if (e.code === 'KeyE') {
+    } else if (code === 'KeyE') {
       this.interact();
     }
-    // Esc is handled by the SHELL — never bound here.
   }
 
-  _onKeyUp(e) {
-    this._keys.delete(e.code);
+  onKeyUp(code) {
+    this._keys.delete(code);
+  }
+
+  clearKeys() {
+    this._keys.clear();
+  }
+
+  // Pointer-look: drag on the canvas rotates the camera. When pointer lock
+  // is active the same handler uses movementX/Y; when lock is unavailable
+  // or denied, plain dragging still works.
+  _onPointerDown(e) {
+    if (document.pointerLockElement === this.canvas) return;
+    this._dragging = true;
+    this._lastPX = e.clientX;
+    this._lastPY = e.clientY;
+    try {
+      if (this.canvas.setPointerCapture && e.pointerId !== undefined) {
+        this.canvas.setPointerCapture(e.pointerId);
+      }
+    } catch (_err) { /* pointer capture unavailable — drag still works */ }
+  }
+
+  _onPointerMove(e) {
+    if (document.pointerLockElement === this.canvas) {
+      this.addCameraDelta(e.movementX || 0, e.movementY || 0);
+      return;
+    }
+    if (!this._dragging) return;
+    this.addCameraDelta(e.clientX - this._lastPX, e.clientY - this._lastPY);
+    this._lastPX = e.clientX;
+    this._lastPY = e.clientY;
+  }
+
+  _onPointerUp() {
+    this._dragging = false;
   }
 
   setMoveVector(x, y) {
@@ -740,13 +806,15 @@ export class GymSimulator {
   _applyQuality() {
     if (!this.renderer) return;
     const dpr = window.devicePixelRatio || 1;
-    const ratio = this.quality === 'low' ? 1 : this.quality === 'medium' ? 1.5 : Math.min(dpr, 2);
+    // Pixel-ratio caps: high ≤ 1.5, medium 1.25, low 1 (was 2 / 1.5 / 1).
+    const ratio = this.quality === 'low' ? 1 : this.quality === 'medium' ? 1.25 : Math.min(dpr, 1.5);
     this.renderer.setPixelRatio(ratio);
     const low = this.quality === 'low';
     this.renderer.shadowMap.enabled = !low;
     if (this.dirLight) {
       this.dirLight.castShadow = !low;
-      const size = window.innerWidth < 768 ? 1024 : 2048;
+      // Shadow map 1024 on low/medium, 2048 only on high.
+      const size = this.quality === 'high' ? 2048 : 1024;
       this.dirLight.shadow.mapSize.set(size, size);
       if (this.dirLight.shadow.map) {
         this.dirLight.shadow.map.dispose();
@@ -754,6 +822,30 @@ export class GymSimulator {
       }
     }
     if (this.blobShadow) this.blobShadow.visible = low;
+  }
+
+  // Adaptive quality: if the rolling average FPS stays below 28 for 4 s,
+  // step down one level (high → medium → low), persist it and toast.
+  // Never auto-raises.
+  _adaptQuality(now) {
+    if (this.quality === 'low' || this._frameTimes.length < 10) return;
+    const avg = this._frameTimes.reduce((a, b) => a + b, 0) / this._frameTimes.length;
+    const fps = 1000 / Math.max(avg, 0.01);
+    if (fps < 28) {
+      if (!this._lowFpsSince) {
+        this._lowFpsSince = now;
+        return;
+      }
+      if (now - this._lowFpsSince >= 4000) {
+        const next = this.quality === 'high' ? 'medium' : 'low';
+        this._lowFpsSince = 0;
+        this._frameTimes.length = 0; // drop stale slow frames after stepping down
+        this.setQuality(next);
+        this.hooks.onToast('Graphics lowered to keep play smooth');
+      }
+    } else {
+      this._lowFpsSince = 0;
+    }
   }
 
   jump() {
@@ -847,17 +939,35 @@ export class GymSimulator {
   }
 
   _updateCamera() {
-    const dist = 4.2;
+    // Narrow/portrait canvases need a little more distance to keep the
+    // character framed (dist 4.2 + (1-aspect)*1.2, capped at 5.4).
+    const aspect = (this.camera && this.camera.aspect) || 1;
+    let dist = 4.2;
+    if (aspect < 1) dist = Math.min(5.4, 4.2 + (1 - aspect) * 1.2);
     const cx = this.pos.x - Math.sin(this.camYaw) * dist * Math.cos(this.camPitch);
     const cz = this.pos.z - Math.cos(this.camYaw) * dist * Math.cos(this.camPitch);
     const cy = this.pos.y + 1.1 + Math.sin(this.camPitch) * dist + 1.1;
     // Keep the camera inside the hall.
-    this.camera.position.set(
-      Math.max(-HALL.w / 2 + 0.3, Math.min(HALL.w / 2 - 0.3, cx)),
-      Math.max(0.6, Math.min(HALL.h - 0.3, cy)),
-      Math.max(-HALL.d / 2 + 0.3, Math.min(HALL.d / 2 - 0.3, cz))
-    );
-    this.camera.lookAt(this.pos.x, this.pos.y + 1.35, this.pos.z);
+    const px = Math.max(-HALL.w / 2 + 0.3, Math.min(HALL.w / 2 - 0.3, cx));
+    const pz = Math.max(-HALL.d / 2 + 0.3, Math.min(HALL.d / 2 - 0.3, cz));
+    let py = Math.max(0.6, Math.min(HALL.h - 0.3, cy));
+    // Min-distance guard: wall clamping can push the camera to ~1 m behind
+    // the character, who then overfills the frame. If the clamped camera
+    // is closer than 2.2 m to the look target, raise it so the character
+    // stays fully framed (steeper look-down).
+    const tx = this.pos.x;
+    const ty = this.pos.y + 1.35;
+    const tz = this.pos.z;
+    const dx = px - tx;
+    const dz = pz - tz;
+    const dy = py - ty;
+    if (Math.hypot(dx, dy, dz) < 2.2) {
+      const horiz = Math.hypot(dx, dz);
+      const needY = Math.sqrt(Math.max(0, 2.2 * 2.2 - horiz * horiz));
+      py = Math.min(HALL.h - 0.3, ty + needY);
+    }
+    this.camera.position.set(px, py, pz);
+    this.camera.lookAt(tx, ty, tz);
   }
 
   // ---------- interaction ----------
@@ -1124,6 +1234,7 @@ export class GymSimulator {
     this._lastFrameMs = dtMs;
     this._frameTimes.push(dtMs);
     while (this._frameTimes.length > 0 && this._frameTimes.reduce((a, b) => a + b, 0) > 5000) this._frameTimes.shift();
+    this._adaptQuality(t);
 
     this._updateMovement(dt);
     this._updateJump(dt);

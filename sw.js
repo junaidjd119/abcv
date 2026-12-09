@@ -1,5 +1,5 @@
 // Service Worker for GymTranning - Offline Caching
-const CACHE_NAME = 'gymtranning-v4';  // bumped: arcade rebuild (Three.js vendor + new shell); old v3 cache is evicted on activate
+const CACHE_NAME = 'gymtranning-v6';  // bumped: arcade Games 2-4 + GLB character precached; old v5 cache is evicted on activate
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -25,6 +25,25 @@ const STATIC_ASSETS = [
   '/sitemap.html',
   '/logo.png',
   '/logo_cropped.png',
+  // Arcade Game 1 (precached so a fixed shell/game/CSS is never stale;
+  // the ~2 MB Three.js vendor is NOT precached — it caches on demand).
+  '/gym-empire-arcade.html',
+  '/arcade/js/arcade-shell.js',
+  '/arcade/js/gym-simulator.js',
+  '/arcade/js/character.js',
+  '/arcade/js/economy.js',
+  '/arcade/js/audio-synth.js',
+  '/arcade/css/arcade.css',
+  // Arcade Games 2-4 + GLB character (precached so all four games work
+  // offline on first load; the ~2 MB Three.js vendor still caches on demand).
+  '/arcade/js/bodybuilding.js',
+  '/arcade/js/workout-challenge.js',
+  '/arcade/js/fitness-adventure.js',
+  '/arcade/js/glb-character.js',
+  '/arcade/css/games.css',
+  '/arcade/models/casual-character.glb',
+  '/arcade/vendor/three/examples/jsm/loaders/GLTFLoader.js',
+  '/arcade/vendor/three/examples/jsm/utils/SkeletonUtils.js',
   'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap',
   'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap',
   'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap',
@@ -96,6 +115,30 @@ self.addEventListener('fetch', (event) => {
 
   // Skip chrome-extension and other non-http(s) requests
   if (!event.request.url.startsWith('http')) return;
+
+  // Navigation requests are NETWORK-FIRST with cache fallback: a pure
+  // cache-first handler can serve stale HTML indefinitely (old games
+  // survived hard refreshes). Other GETs stay cache-first below.
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, copy).then(() => trimCache(cache));
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() => {
+          return caches.match(event.request).then((cached) => {
+            return cached || caches.match('/index.html');
+          });
+        })
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request)

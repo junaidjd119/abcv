@@ -1,18 +1,25 @@
 /**
- * arcade-shell.js — GymTranning Arcade shell, Game 1 (Gym Simulator)
- * type="module". Imports AudioSynth (local) + GymSimulator (dynamic import).
+ * arcade-shell.js — GymTranning Arcade shell, 4 games (Phase 2, worker-w6)
+ * type="module". Imports AudioSynth (local) + economy loadCoins (local);
+ * each game module is lazy-loaded (dynamic import) on first visit to its tab.
  *
- * Owns: WebGL check + fallback, loading screen, instructions overlay,
- * tabs (only one game active at a time), HUD, prompt, exercise panel,
- * pause/settings/fullscreen/mute, keyboard + mouse + touch input,
- * FPS meter (500 ms updates, never per-frame DOM writes), toasts,
- * achievements, level display, daily-bonus attempt.
+ * Owns: WebGL check + fallback (Game 1 only — Games 2-4 are Canvas 2D),
+ * loading screen, instructions overlays, tabs (only one game active at a
+ * time), shared wallet HUD, prompt, exercise panel, pause/settings/
+ * fullscreen/mute, keyboard + mouse + touch input, FPS meter (500 ms
+ * updates, never per-frame DOM writes), toasts, achievements, level
+ * display, daily-bonus attempt (gym game only).
  *
- * The game owns the economy (coins / saves). The shell never writes coin
- * or upgrade values to localStorage directly.
+ * The games own their saves; the shell never writes coin or upgrade
+ * values to localStorage directly (except the shared settings key).
+ * Each game binds its OWN panel buttons in init(); the shell only marks
+ * itself "playing" when a game's Play button is pressed, so Esc, keyboard
+ * forwarding and the FPS meter stay in sync with games the shell did not
+ * start itself.
  */
 
 import { AudioSynth } from './audio-synth.js';
+import { loadCoins } from './economy.js';
 
 const SETTINGS_KEY = 'ge_gym_settings';
 const CLEAR_SAVE_KEYS = [
@@ -20,17 +27,66 @@ const CLEAR_SAVE_KEYS = [
   'ge_gym_upgrades',
   'ge_gym_best',
   'ge_gym_settings',
+  'ge_gym_sim_settings',
   'ge_gym_migrated',
+  'ge_gym_bodybuilding',
+  'ge_gym_challenge',
+  'ge_gym_adventure',
 ];
 // Never cleared by "Clear save": ge_points, ge_best_fs, ge_best_fb.
 
-const GAMES = ['gym-simulator', 'bodybuilding', 'workout-challenge', 'fitness-adventure'];
-const PANEL_IDS = {
-  'gym-simulator': 'panel-gym-simulator',
-  'bodybuilding': 'panel-bodybuilding',
-  'workout-challenge': 'panel-workout-challenge',
-  'fitness-adventure': 'panel-fitness-adventure',
+const GAME_REGISTRY = {
+  'gym-simulator': {
+    id: 'gym-simulator',
+    title: 'Gym Simulator',
+    panelId: 'panel-gym-simulator',
+    modulePath: './gym-simulator.js',
+    className: 'GymSimulator',
+    canvasId: 'game-canvas',
+    playButtonId: 'btn-play',
+    overlayId: 'instructions-overlay',
+    overlayHiddenClass: 'overlay-hidden',
+  },
+  'bodybuilding': {
+    id: 'bodybuilding',
+    title: 'Bodybuilding Champion',
+    panelId: 'panel-bodybuilding',
+    modulePath: './bodybuilding.js',
+    className: 'BodybuildingGame',
+    canvasId: 'canvas-bodybuilding',
+    playButtonId: 'btn-play-bodybuilding',
+    overlayId: 'bb-overlay',
+    overlayHiddenClass: 'overlay-hidden',
+  },
+  'workout-challenge': {
+    id: 'workout-challenge',
+    title: 'Extreme Workout Challenge',
+    panelId: 'panel-workout-challenge',
+    modulePath: './workout-challenge.js',
+    className: 'WorkoutChallengeGame',
+    canvasId: 'canvas-workout-challenge',
+    playButtonId: 'btn-play-workout-challenge',
+    overlayId: 'wc-overlay',
+    overlayHiddenClass: 'overlay-hidden',
+  },
+  'fitness-adventure': {
+    id: 'fitness-adventure',
+    title: 'Fitness Adventure',
+    panelId: 'panel-fitness-adventure',
+    modulePath: './fitness-adventure.js',
+    className: 'FitnessAdventureGame',
+    canvasId: 'canvas-fitness-adventure',
+    playButtonId: 'btn-play-fitness-adventure',
+    extraPlayButtonIds: ['btn-fa-restart'],
+    overlayId: 'fa-overlay-instructions',
+    overlayHiddenClass: 'fa-hidden',
+  },
 };
+const GAMES = Object.keys(GAME_REGISTRY);
+const PANEL_IDS = {};
+GAMES.forEach(function (id) {
+  PANEL_IDS[id] = GAME_REGISTRY[id].panelId;
+});
 
 /** Level thresholds (total coins earned). Level N starts at thresholds[N-1]. */
 const LEVEL_THRESHOLDS = [0, 250, 750, 2000];
@@ -91,10 +147,10 @@ const settings = Object.assign(
 );
 if (settings.muted) audio.setMuted(true);
 
-let game = null; // GymSimulator instance (gym tab only)
-let GymSimulatorCtor = null;
+let game = null; // active game instance (any of the 4 games)
+let Ctors = {}; // game id -> constructor (lazy-loaded, cached)
 let activeGame = 'gym-simulator';
-let running = false; // game.start() called and not stopped
+let running = false; // a game was started (Play pressed) and not stopped
 let paused = false;
 let wasPlayingBeforeSettings = false;
 let exercising = false;
@@ -105,7 +161,12 @@ let fpsTimer = null;
 let toastTimer = null;
 let achievementTimer = null;
 let dailyBonusAttempted = false;
-const keysDown = new Set();
+let pointerLockHintShown = false;
+let shellBound = []; // { el, type, fn } — shell listeners added per game instance
+// Increments on every teardown/tab switch: a pending init whose token no
+// longer matches was superseded (user clicked another tab mid-load) and
+// must dispose its instance instead of becoming the active game.
+let bootToken = 0;
 
 /* ---------- small UI helpers ---------- */
 
@@ -152,13 +213,23 @@ function showAchievement(text) {
   }, 4000);
 }
 
-/* ---------- HUD ---------- */
+/* ---------- HUD (shared wallet) ---------- */
 
 function updateHudCoins(total) {
   totalCoins = total;
   if (total !== lastCoinsShown) {
     const el = $('hud-coins');
     if (el) el.textContent = String(total);
+    // Every game's panel carries a [data-coins-display] pill showing the
+    // same shared wallet balance (the coin emoji is a sibling, so writing
+    // the number here never wipes it).
+    try {
+      document.querySelectorAll('[data-coins-display]').forEach(function (n) {
+        n.textContent = String(total);
+      });
+    } catch (_e) {
+      /* selector unavailable — the main HUD pill above still updates */
+    }
     lastCoinsShown = total;
   }
   let level = levelFromCoins(total);
@@ -178,7 +249,37 @@ function updateHudCoins(total) {
   }
 }
 
-/* ---------- game hooks (Worker C API) ---------- */
+/* ---------- game state helpers ---------- */
+
+// The shell tracks running/paused, but games 2-4 start themselves from
+// their own Play buttons, so the shell also consults the live game
+// before pausing or forwarding keys. Field names differ per game:
+// gym/BB/WC expose .running (+ ._paused for BB/WC); FA exposes
+// .running + .paused + .state ('idle' | 'running' | 'over').
+function gameIsRunning() {
+  if (!game) return false;
+  try {
+    if (activeGame === 'fitness-adventure') {
+      return game.running === true && game.state === 'running';
+    }
+    return game.running === true;
+  } catch (_e) {
+    return running;
+  }
+}
+
+function gameIsPaused() {
+  if (!game) return false;
+  try {
+    if (typeof game._paused === 'boolean') return game._paused;
+    if (typeof game.paused === 'boolean') return game.paused;
+  } catch (_e) {
+    /* fall through */
+  }
+  return paused;
+}
+
+/* ---------- game hooks (per-game contract) ---------- */
 
 function makeHooks() {
   return {
@@ -189,7 +290,12 @@ function makeHooks() {
     onToast: function (msg) {
       if (msg) showToast(msg, 2500);
     },
+    // The prompt + exercise panel live in the gym panel only. Workout
+    // Challenge also calls onExercise per rep (total 0, uncapped reps) —
+    // showing the gym panel for that would read "Reps: N / 0", so both
+    // hooks are gym-only.
     onPrompt: function (text) {
+      if (activeGame !== 'gym-simulator') return;
       const prompt = $('prompt');
       if (!prompt) return;
       if (text) {
@@ -206,6 +312,7 @@ function makeHooks() {
       }
     },
     onExercise: function (state) {
+      if (activeGame !== 'gym-simulator') return;
       const panel = $('exercise-panel');
       if (!panel) return;
       if (!state) {
@@ -244,34 +351,142 @@ function makeHooks() {
 
 /* ---------- game lifecycle ---------- */
 
-async function initGymGame() {
-  const canvas = $('game-canvas');
-  if (!canvas) throw new Error('Game canvas (#game-canvas) not found.');
-  if (!GymSimulatorCtor) {
-    setLoading(30, 'Loading engine…');
-    const mod = await import('./gym-simulator.js');
-    GymSimulatorCtor = mod.GymSimulator;
-    if (typeof GymSimulatorCtor !== 'function') {
-      throw new Error('GymSimulator export not found in gym-simulator.js.');
-    }
-  }
-  setLoading(60, 'Loading gym…');
-  game = new GymSimulatorCtor(canvas, makeHooks());
-  const migrated = await game.init();
-  setLoading(90, 'Ready…');
-  if (typeof migrated === 'number' && migrated > 0) {
-    showToast(
-      'Welcome back! Your ' + migrated + ' Muscle Points carried over as ' +
-        migrated + ' coins.',
-      4000
-    );
-  }
+function applyQuality() {
   try {
-    if (typeof game.setQuality === 'function') game.setQuality(settings.quality);
+    if (game && typeof game.setQuality === 'function') {
+      // Honour the lower of the shell's stored quality and the game's own
+      // persisted quality, so an adaptive step-down (game lowers itself
+      // when FPS is low) survives a reload instead of being re-raised.
+      const order = { low: 0, medium: 1, high: 2 };
+      const gq = game.quality;
+      const use =
+        (order[gq] === undefined ? 2 : order[gq]) <
+        (order[settings.quality] === undefined ? 1 : order[settings.quality])
+          ? gq
+          : settings.quality;
+      game.setQuality(use);
+    }
   } catch (_e) {
     /* quality is best-effort */
   }
-  tryDailyBonus();
+}
+
+function showInstructions(id) {
+  const reg = GAME_REGISTRY[id || activeGame];
+  if (!reg) return;
+  const el = $(reg.overlayId);
+  if (el) el.classList.remove(reg.overlayHiddenClass);
+}
+
+function hideInstructions(id) {
+  const reg = GAME_REGISTRY[id || activeGame];
+  if (!reg) return;
+  const el = $(reg.overlayId);
+  if (el) el.classList.add(reg.overlayHiddenClass);
+}
+
+// Called once the active game has started (from any path — the shell's
+// Play button or the game's own Play button): the shell is now "playing".
+function markPlaying() {
+  running = true;
+  paused = false;
+  hide($('pause-overlay'));
+  show($('hud'));
+  if (settings.fpsMeter) startFpsMeter();
+}
+
+// Sync the shell's paused flag from a game that pauses itself through its
+// own panel button (Workout Challenge's Pause button). Runs after the
+// game's own handler, so game._paused already reflects the new state.
+function syncPausedFromGame() {
+  if (!game || !running) return;
+  if (gameIsPaused()) {
+    paused = true;
+    show($('pause-overlay'));
+    stopFpsMeter();
+  } else {
+    paused = false;
+    hide($('pause-overlay'));
+    if (settings.fpsMeter) startFpsMeter();
+  }
+}
+
+// Shell listeners added per game instance (removed again on teardown).
+// The game's own Play handler was bound first (in game.init()), so the
+// markPlaying listener below runs second — after the game has started.
+function bindPlayStateListeners(id) {
+  const reg = GAME_REGISTRY[id];
+  if (!reg) return;
+  const track = function (el, type, fn) {
+    if (!el || typeof el.addEventListener !== 'function') return;
+    el.addEventListener(type, fn);
+    shellBound.push({ el: el, type: type, fn: fn });
+  };
+  track($(reg.playButtonId), 'click', function () {
+    markPlaying();
+  });
+  if (reg.extraPlayButtonIds) {
+    reg.extraPlayButtonIds.forEach(function (bid) {
+      track($(bid), 'click', function () {
+        markPlaying();
+      });
+    });
+  }
+  if (id === 'workout-challenge') {
+    track($('wc-btn-pause'), 'click', function () {
+      syncPausedFromGame();
+    });
+  }
+}
+
+// Lazy-load + construct + init one game. progress(pct, text) is the gym
+// loading screen (optional; other games init too fast to need it).
+// Returns the instance, or null when a tab switch / teardown superseded
+// this boot while it was loading (the orphan instance is disposed).
+async function initGameInstance(id, progress) {
+  const reg = GAME_REGISTRY[id];
+  if (!reg) throw new Error('Unknown game: ' + id);
+  const myToken = bootToken;
+  const canvas = $(reg.canvasId);
+  if (!canvas) throw new Error('Game canvas (#' + reg.canvasId + ') not found.');
+  if (!Ctors[id]) {
+    if (typeof progress === 'function') progress(30, 'Loading engine…');
+    const mod = await import(reg.modulePath);
+    if (myToken !== bootToken) return null;
+    const Ctor = mod[reg.className];
+    if (typeof Ctor !== 'function') {
+      throw new Error(reg.className + ' export not found in ' + reg.modulePath + '.');
+    }
+    Ctors[id] = Ctor;
+  }
+  if (typeof progress === 'function') progress(60, 'Loading ' + reg.title + '…');
+  game = new Ctors[id](canvas, makeHooks());
+  const ret = await game.init();
+  if (myToken !== bootToken) {
+    const orphan = game;
+    game = null;
+    try {
+      orphan.dispose();
+    } catch (_e) {
+      /* best-effort */
+    }
+    return null;
+  }
+  if (typeof progress === 'function') progress(90, 'Ready…');
+  // Gym-only migration toast: init() returns the migrated Muscle Points.
+  if (id === 'gym-simulator' && typeof ret === 'number' && ret > 0) {
+    showToast(
+      'Welcome back! Your ' + ret + ' Muscle Points carried over as ' +
+        ret + ' coins.',
+      4000
+    );
+  }
+  applyQuality();
+  // Show the real shared balance immediately (a game that has not earned
+  // anything yet does not call onCoins on init).
+  updateHudCoins(loadCoins());
+  if (id === 'gym-simulator') tryDailyBonus();
+  bindPlayStateListeners(id);
   return game;
 }
 
@@ -314,7 +529,8 @@ async function bootGym() {
   show(loading);
   setLoading(10, 'Loading Gym Simulator…');
   try {
-    await initGymGame();
+    const inst = await initGameInstance('gym-simulator', setLoading);
+    if (!inst) return; // superseded by a tab switch while loading
   } catch (err) {
     const msg =
       'Gym Simulator could not start: ' +
@@ -336,26 +552,73 @@ async function bootGym() {
   show(instructions);
 }
 
-function startPlaying() {
-  if (!game || running) return;
-  hide($('instructions-overlay'));
+// Boot any game on first visit to its tab. Games 2-4 carry their own
+// instructions overlay inside their panel (shown by their init, and
+// re-shown here for Bodybuilding, whose init does not re-show it after a
+// previous instance hid it). The user starts them with their own Play
+// button; the shell only marks itself playing (see markPlaying).
+async function bootGame(id) {
+  const reg = GAME_REGISTRY[id];
+  if (!reg) return;
+  if (id === 'gym-simulator') {
+    await bootGym();
+    return;
+  }
+  try {
+    const inst = await initGameInstance(id);
+    if (!inst) return; // superseded by a tab switch while loading
+    showInstructions(id);
+  } catch (err) {
+    showToast(
+      reg.title + ' could not start: ' +
+        (err && err.message ? err.message : 'unknown error') +
+        ' Please refresh the page to try again.',
+      5000
+    );
+  }
+}
+
+async function startPlaying() {
+  if (running) return;
+  // Quit tears the instance down (game === null); Play must re-boot it
+  // instead of doing nothing. Without this the Play button is dead after
+  // Quit — the gym game had exactly that bug before Phase 2.
+  if (!game) {
+    try {
+      const inst = await initGameInstance(activeGame);
+      if (!inst) return; // superseded by a tab switch while loading
+    } catch (err) {
+      loadingError(
+        GAME_REGISTRY[activeGame].title + ' could not start: ' +
+          (err && err.message ? err.message : 'unknown error')
+      );
+      return;
+    }
+  }
+  hideInstructions(activeGame);
   audio.ensure();
   audio.play('click');
   try {
     game.start();
   } catch (_e) {
-    loadingError('Gym Simulator could not start. Please refresh the page.');
+    loadingError(
+      GAME_REGISTRY[activeGame].title +
+        ' could not start. Please refresh the page.'
+    );
     return;
   }
-  running = true;
-  paused = false;
-  hide($('pause-overlay'));
-  show($('hud'));
-  if (settings.fpsMeter) startFpsMeter();
+  markPlaying();
 }
 
 function pauseGame() {
   if (!game || !running || paused) return;
+  // The game may already have stopped itself (e.g. Fitness Adventure's
+  // run ended): do not show the pause overlay over its game-over screen.
+  if (!gameIsRunning()) {
+    running = false;
+    return;
+  }
+  hide($('settings-panel'));
   try {
     game.pause();
   } catch (_e) {
@@ -393,23 +656,50 @@ async function restartGame() {
   paused = false;
   running = false;
   dailyBonusAttempted = false;
-  show($('loading-screen'));
-  setLoading(10, 'Restarting Gym Simulator…');
+  if (activeGame === 'gym-simulator') {
+    show($('loading-screen'));
+    setLoading(10, 'Restarting Gym Simulator…');
+    try {
+      const inst = await initGameInstance('gym-simulator', setLoading);
+      if (!inst) return; // superseded by a tab switch while loading
+    } catch (err) {
+      loadingError(
+        'Gym Simulator could not restart: ' +
+          (err && err.message ? err.message : 'unknown error')
+      );
+      return;
+    }
+    hide($('loading-screen'));
+    await startPlaying();
+    return;
+  }
+  // Games 2-4 restart back to their instructions overlay; the user
+  // presses Play to start the new run (their Play button is game-owned).
   try {
-    await initGymGame();
+    const inst = await initGameInstance(activeGame);
+    if (!inst) return; // superseded by a tab switch while loading
   } catch (err) {
-    loadingError(
-      'Gym Simulator could not restart: ' +
-        (err && err.message ? err.message : 'unknown error')
+    showToast(
+      GAME_REGISTRY[activeGame].title + ' could not restart: ' +
+        (err && err.message ? err.message : 'unknown error'),
+      5000
     );
     return;
   }
-  hide($('loading-screen'));
-  startPlaying();
+  showInstructions(activeGame);
 }
 
 function stopGameInstance() {
+  bootToken++;
   stopFpsMeter();
+  for (let i = 0; i < shellBound.length; i++) {
+    try {
+      shellBound[i].el.removeEventListener(shellBound[i].type, shellBound[i].fn);
+    } catch (_e) {
+      /* best-effort */
+    }
+  }
+  shellBound = [];
   if (game) {
     try {
       game.stop();
@@ -426,10 +716,11 @@ function stopGameInstance() {
   running = false;
   paused = false;
   exercising = false;
-  keysDown.clear();
   hide($('exercise-panel'));
   hide($('prompt'));
   hide($('hud'));
+  hide($('pause-overlay'));
+  hide($('settings-panel'));
   if (document.pointerLockElement) {
     try {
       document.exitPointerLock();
@@ -441,9 +732,9 @@ function stopGameInstance() {
 
 function quitToInstructions() {
   stopGameInstance();
-  const title = $('instructions-title');
-  if (title) title.textContent = 'Gym Simulator';
-  show($('instructions-overlay'));
+  // Re-boot so the game's Play button works: the disposed instance's
+  // listeners are gone, and a fresh instance binds them again.
+  bootGame(activeGame);
 }
 
 /* ---------- tabs ---------- */
@@ -453,22 +744,23 @@ function switchTab(target) {
   if (target === activeGame) return;
   audio.ensure();
   audio.play('click');
-  // Only one game active at a time: fully tear down the gym game.
-  if (activeGame === 'gym-simulator') stopGameInstance();
+  // Only one game active at a time: fully tear down the active game.
+  stopGameInstance();
   document.querySelectorAll('.arcade-tab').forEach(function (tab) {
-    tab.classList.toggle('tab-active', tab.getAttribute('data-game') === target);
+    const isTarget = tab.getAttribute('data-game') === target;
+    tab.classList.toggle('tab-active', isTarget);
+    tab.setAttribute('aria-selected', String(isTarget));
   });
   document.querySelectorAll('.game-panel').forEach(function (panel) {
     panel.classList.toggle('panel-active', panel.id === PANEL_IDS[target]);
   });
   activeGame = target;
+  updateHudCoins(loadCoins());
   if (target === 'gym-simulator') {
     // Fresh init on return; the save is loaded by the game itself.
     dailyBonusAttempted = false;
-    bootGym();
   }
-  // Games 2–4: their coming-soon panel is shown (HTML content, Worker A).
-  // Nothing to start — the buttons are never dead, the panel explains why.
+  bootGame(target);
 }
 
 /* ---------- FPS meter (500 ms, never per-frame DOM writes) ---------- */
@@ -480,6 +772,7 @@ function startFpsMeter() {
   if (fpsTimer) return;
   fpsTimer = setInterval(function () {
     if (!game || !running || paused) return;
+    if (!gameIsRunning()) return;
     let stats = null;
     try {
       stats = game.getStats();
@@ -508,28 +801,6 @@ function stopFpsMeter() {
   if (meter) hide(meter);
 }
 
-/* ---------- movement input ---------- */
-
-function computeMoveVector() {
-  const left = keysDown.has('KeyA') || keysDown.has('ArrowLeft');
-  const right = keysDown.has('KeyD') || keysDown.has('ArrowRight');
-  const fwd = keysDown.has('KeyW') || keysDown.has('ArrowUp');
-  const back = keysDown.has('KeyS') || keysDown.has('ArrowDown');
-  let x = (right ? 1 : 0) - (left ? 1 : 0);
-  let y = (fwd ? 1 : 0) - (back ? 1 : 0);
-  if (x !== 0 && y !== 0) {
-    x *= Math.SQRT1_2;
-    y *= Math.SQRT1_2;
-  }
-  if (game && running && !paused) {
-    try {
-      game.setMoveVector(x, y);
-    } catch (_e) {
-      /* input is best-effort */
-    }
-  }
-}
-
 /* ---------- mute / fullscreen / settings ---------- */
 
 function refreshMuteUI() {
@@ -551,7 +822,13 @@ function toggleMute() {
 }
 
 function toggleFullscreen() {
-  const frame = $('game-frame');
+  // Fullscreen the active game's frame, not always the gym frame.
+  const panel = $(PANEL_IDS[activeGame]);
+  let frame = null;
+  if (panel && typeof panel.querySelector === 'function') {
+    frame = panel.querySelector('.game-frame');
+  }
+  if (!frame) frame = $('game-frame');
   if (!frame) return;
   try {
     if (document.fullscreenElement) {
@@ -569,6 +846,8 @@ function toggleFullscreen() {
 function openSettings() {
   wasPlayingBeforeSettings = running && !paused;
   if (wasPlayingBeforeSettings) pauseGame();
+  // pauseGame() shows the pause overlay; settings sits alone on top.
+  hide($('pause-overlay'));
   const panel = $('settings-panel');
   if (!panel) return;
   const quality = $('quality-select');
@@ -584,6 +863,10 @@ function closeSettings() {
   if (wasPlayingBeforeSettings) {
     wasPlayingBeforeSettings = false;
     resumeGame();
+  } else if (paused) {
+    // Settings was opened from pause: re-show the pause overlay,
+    // do NOT auto-resume.
+    show($('pause-overlay'));
   }
 }
 
@@ -599,6 +882,20 @@ function bindUI() {
     startPlaying();
   });
   on('btn-pause', 'click', function () {
+    audio.ensure();
+    if (paused) resumeGame();
+    else pauseGame();
+  });
+  // On-screen pause buttons for Games 2 and 4 (Game 3 has its own).
+  // Same toggle as the gym HUD's Pause button; pauseGame()/resumeGame()
+  // are generic over the active game, so the shared pause overlay works
+  // identically on every tab, including on phones with no Esc key.
+  on('bb-btn-pause', 'click', function () {
+    audio.ensure();
+    if (paused) resumeGame();
+    else pauseGame();
+  });
+  on('fa-btn-pause', 'click', function () {
     audio.ensure();
     if (paused) resumeGame();
     else pauseGame();
@@ -637,7 +934,7 @@ function bindUI() {
   on('btn-clear-save', 'click', function () {
     if (
       !window.confirm(
-        'Clear your Gym Simulator save? Coins, upgrades and best results will be deleted. Your old Gym Empire points are NOT touched.'
+        'Clear your Gym Empire Arcade save? Coins, upgrades and best results for all 4 games will be deleted. Your old Gym Empire points are NOT touched.'
       )
     ) {
       return;
@@ -690,8 +987,11 @@ function bindUI() {
     });
   }
 
+  // Gym-only on-screen buttons: the other games bind their own panel
+  // buttons in init() and must not be rebound here.
   on('btn-rep', 'click', function () {
     audio.ensure();
+    if (activeGame !== 'gym-simulator') return;
     if (game && exercising) {
       try {
         game.doRep();
@@ -703,6 +1003,7 @@ function bindUI() {
   on('btn-finish-set', 'click', function () {
     audio.ensure();
     audio.play('click');
+    if (activeGame !== 'gym-simulator') return;
     if (game && exercising) {
       try {
         game.finishSet();
@@ -713,6 +1014,7 @@ function bindUI() {
   });
   on('btn-interact', 'click', function () {
     audio.ensure();
+    if (activeGame !== 'gym-simulator') return;
     if (game && running && !paused) {
       try {
         game.interact();
@@ -723,6 +1025,7 @@ function bindUI() {
   });
   on('btn-jump', 'click', function () {
     audio.ensure();
+    if (activeGame !== 'gym-simulator') return;
     if (game && running && !paused) {
       try {
         game.jump();
@@ -738,7 +1041,7 @@ function bindUI() {
     });
   });
 
-  /* ----- keyboard ----- */
+  /* ----- keyboard: the shell is the single keyboard owner ----- */
   window.addEventListener('keydown', function (e) {
     if (e.code === 'Space' || e.code.indexOf('Arrow') === 0) {
       e.preventDefault();
@@ -746,6 +1049,12 @@ function bindUI() {
     if (e.repeat) return;
     audio.ensure();
     if (e.code === 'Escape') {
+      // Esc with settings open closes settings instead of pausing.
+      const settingsPanel = $('settings-panel');
+      if (settingsPanel && !settingsPanel.classList.contains('overlay-hidden')) {
+        closeSettings();
+        return;
+      }
       if (running && !paused) pauseGame();
       else if (running && paused) resumeGame();
       return;
@@ -755,36 +1064,42 @@ function bindUI() {
       return;
     }
     if (!running || paused) return;
-    if (
-      e.code === 'KeyW' || e.code === 'KeyA' || e.code === 'KeyS' ||
-      e.code === 'KeyD' || e.code.indexOf('Arrow') === 0
-    ) {
-      keysDown.add(e.code);
-      computeMoveVector();
-    } else if (e.code === 'KeyE') {
+    // A game that stopped itself (run over, round over) takes no keys.
+    if (!gameIsRunning()) return;
+    // One dispatch per physical keydown: the game records held keys and
+    // fires the one-shot actions (Space = rep/jump, E = interact).
+    // Nothing here calls doRep/interact/jump directly any more.
+    // (Fitness Adventure ALSO listens on window for Space/ArrowUp as a
+    // backup; its jump() is grounded-guarded, so the double call in one
+    // tick still jumps exactly once.)
+    if (game && typeof game.onKeyDown === 'function') {
       try {
-        game.interact();
-      } catch (_err) {
-        /* best-effort */
-      }
-    } else if (e.code === 'Space') {
-      try {
-        if (exercising) game.doRep();
-        else game.jump();
+        game.onKeyDown(e.code);
       } catch (_err) {
         /* best-effort */
       }
     }
   });
   window.addEventListener('keyup', function (e) {
-    if (keysDown.delete(e.code)) computeMoveVector();
+    if (game && typeof game.onKeyUp === 'function') {
+      try {
+        game.onKeyUp(e.code);
+      } catch (_err) {
+        /* best-effort */
+      }
+    }
   });
   window.addEventListener('blur', function () {
-    keysDown.clear();
-    computeMoveVector();
+    if (game && typeof game.clearKeys === 'function') {
+      try {
+        game.clearKeys();
+      } catch (_err) {
+        /* best-effort */
+      }
+    }
   });
 
-  /* ----- mouse: pointer lock + drag fallback ----- */
+  /* ----- mouse: pointer lock on click; drag look lives in the game ----- */
   const canvas = $('game-canvas');
   const frame = $('game-frame');
   if (canvas) {
@@ -792,50 +1107,26 @@ function bindUI() {
       audio.ensure();
       if (!running || paused) return;
       if (document.pointerLockElement) return;
+      const noteDragFallback = function () {
+        // Pointer lock unavailable/denied — drag look still works.
+        // Hint once so the player knows.
+        if (!pointerLockHintShown) {
+          pointerLockHintShown = true;
+          showToast('Drag to look around', 2500);
+        }
+      };
       try {
         const p = canvas.requestPointerLock();
         if (p && typeof p.catch === 'function') {
-          p.catch(function () {
-            /* pointer lock denied — drag fallback stays active */
-          });
+          p.catch(noteDragFallback);
         }
       } catch (_e) {
-        /* pointer lock unavailable — drag fallback stays active */
+        noteDragFallback();
       }
-    });
-    let dragging = false;
-    let lastX = 0;
-    let lastY = 0;
-    canvas.addEventListener('mousedown', function (e) {
-      if (document.pointerLockElement) return;
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-    window.addEventListener('mousemove', function (e) {
-      if (!game || !running || paused) return;
-      if (document.pointerLockElement === canvas) {
-        try {
-          game.addCameraDelta(e.movementX || 0, e.movementY || 0);
-        } catch (_err) {
-          /* best-effort */
-        }
-      } else if (dragging) {
-        try {
-          game.addCameraDelta(e.clientX - lastX, e.clientY - lastY);
-        } catch (_err) {
-          /* best-effort */
-        }
-        lastX = e.clientX;
-        lastY = e.clientY;
-      }
-    });
-    window.addEventListener('mouseup', function () {
-      dragging = false;
     });
   }
 
-  /* ----- touch: joystick + right-half camera drag ----- */
+  /* ----- touch: joystick + right-half camera drag (gym game only) ----- */
   const joystick = $('joystick');
   const knob = $('joystick-knob');
   if (joystick && knob) {
@@ -854,9 +1145,13 @@ function bindUI() {
         dy = (dy / len) * RADIUS;
       }
       setKnob(dx, dy);
-      if (game && running && !paused) {
+      // Bodybuilding intentionally omits setMoveVector; the other
+      // non-gym games no-op it. Guard both the game and the method.
+      if (activeGame === 'gym-simulator' && game && running && !paused) {
         try {
-          game.setMoveVector(dx / RADIUS, -dy / RADIUS);
+          if (typeof game.setMoveVector === 'function') {
+            game.setMoveVector(dx / RADIUS, -dy / RADIUS);
+          }
         } catch (_e) {
           /* best-effort */
         }
@@ -882,9 +1177,11 @@ function bindUI() {
         if (e.changedTouches[i].identifier === joyId) {
           joyId = null;
           setKnob(0, 0);
-          if (game && running && !paused) {
+          if (activeGame === 'gym-simulator' && game && running && !paused) {
             try {
-              game.setMoveVector(0, 0);
+              if (typeof game.setMoveVector === 'function') {
+                game.setMoveVector(0, 0);
+              }
             } catch (_e) {
               /* best-effort */
             }
@@ -925,7 +1222,9 @@ function bindUI() {
         const t = e.changedTouches[i];
         if (t.identifier === camId && game && running && !paused) {
           try {
-            game.addCameraDelta((t.clientX - camX) * 2, (t.clientY - camY) * 2);
+            if (typeof game.addCameraDelta === 'function') {
+              game.addCameraDelta((t.clientX - camX) * 2, (t.clientY - camY) * 2);
+            }
           } catch (_err) {
             /* best-effort */
           }
@@ -951,7 +1250,7 @@ function bindUI() {
   refreshMuteUI();
   const fpsToggleInit = $('fps-toggle');
   if (fpsToggleInit) fpsToggleInit.checked = Boolean(settings.fpsMeter);
-  updateHudCoins(0);
+  updateHudCoins(loadCoins());
 }
 
 /* ---------- boot ---------- */
@@ -959,8 +1258,8 @@ function bindUI() {
 function boot() {
   try {
     bindUI();
-    // Title for the coming-soon panels is Worker A's HTML; the shell only
-    // switches panels. Game 1 is the default active tab.
+    // Games 2-4 are Canvas 2D and do not need WebGL: if WebGL is missing
+    // only the gym tab shows the fallback; the other tabs still boot.
     if (!webglAvailable()) {
       const fallback = $('webgl-fallback');
       const loading = $('loading-screen');

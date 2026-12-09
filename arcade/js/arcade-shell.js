@@ -8,7 +8,7 @@
  * time), shared wallet HUD, prompt, exercise panel, pause/settings/
  * fullscreen/mute, keyboard + mouse + touch input, FPS meter (500 ms
  * updates, never per-frame DOM writes), toasts, achievements, level
- * display, daily-bonus attempt (gym game only).
+ * display.
  *
  * The games own their saves; the shell never writes coin or upgrade
  * values to localStorage directly (except the shared settings key).
@@ -90,7 +90,6 @@ GAMES.forEach(function (id) {
 
 /** Level thresholds (total coins earned). Level N starts at thresholds[N-1]. */
 const LEVEL_THRESHOLDS = [0, 250, 750, 2000];
-const DAILY_BONUS_COINS = 25;
 const REPS_PER_SET = 10;
 
 function levelFromCoins(coins) {
@@ -160,7 +159,6 @@ let lastLevelShown = -1;
 let fpsTimer = null;
 let toastTimer = null;
 let achievementTimer = null;
-let dailyBonusAttempted = false;
 let pointerLockHintShown = false;
 let shellBound = []; // { el, type, fn } — shell listeners added per game instance
 // Increments on every teardown/tab switch: a pending init whose token no
@@ -485,42 +483,8 @@ async function initGameInstance(id, progress) {
   // Show the real shared balance immediately (a game that has not earned
   // anything yet does not call onCoins on init).
   updateHudCoins(loadCoins());
-  if (id === 'gym-simulator') tryDailyBonus();
   bindPlayStateListeners(id);
   return game;
-}
-
-function tryDailyBonus() {
-  if (dailyBonusAttempted) return;
-  dailyBonusAttempted = true;
-  // Integration gap (see report): Worker C did not expose a daily-bonus
-  // API in the contract (no init return field, no addCoins/claim method
-  // named in the contract). The shell therefore attempts the most likely
-  // game methods, and if none exists it does NOTHING — the game owns the
-  // economy, so the shell must not write coins to localStorage directly.
-  // lastBonus is only recorded when a bonus was actually granted.
-  const today = new Date().toISOString().slice(0, 10);
-  const last = readSettings().lastBonus;
-  if (last === today) return;
-  let granted = false;
-  try {
-    if (game && typeof game.claimDailyBonus === 'function') {
-      game.claimDailyBonus(DAILY_BONUS_COINS);
-      granted = true;
-    } else if (game && typeof game.addCoins === 'function') {
-      game.addCoins(DAILY_BONUS_COINS, 'daily-bonus');
-      granted = true;
-    } else if (game && typeof game.grantDailyBonus === 'function') {
-      game.grantDailyBonus(DAILY_BONUS_COINS);
-      granted = true;
-    }
-  } catch (_e) {
-    granted = false;
-  }
-  if (granted) {
-    writeSettings({ lastBonus: today });
-    showToast('Daily bonus: +' + DAILY_BONUS_COINS + ' coins!', 4000);
-  }
 }
 
 async function bootGym() {
@@ -655,7 +619,6 @@ async function restartGame() {
   stopGameInstance();
   paused = false;
   running = false;
-  dailyBonusAttempted = false;
   if (activeGame === 'gym-simulator') {
     show($('loading-screen'));
     setLoading(10, 'Restarting Gym Simulator…');
@@ -756,10 +719,6 @@ function switchTab(target) {
   });
   activeGame = target;
   updateHudCoins(loadCoins());
-  if (target === 'gym-simulator') {
-    // Fresh init on return; the save is loaded by the game itself.
-    dailyBonusAttempted = false;
-  }
   bootGame(target);
 }
 
@@ -880,11 +839,15 @@ function bindUI() {
 
   on('btn-play', 'click', function () {
     startPlaying();
+    // Drop keyboard focus so a later Space press is a game control
+    // (rep/jump), not a re-activation of this button.
+    $('btn-play').blur();
   });
   on('btn-pause', 'click', function () {
     audio.ensure();
     if (paused) resumeGame();
     else pauseGame();
+    $('btn-pause').blur();
   });
   // On-screen pause buttons for Games 2 and 4 (Game 3 has its own).
   // Same toggle as the gym HUD's Pause button; pauseGame()/resumeGame()
@@ -894,24 +857,29 @@ function bindUI() {
     audio.ensure();
     if (paused) resumeGame();
     else pauseGame();
+    $('bb-btn-pause').blur();
   });
   on('fa-btn-pause', 'click', function () {
     audio.ensure();
     if (paused) resumeGame();
     else pauseGame();
+    $('fa-btn-pause').blur();
   });
   on('btn-resume', 'click', function () {
     resumeGame();
+    $('btn-resume').blur();
   });
   on('btn-restart', 'click', function () {
     audio.ensure();
     audio.play('click');
     restartGame();
+    $('btn-restart').blur();
   });
   on('btn-quit', 'click', function () {
     audio.ensure();
     audio.play('click');
     quitToInstructions();
+    $('btn-quit').blur();
   });
   on('btn-mute', 'click', function () {
     toggleMute();
@@ -999,6 +967,10 @@ function bindUI() {
         /* best-effort */
       }
     }
+    // Drop keyboard focus: a later Space press must be handled by the
+    // shell keydown path only, not also by this button's native
+    // Space-activation click (which would double-count the rep).
+    $('btn-rep').blur();
   });
   on('btn-finish-set', 'click', function () {
     audio.ensure();
@@ -1011,6 +983,7 @@ function bindUI() {
         /* best-effort */
       }
     }
+    $('btn-finish-set').blur();
   });
   on('btn-interact', 'click', function () {
     audio.ensure();
@@ -1022,6 +995,7 @@ function bindUI() {
         /* best-effort */
       }
     }
+    $('btn-interact').blur();
   });
   on('btn-jump', 'click', function () {
     audio.ensure();
@@ -1033,6 +1007,7 @@ function bindUI() {
         /* best-effort */
       }
     }
+    $('btn-jump').blur();
   });
 
   document.querySelectorAll('.arcade-tab').forEach(function (tab) {
@@ -1043,10 +1018,20 @@ function bindUI() {
 
   /* ----- keyboard: the shell is the single keyboard owner ----- */
   window.addEventListener('keydown', function (e) {
+    if (e.repeat) return;
+    // A focused button owns Space/Enter: its native click handles the
+    // action (e.g. Rep button -> exactly one doRep()). Return before
+    // preventDefault (a prevented keydown would suppress the click in
+    // per-spec browsers) and before dispatching to the game (which
+    // would fire the same action a second time).
+    if ((e.code === 'Space' || e.code === 'Enter') &&
+        e.target && typeof e.target.closest === 'function' &&
+        e.target.closest('button')) {
+      return;
+    }
     if (e.code === 'Space' || e.code.indexOf('Arrow') === 0) {
       e.preventDefault();
     }
-    if (e.repeat) return;
     audio.ensure();
     if (e.code === 'Escape') {
       // Esc with settings open closes settings instead of pausing.

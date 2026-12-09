@@ -4,8 +4,18 @@
 // no image assets, no external URLs, no fetches.
 // Sound comes from the AudioSynth instance passed in as hooks.audio.
 // Coins go through the shared wallet ONLY via economy.js.
-// Own save (best distance, achievements, hints, quality) lives under
-// localStorage key 'ge_gym_adventure' and nothing else.
+// Own save (best distance, achievements, hints, quality, characters)
+// lives under localStorage key 'ge_gym_adventure' and nothing else.
+//
+// Jump physics (time-based, NOT speed-based — speed changes never break
+// the jump): GRAVITY 2400 px/s^2, JUMP_VELOCITY 880 px/s, so air time is
+// 2*880/2400 = 0.733 s and apex is 880^2/(2*2400) = 161 px at scale 1.
+// Jump range = speed * 0.733 s: 198 px at BASE_SPEED, 396 px at MAX_SPEED.
+// Single jump only — no double jump (enforced in jump()).
+// All spawn gaps are derived from the jump range, so no obstacle
+// combination is ever impossible: a double pair always leaves a landing
+// gap of (jump range + 60 px) between the two obstacles, and consecutive
+// spawns are always >= 0.75 s of travel apart.
 
 import { loadCoins, addCoins } from './economy.js';
 
@@ -17,8 +27,13 @@ const MAX_SPEED = 540; // px/s cap
 const MILESTONE_EVERY = 250; // metres between theme shifts + toasts
 const GRAVITY = 2400;
 const JUMP_VELOCITY = 880;
+const JUMP_AIR_TIME = (2 * JUMP_VELOCITY) / GRAVITY; // 0.733 s, speed-independent
+const JUMP_HEIGHT = (JUMP_VELOCITY * JUMP_VELOCITY) / (2 * GRAVITY); // 161 px at scale 1
 const INVULN_MS = 1200;
 const SHAKE_GLOW_MS = 3000;
+const MAX_PARTICLES = 140;
+const DOUBLE_LANDING_MARGIN = 60; // px of landing room beyond the jump range
+const MIN_SPAWN_INTERVAL_S = 0.75; // seconds of travel between spawns, min
 
 // Course themes, cycled every 250 m: park -> gym street -> track.
 const THEMES = [
@@ -42,16 +57,44 @@ const THEMES = [
   },
 ];
 
+// Difficulty stages, tied to distance run (not to the save's best).
+// Each stage unlocks harder obstacle patterns; spawn timing stays fair
+// at every stage (see _spawnPattern / _nextSpawnDelay).
+const STAGES = [
+  { name: 'Warm-up', min: 0, doubles: false, hardTypes: false, interval: 1.0 },
+  { name: 'Steady Pace', min: 250, doubles: false, hardTypes: true, interval: 0.95 },
+  { name: 'Tempo', min: 750, doubles: true, hardTypes: true, interval: 0.85 },
+  { name: 'Sprint Finish', min: 1500, doubles: true, hardTypes: true, interval: 0.75 },
+];
+
+// Unlockable runners — cosmetic only (no speed/stat advantage, so a
+// new player is never at a disadvantage). Persisted in the save.
+const CHARACTERS = [
+  { id: 'rookie', name: 'Rookie', unlock: 0,
+    shirt: '#14b8a6', shorts: '#1e3a5f', skin: '#f1c27d', band: '#14b8a6', shoes: '#f8fafc' },
+  { id: 'sprinter', name: 'Blaze', unlock: 500,
+    shirt: '#f43f5e', shorts: '#111827', skin: '#e8b07d', band: '#fbbf24', shoes: '#fde68a' },
+  { id: 'trail', name: 'Summit', unlock: 1000,
+    shirt: '#8b5cf6', shorts: '#1e293b', skin: '#c98d64', band: '#a78bfa', shoes: '#ede9fe' },
+  { id: 'iron', name: 'Iron', unlock: 2000,
+    shirt: '#f59e0b', shorts: '#78350f', skin: '#8d5a3b', band: '#fbbf24', shoes: '#fef3c7' },
+];
+const CHARACTER_IDS = CHARACTERS.map((c) => c.id);
+
 // Obstacles: different height/width each, so jumps must be timed.
+// `inset` is the fraction of width/height trimmed from the collision box
+// so the box matches the VISIBLE shape (a puddle is an ellipse, a hurdle
+// is two thin posts + a bar — their corners are empty air).
 const OBSTACLE_TYPES = {
-  cone:     { w: 46, h: 36, label: 'Traffic cone' },
-  bench:    { w: 78, h: 50, label: 'Bench' },
-  puddle:   { w: 96, h: 16, label: 'Puddle' },
-  rack:     { w: 66, h: 66, label: 'Dumbbell rack' },
-  hurdle:   { w: 30, h: 78, label: 'Hurdle' },
-  kettlebell: { w: 54, h: 30, label: 'Kettlebell' },
+  cone:     { w: 46, h: 36, label: 'Traffic cone', insetX: 0.08, insetY: 0.05 },
+  bench:    { w: 78, h: 50, label: 'Bench', insetX: 0.03, insetY: 0.05 },
+  puddle:   { w: 96, h: 16, label: 'Puddle', insetX: 0.14, insetY: 0.10 },
+  rack:     { w: 66, h: 66, label: 'Dumbbell rack', insetX: 0.05, insetY: 0.03 },
+  hurdle:   { w: 30, h: 78, label: 'Hurdle', insetX: 0.10, insetY: 0.02 },
+  kettlebell: { w: 54, h: 30, label: 'Kettlebell', insetX: 0.08, insetY: 0.08 },
 };
 const OBSTACLE_KEYS = ['cone', 'bench', 'puddle', 'rack', 'hurdle', 'kettlebell'];
+const HARD_TYPES = ['hurdle', 'rack']; // only appear from stage 1 up
 
 function todayStr() {
   const d = new Date();
@@ -95,6 +138,7 @@ export class FitnessAdventureGame {
     this.save = {
       best: 0, totalRuns: 0, totalCoinsEarned: 0,
       achievements: [], hintsSeen: {}, quality: 'medium', lastRun: null,
+      unlockedCharacters: ['rookie'], selectedCharacter: 'rookie',
     };
 
     // Run state
@@ -107,11 +151,13 @@ export class FitnessAdventureGame {
     this.hearts = MAX_HEARTS;
     this.speed = BASE_SPEED;
     this.score = 0;
+    this.stageIndex = 0;
 
     // Player physics (CSS px, scaled by this._s)
     this.player = { x: 0, y: 0, w: 40, h: 58, vy: 0, grounded: true, runPhase: 0 };
     this._invulnUntil = 0;
     this._glowUntil = 0;
+    this._landAt = -10000; // timestamp of the last landing (squash anim)
     this._groundY = 0; // feet y
     this._s = 1; // layout scale from canvas height
 
@@ -124,12 +170,21 @@ export class FitnessAdventureGame {
     this._achieved = new Set();
     this._hintJumpActive = false;
     this._hintShakeActive = false;
+    this._banner = null; // { text, sub, until } — milestone celebration
+    this._runResolved = false; // this run's results already saved (once only)
+    this._lastRunWasBest = false;
+    this._disposed = false;
 
-    // Loop / stats
+    // Reused scratch boxes — no per-frame allocation in the hot loop.
+    this._pbox = { x: 0, y: 0, w: 0, h: 0 };
+    this._obox = { x: 0, y: 0, w: 0, h: 0 };
+
+    // Loop / stats (ring counters — no per-frame array shift/reduce).
     this._rafId = 0;
     this._lastT = 0;
-    this._frameTimes = [];
-    this._frameTimeSum = 0; // running sum — no per-frame reduce()
+    this._frameCount = 0;
+    this._frameSumMs = 0;
+    this._worstMs = 16.7;
     this._lastFrameMs = 16.7;
     this._calls = 0; // canvas draw ops in the last frame
     this._lastDrawCalls = 0;
@@ -162,15 +217,85 @@ export class FitnessAdventureGame {
       if (st.hintsSeen && typeof st.hintsSeen === 'object') this.save.hintsSeen = st.hintsSeen;
       if (st.quality === 'low' || st.quality === 'medium' || st.quality === 'high') this.save.quality = st.quality;
       if (st.lastRun && typeof st.lastRun === 'object') this.save.lastRun = st.lastRun;
+      // New fields (absent in old saves): default, then auto-unlock from
+      // the loaded best so a returning player keeps what they earned.
+      if (Array.isArray(st.unlockedCharacters)) {
+        this.save.unlockedCharacters = st.unlockedCharacters.filter((id) => CHARACTER_IDS.indexOf(id) >= 0);
+      }
+      if (typeof st.selectedCharacter === 'string' && CHARACTER_IDS.indexOf(st.selectedCharacter) >= 0) {
+        this.save.selectedCharacter = st.selectedCharacter;
+      }
+    }
+    if (this.save.unlockedCharacters.indexOf('rookie') < 0) this.save.unlockedCharacters.unshift('rookie');
+    if (this.save.unlockedCharacters.indexOf(this.save.selectedCharacter) < 0) {
+      this.save.selectedCharacter = 'rookie';
     }
     this._achieved = new Set(this.save.achievements);
     this.quality = this.save.quality;
+    // Silent auto-unlock on load (no toast: the player did not just earn it).
+    this._checkUnlocks(false);
   }
 
   _saveAll() {
     this.save.achievements = Array.from(this._achieved);
     this.save.quality = this.quality;
     saveJSON(SAVE_KEY, this.save);
+  }
+
+  // ---------- characters (cosmetic unlocks) ----------
+
+  _character() {
+    for (const c of CHARACTERS) {
+      if (c.id === this.save.selectedCharacter) return c;
+    }
+    return CHARACTERS[0];
+  }
+
+  getCharacters() {
+    return CHARACTERS.map((c) => ({
+      id: c.id, name: c.name, unlock: c.unlock,
+      unlocked: this.save.unlockedCharacters.indexOf(c.id) >= 0,
+      selected: this.save.selectedCharacter === c.id,
+    }));
+  }
+
+  selectCharacter(id) {
+    if (CHARACTER_IDS.indexOf(id) < 0) return false;
+    if (this.save.unlockedCharacters.indexOf(id) < 0) return false;
+    this.save.selectedCharacter = id;
+    this._saveAll();
+    return true;
+  }
+
+  // Unlock every character whose best-distance requirement is met.
+  // announce=true toasts the newly unlocked ones (run-end only).
+  _checkUnlocks(announce) {
+    let changed = false;
+    for (const c of CHARACTERS) {
+      if (c.unlock > 0 && this.save.best >= c.unlock &&
+          this.save.unlockedCharacters.indexOf(c.id) < 0) {
+        this.save.unlockedCharacters.push(c.id);
+        changed = true;
+        if (announce) this._toast('New runner unlocked: ' + c.name + '!');
+      }
+    }
+    if (changed) this._saveAll();
+    return changed;
+  }
+
+  _stageFor(distance) {
+    let idx = 0;
+    for (let i = 0; i < STAGES.length; i++) {
+      if (distance >= STAGES[i].min) idx = i;
+    }
+    return idx;
+  }
+
+  // Toasts go through one guard so nothing can fire after dispose
+  // (the old tab-switch bug: a toast landing on the wrong tab).
+  _toast(text) {
+    if (this._disposed || !text) return;
+    this.hooks.onToast(text);
   }
 
   // ---------- init / DOM binding ----------
@@ -228,8 +353,14 @@ export class FitnessAdventureGame {
     const go = this._els['fa-overlay-gameover'];
     if (go) go.classList.remove('fa-hidden');
     if (this._els['fa-go-distance']) this._els['fa-go-distance'].textContent = Math.floor(this.distance) + ' m';
-    if (this._els['fa-go-coins']) this._els['fa-go-coins'].textContent = '+' + this.coinsRun + ' coins';
-    if (this._els['fa-go-best']) this._els['fa-go-best'].textContent = 'Best: ' + Math.floor(this.save.best) + ' m';
+    if (this._els['fa-go-coins']) {
+      this._els['fa-go-coins'].textContent = '+' + this.coinsRun + ' coins' +
+        (this.shakesRun > 0 ? ' (' + this.shakesRun + (this.shakesRun === 1 ? ' shake' : ' shakes') + ')' : '');
+    }
+    if (this._els['fa-go-best']) {
+      this._els['fa-go-best'].textContent = 'Best: ' + Math.floor(this.save.best) + ' m · Stage: ' +
+        STAGES[this.stageIndex].name;
+    }
     if (this._els['fa-new-best']) {
       const isNew = this._lastRunWasBest;
       this._els['fa-new-best'].classList.toggle('fa-hidden', !isNew);
@@ -279,6 +410,11 @@ export class FitnessAdventureGame {
   }
 
   stop() {
+    // P0 (PR #98 live test): a tab switch mid-run used to abandon the run
+    // silently — best stayed 0 m, total runs 0, and the run was lost.
+    // Resolve + save the run FIRST, exactly as _gameOver does for the
+    // completed-run fields, but without the game-over overlay.
+    this._resolveRun('abandoned');
     this.pause();
     this.paused = false;
     this.state = 'idle';
@@ -289,7 +425,10 @@ export class FitnessAdventureGame {
   }
 
   dispose() {
+    // stop() resolves the run (once only, via _runResolved); dispose then
+    // seals the instance so no toast/timer can fire afterwards.
     this.stop();
+    this._disposed = true;
     for (const h of this._btnHandlers) {
       try {
         if (h.el && typeof h.el.removeEventListener === 'function') {
@@ -316,8 +455,10 @@ export class FitnessAdventureGame {
     this.hearts = MAX_HEARTS;
     this.speed = BASE_SPEED * s;
     this.score = 0;
+    this.stageIndex = 0;
     this._entities = [];
     this._particles = [];
+    this._banner = null;
     this._nextSpawn = 480 * s;
     this._nextMilestone = MILESTONE_EVERY;
     this._themeIndex = 0;
@@ -326,7 +467,9 @@ export class FitnessAdventureGame {
     this._hintShakeActive = false;
     this._invulnUntil = 0;
     this._glowUntil = 0;
+    this._landAt = -10000;
     this._lastRunWasBest = false;
+    this._runResolved = false;
     this.player.x = Math.max(56 * s, w * 0.18);
     this.player.w = 40 * s;
     this.player.h = 58 * s;
@@ -337,11 +480,37 @@ export class FitnessAdventureGame {
     this._setHint(null);
   }
 
+  // Save this run's results exactly once. Called by _gameOver (run
+  // finished) and by stop()/dispose() (tab switch / teardown mid-run).
+  // Runs shorter than 1 m are not counted (a run that never started).
+  _resolveRun(reason) {
+    if (this._runResolved) return false;
+    if (this.state !== 'running' && this.state !== 'over') return false;
+    if (this.distance < 1) {
+      // Nothing to save, but mark resolved so a later stop() cannot
+      // resurrect this empty run.
+      this._runResolved = true;
+      return false;
+    }
+    this._runResolved = true;
+    this.save.totalRuns += 1;
+    const d = Math.floor(this.distance);
+    this._lastRunWasBest = d > this.save.best;
+    if (this._lastRunWasBest) this.save.best = d;
+    // Last run, for the daily "run 250 m" mission.
+    this.save.lastRun = { distance: d, date: todayStr() };
+    this._saveAll();
+    // Character unlocks from the new best (announced only for a finished
+    // run; an abandoned run still unlocks silently via the save).
+    this._checkUnlocks(reason === 'over');
+    return true;
+  }
+
   // ---------- input ----------
 
   jump() {
     if (this.state !== 'running' || this.paused) return false;
-    if (!this.player.grounded) return false; // no double jump
+    if (!this.player.grounded) return false; // single jump only — no double jump
     this.player.vy = -JUMP_VELOCITY * this._s;
     this.player.grounded = false;
     this._sfx('rep');
@@ -378,12 +547,10 @@ export class FitnessAdventureGame {
   }
 
   getStats() {
-    const times = this._frameTimes;
-    const avg = times.length ? this._frameTimeSum / times.length : 16.7;
-    const worst = times.length ? Math.max.apply(null, times) : 16.7;
+    const avg = this._frameCount ? this._frameSumMs / this._frameCount : 16.7;
     return {
       fps: Math.round(1000 / Math.max(avg, 0.01)),
-      fpsMin: Math.round(1000 / Math.max(worst, 0.01)),
+      fpsMin: Math.round(1000 / Math.max(this._worstMs, 0.01)),
       frameMs: Math.round(this._lastFrameMs * 10) / 10,
       calls: this._lastDrawCalls,
       triangles: 0, // Canvas 2D: no triangles
@@ -396,6 +563,8 @@ export class FitnessAdventureGame {
       score: Math.floor(this.score),
       distance: Math.floor(this.distance),
       coins: this.coinsRun,
+      stage: STAGES[this.stageIndex].name,
+      character: this.save.selectedCharacter,
     };
   }
 
@@ -432,28 +601,46 @@ export class FitnessAdventureGame {
 
   // ---------- spawning ----------
 
+  // Jump range at the CURRENT speed (px the world travels during one jump).
+  _jumpRange() {
+    return this.speed * JUMP_AIR_TIME;
+  }
+
+  // Time-based spawn delay: consecutive patterns are always at least
+  // MIN_SPAWN_INTERVAL_S of travel apart, at any speed, so the player
+  // always has time to land and jump again.
+  _nextSpawnDelay() {
+    const stage = STAGES[this.stageIndex];
+    const interval = Math.max(stage.interval, MIN_SPAWN_INTERVAL_S);
+    return rand(interval, interval + 0.45) * this.speed;
+  }
+
   _spawnPattern() {
     const s = this._s;
     const w = this._cssW();
     const x = w + 80;
+    const stage = STAGES[this.stageIndex];
     const roll = Math.random();
-    if (roll < 0.55) {
+    if (roll < 0.52) {
       // Obstacle, often with a coin arc over it (rewards a well-timed jump).
-      const type = pick(OBSTACLE_KEYS);
+      const type = this._pickObstacleType(stage);
       const def = OBSTACLE_TYPES[type];
       this._addObstacle(type, x);
       if (Math.random() < 0.65) {
-        const top = this._groundY - def.h * s - 96 * s;
+        // Coin arc: centre coin sits at most 150 px above the ground —
+        // always within jump reach (apex 161 px, pickup box passes
+        // through it on the way up and down at every speed).
+        const top = Math.max(this._groundY - def.h * s - 96 * s, this._groundY - 150 * s);
         for (let i = 0; i < 5; i++) {
           const cx = x + def.w * s / 2 + (i - 2) * 34 * s;
           const cy = top + Math.abs(i - 2) * 16 * s;
           this._addCoin(cx, cy);
         }
       }
-    } else if (roll < 0.8) {
+    } else if (roll < 0.78) {
       // Flat line of coins on the ground (easy grab).
       for (let i = 0; i < 4; i++) this._addCoin(x + i * 40 * s, this._groundY - 30 * s);
-    } else if (roll < 0.94) {
+    } else if (roll < 0.92) {
       // Protein shake high up — needs a full jump.
       this._addShake(x, this._groundY - 150 * s);
       if (!this.save.hintsSeen.shake && !this._shakeHintShown) {
@@ -461,17 +648,32 @@ export class FitnessAdventureGame {
         this._hintShakeActive = true;
         this._setHint('Grab the shakes for +5 coins!');
       }
-    } else if (roll < 0.97) {
+    } else if (roll < 0.96) {
       // Rare heart pickup high up — needs a full jump.
       this._addHeart(x, this._groundY - 150 * s);
-    } else {
-      // Two low obstacles with a speed-scaled gap between them, so
-      // faster runs stay fair.
-      const gap = clamp(this.speed * 0.55, 190 * s, 340 * s);
-      this._addObstacle('cone', x);
+    } else if (stage.doubles) {
+      // Two low obstacles with a FAIR gap: the landing strip between
+      // them is (jump range + 60 px) of travel, so the player can always
+      // jump the first, land, and jump the second — at any speed.
+      // (Old code: fixed 190–340 px gap. At base speed the jump range is
+      // only 198 px, so the pair was uncleared in one jump AND the
+      // 144 px landing strip was shorter than the 0.73 s air time —
+      // effectively impossible. Verified numerically in the harness.)
+      const first = 'cone';
+      const firstW = OBSTACLE_TYPES[first].w * s;
+      const gap = this._jumpRange() + firstW + DOUBLE_LANDING_MARGIN * s;
+      this._addObstacle(first, x);
       this._addObstacle(pick(['cone', 'puddle']), x + gap);
+    } else {
+      // Stage 0–1: no doubles yet — a single low obstacle instead.
+      this._addObstacle('cone', x);
     }
-    this._nextSpawn = rand(360, 640) * s;
+    this._nextSpawn = this._nextSpawnDelay();
+  }
+
+  _pickObstacleType(stage) {
+    const pool = stage.hardTypes ? OBSTACLE_KEYS : OBSTACLE_KEYS.filter((k) => HARD_TYPES.indexOf(k) < 0);
+    return pick(pool);
   }
 
   _addObstacle(type, x) {
@@ -509,10 +711,14 @@ export class FitnessAdventureGame {
     const dt = dtMs / 1000;
     this._now = t;
     this._lastFrameMs = dtMs;
-    this._frameTimes.push(dtMs);
-    this._frameTimeSum += dtMs;
-    while (this._frameTimes.length > 0 && this._frameTimeSum > 5000) {
-      this._frameTimeSum -= this._frameTimes.shift();
+    // Ring counters for getStats(): average + worst over the last 120 frames.
+    this._frameCount += 1;
+    this._frameSumMs += dtMs;
+    if (dtMs > this._worstMs) this._worstMs = dtMs;
+    if (this._frameCount >= 120) {
+      this._frameCount = 0;
+      this._frameSumMs = 0;
+      this._worstMs = 16.7;
     }
 
     this._update(dt, t);
@@ -529,12 +735,21 @@ export class FitnessAdventureGame {
     this.score = Math.floor(this.distance) + this.coinsRun * 10;
     this.player.runPhase += dt * (6 + this.speed / 60);
 
-    // Milestones: theme shift + toast every 250 m.
+    // Difficulty stage follows distance.
+    const stage = this._stageFor(this.distance);
+    if (stage !== this.stageIndex) {
+      this.stageIndex = stage;
+      this._toast(STAGES[stage].name + ' — pace up!');
+    }
+
+    // Milestones: theme shift + banner + confetti + toast every 250 m.
     while (this.distance >= this._nextMilestone) {
       const m = this._nextMilestone;
       this._nextMilestone += MILESTONE_EVERY;
       this._themeIndex = (this._themeIndex + 1) % THEMES.length;
-      this.hooks.onToast(m + ' m!');
+      this._banner = { text: m + ' m!', sub: THEMES[this._themeIndex].name + ' · ' + STAGES[this.stageIndex].name, until: now + 1600 };
+      this._confetti();
+      this._toast(m + ' m!');
       if (this._els['fa-theme']) this._els['fa-theme'].textContent = THEMES[this._themeIndex].name;
     }
     this._checkAchievements();
@@ -545,7 +760,9 @@ export class FitnessAdventureGame {
     for (const e of this._entities) e.x -= dx;
     this._entities = this._entities.filter((e) => e.x + e.w > -80);
 
-    // Player physics.
+    // Player physics. Jump is time-based (fixed velocity + gravity), so
+    // speed changes never alter the jump arc — only how far the world
+    // travels under the player.
     const p = this.player;
     if (!p.grounded) {
       p.vy += GRAVITY * s * dt;
@@ -554,6 +771,7 @@ export class FitnessAdventureGame {
         p.y = this._groundY - p.h;
         p.vy = 0;
         p.grounded = true;
+        this._landAt = now;
         this._sfx('thud');
         this._burst(p.x + p.w / 2, this._groundY, '#d6d3d1', 8);
       }
@@ -564,10 +782,31 @@ export class FitnessAdventureGame {
     this._updateHud(false);
   }
 
+  // Forgiving hitbox, written into the reused scratch box: shrink a
+  // little so near-misses feel fair.
   _playerBox() {
     const p = this.player;
-    // Forgiving hitbox: shrink a little so near-misses feel fair.
-    return { x: p.x + 6 * this._s, y: p.y + 4 * this._s, w: p.w - 12 * this._s, h: p.h - 6 * this._s };
+    const b = this._pbox;
+    b.x = p.x + 6 * this._s;
+    b.y = p.y + 4 * this._s;
+    b.w = p.w - 12 * this._s;
+    b.h = p.h - 6 * this._s;
+    return b;
+  }
+
+  // Collision box for one obstacle, matching its VISIBLE shape via the
+  // per-type inset (a puddle's ellipse corners and a hurdle's empty
+  // middle are not solid). Written into the reused scratch box.
+  _obstacleBox(e) {
+    const def = OBSTACLE_TYPES[e.type] || { insetX: 0, insetY: 0 };
+    const b = this._obox;
+    const ix = e.w * (def.insetX || 0);
+    const iy = e.h * (def.insetY || 0);
+    b.x = e.x + ix;
+    b.y = e.y + iy;
+    b.w = e.w - ix * 2;
+    b.h = e.h - iy;
+    return b;
   }
 
   _overlaps(a, b) {
@@ -579,9 +818,7 @@ export class FitnessAdventureGame {
     for (const e of this._entities) {
       if (e.kind === 'obstacle') {
         if (e.hit || now < this._invulnUntil) continue;
-        // Slightly forgiving obstacle box too.
-        const ob = { x: e.x + 4 * this._s, y: e.y + 3 * this._s, w: e.w - 8 * this._s, h: e.h - 3 * this._s };
-        if (this._overlaps(box, ob)) {
+        if (this._overlaps(box, this._obstacleBox(e))) {
           e.hit = true;
           e.hitAt = now;
           this._hitObstacle(now);
@@ -607,7 +844,7 @@ export class FitnessAdventureGame {
     this._invulnUntil = now + INVULN_MS;
     this._sfx('thud');
     this._burst(this.player.x + this.player.w / 2, this.player.y + this.player.h / 2, '#ef4444', 10);
-    this.hooks.onToast(this.hearts > 0 ? 'Ouch! ' + this.hearts + (this.hearts === 1 ? ' heart' : ' hearts') + ' left' : 'Run over!');
+    this._toast(this.hearts > 0 ? 'Ouch! ' + this.hearts + (this.hearts === 1 ? ' heart' : ' hearts') + ' left' : 'Run over!');
     this._updateHud(true);
     if (this.hearts <= 0) this._gameOver();
   }
@@ -619,6 +856,7 @@ export class FitnessAdventureGame {
     this.hooks.onCoins(total);
     this._sfx('coin');
     this._burst(e.x + e.w / 2, e.y + e.h / 2, '#fbbf24', 8);
+    this._ring(e.x + e.w / 2, e.y + e.h / 2, '#fbbf24');
     this._updateHud(true);
   }
 
@@ -626,7 +864,8 @@ export class FitnessAdventureGame {
     this.hearts = Math.min(MAX_HEARTS, this.hearts + 1);
     this._sfx('success');
     this._burst(e.x + e.w / 2, e.y + e.h / 2, '#ef4444', 10);
-    this.hooks.onToast('+1 heart!');
+    this._ring(e.x + e.w / 2, e.y + e.h / 2, '#ef4444');
+    this._toast('+1 heart!');
     this._updateHud(true);
   }
 
@@ -639,7 +878,8 @@ export class FitnessAdventureGame {
     this._sfx('success');
     this._glowUntil = now + SHAKE_GLOW_MS;
     this._burst(e.x + e.w / 2, e.y + e.h / 2, '#2dd4bf', 12);
-    this.hooks.onToast('+5 coins — protein power!');
+    this._ring(e.x + e.w / 2, e.y + e.h / 2, '#2dd4bf');
+    this._toast('+5 coins — protein power!');
     if (this._hintShakeActive) {
       this._hintShakeActive = false;
       this.save.hintsSeen.shake = true;
@@ -651,13 +891,7 @@ export class FitnessAdventureGame {
 
   _gameOver() {
     this.state = 'over';
-    this.save.totalRuns += 1;
-    const d = Math.floor(this.distance);
-    this._lastRunWasBest = d > this.save.best;
-    if (this._lastRunWasBest) this.save.best = d;
-    // Last run, for the daily "run 250 m" mission.
-    this.save.lastRun = { distance: d, date: todayStr() };
-    this._saveAll();
+    this._resolveRun('over');
     this._sfx('fail');
     this.hooks.onCoins(loadCoins());
     this._showGameOver();
@@ -669,11 +903,16 @@ export class FitnessAdventureGame {
       if (this._achieved.has(id)) return;
       this._achieved.add(id);
       this._saveAll();
-      this.hooks.onAchievement(id, text);
+      if (!this._disposed) this.hooks.onAchievement(id, text);
     };
     if (this.distance >= 500) earn('first-500', 'First 500 m run');
     if (this.distance >= 1000) earn('club-1000', '1,000 m club');
     if (this.shakesRun >= 10) earn('shakes-10', '10 shakes in one run');
+  }
+
+  _pushParticle(pt) {
+    if (this._particles.length >= MAX_PARTICLES) this._particles.shift();
+    this._particles.push(pt);
   }
 
   _burst(x, y, color, n) {
@@ -681,10 +920,34 @@ export class FitnessAdventureGame {
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2;
       const sp = rand(60, 220) * this._s;
-      this._particles.push({
+      this._pushParticle({
+        type: 'dot',
         x: x, y: y,
         vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60 * this._s,
         life: 0.5, max: 0.5, color: color, r: rand(2, 4.5) * this._s,
+      });
+    }
+  }
+
+  _ring(x, y, color) {
+    if (this.quality === 'low') return;
+    this._pushParticle({
+      type: 'ring', x: x, y: y, vx: 0, vy: 0,
+      life: 0.35, max: 0.35, color: color, r: 4 * this._s,
+    });
+  }
+
+  _confetti() {
+    if (this.quality === 'low') return;
+    const w = this._cssW();
+    const colors = ['#fbbf24', '#2dd4bf', '#f43f5e', '#8b5cf6', '#ffffff'];
+    for (let i = 0; i < 40; i++) {
+      this._pushParticle({
+        type: 'confetti',
+        x: w / 2 + rand(-160, 160) * this._s, y: this._cssH() * 0.25,
+        vx: rand(-90, 90) * this._s, vy: rand(20, 160) * this._s,
+        life: 1.2, max: 1.2, color: pick(colors), r: rand(3, 6) * this._s,
+        rot: rand(0, Math.PI * 2), vr: rand(-6, 6),
       });
     }
   }
@@ -694,7 +957,9 @@ export class FitnessAdventureGame {
       pt.life -= dt;
       pt.x += pt.vx * dt;
       pt.y += pt.vy * dt;
-      pt.vy += 500 * this._s * dt;
+      if (pt.type === 'dot') pt.vy += 500 * this._s * dt;
+      else if (pt.type === 'confetti') { pt.vy += 260 * this._s * dt; pt.rot += pt.vr * dt; }
+      else if (pt.type === 'ring') pt.r += 140 * this._s * dt;
     }
     this._particles = this._particles.filter((pt) => pt.life > 0);
   }
@@ -764,6 +1029,7 @@ export class FitnessAdventureGame {
     this._drawEntities(ctx);
     this._drawPlayer(ctx, this._now, false);
     this._drawParticles(ctx);
+    if (this._banner) this._drawBanner(ctx, w);
     if (this.speed > 420 * this._s && this.quality !== 'low') this._drawSpeedLines(ctx, w, h);
     this._lastDrawCalls = this._calls;
   }
@@ -799,9 +1065,24 @@ export class FitnessAdventureGame {
         ctx.fill();
         this._calls++;
       }
+      // Park birds: two tiny "v" birds drifting with the sky.
+      if (this._themeIndex === 0) {
+        ctx.strokeStyle = 'rgba(30,58,95,0.7)';
+        ctx.lineWidth = 2 * s;
+        for (let i = 0; i < 2; i++) {
+          const bx = ((i * 420 * s + (this._now || 0) * 0.02) % (w + 100)) - 50;
+          const by = (70 + i * 26) * s;
+          ctx.beginPath();
+          ctx.moveTo(bx - 8 * s, by);
+          ctx.quadraticCurveTo(bx - 2 * s, by - 5 * s, bx, by);
+          ctx.quadraticCurveTo(bx + 2 * s, by - 5 * s, bx + 8 * s, by);
+          ctx.stroke();
+          this._calls++;
+        }
+      }
     }
 
-    // Far layer: trees (park) or buildings (street/track), parallax 0.25.
+    // Far layer: trees (park), buildings (street) or stands (track), parallax 0.25.
     const farOff = (scrollPx * 0.25) % (220 * s);
     ctx.fillStyle = theme.far;
     for (let i = -1; i < w / (220 * s) + 1; i++) {
@@ -815,9 +1096,9 @@ export class FitnessAdventureGame {
         ctx.beginPath();
         ctx.arc(bx + 130 * s, this._groundY - 58 * s, 20 * s, 0, Math.PI * 2);
         ctx.fill();
-      } else {
-        // Building with windows.
-        const bh = (this._themeIndex === 1 ? 120 : 84) * s;
+      } else if (this._themeIndex === 1) {
+        // Building with windows + a GYM sign on every other one.
+        const bh = 120 * s;
         ctx.fillRect(bx, this._groundY - bh, 120 * s, bh);
         ctx.fillStyle = 'rgba(255,255,255,0.35)';
         for (let wy = 0; wy < 3; wy++) {
@@ -825,20 +1106,69 @@ export class FitnessAdventureGame {
             ctx.fillRect(bx + (14 + wx * 26) * s, this._groundY - bh + (16 + wy * 30) * s, 12 * s, 14 * s);
           }
         }
+        if (i % 2 === 0) {
+          ctx.fillStyle = '#14b8a6';
+          ctx.fillRect(bx + 28 * s, this._groundY - bh - 16 * s, 64 * s, 16 * s);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold ' + Math.round(11 * s) + 'px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('GYM', bx + 60 * s, this._groundY - bh - 8 * s);
+        }
         ctx.fillStyle = theme.far;
+      } else {
+        // Stadium stand: stepped block + flag pole.
+        const bh = 84 * s;
+        ctx.fillRect(bx, this._groundY - bh, 150 * s, bh);
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        for (let r = 0; r < 3; r++) {
+          ctx.fillRect(bx + 8 * s, this._groundY - bh + (12 + r * 24) * s, 134 * s, 8 * s);
+        }
+        ctx.fillStyle = theme.far;
+        ctx.fillRect(bx + 150 * s, this._groundY - 120 * s, 3 * s, 120 * s);
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath();
+        ctx.moveTo(bx + 153 * s, this._groundY - 120 * s);
+        ctx.lineTo(bx + 178 * s, this._groundY - 112 * s);
+        ctx.lineTo(bx + 153 * s, this._groundY - 104 * s);
+        ctx.closePath();
+        ctx.fill();
       }
       this._calls++;
     }
 
-    // Near layer: bushes / fence posts, parallax 0.5.
+    // Near layer: bushes / fence posts / street lamps, parallax 0.5.
     const nearOff = (scrollPx * 0.5) % (160 * s);
     ctx.fillStyle = theme.near;
     for (let i = -1; i < w / (160 * s) + 1; i++) {
       const bx = i * 160 * s - nearOff;
-      ctx.beginPath();
-      ctx.arc(bx + 40 * s, this._groundY - 8 * s, 22 * s, Math.PI, 0);
-      ctx.fill();
+      if (this._themeIndex === 1) {
+        // Street lamp: pole + glowing head.
+        ctx.fillRect(bx + 38 * s, this._groundY - 74 * s, 4 * s, 74 * s);
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath();
+        ctx.arc(bx + 40 * s, this._groundY - 78 * s, 8 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = theme.near;
+      } else {
+        ctx.beginPath();
+        ctx.arc(bx + 40 * s, this._groundY - 8 * s, 22 * s, Math.PI, 0);
+        ctx.fill();
+      }
       this._calls++;
+    }
+    // Park flowers along the ground edge.
+    if (this._themeIndex === 0 && this.quality !== 'low') {
+      const flOff = (scrollPx * 0.5) % (110 * s);
+      const cols = ['#f472b6', '#fbbf24', '#ffffff'];
+      for (let i = -1; i < w / (110 * s) + 1; i++) {
+        const fx = i * 110 * s - flOff + 55 * s;
+        ctx.fillStyle = cols[i % 3 < 0 ? 0 : i % 3];
+        ctx.beginPath();
+        ctx.arc(fx, this._groundY - 4 * s, 4 * s, 0, Math.PI * 2);
+        ctx.fill();
+        this._calls++;
+      }
     }
 
     // Ground.
@@ -848,12 +1178,24 @@ export class FitnessAdventureGame {
     ctx.fillStyle = theme.groundTop;
     ctx.fillRect(0, this._groundY, w, 8 * s);
     this._calls++;
-    // Moving lane dashes.
-    const dashOff = scrollPx % (90 * s);
-    ctx.fillStyle = theme.line;
-    for (let x = -dashOff; x < w; x += 90 * s) {
-      ctx.fillRect(x, this._groundY + (h - this._groundY) / 2 - 2 * s, 44 * s, 4 * s);
+    if (this._themeIndex === 2) {
+      // Running track: white lane lines across the ground.
+      const laneOff = scrollPx % (70 * s);
+      ctx.fillStyle = theme.line;
+      for (let x = -laneOff; x < w; x += 70 * s) {
+        ctx.fillRect(x, this._groundY + 14 * s, 3 * s, h - this._groundY - 14 * s);
+        this._calls++;
+      }
+      ctx.fillRect(0, this._groundY + (h - this._groundY) * 0.62, w, 3 * s);
       this._calls++;
+    } else {
+      // Moving lane dashes.
+      const dashOff = scrollPx % (90 * s);
+      ctx.fillStyle = theme.line;
+      for (let x = -dashOff; x < w; x += 90 * s) {
+        ctx.fillRect(x, this._groundY + (h - this._groundY) / 2 - 2 * s, 44 * s, 4 * s);
+        this._calls++;
+      }
     }
   }
 
@@ -863,24 +1205,32 @@ export class FitnessAdventureGame {
       if (e.kind === 'obstacle') this._drawObstacle(ctx, e);
       else if (e.kind === 'coin') {
         const bob = Math.sin((this._now || 0) / 240 + e.x * 0.01) * 3 * s;
+        const cx = e.x + e.w / 2;
+        const cy = e.y + e.h / 2 + bob;
         ctx.fillStyle = '#f59e0b';
         ctx.beginPath();
-        ctx.arc(e.x + e.w / 2, e.y + e.h / 2 + bob, e.w / 2, 0, Math.PI * 2);
+        ctx.arc(cx, cy, e.w / 2, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = '#fbbf24';
         ctx.beginPath();
-        ctx.arc(e.x + e.w / 2, e.y + e.h / 2 + bob, e.w / 2 - 4 * s, 0, Math.PI * 2);
+        ctx.arc(cx, cy, e.w / 2 - 4 * s, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = '#b45309';
         ctx.font = 'bold ' + Math.round(13 * s) + 'px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('G', e.x + e.w / 2, e.y + e.h / 2 + bob + 1);
+        ctx.fillText('G', cx, cy + 1);
         this._calls += 3;
       } else if (e.kind === 'shake') {
         const bob = Math.sin((this._now || 0) / 200 + e.x * 0.01) * 4 * s;
         const x = e.x;
         const y = e.y + bob;
+        // Glow ring so the +5 pickup reads as a power-up, not a coin.
+        ctx.strokeStyle = 'rgba(45,212,191,0.6)';
+        ctx.lineWidth = 2 * s;
+        ctx.beginPath();
+        ctx.arc(x + e.w / 2, y + e.h / 2, e.w * 0.75 + Math.sin((this._now || 0) / 200) * 2 * s, 0, Math.PI * 2);
+        ctx.stroke();
         // Bottle: cap + body + label.
         ctx.fillStyle = '#0f766e';
         ctx.fillRect(x + e.w * 0.32, y, e.w * 0.36, 7 * s);
@@ -894,7 +1244,7 @@ export class FitnessAdventureGame {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('PRO', x + e.w / 2, y + e.h * 0.59);
-        this._calls += 3;
+        this._calls += 4;
       } else if (e.kind === 'heart') {
         const bob = Math.sin((this._now || 0) / 200 + e.x * 0.01) * 4 * s;
         const x = e.x + e.w / 2;
@@ -933,6 +1283,8 @@ export class FitnessAdventureGame {
     } else if (e.type === 'bench') {
       ctx.fillStyle = '#78350f';
       ctx.fillRect(e.x, e.y + 8 * s, e.w, 10 * s);
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(e.x, e.y + 20 * s, e.w, 5 * s);
       ctx.fillStyle = '#57534e';
       ctx.fillRect(e.x + 6 * s, e.y + 18 * s, 6 * s, e.h - 18 * s);
       ctx.fillRect(e.x + e.w - 12 * s, e.y + 18 * s, 6 * s, e.h - 18 * s);
@@ -997,90 +1349,192 @@ export class FitnessAdventureGame {
     this._calls += 3;
   }
 
+  // Two-segment limb: hip/shoulder -> knee/elbow -> foot/hand. The knee
+  // (or elbow) sits at the midpoint pushed sideways by `bend`, so legs
+  // visibly bend instead of swinging as straight sticks.
+  _limb(ctx, x1, y1, x2, y2, bend) {
+    const mx = (x1 + x2) / 2 + bend;
+    const my = (y1 + y2) / 2;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(mx, my);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
   _drawPlayer(ctx, now, idle) {
     const s = this._s;
     const p = this.player;
-    // Blink while invulnerable.
-    if (now < this._invulnUntil && Math.floor(now / 120) % 2 === 0) return;
+    // Ghost (not vanish) while invulnerable: the runner fades to 35%
+    // opacity on alternate 120 ms beats, so the hit feedback reads
+    // without the player ever disappearing from the screen entirely
+    // (the old code returned early here, hiding runner + shadow).
+    const ghost = now < this._invulnUntil && Math.floor(now / 120) % 2 === 0;
+    if (ghost) ctx.globalAlpha = 0.35;
+    const ch = this._character();
     const phase = idle ? 0 : p.runPhase;
-    const legSwing = p.grounded ? Math.sin(phase) * 10 * s : 0;
     const x = p.x;
     const y = p.y;
     const w = p.w;
     const h = p.h;
+    const lean = idle ? 0 : 2 * s + (this.speed / MAX_SPEED) * 4 * s; // forward lean grows with speed
+    // Landing squash: 140 ms of compressed height after touchdown.
+    const squashT = clamp(1 - (now - this._landAt) / 140, 0, 1);
+    const squash = 1 - 0.16 * squashT;
+    const stretch = p.grounded ? 1 : 1.06; // slight stretch while airborne
+    const topY = this._groundY - h * squash * stretch;
+    const hipY = topY + h * 0.55 * squash * stretch;
+    const shoulderY = topY + h * 0.36 * squash * stretch;
+    const headY = topY + h * 0.14 * squash * stretch;
 
-    // Shake glow aura.
+    // Shake glow aura + visible power timer ring.
     if (now < this._glowUntil) {
+      const frac = (this._glowUntil - now) / SHAKE_GLOW_MS;
       ctx.fillStyle = 'rgba(45,212,191,0.25)';
       ctx.beginPath();
       ctx.arc(x + w / 2, y + h / 2, h * 0.75, 0, Math.PI * 2);
       ctx.fill();
-      this._calls++;
+      ctx.strokeStyle = '#2dd4bf';
+      ctx.lineWidth = 3 * s;
+      ctx.beginPath();
+      ctx.arc(x + w / 2, y + h / 2, h * 0.85, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#0f766e';
+      ctx.font = 'bold ' + Math.round(10 * s) + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('POWER ' + Math.ceil(frac * SHAKE_GLOW_MS / 1000) + 's', x + w / 2, topY - 6 * s);
+      this._calls += 3;
     }
 
-    // Blob shadow.
-    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    // Blob shadow (shrinks + fades with jump height).
+    const airH = p.grounded ? 0 : this._groundY - (p.y + p.h);
+    const shScale = clamp(1 - airH / (JUMP_HEIGHT * s * 2), 0.5, 1);
+    ctx.fillStyle = 'rgba(0,0,0,' + (0.25 * shScale).toFixed(2) + ')';
     ctx.beginPath();
-    ctx.ellipse(x + w / 2, this._groundY + 6 * s, w * 0.55, 5 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + w / 2, this._groundY + 6 * s, w * 0.55 * shScale, 5 * s * shScale, 0, 0, Math.PI * 2);
     ctx.fill();
     this._calls++;
 
-    const legY = y + h * 0.55;
-    const footY = p.grounded ? this._groundY : y + h;
-    // Legs.
-    ctx.strokeStyle = '#1e3a5f';
+    const hipX = x + w * 0.5 + lean * 0.4;
+    const shoulderX = x + w * 0.5 + lean;
+    // Feet: running — alternating swing; airborne — tucked under the body.
+    let f1x, f1y, f2x, f2y, b1, b2;
+    if (p.grounded && !idle) {
+      const sw = Math.sin(phase);
+      const sw2 = Math.sin(phase + Math.PI);
+      f1x = hipX + sw * 13 * s; f1y = this._groundY;
+      f2x = hipX + sw2 * 13 * s; f2y = this._groundY - Math.max(0, Math.cos(phase)) * 7 * s;
+      b1 = Math.cos(phase) * 6 * s;
+      b2 = Math.cos(phase + Math.PI) * 6 * s;
+    } else if (!p.grounded) {
+      f1x = hipX + 9 * s; f1y = hipY + h * 0.32;
+      f2x = hipX - 7 * s; f2y = hipY + h * 0.38;
+      b1 = 8 * s; b2 = -6 * s;
+    } else {
+      f1x = hipX - 5 * s; f1y = this._groundY;
+      f2x = hipX + 5 * s; f2y = this._groundY;
+      b1 = 0; b2 = 0;
+    }
+    // Legs (shorts colour, two segments with a knee bend).
+    ctx.strokeStyle = ch.shorts;
     ctx.lineWidth = 7 * s;
     ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(x + w * 0.42, legY);
-    ctx.lineTo(x + w * 0.42 + (p.grounded ? legSwing : 8 * s), footY);
-    ctx.moveTo(x + w * 0.58, legY);
-    ctx.lineTo(x + w * 0.58 + (p.grounded ? -legSwing : -6 * s), footY);
-    ctx.stroke();
+    this._limb(ctx, hipX - 3 * s, hipY, f1x, f1y, b1);
+    this._limb(ctx, hipX + 3 * s, hipY, f2x, f2y, b2);
+    // Shoes.
+    ctx.fillStyle = ch.shoes;
+    ctx.fillRect(f1x - 4 * s, f1y - 4 * s, 9 * s, 4 * s);
+    ctx.fillRect(f2x - 4 * s, f2y - 4 * s, 9 * s, 4 * s);
     this._calls++;
 
-    // Torso (teal GymTranning shirt).
-    ctx.fillStyle = '#14b8a6';
-    this._rr(ctx, x + w * 0.22, y + h * 0.3, w * 0.56, h * 0.3, 6 * s);
+    // Torso (character shirt), leaning forward with speed.
+    ctx.fillStyle = ch.shirt;
+    this._rr(ctx, shoulderX - w * 0.28, shoulderY, w * 0.56, h * 0.3 * squash * stretch, 6 * s);
     ctx.fill();
     this._calls++;
 
-    // Arms.
-    ctx.strokeStyle = '#f1c27d';
+    // Arms: bent at the elbow, swinging opposite to the legs.
+    const armSw = p.grounded && !idle ? Math.sin(phase + Math.PI) * 8 * s : 6 * s;
+    const armSw2 = p.grounded && !idle ? Math.sin(phase) * 8 * s : -5 * s;
+    ctx.strokeStyle = ch.skin;
     ctx.lineWidth = 5 * s;
-    ctx.beginPath();
-    ctx.moveTo(x + w * 0.3, y + h * 0.36);
-    ctx.lineTo(x + w * 0.3 + (p.grounded ? -legSwing * 0.7 : 6 * s), y + h * 0.55);
-    ctx.moveTo(x + w * 0.7, y + h * 0.36);
-    ctx.lineTo(x + w * 0.7 + (p.grounded ? legSwing * 0.7 : -4 * s), y + h * 0.55);
-    ctx.stroke();
+    this._limb(ctx, shoulderX - w * 0.18, shoulderY + 2 * s,
+      shoulderX - w * 0.18 + armSw, shoulderY + h * 0.2, -4 * s);
+    this._limb(ctx, shoulderX + w * 0.18, shoulderY + 2 * s,
+      shoulderX + w * 0.18 + armSw2, shoulderY + h * 0.2, 4 * s);
     this._calls++;
 
     // Head.
-    ctx.fillStyle = '#f1c27d';
+    ctx.fillStyle = ch.skin;
     ctx.beginPath();
-    ctx.arc(x + w * 0.52, y + h * 0.14, h * 0.15, 0, Math.PI * 2);
+    ctx.arc(shoulderX + 2 * s, headY, h * 0.15, 0, Math.PI * 2);
     ctx.fill();
-    // Hair / headband.
+    // Hair.
     ctx.fillStyle = '#0f172a';
     ctx.beginPath();
-    ctx.arc(x + w * 0.52, y + h * 0.11, h * 0.15, Math.PI, 0);
+    ctx.arc(shoulderX + 2 * s, headY - 2 * s, h * 0.15, Math.PI, 0);
     ctx.fill();
-    ctx.fillStyle = '#14b8a6';
-    ctx.fillRect(x + w * 0.36, y + h * 0.1, w * 0.34, 3 * s);
+    // Headband in the character's colour.
+    ctx.fillStyle = ch.band;
+    ctx.fillRect(shoulderX + 2 * s - w * 0.17, headY - h * 0.05, w * 0.34, 3 * s);
     this._calls += 3;
+    if (ghost) ctx.globalAlpha = 1;
   }
 
   _drawParticles(ctx) {
     for (const pt of this._particles) {
-      ctx.globalAlpha = clamp(pt.life / pt.max, 0, 1);
-      ctx.fillStyle = pt.color;
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-      ctx.fill();
+      const a = clamp(pt.life / pt.max, 0, 1);
+      if (pt.type === 'ring') {
+        ctx.globalAlpha = a;
+        ctx.strokeStyle = pt.color;
+        ctx.lineWidth = 2 * this._s;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (pt.type === 'confetti') {
+        ctx.globalAlpha = a;
+        ctx.fillStyle = pt.color;
+        ctx.save();
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(pt.rot || 0);
+        ctx.fillRect(-pt.r / 2, -pt.r / 4, pt.r, pt.r / 2);
+        ctx.restore();
+      } else {
+        ctx.globalAlpha = a;
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
       this._calls++;
     }
     ctx.globalAlpha = 1;
+  }
+
+  _drawBanner(ctx, w) {
+    const b = this._banner;
+    if (!b) return;
+    const remain = b.until - this._now;
+    if (remain <= 0) { this._banner = null; return; }
+    const s = this._s;
+    const a = clamp(remain / 400, 0, 1) * clamp((1600 - remain) / 200, 0, 1);
+    ctx.globalAlpha = a;
+    ctx.fillStyle = 'rgba(10,22,40,0.85)';
+    const bw = 260 * s;
+    const bh = 64 * s;
+    this._rr(ctx, w / 2 - bw / 2, this._cssH() * 0.22, bw, bh, 12 * s);
+    ctx.fill();
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold ' + Math.round(26 * s) + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(b.text, w / 2, this._cssH() * 0.22 + bh * 0.36);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = Math.round(13 * s) + 'px sans-serif';
+    ctx.fillText(b.sub, w / 2, this._cssH() * 0.22 + bh * 0.72);
+    ctx.globalAlpha = 1;
+    this._calls += 3;
   }
 
   _drawSpeedLines(ctx, w, h) {

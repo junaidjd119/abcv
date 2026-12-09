@@ -92,17 +92,33 @@
 
     <!-- Local Tailwind v4.3.3 + arcade styles (no CDN CSS) -->
     <link rel="stylesheet" href="css/tailwind.min.css">
-    <link rel="stylesheet" href="arcade/css/arcade.css">
-    <link rel="stylesheet" href="arcade/css/games.css">
+    <link rel="stylesheet" href="arcade/css/arcade.css?v=8">
+    <link rel="stylesheet" href="arcade/css/games.css?v=8">
     <script type="importmap">
     {
         "imports": {
             "three": "./arcade/vendor/three/three.module.js",
-            "three/addons/": "./arcade/vendor/three/examples/jsm/"
+            "three/addons/": "./arcade/vendor/three/examples/jsm/",
+            "./arcade/js/arcade-shell.js": "./arcade/js/arcade-shell.js?v=8",
+            "./arcade/js/gym-simulator.js": "./arcade/js/gym-simulator.js?v=8",
+            "./arcade/js/bodybuilding.js": "./arcade/js/bodybuilding.js?v=8",
+            "./arcade/js/workout-challenge.js": "./arcade/js/workout-challenge.js?v=8",
+            "./arcade/js/fitness-adventure.js": "./arcade/js/fitness-adventure.js?v=8",
+            "./arcade/js/character.js": "./arcade/js/character.js?v=8",
+            "./arcade/js/glb-character.js": "./arcade/js/glb-character.js?v=8",
+            "./arcade/js/economy.js": "./arcade/js/economy.js?v=8",
+            "./arcade/js/audio-synth.js": "./arcade/js/audio-synth.js?v=8"
         }
     }
     </script>
-    <script type="module" src="arcade/js/arcade-shell.js"></script>
+    <!-- NOTE (per-game upgrade, 2026-12-09): the import-map entries above
+         version every arcade module (?v=8). The service worker is
+         cache-first, and unversioned module URLs let a new HTML page run
+         stale JS indefinitely after a deploy (seen live after PR #98:
+         new title/H1 but the old Gym module with "coming soon" treadmill).
+         A new deploy bumps ?v= in this map, the script/CSS links below
+         and sw.js together, so old and new code can never mix. -->
+    <script type="module" src="arcade/js/arcade-shell.js?v=8"></script>
 
 <script type="application/ld+json">
 {
@@ -216,6 +232,8 @@
 <li data-objective="moved">Move with WASD, the arrow keys or the joystick</li>
 <li data-objective="interacted">Walk up to a machine and press Interact</li>
 <li data-objective="set-done">Finish a set of 10 reps</li>
+<li data-objective="treadmill">Run on the treadmill</li>
+<li data-objective="challenge-done">Finish a daily challenge</li>
 </ul>
 <div id="gym-challenges">
 <p>Daily challenges &mdash; finish a set on the named machine:</p>
@@ -255,6 +273,14 @@
 </div>
 </div>
 
+  <!-- Gym Shop (per-game upgrade 2026-12-09): the game exposes getShop();
+       the shell renders the buttons here from the live game instance
+       (see renderGymShop). Coins are the shared arcade wallet. -->
+  <div class="gym-shop" id="gym-shop" aria-label="Gym shop">
+    <span class="gym-shop-label">Gym Shop:</span>
+    <div class="gym-shop-list" id="gym-shop-list" role="group" aria-label="Upgrades and gym zones"></div>
+    <p class="gym-shop-note" id="gym-shop-note">Earn coins by finishing sets and challenges.</p>
+  </div>
 
 </div>
 </section>
@@ -413,6 +439,14 @@
       <button id="btn-fa-restart" class="fa-btn-primary" type="button">↻ Run again</button>
     </div>
   </div>
+  <!-- Runner picker (per-game upgrade 2026-12-09): the FA game exposes
+       getCharacters()/selectCharacter(); the shell renders the buttons
+       here from the live game instance (see renderFaCharacters). -->
+  <div class="fa-characters" id="fa-characters">
+    <span class="fa-characters-label">Runner:</span>
+    <div class="fa-character-list" id="fa-character-list" role="group" aria-label="Runner characters"></div>
+    <p class="fa-characters-note" id="fa-characters-note">Unlock new runners by beating distance goals.</p>
+  </div>
 </section>
 <div id="pause-overlay" class="overlay overlay-hidden">
 <div>
@@ -445,8 +479,8 @@
 <span>Draw calls: <span id="fps-calls">0</span></span>
 <span>Triangles: <span id="fps-tris">0</span></span>
 </div>
-<div id="toast" aria-live="polite"></div>
-<div id="achievement-toast" aria-live="polite"></div>
+<div id="toast" class="overlay-hidden" aria-live="polite"></div>
+<div id="achievement-toast" class="overlay-hidden" aria-live="polite"></div>
 </main>
 </div>
 <section id="missions-section" class="arcade-missions" aria-label="Daily missions">

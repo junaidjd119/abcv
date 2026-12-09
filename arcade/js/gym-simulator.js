@@ -1,4 +1,10 @@
 // gym-simulator.js — GymTranning Gym Simulator (Game 1)
+// Per-game upgrade 2026-12-09: P0 camYaw/position restore on set end,
+// ray-scaled wall camera, treadmill milestones + best distance, rep
+// rhythm + fastest-set records, progressive weight display, pause-safe
+// timers, joystick curve + Shift slow-walk, unlock visuals, richer hall.
+// Save keys unchanged (ge_gym_coins via economy.js, ge_gym_upgrades,
+// ge_gym_best, ge_gym_sim_settings) + additive ge_gym_setstats.
 // One enclosed 3D gym hall (Three.js r187, vendored locally). ES module.
 // No external URLs, no fetches, no models, no audio files: sound comes
 // from the AudioSynth instance passed in as hooks.audio (play(name)).
@@ -21,6 +27,9 @@ const WALK_SPEED = 3.5;
 const CHAR_RADIUS = 0.35;
 const PROMPT_DIST = 1.6;
 const SET_REPS = 10;
+// Progressive weights (kg) shown in prompts and tied to the upgrades
+// system: dumbbell level 0/1/2, bench/squat stock/upgraded.
+const WEIGHT_KG = { dumbbell: [8, 12, 16], bench: [40, 60], squat: [40, 60] };
 
 const UPGRADE_PRICES = { dumbbell: [100, 250], bench: [200], squat: [200] };
 const UNLOCK_PRICES = { cardio: 500, posing: 1000 };
@@ -133,6 +142,23 @@ export class GymSimulator {
     this._lastFrameMs = 16.7;
     this._lowFpsSince = 0; // rAF timestamp when avg FPS first dropped < 28
     this._moved = false; // tutorial objective: moved at least once
+    // P0: pre-exercise camera/position, restored by _endExercise.
+    this._savedCamYaw = null;
+    this._savedPos = null;
+    // Pause-safe timers (performance.now clocks shifted on resume).
+    this._pausedAt = 0;
+    this._setStartedAt = 0;
+    this._treadmillStartedAt = 0;
+    this._treadmillBonus = 0;
+    this._tmNextMilestone = 50;
+    // Rep rhythm: consecutive reps 0.4-1.8 s apart build a streak.
+    this._lastRepAt = 0;
+    this._repStreak = 0;
+    this._challengeWarned = false;
+    this._hintsShown = {}; // session-only tutorial hints
+    this._unlockGroup = null;
+    this._unlockBuilt = {};
+    this.setStats = {}; // ge_gym_setstats: sets per machine, best set ms, treadmill best
 
     // Pointer-drag look state (pointer lock is requested by the shell).
     this._dragging = false;
@@ -160,6 +186,8 @@ export class GymSimulator {
       this.upgrades.posing = !!up.posing;
     }
     this.best = loadJSON('ge_gym_best', {});
+    this.setStats = loadJSON('ge_gym_setstats', {});
+    if (!this.setStats || typeof this.setStats !== 'object') this.setStats = {};
     // Game-only settings live under their own key so a game save can never
     // wipe the shell's settings (fpsMeter, lastBonus) in ge_gym_settings.
     const st = loadJSON('ge_gym_sim_settings', null);
@@ -183,6 +211,7 @@ export class GymSimulator {
     saveCoins(this.coins);
     saveJSON('ge_gym_upgrades', this.upgrades);
     saveJSON('ge_gym_best', this.best);
+    saveJSON('ge_gym_setstats', this.setStats);
     this.settings.achievements = Array.from(this._achieved);
     this.settings.level = this._levelFromReps();
     saveJSON('ge_gym_sim_settings', this.settings);
@@ -242,6 +271,7 @@ export class GymSimulator {
     this._buildHall();
     this._buildEquipment();
     this._buildZones();
+    this._applyUnlockVisuals();
 
     // GLB player character (Quaternius "Casual Character", CC0). Falls back
     // to the procedural character if the model fails to load, so the game
@@ -304,6 +334,11 @@ export class GymSimulator {
   }
 
   _createRenderer(quality) {
+    // Fail gracefully (the shell catches init errors and shows the
+    // no-WebGL fallback): never leave a half-built renderer behind.
+    if (typeof THREE.WebGLRenderer !== 'function') {
+      throw new Error('WebGL is not available in this browser. The 3D gym needs WebGL — try a recent Chrome, Edge, Firefox or Safari with hardware acceleration on.');
+    }
     const antialias = quality !== 'low';
     let renderer;
     try {
@@ -318,14 +353,15 @@ export class GymSimulator {
     this._antialias = antialias;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // NOTE: shadowMap.type left at Three's default (PCFShadowMap) —
+    // PCFSoftShadowMap was removed in r187 and only produced a warning.
   }
 
   // ---------- scene ----------
 
   _buildLights() {
     // 1 directional shadow light + 1 hemisphere light. Nothing else.
-    this.dirLight = new THREE.DirectionalLight(0xffffff, 2.0);
+    this.dirLight = new THREE.DirectionalLight(0xfff2dd, 2.2);
     this.dirLight.position.set(4, 6.5, 2.5);
     this.dirLight.castShadow = true;
     this.dirLight.shadow.camera.left = -7;
@@ -336,7 +372,7 @@ export class GymSimulator {
     this.dirLight.shadow.camera.far = 20;
     this.dirLight.shadow.bias = -0.0005;
     this.scene.add(this.dirLight);
-    this.scene.add(new THREE.HemisphereLight(0xdfeaf2, 0x3a3f45, 0.9));
+    this.scene.add(new THREE.HemisphereLight(0xdfeaf2, 0x3a3f45, 1.0));
   }
 
   _floorTexture() {
@@ -450,6 +486,27 @@ export class GymSimulator {
       mergeGeometries(posterGeos),
       new THREE.MeshStandardMaterial({ map: atlas, roughness: 0.85 })
     ));
+
+    // Skirting boards along all four wall bases (one merged dark mesh).
+    this.scene.add(new THREE.Mesh(mergeGeometries([
+      box(HALL.w, 0.12, 0.03, 0, 0.06, -HALL.d / 2 + 0.015),
+      box(HALL.w, 0.12, 0.03, 0, 0.06, HALL.d / 2 - 0.015),
+      box(0.03, 0.12, HALL.d, -HALL.w / 2 + 0.015, 0.06, 0),
+      box(0.03, 0.12, HALL.d, HALL.w / 2 - 0.015, 0.06, 0),
+    ]), new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.8 })));
+
+    // Wall clock on the south wall (face + hands, basic materials).
+    const clockFace = new THREE.Mesh(
+      new THREE.CircleGeometry(0.35, 24),
+      new THREE.MeshBasicMaterial({ color: 0xf8fafc })
+    );
+    clockFace.position.set(0, 2.9, HALL.d / 2 - 0.03);
+    clockFace.rotation.y = Math.PI;
+    this.scene.add(clockFace);
+    this.scene.add(new THREE.Mesh(mergeGeometries([
+      box(0.03, 0.22, 0.01, 0, 3.0, HALL.d / 2 - 0.045),
+      box(0.16, 0.03, 0.01, 0.05, 2.9, HALL.d / 2 - 0.045),
+    ]), new THREE.MeshBasicMaterial({ color: 0x111827 })));
   }
 
   _addCollider(minX, maxX, minZ, maxZ) {
@@ -598,9 +655,44 @@ export class GymSimulator {
     this._anchors.push({
       id: 'treadmill', equipment: 'treadmill', clip: null,
       pos: new THREE.Vector3(4.2, 0, 2.5),
-      exercisePos: null, facingYaw: 0,
+      exercisePos: null, facingYaw: 0, promptDist: 1.9,
       prompt: 'Treadmill — run!',
     });
+
+    // ---- Bench 2 barbell + plates (visual parity with bench 1) ----
+    addMesh(cyl(0.025, 0.025, 1.8, 8, 3.5, 0.98, -2, 0, 0, Math.PI / 2), steel);
+    addMesh(mergeGeometries([
+      cyl(0.16, 0.16, 0.05, 14, 3.5 - 0.72, 0.98, -2, 0, 0, Math.PI / 2),
+      cyl(0.16, 0.16, 0.05, 14, 3.5 + 0.72, 0.98, -2, 0, 0, Math.PI / 2),
+    ]), plateMat);
+
+    // ---- Kettlebell row (east wall) + medicine balls (yoga mat) ----
+    const tealMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.7 });
+    const orangeMat = new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.7 });
+    addMesh(mergeGeometries([
+      cyl(0.13, 0.16, 0.20, 10, 5.45, 0.10, -1.2),
+      box(0.16, 0.05, 0.05, 5.45, 0.24, -1.2),
+      cyl(0.11, 0.14, 0.18, 10, 5.45, 0.09, -0.75),
+      box(0.14, 0.05, 0.05, 5.45, 0.21, -0.75),
+      cyl(0.15, 0.18, 0.22, 10, 5.45, 0.11, -0.3),
+      box(0.18, 0.05, 0.05, 5.45, 0.26, -0.3),
+    ]), plateMat);
+    addMesh(cyl(0.16, 0.16, 0.16, 12, 1.15, 0.08, 3.15), tealMat);
+    addMesh(cyl(0.14, 0.14, 0.14, 12, 1.5, 0.07, 2.6), orangeMat);
+
+    // ---- Water cooler (south-west corner, inside the posing zone) ----
+    addMesh(box(0.35, 1.0, 0.35, -5.5, 0.5, 3.3), metal);
+    addMesh(cyl(0.14, 0.14, 0.35, 10, -5.5, 1.18, 3.3),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 }));
+    this._addCollider(-5.9, -5.2, 3.0, 3.6);
+
+    // Treadmill console screen (emissive-look teal plane, faces the runner).
+    const tmScreen = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.4, 0.18),
+      new THREE.MeshBasicMaterial({ color: 0x2dd4bf })
+    );
+    tmScreen.position.set(5.0, 1.12, 1.73);
+    this.scene.add(tmScreen);
 
     // ---- Cable machine (static prop), north-west corner ----
     addMesh(mergeGeometries([
@@ -676,6 +768,52 @@ export class GymSimulator {
     ];
   }
 
+  // Visual payoff for unlocked zones: a stationary bike appears in the
+  // cardio zone, a mirror + platform in the posing room. Built once per
+  // unlock, including for saves that already own the unlock at init.
+  _applyUnlockVisuals() {
+    if (!this.scene) return;
+    if (!this._unlockGroup) {
+      this._unlockGroup = new THREE.Group();
+      this.scene.add(this._unlockGroup);
+    }
+    if (!this._unlockBuilt) this._unlockBuilt = {};
+    const metal = new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.45, metalness: 0.7 });
+    const padMat = new THREE.MeshStandardMaterial({ color: 0x22364f, roughness: 0.8 });
+    if (this.upgrades.cardio && !this._unlockBuilt.cardio) {
+      this._unlockBuilt.cardio = true;
+      const bike = new THREE.Mesh(mergeGeometries([
+        box(0.5, 0.08, 0.08, 3.9, 0.45, 2.9),
+        box(0.08, 0.5, 0.08, 3.75, 0.25, 2.9),
+        box(0.08, 0.7, 0.08, 4.05, 0.35, 2.9),
+        box(0.35, 0.06, 0.2, 3.72, 0.52, 2.9),
+        box(0.25, 0.05, 0.08, 4.05, 0.72, 2.9),
+      ]), metal);
+      bike.castShadow = true;
+      this._unlockGroup.add(bike);
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.05, 16), padMat);
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(3.9, 0.22, 2.9);
+      wheel.castShadow = true;
+      this._unlockGroup.add(wheel);
+      this._addCollider(3.6, 4.2, 2.6, 3.2);
+    }
+    if (this.upgrades.posing && !this._unlockBuilt.posing) {
+      this._unlockBuilt.posing = true;
+      const mirror = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.6, 2.0),
+        new THREE.MeshStandardMaterial({ color: 0x18242e, metalness: 0.85, roughness: 0.12 })
+      );
+      mirror.position.set(-HALL.w / 2 + 0.02, 1.4, 3.0);
+      mirror.rotation.y = Math.PI / 2;
+      this._unlockGroup.add(mirror);
+      const platform = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.06, 1.2), padMat);
+      platform.position.set(-5.0, 0.03, 3.0);
+      platform.receiveShadow = true;
+      this._unlockGroup.add(platform);
+    }
+  }
+
   _applyBenchIncline() {
     if (this._benchPadGroup) this._benchPadGroup.rotation.x = -0.35;
   }
@@ -684,12 +822,24 @@ export class GymSimulator {
 
   start() {
     if (this.running || !this.renderer) return;
+    // Resume after pause: shift the exercise/challenge/treadmill clocks
+    // by the paused duration, so a pause can never eat a set, fail a
+    // timed challenge, or break a rep-rhythm streak on resume.
+    if (this._pausedAt) {
+      const shift = performance.now() - this._pausedAt;
+      if (this.challenge) this.challenge.startedAt += shift;
+      if (this._treadmillStartedAt) this._treadmillStartedAt += shift;
+      if (this._setStartedAt) this._setStartedAt += shift;
+      if (this._lastRepAt) this._lastRepAt += shift;
+      this._pausedAt = 0;
+    }
     this.running = true;
     this._lastT = performance.now();
     this._rafId = requestAnimationFrame(this._tick);
   }
 
   pause() {
+    if (this.running && !this._pausedAt) this._pausedAt = performance.now();
     this.running = false;
     if (this._rafId) cancelAnimationFrame(this._rafId);
     this._rafId = 0;
@@ -794,8 +944,17 @@ export class GymSimulator {
   }
 
   setMoveVector(x, y) {
-    this.moveVec.x = Math.max(-1, Math.min(1, x || 0));
-    this.moveVec.y = Math.max(-1, Math.min(1, y || 0));
+    // Joystick response: 0.12 dead zone (no drift from a resting thumb),
+    // then an eased radial curve — small deflections give fine control
+    // near machines, full deflection gives full speed. Radial, so
+    // diagonals stay circular instead of going square.
+    const mx = Math.max(-1, Math.min(1, x || 0));
+    const my = Math.max(-1, Math.min(1, y || 0));
+    const m = Math.hypot(mx, my);
+    if (m < 0.12) { this.moveVec.x = 0; this.moveVec.y = 0; return; }
+    const s = Math.pow(Math.min(1, (m - 0.12) / 0.88), 1.4) / m;
+    this.moveVec.x = mx * s;
+    this.moveVec.y = my * s;
   }
 
   addCameraDelta(dx, dy) {
@@ -896,15 +1055,22 @@ export class GymSimulator {
       if (this._grounded) this.character.setClip('idle');
       return;
     }
-    this._moved = true;
-    const fwd = { x: Math.sin(this.camYaw), z: Math.cos(this.camYaw) };
-    // Camera-right is -x at camYaw 0 (camera looks +z): the strafe
-    // vector must point screen-right, so D moves right, A moves left.
-    const right = { x: -Math.cos(this.camYaw), z: Math.sin(this.camYaw) };
-    const mx = fwd.x * iy + right.x * ix;
-    const mz = fwd.z * iy + right.z * ix;
-    this.pos.x += mx * WALK_SPEED * dt;
-    this.pos.z += mz * WALK_SPEED * dt;
+    if (!this._moved) {
+      this._moved = true;
+      this._tutorialHint('moved');
+    }
+    // Hold Shift for a slow walk (0.55x) — precise positioning at a
+    // machine anchor without overshooting into its collider.
+    const slow = (this._keys.has('ShiftLeft') || this._keys.has('ShiftRight')) ? 0.55 : 1;
+    const sin = Math.sin(this.camYaw);
+    const cos = Math.cos(this.camYaw);
+    // fwd = (sin, cos); camera-right is -x at camYaw 0 (camera looks
+    // +z): the strafe vector must point screen-right, so D moves right,
+    // A moves left. Scalar math — no per-frame object allocations.
+    const mx = sin * iy - cos * ix;
+    const mz = cos * iy + sin * ix;
+    this.pos.x += mx * WALK_SPEED * slow * dt;
+    this.pos.z += mz * WALK_SPEED * slow * dt;
     this._resolveCollisions();
     const targetYaw = Math.atan2(mx, mz);
     let diff = targetYaw - this.charYaw;
@@ -970,28 +1136,47 @@ export class GymSimulator {
     const aspect = (this.camera && this.camera.aspect) || 1;
     let dist = 4.2;
     if (aspect < 1) dist = Math.min(5.4, 4.2 + (1 - aspect) * 1.2);
-    const cx = this.pos.x - Math.sin(this.camYaw) * dist * Math.cos(this.camPitch);
-    const cz = this.pos.z - Math.cos(this.camYaw) * dist * Math.cos(this.camPitch);
-    const cy = this.pos.y + 1.1 + Math.sin(this.camPitch) * dist + 1.1;
-    // Keep the camera inside the hall.
-    const px = Math.max(-HALL.w / 2 + 0.3, Math.min(HALL.w / 2 - 0.3, cx));
-    const pz = Math.max(-HALL.d / 2 + 0.3, Math.min(HALL.d / 2 - 0.3, cz));
-    let py = Math.max(0.6, Math.min(HALL.h - 0.3, cy));
-    // Min-distance guard: wall clamping can push the camera to ~1 m behind
-    // the character, who then overfills the frame. If the clamped camera
-    // is closer than 2.2 m to the look target, raise it so the character
-    // stays fully framed (steeper look-down).
     const tx = this.pos.x;
     const ty = this.pos.y + 1.35;
     const tz = this.pos.z;
+    // Desired camera offset from the look target.
+    const ox = -Math.sin(this.camYaw) * dist * Math.cos(this.camPitch);
+    const oz = -Math.cos(this.camYaw) * dist * Math.cos(this.camPitch);
+    const oy = 0.85 + Math.sin(this.camPitch) * dist;
+    // Wall handling: the OLD code clamped x/z independently to the hall
+    // bounds, which bent the camera off its ray and could park it in the
+    // wall plane right behind the character (wall fills the screen).
+    // Instead, scale the whole offset toward the target until the camera
+    // sits just inside the hall (0.15 m from the wall surface) — the view
+    // direction is preserved, only the distance shrinks. The margin must
+    // be small: the character itself can stand 0.35 m from a wall, so a
+    // big margin box would exclude the target and push the scale negative
+    // (camera outside the hall = the wall between camera and character).
+    // The min-distance raise below then re-frames the character.
+    let s = 1;
+    const mx = HALL.w / 2 - 0.15;
+    const mz = HALL.d / 2 - 0.15;
+    if (ox > 0) s = Math.min(s, (mx - tx) / ox);
+    else if (ox < 0) s = Math.min(s, (-mx - tx) / ox);
+    if (oz > 0) s = Math.min(s, (mz - tz) / oz);
+    else if (oz < 0) s = Math.min(s, (-mz - tz) / oz);
+    if (oy > 0) s = Math.min(s, (HALL.h - 0.45 - ty) / oy);
+    else if (oy < 0) s = Math.min(s, (0.55 - ty) / oy);
+    s = Math.max(0.05, Math.min(1, s));
+    let px = tx + ox * s;
+    let py = ty + oy * s;
+    const pz = tz + oz * s;
+    // Min-distance guard: if the scaled camera is closer than 2.0 m to
+    // the target, raise it so the character stays fully framed.
     const dx = px - tx;
     const dz = pz - tz;
     const dy = py - ty;
-    if (Math.hypot(dx, dy, dz) < 2.2) {
+    if (Math.hypot(dx, dy, dz) < 2.0) {
       const horiz = Math.hypot(dx, dz);
-      const needY = Math.sqrt(Math.max(0, 2.2 * 2.2 - horiz * horiz));
-      py = Math.min(HALL.h - 0.3, ty + needY);
+      const needY = Math.sqrt(Math.max(0, 2.0 * 2.0 - horiz * horiz));
+      py = Math.min(HALL.h - 0.45, ty + needY);
     }
+    py = Math.max(0.5, py);
     this.camera.position.set(px, py, pz);
     this.camera.lookAt(tx, ty, tz);
   }
@@ -1005,7 +1190,30 @@ export class GymSimulator {
       const d = Math.hypot(this.pos.x - a.pos.x, this.pos.z - a.pos.z);
       if (d < bestD) { bestD = d; bestA = a; }
     }
-    return bestD <= PROMPT_DIST ? bestA : null;
+    if (!bestA) return null;
+    return bestD <= (bestA.promptDist || PROMPT_DIST) ? bestA : null;
+  }
+
+  _weightKg(equipment) {
+    if (equipment === 'dumbbell') return WEIGHT_KG.dumbbell[this.upgrades.dumbbell] || 8;
+    if (equipment === 'bench') return this.upgrades.bench >= 1 ? WEIGHT_KG.bench[1] : WEIGHT_KG.bench[0];
+    if (equipment === 'squat') return this.upgrades.squat >= 1 ? WEIGHT_KG.squat[1] : WEIGHT_KG.squat[0];
+    return 0;
+  }
+
+  // Prompt text: machine + the weight you are actually lifting, so an
+  // upgrade is visible in-world (the shell has no shop UI for it yet).
+  _anchorPrompt(a) {
+    if (a.id === 'treadmill') return 'Treadmill — run! · 30 s';
+    if (a.id === 'bench' && this.upgrades.bench >= 1) return 'Press E — Incline Bench Press · ' + this._weightKg('bench') + ' kg';
+    return a.prompt + ' · ' + this._weightKg(a.equipment) + ' kg';
+  }
+
+  _tutorialHint(which) {
+    if (this._hintsShown[which]) return;
+    this._hintsShown[which] = true;
+    if (which === 'moved') this.hooks.onToast('Nice — walk to a machine, press E when the prompt appears');
+    else if (which === 'interacted') this.hooks.onToast('Tap Rep (or press Space) for each rep — 10 finish the set');
   }
 
   _updatePrompt() {
@@ -1018,8 +1226,7 @@ export class GymSimulator {
     let text = null;
     if (a) {
       key = a.id;
-      if (a.id === 'bench' && this.upgrades.bench >= 1) text = 'Press E — Incline Bench Press';
-      else text = a.prompt;
+      text = this._anchorPrompt(a);
     }
     if (key !== this._promptKey) {
       this._promptKey = key;
@@ -1044,6 +1251,7 @@ export class GymSimulator {
     if (this.exercising) return false;
     const a = this._nearestAnchor();
     if (!a) return false;
+    this._tutorialHint('interacted');
     if (a.equipment === 'treadmill') {
       this._startTreadmill(a);
       return true;
@@ -1056,12 +1264,18 @@ export class GymSimulator {
   // panel. Rep is a sprint burst (+3 m). Coins on completion only:
   // 5 + 1 per 20 m.
   _startTreadmill(anchor) {
+    // P0: remember where the player stood / looked, so _endExercise can
+    // put them back (the belt spot is inside the treadmill collider).
+    this._savedPos = this.pos.clone();
+    this._savedCamYaw = this.camYaw;
     // Stand on the belt (belt centre x 5.0, top y 0.18), facing the room.
     this.pos.set(5.0, 0.18, 2.5);
     this.charYaw = anchor.facingYaw;
     this.camYaw = anchor.facingYaw + Math.PI;
     this._treadmillBonus = 0;
     this._treadmillStartedAt = performance.now();
+    this._setStartedAt = this._treadmillStartedAt;
+    this._tmNextMilestone = 50;
     this.exercising = { equipment: 'treadmill', clip: 'walk', reps: 0, total: 100, label: 'Distance' };
     this.character.setClip('walk');
     this.character.setPhase(0);
@@ -1081,8 +1295,14 @@ export class GymSimulator {
       ex.reps = distance;
       this.hooks.onExercise({ equipment: 'treadmill', label: 'Distance', reps: distance, total: 100 });
     }
+    if (distance >= this._tmNextMilestone) {
+      this.hooks.onToast(this._tmNextMilestone + ' m — keep going!');
+      this._tmNextMilestone += 50;
+    }
     if (elapsed >= 30) {
       const reward = 5 + Math.floor(distance / 20);
+      if (distance > (this.setStats.treadmillBestM || 0)) this.setStats.treadmillBestM = distance;
+      this.setStats.treadmillRuns = (this.setStats.treadmillRuns || 0) + 1;
       this.coins += reward;
       this._saveAll();
       this._sfx('coin');
@@ -1093,6 +1313,12 @@ export class GymSimulator {
   }
 
   _startExercise(anchor) {
+    // P0: remember where the player stood / looked before the set. The
+    // bench spot is INSIDE the bench collider, and camYaw is rotated to
+    // frame the machine — both are restored by _endExercise.
+    this._savedPos = this.pos.clone();
+    this._savedCamYaw = this.camYaw;
+    this._setStartedAt = performance.now();
     this.pos.copy(anchor.exercisePos);
     this.pos.y = anchor.equipment === 'bench' ? 0.42 : 0;
     this.charYaw = anchor.facingYaw;
@@ -1107,7 +1333,10 @@ export class GymSimulator {
     if (this.pendingChallenge && this.pendingChallenge.equipment === anchor.equipment) {
       this.challenge = { tier: this.pendingChallenge.tier, def: CHALLENGES[this.pendingChallenge.tier], startedAt: performance.now() };
       this.pendingChallenge = null;
+      this._challengeWarned = false;
       this.hooks.onToast('Challenge started: ' + this.challenge.def.label);
+    } else if (this.pendingChallenge) {
+      this.hooks.onToast('Challenge needs the ' + CHALLENGES[this.pendingChallenge.tier].goTo + ' — this is the ' + (EQUIPMENT_LABEL[anchor.equipment] || anchor.equipment));
     }
     this.hooks.onExercise({ equipment: anchor.equipment, reps: 0, total: SET_REPS });
   }
@@ -1123,6 +1352,12 @@ export class GymSimulator {
     }
     ex.reps += 1;
     this.settings.totalReps += 1;
+    // Rep rhythm: a rep 0.4-1.8 s after the previous one extends the
+    // streak; too fast or too slow restarts it at 1.
+    const nowMs = performance.now();
+    const gap = this._lastRepAt ? nowMs - this._lastRepAt : 0;
+    this._repStreak = (this._lastRepAt && gap >= 400 && gap <= 1800) ? this._repStreak + 1 : 1;
+    this._lastRepAt = nowMs;
     this.character.setPhase(0); // restart the rep animation
     this._sfx('rep');
     this.hooks.onExercise({ equipment: ex.equipment, reps: ex.reps, total: SET_REPS });
@@ -1135,12 +1370,29 @@ export class GymSimulator {
     if (ex.reps >= SET_REPS) {
       let reward = 10;
       if (ex.equipment === 'dumbbell') reward += 2 * this.upgrades.dumbbell;
+      if (ex.equipment === 'bench' && this.upgrades.bench >= 1) reward += 2;
       if (ex.equipment === 'squat' && this.upgrades.squat >= 1) reward += 2;
+      // Player level (from total reps) adds up to +4: replay stays rewarding.
+      reward += Math.min(4, this._levelFromReps() - 1);
+      // Steady rhythm: 8+ rhythmic reps earn a +2 bonus on the set.
+      const rhythm = this._repStreak >= 8 ? 2 : 0;
+      reward += rhythm;
       this.coins += reward;
+      // Fastest-set record per machine (persisted in ge_gym_setstats).
+      const setMs = performance.now() - (this._setStartedAt || performance.now());
+      const setKey = 'set-' + ex.equipment;
+      const prevBest = this.setStats[setKey];
+      const isBest = prevBest === undefined || setMs < prevBest;
+      if (isBest) this.setStats[setKey] = Math.round(setMs);
+      this.setStats[ex.equipment] = (this.setStats[ex.equipment] || 0) + 1;
+      this.setStats.totalSets = (this.setStats.totalSets || 0) + 1;
       this._saveAll();
       this._sfx('coin');
       this.hooks.onCoins(this.coins);
-      this.hooks.onToast('Set complete: +' + reward + ' coins');
+      let setMsg = 'Set complete: +' + reward + ' coins';
+      if (rhythm) setMsg += ' (incl. +2 steady-rhythm bonus)';
+      if (isBest) setMsg += ' — new best ' + (EQUIPMENT_LABEL[ex.equipment] || ex.equipment) + ' set: ' + (setMs / 1000).toFixed(1) + ' s';
+      this.hooks.onToast(setMsg);
       this.character.setLevel(this._levelFromReps());
       this._checkAchievement('first-workout');
       this._endExercise();
@@ -1161,7 +1413,23 @@ export class GymSimulator {
   _endExercise() {
     this.exercising = null;
     this.challenge = null;
-    this.pos.y = 0;
+    // P0 fix (all exit paths — set complete, Finish set, challenge
+    // timeout, challenge complete): restore the pre-exercise position
+    // and camera yaw saved by _startExercise/_startTreadmill. Without
+    // this the movement frame stayed rotated to the last machine's
+    // facing, and the player was left standing inside the bench /
+    // treadmill collider.
+    if (this._savedPos) {
+      this.pos.copy(this._savedPos);
+      this.pos.y = 0;
+      this._savedPos = null;
+    } else {
+      this.pos.y = 0;
+    }
+    if (this._savedCamYaw !== null && this._savedCamYaw !== undefined) {
+      this.camYaw = this._savedCamYaw;
+      this._savedCamYaw = null;
+    }
     this._grounded = true;
     this.character.setClip('idle');
     this.hooks.onExercise(null);
@@ -1174,6 +1442,7 @@ export class GymSimulator {
     if (!def) return false;
     if (this.exercising && this.exercising.equipment === def.equipment) {
       this.challenge = { tier: tier, def: def, startedAt: performance.now() };
+      this._challengeWarned = false;
       this.hooks.onToast('Challenge started: ' + def.label);
       return true;
     }
@@ -1205,6 +1474,10 @@ export class GymSimulator {
   _updateChallenge(now) {
     if (!this.challenge) return;
     const elapsed = (now - this.challenge.startedAt) / 1000;
+    if (!this._challengeWarned && elapsed > this.challenge.def.seconds - 10) {
+      this._challengeWarned = true;
+      this.hooks.onToast('10 seconds left!');
+    }
     if (elapsed > this.challenge.def.seconds) {
       this.challenge = null;
       this._sfx('fail');
@@ -1245,11 +1518,54 @@ export class GymSimulator {
     if (this.coins < price) { this.hooks.onToast('Not enough coins — ' + id + ' costs ' + price); return false; }
     this.coins -= price;
     this.upgrades[id] = true;
+    this._applyUnlockVisuals();
     this._saveAll();
     this._sfx('success');
     this.hooks.onCoins(this.coins);
     this.hooks.onToast((id === 'cardio' ? 'Cardio Zone' : 'Posing Room') + ' unlocked');
     return true;
+  }
+
+  // Shop state for the shell's Gym Shop panel (per-game upgrade 2026-12-09).
+  // Prices live here, next to buyUpgrade/buyUnlock, so the panel can never
+  // show a stale price. The shell renders buttons from this and calls
+  // buyUpgrade/buyUnlock on click.
+  getShop() {
+    const items = [];
+    const db = this.upgrades.dumbbell | 0;
+    items.push({
+      kind: 'upgrade', id: 'dumbbell', name: 'Dumbbells',
+      detail: db === 0 ? '8 kg → 12 kg' : db === 1 ? '12 kg → 16 kg' : '16 kg · maxed',
+      price: db < 2 ? UPGRADE_PRICES.dumbbell[db] : 0,
+      owned: db >= 2,
+    });
+    const bench = this.upgrades.bench | 0;
+    items.push({
+      kind: 'upgrade', id: 'bench', name: 'Bench Press',
+      detail: bench === 0 ? '40 kg → 60 kg' : '60 kg · owned',
+      price: bench === 0 ? UPGRADE_PRICES.bench[0] : 0,
+      owned: bench >= 1,
+    });
+    const squat = this.upgrades.squat | 0;
+    items.push({
+      kind: 'upgrade', id: 'squat', name: 'Squat Rack',
+      detail: squat === 0 ? '40 kg → 60 kg' : '60 kg · owned',
+      price: squat === 0 ? UPGRADE_PRICES.squat[0] : 0,
+      owned: squat >= 1,
+    });
+    items.push({
+      kind: 'unlock', id: 'cardio', name: 'Cardio Zone',
+      detail: 'Unlock the exercise bike area',
+      price: UNLOCK_PRICES.cardio,
+      owned: !!this.upgrades.cardio,
+    });
+    items.push({
+      kind: 'unlock', id: 'posing', name: 'Posing Room',
+      detail: 'Unlock the mirror + platform',
+      price: UNLOCK_PRICES.posing,
+      owned: !!this.upgrades.posing,
+    });
+    return { coins: this.coins, items: items };
   }
 
   _checkAchievement(id) {
@@ -1280,6 +1596,10 @@ export class GymSimulator {
       moved: this._moved,
       interacted: Object.keys(this.settings.usedEquipment || {}).length > 0,
       'set-done': (this.settings.totalReps || 0) >= 10,
+      // Extra keys for a future instructions-overlay row (the shell only
+      // renders the three rows above today; these are ignored, not errors).
+      treadmill: !!(this.settings.usedEquipment || {}).treadmill,
+      'challenge-done': Object.keys(this.best || {}).length > 0,
     };
   }
 
@@ -1311,6 +1631,12 @@ export class GymSimulator {
     const dtMs = Math.min(50, Math.max(0.1, t - this._lastT));
     this._lastT = t;
     const dt = dtMs / 1000;
+    // Stuck-state guard: a non-finite position (bad input / bad save)
+    // respawns the player at the hall entrance instead of freezing.
+    if (!Number.isFinite(this.pos.x) || !Number.isFinite(this.pos.z)) {
+      this.pos.set(0, 0, 1.6);
+      this.camYaw = 0;
+    }
     this._lastFrameMs = dtMs;
     this._frameTimes.push(dtMs);
     this._frameTimeSum += dtMs;

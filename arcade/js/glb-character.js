@@ -200,7 +200,10 @@ function clipPose(name, phase) {
 }
 
 export async function buildCharacterAsync(THREE) {
-  const url = new URL('../models/casual-character.glb', import.meta.url);
+  // Versioned like the arcade modules (?v=8, see the import map in
+  // gym-empire-arcade.html): the service worker is cache-first, so an
+  // unversioned GLB URL could serve a stale model after a deploy.
+  const url = new URL('../models/casual-character.glb?v=8', import.meta.url);
   const gltf = await new GLTFLoader().loadAsync(url.href);
 
   const group = new THREE.Group(); // root: position/yaw owned by the game

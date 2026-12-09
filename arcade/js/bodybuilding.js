@@ -1,20 +1,51 @@
 // bodybuilding.js — GymTranning Arcade, Game 2: Bodybuilding Champion
 // Canvas 2D timing / posing game. No external URLs, no fetches, no models,
 // no audio files: sound comes from the AudioSynth instance passed in as
-// hooks.audio (play(name)). Coins go ONLY through economy.js.
+// hooks.audio (play(name) — only the existing names click/coin/rep/thud/
+// success/fail are used). Coins go ONLY through economy.js.
 // Save key (localStorage): ge_gym_bodybuilding (own stats/best only).
 // The shell drives this game through the contract below; this module binds
 // its OWN panel buttons in init() via document.getElementById, and works
 // when the panel is hidden/shown by tab switching.
+//
+// SCORING (verified from the code — see GAME-REPORT.md §2 for the math):
+//   Rep timing: marker pos is a triangle wave 0..1, centre 0.5,
+//     d = |pos - 0.5|. Perfect (d <= perfectHalf) = +3 muscle points,
+//     Good (d <= goodHalf) = +1, else Miss = +0 and the combo resets.
+//     Combo = consecutive SCORING reps (perfect or good); a miss resets it.
+//     (FIX vs PR #98: a Good rep used to leave the combo untouched, so a
+//     Perfect-Good-Perfect run counted as combo 2. It now counts as 3,
+//     matching Workout Challenge, where good also builds the combo.)
+//   Set: 10 reps = 1 set. Set coins = 10 + min(combo at set end, 10).
+//   Level = 1 + floor(totalPoints / 100).
+//   Physique = round((sum of 5 stats + weakest stat) / 6) — the weakest
+//     muscle counts DOUBLE, but ONLY in this Physique display score.
+//     Pose scores do NOT double-count anything (see _finishPose).
+//   Pose: score = round(avg(stat of the pose's 2 muscles) * stability),
+//     0..100 per pose, 3 poses, total 0..300. Trophy needs total >= 150.
+//   Rival: a deterministic opponent (scaled to the player's level) is
+//     shown for comparison; beating the rival pays +25 coins on top of
+//     the trophy/loser payout, but the 150-point trophy rule is unchanged.
+//   Difficulty changes only the timing windows, sweep speed and pose
+//     stability decay. Intermediate = the exact PR #98 constants.
+// Scores are a game mechanic, not a real-world fitness tracker: the
+// on-page copy says so, and nothing here claims real muscle growth.
 
 import { loadCoins, addCoins } from './economy.js';
 
 const SAVE_KEY = 'ge_gym_bodybuilding';
 const REPS_PER_SET = 10;
-const PERFECT_HALF = 0.045; // |pos - 0.5| <= this = perfect rep
-const GOOD_HALF = 0.18;     // |pos - 0.5| <= this = good rep
 const WIN_SCORE = 150;      // judges' total needed to win a competition
 const POSE_HOLD_SECONDS = 3;
+
+// Difficulty: intermediate is byte-for-byte the PR #98 tuning, so an old
+// save (which has no difficulty field) plays exactly as before.
+const DIFFICULTIES = {
+  beginner:     { label: 'Beginner',     perfectHalf: 0.060, goodHalf: 0.220, sweep: 0.75, decay: 0.07 },
+  intermediate: { label: 'Intermediate', perfectHalf: 0.045, goodHalf: 0.180, sweep: 1.00, decay: 0.10 },
+  advanced:     { label: 'Advanced',     perfectHalf: 0.032, goodHalf: 0.140, sweep: 1.25, decay: 0.14 },
+};
+const DIFFICULTY_ORDER = ['beginner', 'intermediate', 'advanced'];
 
 const MUSCLES = [
   { id: 'chest', label: 'Chest', key: 'Digit1' },
@@ -28,6 +59,18 @@ const POSES = [
   { id: 'fdb', name: 'Front Double Biceps', muscles: ['arms', 'chest'] },
   { id: 'side', name: 'Side Chest', muscles: ['chest', 'shoulders'] },
   { id: 'lat', name: 'Back Lat Spread', muscles: ['back', 'shoulders'] },
+];
+
+// Unlockable cosmetics. Ownership is derived from play (never bought,
+// never paid): _refreshCosmetics() re-checks the conditions on every save
+// and sync, so an old save unlocks anything it already earned. Cosmetics
+// are drawn on the canvas figure — they are visible, not just a list.
+const COSMETICS = [
+  { id: 'headband', label: 'Headband', unlock: 'Reach 50 muscle points' },
+  { id: 'gold-belt', label: 'Gold Belt', unlock: 'Win a competition' },
+  { id: 'cape', label: 'Champion Cape', unlock: 'Reach Physique 70' },
+  { id: 'wristbands', label: 'Wristbands', unlock: 'Best combo 15+' },
+  { id: 'sunglasses', label: 'Sunglasses', unlock: 'Beat your rival once' },
 ];
 
 function loadJSON(key, fallback) {
@@ -70,6 +113,16 @@ export class BodybuildingGame {
     this.achievements = [];
     this.hints = {};
     this._achieved = new Set();
+    // New persisted fields (all optional in an old save — see _loadSave).
+    this.difficulty = 'intermediate';
+    this.cosmetic = 'none'; // equipped cosmetic id, or 'none'
+    this.cosmeticsOwned = [];
+    this.opponentWins = 0;
+    this.compWins = 0;
+    this.perfectCount = 0;
+    this.goodCount = 0;
+    this.missCount = 0;
+    this.bestCombo = 0;
 
     // Session state.
     this.mode = 'train'; // 'train' | 'posing' | 'result'
@@ -85,12 +138,18 @@ export class BodybuildingGame {
     this.poseTime = 0;
     this.stability = 1;
     this.poseScores = [];
-    this.result = null; // { total, win, scores }
+    this.result = null; // { total, win, beatRival, scores, opponent }
     this._resultTimer = 0;
+    this.opponent = null; // { name, total, scores } for the current competition
 
     // Visuals.
-    this._popups = [];   // { x, y, text, color, life }
+    this._popups = [];   // { x, y, text, color, life, size }
     this._confetti = []; // { x, y, vx, vy, color, life }
+    this._repAnim = null; // { muscle, t } — 1 on a rep, decays to 0
+    this._animTime = 0;   // idle breathing / pulse clock
+    this._shake = 0;      // screen shake (miss), decays to 0
+    this._flash = null;   // { kind, t } — ring flash around the power bar
+    this._trophyT = 0;    // trophy-bounce clock on the result screen
 
     // Loop / quality.
     this.quality = 'high';
@@ -112,6 +171,7 @@ export class BodybuildingGame {
     this._lastCalls = 0;
 
     this._bound = false;
+    this._extraBuilt = false;
     this._handlers = []; // { el, type, fn } for dispose()
     this._onResize = this._onResize.bind(this);
     this._tick = this._tick.bind(this);
@@ -133,8 +193,26 @@ export class BodybuildingGame {
       if (typeof s.bestWin === 'boolean') this.bestWin = s.bestWin;
       if (Array.isArray(s.achievements)) this.achievements = s.achievements.filter(function (a) { return typeof a === 'string'; });
       if (s.hints && typeof s.hints === 'object') this.hints = s.hints;
+      // New fields: an old (PR #98) save simply has none of these, and
+      // every one defaults to the pre-upgrade behaviour.
+      if (typeof s.difficulty === 'string' && DIFFICULTIES[s.difficulty]) this.difficulty = s.difficulty;
+      if (typeof s.cosmetic === 'string' && (s.cosmetic === 'none' || COSMETICS.some(function (c) { return c.id === s.cosmetic; }))) {
+        this.cosmetic = s.cosmetic;
+      }
+      if (Array.isArray(s.cosmeticsOwned)) {
+        this.cosmeticsOwned = s.cosmeticsOwned.filter(function (id) {
+          return COSMETICS.some(function (c) { return c.id === id; });
+        });
+      }
+      if (typeof s.opponentWins === 'number') this.opponentWins = Math.max(0, Math.floor(s.opponentWins));
+      if (typeof s.compWins === 'number') this.compWins = Math.max(0, Math.floor(s.compWins));
+      if (typeof s.perfectCount === 'number') this.perfectCount = Math.max(0, Math.floor(s.perfectCount));
+      if (typeof s.goodCount === 'number') this.goodCount = Math.max(0, Math.floor(s.goodCount));
+      if (typeof s.missCount === 'number') this.missCount = Math.max(0, Math.floor(s.missCount));
+      if (typeof s.bestCombo === 'number') this.bestCombo = Math.max(0, Math.floor(s.bestCombo));
     }
     this._achieved = new Set(this.achievements);
+    this._refreshCosmetics();
   }
 
   _save() {
@@ -147,6 +225,15 @@ export class BodybuildingGame {
       bestWin: this.bestWin,
       achievements: this.achievements,
       hints: this.hints,
+      difficulty: this.difficulty,
+      cosmetic: this.cosmetic,
+      cosmeticsOwned: this.cosmeticsOwned,
+      opponentWins: this.opponentWins,
+      compWins: this.compWins,
+      perfectCount: this.perfectCount,
+      goodCount: this.goodCount,
+      missCount: this.missCount,
+      bestCombo: this.bestCombo,
     });
   }
 
@@ -156,15 +243,32 @@ export class BodybuildingGame {
     return 1 + Math.floor(this.totalPoints / 100);
   }
 
+  difficultyConfig() {
+    return DIFFICULTIES[this.difficulty] || DIFFICULTIES.intermediate;
+  }
+
   trainedCount() {
     let n = 0;
     for (const m of MUSCLES) if (this.trained[m.id]) n++;
     return n;
   }
 
+  weakestMuscle() {
+    let worst = MUSCLES[0].id;
+    let min = 100;
+    for (const m of MUSCLES) {
+      if (this.stats[m.id] < min) { min = this.stats[m.id]; worst = m.id; }
+    }
+    return { id: worst, label: this._muscleLabel(worst), value: min };
+  }
+
   physiqueScore() {
     // Average of the 5 stats, with the lowest stat counting double:
     // training everything matters, not just one muscle.
+    // NOTE: this double-counting applies ONLY here (the Physique display
+    // score). Pose scores use the plain average of their two muscles —
+    // see _poseStat / _finishPose. That is deliberate and documented:
+    // the "weakest counts double" hint is about the Physique score.
     let sum = 0;
     let min = 100;
     for (const m of MUSCLES) {
@@ -172,6 +276,15 @@ export class BodybuildingGame {
       if (this.stats[m.id] < min) min = this.stats[m.id];
     }
     return Math.round((sum + min) / 6);
+  }
+
+  physiqueTier() {
+    const p = this.physiqueScore();
+    if (p >= 75) return 'Elite Physique';
+    if (p >= 55) return 'Chiselled';
+    if (p >= 30) return 'Built';
+    if (p >= 10) return 'Getting Started';
+    return 'Novice';
   }
 
   _poseStat(pose) {
@@ -186,8 +299,97 @@ export class BodybuildingGame {
   }
 
   _sweepSpeed() {
-    // Marker gets a little faster as the combo grows.
-    return 0.85 + Math.min(this.combo, 20) * 0.02;
+    // Marker gets a little faster as the combo grows; difficulty scales it.
+    return (0.85 + Math.min(this.combo, 20) * 0.02) * this.difficultyConfig().sweep;
+  }
+
+  // Deterministic rival, scaled to the player's level — never random per
+  // attempt, so a rematch is a fair rematch and the rival can never be
+  // rolled unbeatable. Formula (see GAME-REPORT.md §2):
+  //   total = min(205, 118 + (level-1)*12 + (totalPoints % 5)*2)
+  //   Level 1: 118–126 · Level 3: 142–150 · Level 5: 166–174 · cap 205.
+  // A player who wins the trophy (150+) beats a level-1/2 rival outright
+  // and must train up to outscore a higher-level one.
+  _opponentFor() {
+    const level = this.level;
+    const total = Math.min(205, 118 + (level - 1) * 12 + (this.totalPoints % 5) * 2);
+    const name = level >= 7 ? 'Champion Cole' : level >= 4 ? 'Iron Ivan' : level >= 2 ? 'Gym Rat Gary' : 'Rookie Rob';
+    // Deterministic per-pose split (roughly 34/33/33, nudged by totalPoints).
+    const nudge = this.totalPoints % 3;
+    const s1 = Math.round(total * (0.34 + (nudge === 0 ? 0.02 : 0)));
+    const s2 = Math.round(total * (0.33 + (nudge === 1 ? 0.02 : 0)));
+    const s3 = total - s1 - s2;
+    return { name: name, total: total, scores: [s1, s2, s3] };
+  }
+
+  // ---------- difficulty / cosmetics ----------
+
+  setDifficulty(id) {
+    if (!DIFFICULTIES[id]) return false;
+    if (id === this.difficulty) return true;
+    this.difficulty = id;
+    this._save();
+    this._syncUI();
+    this.hooks.onToast('Difficulty: ' + DIFFICULTIES[id].label +
+      ' — perfect zone ' + (DIFFICULTIES[id].perfectHalf * 100).toFixed(1) + '% wide');
+    return true;
+  }
+
+  cycleDifficulty() {
+    const i = DIFFICULTY_ORDER.indexOf(this.difficulty);
+    return this.setDifficulty(DIFFICULTY_ORDER[(i + 1) % DIFFICULTY_ORDER.length]);
+  }
+
+  _refreshCosmetics() {
+    const earned = [];
+    if (this.totalPoints >= 50) earned.push('headband');
+    if (this.compWins >= 1) earned.push('gold-belt');
+    if (this.physiqueScore() >= 70) earned.push('cape');
+    if (this.bestCombo >= 15) earned.push('wristbands');
+    if (this.opponentWins >= 1) earned.push('sunglasses');
+    let changed = false;
+    for (const id of earned) {
+      if (this.cosmeticsOwned.indexOf(id) === -1) {
+        this.cosmeticsOwned.push(id);
+        changed = true;
+        const c = COSMETICS.filter(function (x) { return x.id === id; })[0];
+        if (c) this._checkAchievement('cosmetic-' + id, true, 'Unlocked: ' + c.label);
+      }
+    }
+    if (this.cosmetic !== 'none' && this.cosmeticsOwned.indexOf(this.cosmetic) === -1) {
+      this.cosmetic = 'none';
+      changed = true;
+    }
+    return changed;
+  }
+
+  equipCosmetic(id) {
+    if (id === 'none') {
+      this.cosmetic = 'none';
+      this._save();
+      this._syncUI();
+      return true;
+    }
+    if (this.cosmeticsOwned.indexOf(id) === -1) {
+      const c = COSMETICS.filter(function (x) { return x.id === id; })[0];
+      this.hooks.onToast(c ? c.label + ' is locked — ' + c.unlock : 'Cosmetic locked');
+      return false;
+    }
+    this.cosmetic = id;
+    this._sfx('click');
+    this._save();
+    this._syncUI();
+    return true;
+  }
+
+  cycleCosmetic() {
+    const options = ['none'].concat(this.cosmeticsOwned);
+    const i = options.indexOf(this.cosmetic);
+    const next = options[(i + 1) % options.length];
+    this.equipCosmetic(next);
+    const c = COSMETICS.filter(function (x) { return x.id === next; })[0];
+    this.hooks.onToast(next === 'none' ? 'Look: Default' : 'Look: ' + (c ? c.label : next));
+    return next;
   }
 
   // ---------- init / lifecycle ----------
@@ -199,6 +401,7 @@ export class BodybuildingGame {
     if (!this._ctx) throw new Error('Canvas 2D is not available in this browser.');
     this._resize();
     this._bindButtons();
+    this._buildExtraControls();
     if (typeof window !== 'undefined' && window.addEventListener) {
       window.addEventListener('resize', this._onResize);
     }
@@ -255,6 +458,54 @@ export class BodybuildingGame {
     }
   }
 
+  // Difficulty + look controls. The HTML panel has no buttons for these
+  // (this job may not edit the HTML), so they are created here from JS
+  // and appended next to the REP button; if the panel DOM is not there
+  // (harness / headless stub) they are simply skipped — the same actions
+  // stay available on keys D (difficulty) and V (look).
+  _buildExtraControls() {
+    if (this._extraBuilt) return;
+    if (typeof document === 'undefined' || typeof document.createElement !== 'function') return;
+    let anchor = null;
+    try {
+      const rep = document.getElementById('bb-btn-rep');
+      anchor = rep && rep.parentElement ? rep.parentElement : null;
+      if (!anchor) {
+        const m0 = document.getElementById('bb-muscle-chest');
+        anchor = m0 && m0.parentElement && m0.parentElement.parentElement
+          ? m0.parentElement.parentElement : null;
+      }
+    } catch (e) { anchor = null; }
+    if (!anchor || typeof anchor.appendChild !== 'function') return;
+    this._extraBuilt = true;
+    const self = this;
+    const row = document.createElement('div');
+    row.className = 'bb-extra-row';
+    const mkBtn = function (id, text, fn) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = id;
+      b.className = 'btn-ghost bb-extra-btn';
+      b.textContent = text;
+      const wrapped = function () { self._ensureAudio(); fn(); };
+      b.addEventListener('click', wrapped);
+      self._handlers.push({ el: b, type: 'click', fn: wrapped });
+      return b;
+    };
+    row.appendChild(mkBtn('bb-btn-difficulty', 'Difficulty: ' + this.difficultyConfig().label + ' (D)', function () {
+      self.cycleDifficulty();
+    }));
+    row.appendChild(mkBtn('bb-btn-cosmetic', 'Look: Default (V)', function () {
+      self.cycleCosmetic();
+    }));
+    anchor.appendChild(row);
+    this._extraRow = row;
+    // Keep direct references: _syncUI updates these labels, and
+    // getElementById is not the only way the buttons should be reachable.
+    this._diffBtn = row.children[0] || null;
+    this._cosBtn = row.children[1] || null;
+  }
+
   _ensureAudio() {
     const a = this.hooks.audio;
     if (a && typeof a.ensure === 'function') {
@@ -302,6 +553,7 @@ export class BodybuildingGame {
     }
     this._handlers = [];
     this._bound = false;
+    this._extraBuilt = false;
     this._ctx = null;
   }
 
@@ -314,7 +566,11 @@ export class BodybuildingGame {
   }
 
   getState() {
-    return { level: this.level };
+    return { level: this.level, difficulty: this.difficulty, physique: this.physiqueScore() };
+  }
+
+  clearKeys() {
+    this._keysDown.clear();
   }
 
   // ---------- input (contract: shell forwards gameplay keys) ----------
@@ -331,6 +587,13 @@ export class BodybuildingGame {
       if (n >= 1 && n <= MUSCLES.length) this.selectMuscle(MUSCLES[n - 1].id);
     } else if (code === 'KeyC') {
       this.startCompetition();
+    } else if (code === 'KeyD' && this.mode !== 'posing') {
+      this.cycleDifficulty();
+    } else if (code === 'KeyV') {
+      this.cycleCosmetic();
+    } else if (code === 'KeyR') {
+      if (this.mode === 'result') this.startCompetition(); // rematch the rival
+      else if (this.mode === 'train') this.restartSet();
     } else if (code === 'Enter' && this.mode === 'result') {
       this._toTrain();
     }
@@ -361,6 +624,15 @@ export class BodybuildingGame {
     }
   }
 
+  restartSet() {
+    if (this.mode !== 'train') return;
+    if (this.reps === 0 && this.combo === 0) return;
+    this.reps = 0;
+    this.combo = 0;
+    this.hooks.onToast('Set restarted — 0 / 10 reps');
+    this._syncUI();
+  }
+
   _muscleLabel(id) {
     for (const m of MUSCLES) if (m.id === id) return m.label;
     return id;
@@ -378,51 +650,73 @@ export class BodybuildingGame {
     }
     if (this.mode !== 'train') return;
 
+    const cfg = this.difficultyConfig();
     const pos = this._markerPos();
     const d = Math.abs(pos - 0.5);
     let pts = 0;
     let kind = 'miss';
-    if (d <= PERFECT_HALF) {
+    // 1e-9 epsilon: the triangle-wave position is floating-point, so a
+    // marker exactly on a zone edge (d = 0.04500000000000001) must still
+    // count as inside the zone.
+    if (d <= cfg.perfectHalf + 1e-9) {
       pts = 3;
       kind = 'perfect';
       this.combo += 1;
-    } else if (d <= GOOD_HALF) {
+      this.perfectCount += 1;
+    } else if (d <= cfg.goodHalf + 1e-9) {
       pts = 1;
       kind = 'good';
+      this.combo += 1; // FIX: good builds the combo too (was: left untouched)
+      this.goodCount += 1;
     } else {
       this.combo = 0;
+      this.missCount += 1;
     }
+    if (this.combo > this.bestCombo) this.bestCombo = this.combo;
     // Readable timing feedback: what the last rep scored and how far
     // the marker was from the centre of the zone.
     this._lastRep = { kind: kind, pts: pts, offset: d };
 
-    this.trained[this.muscle] = true;
+    // FIX: a muscle only counts as "trained" once it has scored a point.
+    // Before, 10 misses (0 points) still unlocked the competition.
+    if (pts > 0) this.trained[this.muscle] = true;
     this.reps += 1;
     if (pts > 0) {
       this.stats[this.muscle] = clamp(this.stats[this.muscle] + pts, 0, 100);
       this.totalPoints += pts;
     }
+    // Distinct rep animation for the trained muscle (see _drawFigure).
+    this._repAnim = { muscle: this.muscle, t: 1 };
     // Re-randomise the sweep so the next rep cannot be rhythm-tapped.
     this._phase = Math.random();
 
     if (kind === 'perfect') {
       this._sfx('rep');
-      this._popup('PERFECT +' + pts, '#fbbf24');
+      this._popup('PERFECT +' + pts, '#fbbf24', 26);
+      this._flash = { kind: kind, t: 1 };
+      if (this.combo > 0 && this.combo % 10 === 0) this._sfx('success'); // combo milestone fanfare
       if (!this.hints.space) {
         this.hints.space = true; // first perfect rep: canvas hint retires
         this._save();
       }
     } else if (kind === 'good') {
-      this._sfx('rep');
-      this._popup('GOOD +' + pts, '#5eead4');
+      this._sfx('click');
+      this._popup('Good +' + pts, '#5eead4', 20);
+      this._flash = { kind: kind, t: 1 };
     } else {
       this._sfx('fail');
-      this._popup('MISS', '#ef4444');
+      this._popup('MISS', '#ef4444', 18);
+      this._shake = 1;
+      this._flash = { kind: kind, t: 1 };
     }
 
     this._checkAchievement('points-100', this.totalPoints >= 100, 'First 100 muscle points');
+    this._checkAchievement('perfect-50', this.perfectCount >= 50, '50 perfect reps');
     this._checkAchievement('combo-10', this.combo >= 10, 'Perfect 10 combo');
+    this._checkAchievement('combo-20', this.combo >= 20, 'Combo x20 — unstoppable');
     this._checkAchievement('balanced', MUSCLES.every(function (m) { return this.stats[m.id] >= 50; }, this), 'Balanced physique — all muscles 50+');
+    this._checkAchievement('physique-80', this.physiqueScore() >= 80, 'Physique 80 — elite');
+    this._refreshCosmetics();
 
     if (this.reps >= REPS_PER_SET) this._completeSet();
     this._maybeSymmetryHint();
@@ -437,9 +731,13 @@ export class BodybuildingGame {
     const total = this._awardCoins(reward);
     this._sfx('coin');
     this.hooks.onToast('Set complete: +' + reward + ' coins' + (bonus > 0 ? ' (combo bonus +' + bonus + ')' : ''));
-    this._popup('+' + reward + ' COINS', '#fbbf24');
+    this._popup('+' + reward + ' COINS', '#fbbf24', 22);
     this.reps = 0;
-    this.combo = 0;
+    // NOTE: the combo is deliberately NOT reset here (change vs PR #98,
+    // which reset it). A combo is a scoring streak: it ends on a miss, a
+    // muscle switch or a restart — not on finishing a set. Resetting it
+    // every 10 reps would cap every combo at 10 and make the combo-20
+    // achievement and the wristbands unlock (best combo 15+) unreachable.
     this._checkAchievement('first-set', true, 'First set complete');
     this._save();
     this._syncUI();
@@ -466,8 +764,9 @@ export class BodybuildingGame {
     if (!this.running || this._paused) return false;
     if (this.mode === 'posing') return false;
     if (this.mode === 'result') {
+      // Rematch from the result screen: fresh competition, same rival
+      // rules (the rival is re-derived from the current level).
       this._toTrain();
-      return false;
     }
     if (this.trainedCount() < 3) {
       this._sfx('fail');
@@ -480,8 +779,10 @@ export class BodybuildingGame {
     this.stability = 1;
     this.poseScores = [];
     this.result = null;
+    this.opponent = this._opponentFor();
     this._sfx('click');
-    this.hooks.onToast('Pose 1/3: ' + POSES[0].name + ' — tap REP / SPACE to steady yourself!');
+    this.hooks.onToast('Pose 1/3: ' + POSES[0].name + ' — tap REP / SPACE to steady yourself! Rival: ' +
+      this.opponent.name + ' (' + this.opponent.total + ' pts to beat)');
     this._syncUI();
     return true;
   }
@@ -492,7 +793,8 @@ export class BodybuildingGame {
     this.poseScores.push(score);
     if (score >= 60) this._sfx('success');
     else this._sfx('fail');
-    this.hooks.onToast(pose.name + ': ' + score + ' points');
+    const rivalScore = this.opponent ? this.opponent.scores[this.poseIndex] : null;
+    this.hooks.onToast(pose.name + ': you ' + score + (rivalScore !== null && rivalScore !== undefined ? ' — ' + this.opponent.name + ' ' + rivalScore : '') + ' points');
     this.poseIndex += 1;
     this.poseTime = 0;
     this.stability = 1;
@@ -508,22 +810,31 @@ export class BodybuildingGame {
     let total = 0;
     for (const s of this.poseScores) total += s;
     const win = total >= WIN_SCORE;
+    const beatRival = this.opponent ? total >= this.opponent.total : false;
     if (total > this.bestScore) this.bestScore = total;
-    if (win) this.bestWin = true;
-    const reward = win ? 50 : 10;
+    if (win) { this.bestWin = true; this.compWins += 1; }
+    if (beatRival) this.opponentWins += 1;
+    // Trophy payout is unchanged (+50 win / +10 loss); beating the rival
+    // adds +25 on top. Neither payout depends on the other.
+    const reward = (win ? 50 : 10) + (beatRival ? 25 : 0);
     this._awardCoins(reward);
     this.mode = 'result';
-    this.result = { total: total, win: win, scores: this.poseScores.slice() };
+    this.result = { total: total, win: win, beatRival: beatRival, scores: this.poseScores.slice(), opponent: this.opponent };
     this._resultTimer = 0;
+    this._trophyT = 0;
     if (win) {
       this._sfx('success');
-      this.hooks.onToast('🏆 You won the competition! +' + reward + ' coins');
+      this._sfx('coin');
+      this.hooks.onToast('🏆 You won the competition! +' + reward + ' coins' + (beatRival ? ' — you beat ' + this.opponent.name + ' too!' : ''));
       this._checkAchievement('comp-win', true, 'Competition won');
+      if (this.compWins >= 3) this._checkAchievement('trophy-3', true, '3 competition wins');
       if (this._details) this._spawnConfetti();
     } else {
       this._sfx('fail');
       this.hooks.onToast('Total ' + total + ' — need ' + WIN_SCORE + ' to win. Train more and try again! +' + reward + ' coins');
     }
+    if (beatRival) this._checkAchievement('rival-beaten', true, 'Beat your rival');
+    this._refreshCosmetics();
     this._save();
     this._syncUI();
   }
@@ -542,7 +853,7 @@ export class BodybuildingGame {
       for (const m of MUSCLES) if (this.stats[m.id] < min) min = this.stats[m.id];
       if (min < 15) {
         this.hints.symmetry = true;
-        this.hooks.onToast('Train all 5 groups for symmetry — your weakest muscle counts double!');
+        this.hooks.onToast('Train all 5 groups for symmetry — your weakest muscle counts double in your Physique score!');
         this._save();
       }
     }
@@ -576,7 +887,10 @@ export class BodybuildingGame {
       const val = $('bb-statval-' + m.id);
       if (val) val.textContent = String(this.stats[m.id]);
       const bar = $('bb-statbar-' + m.id);
-      if (bar) bar.style.width = this.stats[m.id] + '%';
+      if (bar) {
+        bar.style.width = this.stats[m.id] + '%';
+        if (typeof bar.setAttribute === 'function') bar.setAttribute('aria-valuenow', String(this.stats[m.id]));
+      }
       // The number on the muscle button itself, so the player sees the
       // value while choosing a group.
       const mv = $('bb-muscleval-' + m.id);
@@ -613,6 +927,13 @@ export class BodybuildingGame {
       } else {
         last.textContent = '';
       }
+    }
+    const diffBtn = this._diffBtn || $('bb-btn-difficulty');
+    if (diffBtn) diffBtn.textContent = 'Difficulty: ' + this.difficultyConfig().label + ' (D)';
+    const cosBtn = this._cosBtn || $('bb-btn-cosmetic');
+    if (cosBtn) {
+      const c = COSMETICS.filter(function (x) { return x.id === this.cosmetic; }, this)[0];
+      cosBtn.textContent = 'Look: ' + (c ? c.label : 'Default') + ' (V)';
     }
   }
 
@@ -672,13 +993,26 @@ export class BodybuildingGame {
     while (this._frameTimes.length > 0 && this._frameTimeSum > 5000) {
       this._frameTimeSum -= this._frameTimes.shift();
     }
+    this._animTime += dt;
+    if (this._repAnim) {
+      this._repAnim.t -= dt * 2.0;
+      if (this._repAnim.t <= 0) this._repAnim = null;
+    }
+    if (this._shake > 0) this._shake = Math.max(0, this._shake - dt * 3);
+    if (this._flash) {
+      this._flash.t -= dt * 1.8;
+      if (this._flash.t <= 0) this._flash = null;
+    }
+    if (this.mode === 'result' && this.result && this.result.win) this._trophyT += dt;
 
     if (this.mode === 'train') {
       this._phase = (this._phase + dt * this._sweepSpeed()) % 1;
     } else if (this.mode === 'posing') {
       this.poseTime += dt;
       // The hold gets harder the longer it goes without a steady tap.
-      this.stability = clamp(this.stability - dt * (0.10 + this.poseIndex * 0.02) + (Math.random() - 0.5) * dt * 0.08, 0, 1);
+      // Decay is difficulty-scaled (beginner 0.07, intermediate 0.10,
+      // advanced 0.14) plus a small per-pose increase.
+      this.stability = clamp(this.stability - dt * (this.difficultyConfig().decay + this.poseIndex * 0.02) + (Math.random() - 0.5) * dt * 0.08, 0, 1);
       if (this.poseTime >= POSE_HOLD_SECONDS) this._finishPose();
     } else if (this.mode === 'result') {
       this._resultTimer += dt;
@@ -703,13 +1037,14 @@ export class BodybuildingGame {
     this._render();
   }
 
-  _popup(text, color) {
+  _popup(text, color, size) {
     this._popups.push({
       x: this._cssW / 2,
       y: this._cssH * 0.72,
       text: text,
       color: color,
       life: 1.1,
+      size: size || 18,
     });
     if (this._popups.length > 6) this._popups.shift();
   }
@@ -737,12 +1072,19 @@ export class BodybuildingGame {
     const h = this._cssH;
     this._calls = 0;
 
+    g.save();
+    if (this._shake > 0) {
+      // Miss shake: a few px, decaying with _shake.
+      const s = this._shake * 5;
+      g.translate((Math.random() - 0.5) * s, (Math.random() - 0.5) * s);
+    }
+
     // Background: navy gradient + floor.
     const bg = g.createLinearGradient(0, 0, 0, h);
     bg.addColorStop(0, '#0a1628');
     bg.addColorStop(1, '#0f2240');
     g.fillStyle = bg;
-    g.fillRect(0, 0, w, h);
+    g.fillRect(-10, -10, w + 20, h + 20);
     this._calls++;
     if (this._details) {
       g.fillStyle = 'rgba(94, 234, 212, 0.05)';
@@ -757,28 +1099,50 @@ export class BodybuildingGame {
     g.fillRect(0, h * 0.68, w, h * 0.32);
     this._calls++;
 
-    // Physique figure.
+    // Physique figure — visibly bigger / more defined as stats grow.
     const pose = this.mode === 'posing' ? POSES[this.poseIndex].id : this.mode === 'result' && this.result && this.result.win ? 'win' : 'idle';
-    const u = Math.min(h * 0.52 / 7.2, w * 0.88 / 5.0);
+    const phys = this.physiqueScore();
+    const u = Math.min(h * 0.52 / 7.2, w * 0.88 / 5.0) * (1 + phys / 100 * 0.10);
     const groundY = h * 0.68;
     this._drawFigure(g, w / 2, groundY, u, pose, this.stats);
 
-    // Top HUD.
+    // Top HUD. On narrow canvases (<520px, phones) the three texts do not
+    // fit on one line — they collided at 390px — so the centre line drops
+    // to a second row and the font shrinks.
+    const narrow = w < 520;
     g.textAlign = 'left';
     g.textBaseline = 'top';
-    g.font = '700 15px system-ui, sans-serif';
+    g.font = narrow ? '700 13px system-ui, sans-serif' : '700 15px system-ui, sans-serif';
     g.fillStyle = '#5eead4';
-    g.fillText('Physique ' + this.physiqueScore(), 12, 10);
+    g.fillText('Physique ' + phys + ' · ' + this.physiqueTier(), 12, 10);
     this._calls++;
     g.fillStyle = '#e2e8f0';
     g.textAlign = 'center';
-    g.fillText(this._muscleLabel(this.muscle) + '  •  Set ' + this.reps + '/' + REPS_PER_SET, w / 2, 10);
+    g.fillText(this._muscleLabel(this.muscle) + '  •  Set ' + this.reps + '/' + REPS_PER_SET + '  •  ' + this.difficultyConfig().label, w / 2, narrow ? 30 : 10);
     this._calls++;
     g.textAlign = 'right';
     g.fillStyle = this.combo >= 5 ? '#fbbf24' : '#94a3b8';
     g.fillText('Combo ×' + this.combo, w - 12, 10);
     this._calls++;
     g.textAlign = 'left';
+    // Weakest-muscle note under the HUD (left): the rule is visible, not
+    // just in a one-off toast.
+    const wk = this.weakestMuscle();
+    if (this.mode === 'train' && wk.value < 100) {
+      g.font = '600 12px system-ui, sans-serif';
+      g.fillStyle = '#fbbf24';
+      g.fillText('Weakest: ' + wk.label + ' ' + wk.value + ' — counts double in Physique', 12, narrow ? 48 : 30);
+      this._calls++;
+    }
+    // Rival line during a competition.
+    if ((this.mode === 'posing' || (this.mode === 'result' && this.result)) && this.opponent) {
+      g.font = '600 12px system-ui, sans-serif';
+      g.fillStyle = '#fbbf24';
+      g.textAlign = 'right';
+      g.fillText('Rival: ' + this.opponent.name + ' · ' + this.opponent.total + ' pts', w - 12, narrow ? 48 : 30);
+      this._calls++;
+      g.textAlign = 'left';
+    }
 
     if (this.mode === 'train') {
       this._drawPowerBar(g, w, h);
@@ -797,11 +1161,12 @@ export class BodybuildingGame {
       this._drawResult(g, w, h);
     }
 
-    // Coin / score popups.
+    // Hit popups — size + colour + text differ per kind (see doRep):
+    // PERFECT is biggest/gold, Good is mid/teal, MISS is small/red.
     g.textAlign = 'center';
-    g.font = '800 18px system-ui, sans-serif';
     for (const p of this._popups) {
       g.globalAlpha = clamp(p.life, 0, 1);
+      g.font = '800 ' + (p.size || 18) + 'px system-ui, sans-serif';
       g.fillStyle = p.color;
       g.fillText(p.text, p.x, p.y);
       this._calls++;
@@ -815,6 +1180,7 @@ export class BodybuildingGame {
       this._calls++;
     }
 
+    g.restore();
     this._lastCalls = this._calls;
   }
 
@@ -823,7 +1189,12 @@ export class BodybuildingGame {
     const barW = w * 0.84;
     const barY = h * 0.80;
     const barH = 26;
+    const cfg = this.difficultyConfig();
     const toX = function (p) { return barX + p * barW; };
+    const pos = this._markerPos();
+    const d = Math.abs(pos - 0.5);
+    const inPerfect = d <= cfg.perfectHalf;
+    const inGood = d <= cfg.goodHalf;
 
     g.font = '600 13px system-ui, sans-serif';
     g.fillStyle = '#94a3b8';
@@ -831,8 +1202,9 @@ export class BodybuildingGame {
     g.fillText('POWER', barX, barY - 20);
     this._calls++;
     g.textAlign = 'right';
-    g.fillStyle = '#5eead4';
-    g.fillText('Tap REP / SPACE to stop the marker', barX + barW, barY - 20);
+    g.fillStyle = inPerfect ? '#22c55e' : inGood ? '#5eead4' : '#5eead4';
+    g.fillText(inPerfect ? (w < 520 ? '★ TAP NOW!' : '★ IN THE PERFECT ZONE — TAP NOW!')
+      : (w < 520 ? 'Tap REP / SPACE' : 'Tap REP / SPACE to stop the marker'), barX + barW, barY - 20);
     this._calls++;
     g.textAlign = 'left';
 
@@ -843,11 +1215,14 @@ export class BodybuildingGame {
     this._calls++;
     // Good zone.
     g.fillStyle = '#0d9488';
-    g.fillRect(toX(0.5 - GOOD_HALF), barY, barW * GOOD_HALF * 2, barH);
+    g.fillRect(toX(0.5 - cfg.goodHalf), barY, barW * cfg.goodHalf * 2, barH);
     this._calls++;
-    // Perfect zone.
+    // Perfect zone — pulses (grows brighter) while the marker is inside.
+    const pulse = inPerfect ? 0.65 + 0.35 * Math.sin(this._animTime * 10) : 1;
+    g.globalAlpha = pulse;
     g.fillStyle = '#22c55e';
-    g.fillRect(toX(0.5 - PERFECT_HALF), barY, barW * PERFECT_HALF * 2, barH);
+    g.fillRect(toX(0.5 - cfg.perfectHalf), barY, barW * cfg.perfectHalf * 2, barH);
+    g.globalAlpha = 1;
     this._calls++;
     g.font = '800 11px system-ui, sans-serif';
     g.fillStyle = '#04211d';
@@ -855,10 +1230,34 @@ export class BodybuildingGame {
     g.fillText('PERFECT', toX(0.5), barY + barH / 2 + 4);
     this._calls++;
     g.textAlign = 'left';
+    // Zone edge ticks.
+    g.fillStyle = 'rgba(226, 232, 240, 0.7)';
+    for (const e of [0.5 - cfg.goodHalf, 0.5 - cfg.perfectHalf, 0.5 + cfg.perfectHalf, 0.5 + cfg.goodHalf]) {
+      g.fillRect(toX(e) - 1, barY - 3, 2, barH + 6);
+      this._calls++;
+    }
 
-    // Sweeping marker.
-    const mx = toX(this._markerPos());
-    g.fillStyle = '#ffffff';
+    // Hit flash ring around the bar (green perfect / teal good / red miss).
+    if (this._flash) {
+      g.strokeStyle = this._flash.kind === 'perfect' ? '#fbbf24' : this._flash.kind === 'good' ? '#5eead4' : '#ef4444';
+      g.globalAlpha = clamp(this._flash.t, 0, 1);
+      g.lineWidth = 3;
+      this._rrect(g, barX - 4, barY - 4, barW + 8, barH + 8, 15);
+      g.stroke();
+      g.globalAlpha = 1;
+      this._calls++;
+    }
+
+    // Sweeping marker + short fading trail (last positions).
+    const mx = toX(pos);
+    g.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    for (let i = 1; i <= 3; i++) {
+      const trailPhase = (this._phase - i * 0.012 + 1) % 1;
+      const trailPos = trailPhase < 0.5 ? trailPhase * 2 : 2 - trailPhase * 2;
+      g.fillRect(toX(trailPos) - 1, barY - 2, 2, barH + 4);
+      this._calls++;
+    }
+    g.fillStyle = inPerfect ? '#22c55e' : inGood ? '#5eead4' : '#ffffff';
     g.fillRect(mx - 2, barY - 6, 4, barH + 12);
     this._calls++;
     g.beginPath();
@@ -908,40 +1307,64 @@ export class BodybuildingGame {
     g.textAlign = 'center';
     g.fillText('Steadiness ' + Math.round(this.stability * 100) + '%', w / 2, barY + barH + 10);
     this._calls++;
+    // Rival's score for this pose, revealed as the poses complete.
+    if (this.opponent) {
+      g.font = '600 13px system-ui, sans-serif';
+      g.fillStyle = '#fbbf24';
+      const done = this.poseScores.map(function (s, i) { return 'P' + (i + 1) + ' ' + s + ' vs ' + this.opponent.scores[i]; }, this).join('   ');
+      g.fillText(this.opponent.name + ': ' + (done || 'waiting…') + '   •   target ' + this.opponent.total, w / 2, barY + barH + 30);
+      this._calls++;
+    }
     g.textAlign = 'left';
   }
 
   _drawResult(g, w, h) {
     const r = this.result;
-    const boxW = Math.min(w * 0.86, 420);
-    const boxH = 132;
+    const boxW = Math.min(w * 0.86, 440);
+    const boxH = r.win || r.beatRival ? 158 : 148;
     const x = (w - boxW) / 2;
-    const y = h * 0.74;
+    const y = h * 0.72;
+    // Trophy bounce: the box lifts and settles while _trophyT runs.
+    const bounce = r.win ? Math.abs(Math.sin(this._trophyT * 4)) * 6 * Math.max(0, 1 - this._trophyT / 3) : 0;
+    const by = y - bounce;
     g.fillStyle = 'rgba(5, 11, 20, 0.88)';
-    this._rrect(g, x, y, boxW, boxH, 12);
+    this._rrect(g, x, by, boxW, boxH, 12);
     g.fill();
     this._calls++;
     g.strokeStyle = r.win ? '#fbbf24' : '#33507a';
     g.lineWidth = 2;
-    this._rrect(g, x, y, boxW, boxH, 12);
+    this._rrect(g, x, by, boxW, boxH, 12);
     g.stroke();
     this._calls++;
     g.textAlign = 'center';
     g.font = '800 20px system-ui, sans-serif';
     g.fillStyle = r.win ? '#fbbf24' : '#e2e8f0';
-    g.fillText(r.win ? '🏆 Competition Won!' : 'Not quite — total ' + r.total, w / 2, y + 22);
+    g.fillText(r.win ? '🏆 Competition Won!' : 'Not quite — total ' + r.total, w / 2, by + 22);
     this._calls++;
     g.font = '600 15px system-ui, sans-serif';
     g.fillStyle = '#94a3b8';
-    g.fillText('Poses: ' + r.scores.join('  •  ') + '   =   ' + r.total + ' / ' + WIN_SCORE + ' to win', w / 2, y + 54);
+    g.fillText('Poses: ' + r.scores.join('  •  ') + '   =   ' + r.total + ' / ' + WIN_SCORE + ' to win', w / 2, by + 54);
     this._calls++;
+    if (r.opponent) {
+      g.fillStyle = r.beatRival ? '#5eead4' : '#fbbf24';
+      g.fillText('Rival ' + r.opponent.name + ': ' + r.opponent.total + ' — ' +
+        (r.beatRival ? 'you beat the rival! +25 coins' : 'rival beat you this time'), w / 2, by + 78);
+      this._calls++;
+    }
     g.fillStyle = '#5eead4';
-    g.fillText(r.win ? 'Best score: ' + this.bestScore + '   •   +50 coins' : 'Keep training — best score: ' + this.bestScore + '   •   +10 coins', w / 2, y + 82);
+    g.fillText(r.win ? 'Best score: ' + this.bestScore + '   •   +' + ((r.win ? 50 : 10) + (r.beatRival ? 25 : 0)) + ' coins'
+      : 'Keep training — best score: ' + this.bestScore + '   •   +' + (10 + (r.beatRival ? 25 : 0)) + ' coins', w / 2, by + 102);
     this._calls++;
     g.font = '600 13px system-ui, sans-serif';
     g.fillStyle = '#94a3b8';
-    g.fillText('Press SPACE to keep training', w / 2, y + 106);
+    g.fillText('Press R to rematch the rival  •  SPACE to keep training', w / 2, by + 126);
     this._calls++;
+    if (r.win) {
+      // Big bouncing trophy above the box.
+      g.font = '800 ' + Math.round(34 + bounce) + 'px system-ui, sans-serif';
+      g.fillText('🏆', w / 2, by - 8 - bounce);
+      this._calls++;
+    }
     g.textAlign = 'left';
   }
 
@@ -953,20 +1376,36 @@ export class BodybuildingGame {
     const hair = '#1f2937';
     const shorts = '#14b8a6';
 
-    const shoulderHalf = 1.12 * u * (1 + st.shoulders / 100 * 0.45);
-    const chestHalf = 0.92 * u * (1 + st.chest / 100 * 0.5);
+    // Rep animation: flex = 1 at the moment of a rep, decaying to 0.
+    // Each muscle flexes differently (see below) — chest pushes, back
+    // flares its lats, legs squat, arms curl, shoulders press overhead.
+    const flex = this._repAnim ? Math.sin(this._repAnim.t * Math.PI * 0.5) : 0;
+    const flexMuscle = this._repAnim ? this._repAnim.muscle : null;
+    // Idle breathing: a slow, subtle chest swell so the figure is never
+    // a frozen statue, even between reps.
+    const breathe = 1 + 0.02 * Math.sin(this._animTime * 2.2);
+    // Pose flex: in a pose the muscles the pose uses are tensed.
+    const poseFlex = pose === 'fdb' ? 0.35 : pose === 'side' ? 0.3 : pose === 'lat' ? 0.35 : pose === 'win' ? 0.3 : 0;
+
+    const shoulderHalf = 1.12 * u * (1 + st.shoulders / 100 * 0.45) * breathe;
+    const chestHalf = 0.92 * u * (1 + st.chest / 100 * 0.5) * breathe * (1 + (flexMuscle === 'chest' ? flex * 0.18 : 0) + (pose === 'side' ? poseFlex * 0.3 : 0));
     const waistHalf = 0.60 * u * (1 + st.back / 100 * 0.25);
     const narrow = pose === 'side' ? 0.6 : 1; // profile view is narrower
     const headR = 0.52 * u;
-    const headY = groundY - 6.55 * u;
-    const shoulderY = groundY - 5.75 * u;
-    const chestY = groundY - 4.9 * u;
-    const waistY = groundY - 3.55 * u;
-    const hipY = groundY - 3.0 * u;
+    // Legs squat: the whole upper body drops while the feet stay planted.
+    const squat = flexMuscle === 'legs' ? flex * 0.55 * u : 0;
+    const headY = groundY - 6.55 * u + squat;
+    const shoulderY = groundY - 5.75 * u + squat;
+    const chestY = groundY - 4.9 * u + squat;
+    const waistY = groundY - 3.55 * u + squat;
+    const hipY = groundY - 3.0 * u + squat;
     const kneeY = groundY - 1.55 * u;
     const armW = Math.max(3, 0.17 * u * (1 + st.arms / 100 * 0.7));
     const legW = Math.max(3, 0.22 * u * (1 + st.legs / 100 * 0.7));
-    const bicR = 0.20 * u * (1 + st.arms / 100 * 0.8);
+    const bicR = 0.20 * u * (1 + st.arms / 100 * 0.8) * (1 + (flexMuscle === 'arms' ? flex * 0.5 : 0) + (pose === 'fdb' ? poseFlex : 0));
+    // Muscle definition: shading strength grows with the relevant stat,
+    // so a 0-stat figure is smooth and a 90-stat figure is clearly cut.
+    const def = function (stat) { return 0.25 + (stat / 100) * 0.75; };
 
     // Ground shadow.
     g.fillStyle = 'rgba(0, 0, 0, 0.35)';
@@ -975,13 +1414,26 @@ export class BodybuildingGame {
     g.fill();
     this._calls++;
 
+    // Champion cape (behind everything) — cosmetic, visible when equipped.
+    if (this.cosmetic === 'cape') {
+      g.fillStyle = '#dc2626';
+      g.beginPath();
+      g.moveTo(cx - shoulderHalf * 0.8, shoulderY);
+      g.lineTo(cx + shoulderHalf * 0.8, shoulderY);
+      g.lineTo(cx + shoulderHalf * 1.15, groundY - 0.4 * u);
+      g.lineTo(cx - shoulderHalf * 1.15, groundY - 0.4 * u);
+      g.closePath();
+      g.fill();
+      this._calls++;
+    }
+
     // Legs (thigh + calf) with quad bulge.
     g.strokeStyle = skin;
     g.lineCap = 'round';
     g.lineWidth = legW;
     for (const s of [-1, 1]) {
       const hipX = cx + s * 0.32 * u;
-      const kneeX = cx + s * 0.36 * u;
+      const kneeX = cx + s * (0.36 + (flexMuscle === 'legs' ? flex * 0.18 : 0)) * u;
       const ankX = cx + s * 0.34 * u;
       g.beginPath();
       g.moveTo(hipX, hipY);
@@ -993,6 +1445,16 @@ export class BodybuildingGame {
       g.beginPath();
       g.arc((hipX + kneeX) / 2, (hipY + kneeY) / 2, legW * 0.72, 0, Math.PI * 2);
       g.fill();
+      this._calls++;
+      // Quad definition line, stronger with a higher legs stat.
+      g.globalAlpha = def(st.legs);
+      g.strokeStyle = skinDark;
+      g.lineWidth = Math.max(1.5, 0.04 * u);
+      g.beginPath();
+      g.moveTo(hipX, hipY + 0.2 * u);
+      g.lineTo(kneeX, kneeY - 0.2 * u);
+      g.stroke();
+      g.globalAlpha = 1;
       this._calls++;
       // Shoe.
       g.fillStyle = '#0f2240';
@@ -1017,12 +1479,14 @@ export class BodybuildingGame {
     this._calls++;
 
     if (pose === 'lat') {
-      // Lat spread: wide triangles from waist to armpits, wider with back stat.
+      // Lat spread: wide triangles from waist to armpits, wider with back
+      // stat — and wider still while a back rep is flexing.
+      const flare = 1 + (flexMuscle === 'back' ? flex * 0.25 : 0) + poseFlex * 0.2;
       g.fillStyle = skinDark;
       for (const s of [-1, 1]) {
         g.beginPath();
         g.moveTo(cx + s * waistHalf * 0.9, waistY);
-        g.lineTo(cx + s * shoulderHalf * 1.08, shoulderY + 0.35 * u);
+        g.lineTo(cx + s * shoulderHalf * 1.08 * flare, shoulderY + 0.35 * u);
         g.lineTo(cx + s * shoulderHalf * 0.7, shoulderY + 0.1 * u);
         g.closePath();
         g.fill();
@@ -1030,22 +1494,27 @@ export class BodybuildingGame {
       }
       // Spine line.
       g.strokeStyle = skinDark;
+      g.globalAlpha = def(st.back);
       g.lineWidth = Math.max(2, 0.05 * u);
       g.beginPath();
       g.moveTo(cx, shoulderY + 0.1 * u);
       g.lineTo(cx, waistY);
       g.stroke();
+      g.globalAlpha = 1;
       this._calls++;
     } else {
-      // Pecs + abs (front views).
+      // Pecs + abs (front views). Definition strength follows the stats.
       g.fillStyle = skinDark;
+      g.globalAlpha = def(st.chest);
       for (const s of [-1, 1]) {
         g.beginPath();
         g.arc(cx + s * chestHalf * 0.45 * narrow, chestY + 0.15 * u, chestHalf * 0.40 * narrow, 0, Math.PI * 2);
         g.fill();
         this._calls++;
       }
+      g.globalAlpha = 1;
       g.strokeStyle = skinDark;
+      g.globalAlpha = def(Math.max(st.chest, st.back));
       g.lineWidth = Math.max(2, 0.05 * u);
       g.beginPath();
       g.moveTo(cx - waistHalf * 0.5 * narrow, waistY - 0.55 * u);
@@ -1053,6 +1522,7 @@ export class BodybuildingGame {
       g.moveTo(cx, chestY + 0.5 * u);
       g.lineTo(cx, waistY - 0.15 * u);
       g.stroke();
+      g.globalAlpha = 1;
       this._calls++;
     }
 
@@ -1061,6 +1531,15 @@ export class BodybuildingGame {
     this._rrect(g, cx - waistHalf * narrow - 0.18 * u, waistY - 0.15 * u, (waistHalf * narrow + 0.18 * u) * 2, 1.05 * u, 0.18 * u);
     g.fill();
     this._calls++;
+    // Gold belt — cosmetic, visible when equipped.
+    if (this.cosmetic === 'gold-belt') {
+      g.fillStyle = '#fbbf24';
+      g.fillRect(cx - waistHalf * narrow - 0.18 * u, waistY - 0.15 * u, (waistHalf * narrow + 0.18 * u) * 2, 0.22 * u);
+      this._calls++;
+      g.fillStyle = '#92400e';
+      g.fillRect(cx - 0.14 * u, waistY - 0.18 * u, 0.28 * u, 0.28 * u);
+      this._calls++;
+    }
 
     // Head.
     g.fillStyle = skin;
@@ -1073,13 +1552,27 @@ export class BodybuildingGame {
     g.arc(cx, headY - 0.08 * u, headR * 0.98, Math.PI, Math.PI * 2);
     g.fill();
     this._calls++;
+    if (this.cosmetic === 'headband') {
+      g.fillStyle = '#dc2626';
+      g.fillRect(cx - headR * 0.95, headY - headR * 0.55, headR * 1.9, headR * 0.32);
+      this._calls++;
+    }
     if (pose !== 'lat') {
-      g.fillStyle = '#0f172a';
-      for (const s of [-1, 1]) {
-        g.beginPath();
-        g.arc(cx + s * headR * 0.36, headY - 0.05 * u, Math.max(1.5, 0.05 * u), 0, Math.PI * 2);
-        g.fill();
-        this._calls++;
+      if (this.cosmetic === 'sunglasses') {
+        g.fillStyle = '#0f172a';
+        for (const s of [-1, 1]) {
+          this._rrect(g, cx + s * headR * 0.36 - headR * 0.3, headY - headR * 0.22, headR * 0.6, headR * 0.34, 0.08 * u);
+          g.fill();
+          this._calls++;
+        }
+      } else {
+        g.fillStyle = '#0f172a';
+        for (const s of [-1, 1]) {
+          g.beginPath();
+          g.arc(cx + s * headR * 0.36, headY - 0.05 * u, Math.max(1.5, 0.05 * u), 0, Math.PI * 2);
+          g.fill();
+          this._calls++;
+        }
       }
       g.strokeStyle = '#0f172a';
       g.lineWidth = Math.max(1.5, 0.04 * u);
@@ -1090,6 +1583,8 @@ export class BodybuildingGame {
     }
 
     // Arms — per-pose joint offsets (dx, dy from shoulder; hand from elbow).
+    // Rep flex changes them per muscle: chest pushes forward, arms curl
+    // the forearm up, shoulders press overhead, back pulls the elbows down.
     const armPose = {
       idle: { elbow: [0.5, 0.95], hand: [-0.18, 0.9] },
       fdb: { elbow: [1.05, 0.05], hand: [0.05, -1.05] },
@@ -1098,13 +1593,19 @@ export class BodybuildingGame {
       win: { elbow: [0.55, -1.0], hand: [0.2, -0.95] },
     };
     const ap = armPose[pose] || armPose.idle;
+    const flexElbow = [0, 0];
+    const flexHand = [0, 0];
+    if (flexMuscle === 'chest') { flexElbow[0] = flex * 0.45; flexHand[0] = flex * 0.5; }
+    else if (flexMuscle === 'arms') { flexHand[1] = -flex * 0.85; flexElbow[1] = -flex * 0.25; }
+    else if (flexMuscle === 'shoulders') { flexElbow[1] = -flex * 1.0; flexHand[1] = -flex * 0.9; }
+    else if (flexMuscle === 'back') { flexElbow[1] = flex * 0.4; flexHand[1] = flex * 0.3; }
     const drawArm = (s, color) => {
       const shX = cx + s * shoulderHalf * 0.92 * narrow;
       const shY = shoulderY + 0.12 * u;
-      const elX = shX + s * ap.elbow[0] * u;
-      const elY = shY + ap.elbow[1] * u;
-      const haX = elX + s * ap.hand[0] * u;
-      const haY = elY + ap.hand[1] * u;
+      const elX = shX + s * (ap.elbow[0] + flexElbow[0]) * u;
+      const elY = shY + (ap.elbow[1] + flexElbow[1]) * u;
+      const haX = elX + s * (ap.hand[0] + flexHand[0]) * u;
+      const haY = elY + (ap.hand[1] + flexHand[1]) * u;
       g.strokeStyle = color;
       g.lineCap = 'round';
       g.lineWidth = armW;
@@ -1125,6 +1626,14 @@ export class BodybuildingGame {
       g.arc(haX, haY, armW * 0.62, 0, Math.PI * 2);
       g.fill();
       this._calls++;
+      // Wristbands — cosmetic, visible when equipped.
+      if (this.cosmetic === 'wristbands') {
+        g.fillStyle = '#14b8a6';
+        g.beginPath();
+        g.arc(haX, haY - armW * 0.4, armW * 0.55, 0, Math.PI * 2);
+        g.fill();
+        this._calls++;
+      }
     };
     if (pose === 'side') {
       // Far arm first (darker), both arms forward (+x).

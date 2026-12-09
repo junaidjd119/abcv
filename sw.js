@@ -1,5 +1,5 @@
 // Service Worker for GymTranning - Offline Caching
-const CACHE_NAME = 'gymtranning-v6';  // bumped: arcade Games 2-4 + GLB character precached; old v5 cache is evicted on activate
+const CACHE_NAME = 'gymtranning-v7';  // bumped: arcade+SEO (WebGL fallback, keyboard/a11y, 4-game improvements, missions); old v6 cache is evicted on activate
 const STATIC_ASSETS = [
   '/',
   '/index.html',

@@ -129,8 +129,10 @@ export class GymSimulator {
 
     // FPS stats
     this._frameTimes = []; // ms, last ~5 s
+    this._frameTimeSum = 0; // running sum — no per-frame reduce()
     this._lastFrameMs = 16.7;
     this._lowFpsSince = 0; // rAF timestamp when avg FPS first dropped < 28
+    this._moved = false; // tutorial objective: moved at least once
 
     // Pointer-drag look state (pointer lock is requested by the shell).
     this._dragging = false;
@@ -583,7 +585,7 @@ export class GymSimulator {
     this.scene.add(tree);
     this._addCollider(4.7, 5.8, -3.6, -2.6);
 
-    // ---- Treadmill (static prop — LOCKED in the prototype) ----
+    // ---- Treadmill (playable 30 s run) ----
     addMesh(mergeGeometries([
       box(0.7, 0.12, 1.7, 5.0, 0.10, 2.5),
       box(0.06, 0.9, 0.06, 4.72, 0.55, 1.78),
@@ -597,7 +599,7 @@ export class GymSimulator {
       id: 'treadmill', equipment: 'treadmill', clip: null,
       pos: new THREE.Vector3(4.2, 0, 2.5),
       exercisePos: null, facingYaw: 0,
-      prompt: 'Treadmill — coming soon',
+      prompt: 'Treadmill — run!',
     });
 
     // ---- Cable machine (static prop), north-west corner ----
@@ -849,7 +851,7 @@ export class GymSimulator {
   // Never auto-raises.
   _adaptQuality(now) {
     if (this.quality === 'low' || this._frameTimes.length < 10) return;
-    const avg = this._frameTimes.reduce((a, b) => a + b, 0) / this._frameTimes.length;
+    const avg = this._frameTimeSum / this._frameTimes.length;
     const fps = 1000 / Math.max(avg, 0.01);
     if (fps < 28) {
       if (!this._lowFpsSince) {
@@ -860,6 +862,7 @@ export class GymSimulator {
         const next = this.quality === 'high' ? 'medium' : 'low';
         this._lowFpsSince = 0;
         this._frameTimes.length = 0; // drop stale slow frames after stepping down
+        this._frameTimeSum = 0;
         this.setQuality(next);
         this.hooks.onToast('Graphics lowered to keep play smooth');
       }
@@ -893,8 +896,11 @@ export class GymSimulator {
       if (this._grounded) this.character.setClip('idle');
       return;
     }
+    this._moved = true;
     const fwd = { x: Math.sin(this.camYaw), z: Math.cos(this.camYaw) };
-    const right = { x: Math.cos(this.camYaw), z: -Math.sin(this.camYaw) };
+    // Camera-right is -x at camYaw 0 (camera looks +z): the strafe
+    // vector must point screen-right, so D moves right, A moves left.
+    const right = { x: -Math.cos(this.camYaw), z: Math.sin(this.camYaw) };
     const mx = fwd.x * iy + right.x * ix;
     const mz = fwd.z * iy + right.z * ix;
     this.pos.x += mx * WALK_SPEED * dt;
@@ -1039,12 +1045,51 @@ export class GymSimulator {
     const a = this._nearestAnchor();
     if (!a) return false;
     if (a.equipment === 'treadmill') {
-      this._sfx('click');
-      this.hooks.onToast('Treadmill — coming soon');
+      this._startTreadmill(a);
       return true;
     }
     this._startExercise(a);
     return true;
+  }
+
+  // Treadmill run: 30 s on the belt, distance tracked in the exercise
+  // panel. Rep is a sprint burst (+3 m). Coins on completion only:
+  // 5 + 1 per 20 m.
+  _startTreadmill(anchor) {
+    // Stand on the belt (belt centre x 5.0, top y 0.18), facing the room.
+    this.pos.set(5.0, 0.18, 2.5);
+    this.charYaw = anchor.facingYaw;
+    this.camYaw = anchor.facingYaw + Math.PI;
+    this._treadmillBonus = 0;
+    this._treadmillStartedAt = performance.now();
+    this.exercising = { equipment: 'treadmill', clip: 'walk', reps: 0, total: 100, label: 'Distance' };
+    this.character.setClip('walk');
+    this.character.setPhase(0);
+    this._sfx('click');
+    this.settings.usedEquipment.treadmill = true;
+    this._saveAll();
+    this._checkAchievement('all-equipment');
+    this.hooks.onExercise({ equipment: 'treadmill', label: 'Distance', reps: 0, total: 100 });
+  }
+
+  _updateTreadmill(now) {
+    const ex = this.exercising;
+    if (!ex || ex.equipment !== 'treadmill') return;
+    const elapsed = (now - this._treadmillStartedAt) / 1000;
+    const distance = Math.floor(elapsed * 3.5 + (this._treadmillBonus || 0));
+    if (distance !== ex.reps) {
+      ex.reps = distance;
+      this.hooks.onExercise({ equipment: 'treadmill', label: 'Distance', reps: distance, total: 100 });
+    }
+    if (elapsed >= 30) {
+      const reward = 5 + Math.floor(distance / 20);
+      this.coins += reward;
+      this._saveAll();
+      this._sfx('coin');
+      this.hooks.onCoins(this.coins);
+      this.hooks.onToast('Treadmill run complete: ' + distance + ' m, +' + reward + ' coins');
+      this._endExercise();
+    }
   }
 
   _startExercise(anchor) {
@@ -1070,6 +1115,12 @@ export class GymSimulator {
   doRep() {
     if (!this.exercising) return;
     const ex = this.exercising;
+    // Treadmill: Rep is a sprint burst, not a counted rep.
+    if (ex.equipment === 'treadmill') {
+      this._treadmillBonus = (this._treadmillBonus || 0) + 3;
+      this._sfx('rep');
+      return;
+    }
     ex.reps += 1;
     this.settings.totalReps += 1;
     this.character.setPhase(0); // restart the rep animation
@@ -1223,11 +1274,20 @@ export class GymSimulator {
     }
   }
 
+  // Tutorial objectives for the shell's instructions overlay.
+  getObjectives() {
+    return {
+      moved: this._moved,
+      interacted: Object.keys(this.settings.usedEquipment || {}).length > 0,
+      'set-done': (this.settings.totalReps || 0) >= 10,
+    };
+  }
+
   // ---------- stats / frame loop ----------
 
   getStats() {
     const times = this._frameTimes;
-    const avg = times.length ? times.reduce((a, b) => a + b, 0) / times.length : 16.7;
+    const avg = times.length ? this._frameTimeSum / times.length : 16.7;
     const worst = times.length ? Math.max.apply(null, times) : 16.7;
     return {
       fps: Math.round(1000 / Math.max(avg, 0.01)),
@@ -1253,12 +1313,16 @@ export class GymSimulator {
     const dt = dtMs / 1000;
     this._lastFrameMs = dtMs;
     this._frameTimes.push(dtMs);
-    while (this._frameTimes.length > 0 && this._frameTimes.reduce((a, b) => a + b, 0) > 5000) this._frameTimes.shift();
+    this._frameTimeSum += dtMs;
+    while (this._frameTimes.length > 0 && this._frameTimeSum > 5000) {
+      this._frameTimeSum -= this._frameTimes.shift();
+    }
     this._adaptQuality(t);
 
     this._updateMovement(dt);
     this._updateJump(dt);
     this._updateChallenge(t);
+    this._updateTreadmill(t);
     this._updatePrompt();
     this._updateZones(t);
 

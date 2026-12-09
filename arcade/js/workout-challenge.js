@@ -114,6 +114,11 @@ export class WorkoutChallengeGame {
     this._lastRoundScore = 0;
     this._pausedAt = 0;
 
+    // Practice mode (no timer, no gas-out, no coins) + difficulty.
+    this.practice = false;
+    this.difficulty = 'normal';
+    this._exerciseOrder = null; // shuffled per session
+
     // Timing-bar sweep. _marker is 0..1; _sweepPhase advances and is
     // folded into a ping-pong triangle wave each frame.
     this._marker = 0.5;
@@ -133,6 +138,7 @@ export class WorkoutChallengeGame {
 
     // FPS stats.
     this._frameTimes = [];
+    this._frameTimeSum = 0; // running sum — no per-frame reduce()
     this._lastFrameMs = 16.7;
     this._drawCalls = 0;
 
@@ -163,6 +169,8 @@ export class WorkoutChallengeGame {
       if (typeof s.totalReps === 'number') this.totalReps = s.totalReps;
       if (Array.isArray(s.achievements)) this._achieved = new Set(s.achievements);
       if (s.hintsSeen && typeof s.hintsSeen === 'object') this._hintsSeen = s.hintsSeen;
+      if (typeof s.practice === 'boolean') this.practice = s.practice;
+      if (s.difficulty === 'easy' || s.difficulty === 'normal' || s.difficulty === 'hard') this.difficulty = s.difficulty;
     }
   }
 
@@ -177,6 +185,8 @@ export class WorkoutChallengeGame {
       totalReps: this.totalReps,
       achievements: Array.from(this._achieved),
       hintsSeen: this._hintsSeen,
+      practice: this.practice,
+      difficulty: this.difficulty,
     });
   }
 
@@ -198,26 +208,41 @@ export class WorkoutChallengeGame {
 
   _multiplier(round) { return this._isHiit(round) ? 2 : 1; }
 
+  // Practice + difficulty (persisted in the save).
+  _difficultyFactor() {
+    return this.difficulty === 'easy' ? 0.8 : this.difficulty === 'hard' ? 1.2 : 1;
+  }
+
+  _gasOutLimit() {
+    return this.difficulty === 'easy' ? 4 : this.difficulty === 'hard' ? 2 : 3;
+  }
+
   // Traversals of the bar per second (ping-pong). Round 1 slow, faster later.
   _sweepSpeed(round) {
     let s = 0.55 + (round - 1) * 0.07;
     if (this._isHiit(round)) s *= 1.45;
+    s *= this._difficultyFactor();
     return Math.min(s, 1.4);
   }
 
   _perfectHalf(round) {
     let h = Math.max(0.04, 0.08 - (round - 1) * 0.006);
     if (this._isHiit(round)) h *= 0.8;
+    h *= this.difficulty === 'easy' ? 1.25 : this.difficulty === 'hard' ? 0.85 : 1;
     return h;
   }
 
   _goodHalf(round) {
     let h = Math.max(0.11, 0.18 - (round - 1) * 0.005);
     if (this._isHiit(round)) h *= 0.85;
+    h *= this.difficulty === 'easy' ? 1.2 : this.difficulty === 'hard' ? 0.9 : 1;
     return h;
   }
 
-  _exerciseForRound(round) { return EXERCISES[(round - 1) % EXERCISES.length]; }
+  _exerciseForRound(round) {
+    if (!this._exerciseOrder) this._exerciseOrder = EXERCISES.slice();
+    return this._exerciseOrder[(round - 1) % this._exerciseOrder.length];
+  }
 
   // ---------- init / DOM binding ----------
 
@@ -251,7 +276,8 @@ export class WorkoutChallengeGame {
   _bindPanel() {
     const ids = [
       'btn-play-workout-challenge', 'wc-btn-rep', 'wc-btn-start-round',
-      'wc-btn-pause', 'wc-score', 'wc-combo', 'wc-timer', 'wc-reps',
+      'wc-btn-pause', 'wc-btn-practice', 'wc-difficulty',
+      'wc-score', 'wc-combo', 'wc-timer', 'wc-reps',
       'wc-round', 'wc-streak', 'wc-status', 'wc-hint', 'wc-exercise',
       'wc-overlay', 'wc-best-line',
     ];
@@ -276,9 +302,42 @@ export class WorkoutChallengeGame {
       if (this._paused) this.resume();
       else this.pause();
     });
+    // Practice mode: no timer, no gas-out, no coins. Difficulty: sweep
+    // speed, zone widths and the gas-out limit.
+    this._on(this._els['wc-btn-practice'], 'click', () => {
+      this.practice = !this.practice;
+      this._save();
+      // Toggling mid-round: practice on clears the timer; off restarts it.
+      if (this.phase === 'playing') {
+        this._roundEndsAt = this.practice
+          ? Infinity
+          : this._now() + this._roundSeconds(this.round) * 1000;
+      }
+      this._refreshPracticeUI();
+      this._updateHud(true);
+    });
+    const diff = this._els['wc-difficulty'];
+    if (diff) {
+      diff.value = this.difficulty;
+      this._on(diff, 'change', () => {
+        if (diff.value === 'easy' || diff.value === 'normal' || diff.value === 'hard') {
+          this.difficulty = diff.value;
+          this._save();
+          this._updateHud(true);
+        }
+      });
+    }
+    this._refreshPracticeUI();
     // Tapping the canvas itself is also a rep (thumb play on mobile).
     this._on(this.canvas, 'pointerdown', () => { this.doRep(); });
     this._updateStartButton();
+  }
+
+  _refreshPracticeUI() {
+    const b = this._els['wc-btn-practice'];
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(this.practice));
+    b.textContent = this.practice ? 'Practice mode: ON' : 'Practice mode';
   }
 
   _ensureAudio() {
@@ -388,7 +447,7 @@ export class WorkoutChallengeGame {
 
   getStats() {
     const times = this._frameTimes;
-    const avg = times.length ? times.reduce((a, b) => a + b, 0) / times.length : 16.7;
+    const avg = times.length ? this._frameTimeSum / times.length : 16.7;
     const worst = times.length ? Math.max.apply(null, times) : 16.7;
     return {
       fps: Math.round(1000 / Math.max(avg, 0.01)),
@@ -423,6 +482,14 @@ export class WorkoutChallengeGame {
   startSession() {
     this.totalScore = 0;
     this.bestCombo = 0;
+    // Fresh exercise order each session, so rounds do not repeat the
+    // same fixed rotation.
+    const order = EXERCISES.slice();
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    this._exerciseOrder = order;
     this._showOverlay(false);
     this._startRound(1);
     this.start(); // starts the RAF loop if not already running
@@ -446,7 +513,8 @@ export class WorkoutChallengeGame {
     this._sweepDir = 1;
     this._repFlash = 0;
     this.phase = 'playing';
-    this._roundEndsAt = now + this._roundSeconds(round) * 1000;
+    // Practice mode has no round timer (Infinity never ends the round).
+    this._roundEndsAt = this.practice ? Infinity : now + this._roundSeconds(round) * 1000;
     this._restEndsAt = 0;
     this._roundCoins = 0;
     const hiit = this._isHiit(round);
@@ -504,7 +572,7 @@ export class WorkoutChallengeGame {
       if (this.score >= 50) this._checkAchievement('first-50-round', 'First 50-point round');
     } else {
       this._sfx('fail');
-      this.hooks.onToast('Gassed out! 3 misses in a row — retry the round.');
+      this.hooks.onToast('Gassed out! ' + this._gasOutLimit() + ' misses in a row — retry the round.');
     }
     this.hooks.onExercise(null);
     this.phase = 'rest';
@@ -574,7 +642,7 @@ export class WorkoutChallengeGame {
     this._refreshHint();
     this._updateHud(true);
 
-    if (this._missStreak >= 3) {
+    if (!this.practice && this._missStreak >= this._gasOutLimit()) {
       this._save();
       this._endRound(false, 'gassed');
       return { kind: kind, gained: gained, bonus: bonus, combo: 0, score: this.score };
@@ -635,7 +703,7 @@ export class WorkoutChallengeGame {
     this._setText('wc-score', 'Score: ' + this.score + '  •  Total: ' + this.totalScore);
     this._setText('wc-combo', this.combo > 1 ? 'Combo x' + this.combo : 'Combo —');
     this._setText('wc-timer', this.phase === 'playing'
-      ? (this._isHiit(this.round) ? 'HIIT ' : '') + remaining + 's'
+      ? (this.practice ? 'Practice' : (this._isHiit(this.round) ? 'HIIT ' : '') + remaining + 's')
       : this.phase === 'rest' ? 'Rest: ' + remaining + 's' : '—');
     this._setText('wc-reps', 'Reps: ' + this.reps +
       '  •  Perfect: ' + this.perfectCount + '  •  Good: ' + this.goodCount);
@@ -649,13 +717,16 @@ export class WorkoutChallengeGame {
       ' pts  •  Day streak: ' + this.streak);
     let status = '';
     if (this.phase === 'idle') status = 'Press Play — 30 seconds, hit the green zone!';
-    else if (this.phase === 'playing') status = this._isHiit(this.round)
-      ? 'HIIT round — double points, faster bar!'
-      : 'Round ' + this.round + ' — ' + this.exercise.name;
+    else if (this.phase === 'playing') status = this.practice
+      ? 'Practice mode — no timer, no coins'
+      : this._isHiit(this.round)
+        ? 'HIIT round — double points, faster bar!'
+        : 'Round ' + this.round + ' — ' + this.exercise.name;
     else if (this.phase === 'rest') {
+      const counts = '  •  Perfect: ' + this.perfectCount + '  •  Good: ' + this.goodCount + '  •  Miss: ' + this.missCount;
       status = this._restReason === 'gassed'
-        ? 'Gassed out! Round score ' + this._lastRoundScore + ' — retry round ' + this._nextRound + '.'
-        : 'Round ' + this.round + ' score: ' + this._lastRoundScore +
+        ? 'Gassed out! Round score ' + this._lastRoundScore + counts + ' — retry round ' + this._nextRound + '.'
+        : 'Round ' + this.round + ' score: ' + this._lastRoundScore + counts +
           '  •  +' + this._roundCoins + ' coins  •  Next: ' +
           this._exerciseForRound(this._nextRound).name;
     }
@@ -680,8 +751,9 @@ export class WorkoutChallengeGame {
     const dt = dtMs / 1000;
     this._lastFrameMs = dtMs;
     this._frameTimes.push(dtMs);
-    while (this._frameTimes.length && this._frameTimes.reduce((a, b) => a + b, 0) > 5000) {
-      this._frameTimes.shift();
+    this._frameTimeSum += dtMs;
+    while (this._frameTimes.length && this._frameTimeSum > 5000) {
+      this._frameTimeSum -= this._frameTimes.shift();
     }
 
     // Sweep the marker (ping-pong triangle wave).
@@ -691,8 +763,8 @@ export class WorkoutChallengeGame {
       this._marker = cyc <= 1 ? cyc : 2 - cyc;
       this._figPhase += dt * (this._isHiit(this.round) ? 2.2 : 1.6);
       if (this._repFlash > 0) this._repFlash = Math.max(0, this._repFlash - dt * 2.5);
-      // Round timer.
-      if (now >= this._roundEndsAt) {
+      // Round timer (practice mode has no timer — the round never ends).
+      if (!this.practice && now >= this._roundEndsAt) {
         this._endRound(true, 'complete');
       }
     } else if (this.phase === 'rest') {

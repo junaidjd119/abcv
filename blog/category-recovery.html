@@ -81,6 +81,12 @@
     .article-desc { font-size: 0.875rem; color: #64748b; line-height: 1.5; margin-bottom: 1rem; flex-grow: 1; }
     .btn-read { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #f1f5f9; color: #0f172a; font-weight: 600; font-size: 0.875rem; padding: 10px 16px; border-radius: 8px; text-decoration: none; transition: all 0.2s ease; }
     .article-card:hover .btn-read { background: #0f766e; color: white; }
+    /* Breadcrumb (audit-2: visible nav matching BreadcrumbList JSON-LD; pattern from calculator hub pages). */
+    .breadcrumb{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;font-size:0.875rem;color:#64748b;margin-bottom:2rem}
+    .breadcrumb a{color:#64748b;text-decoration:none}
+    .breadcrumb a:hover{color:#0f766e;text-decoration:underline}
+    .breadcrumb .sep{color:#64748b}
+    .breadcrumb .current{color:#0f172a;font-weight:600}
 </style>
 </head>
 <body>
@@ -93,7 +99,7 @@
         <span class="inline-block bg-white/20 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3"><i aria-hidden="true" class="fas fa-bed mr-1.5"></i> Category Pillar</span>
         <h1 class="hero-title">Recovery and Sleep: Muscle Recovery Guides</h1>
         <p class="hero-sub">Sleep hygiene, HRV monitoring, active recovery, and muscle soreness management protocols.</p>
-<p class="text-sm text-slate-500" style="margin-top:0.5rem;">Published 31 July 2026 &middot; Updated 8 December 2026</p>
+<p class="text-sm text-slate-100" style="margin-top:0.5rem;">Published 31 July 2026 &middot; Updated 8 December 2026</p>
 <div class="flex items-center gap-4 text-gray-500"><a class="text-blue-600 hover:text-blue-800 transition-colors flex items-center gap-2 font-semibold" href="https://www.facebook.com/people/gymtranning/61591330648204/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fab fa-facebook text-2xl"></i> Follow us on Facebook</a></div>
         <img src="../images/heroes/hero-v3-recovery.jpg" alt="Recovery & Sleep — Sleep hygiene, HRV monitoring, active recovery, and muscle soreness management protocols" class="hero-img" loading="eager" fetchpriority="high" width="1600" height="900">
     </div>
@@ -109,12 +115,12 @@
 
 <main class="max-w-7xl mx-auto px-4 py-8" id="main-content">
     <!-- Breadcrumbs -->
-    <nav class="text-sm mb-8 flex gap-2 text-slate-500">
-        <a href="/" class="hover:text-primary">Home</a>
-        <span>/</span>
-        <a href="../blog.html" class="hover:text-primary">Blog</a>
-        <span>/</span>
-        <span class="text-slate-900 font-semibold">Recovery & sleep</span>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../blog.html">Blog</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="current" aria-current="page">RECOVERY &amp; SLEEP</span>
     </nav>
 
     <div class="flex flex-col lg:flex-row gap-10">

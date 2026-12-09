@@ -94,6 +94,7 @@
     <!-- Local Tailwind v4.3.3 + arcade styles (no CDN CSS) -->
     <link rel="stylesheet" href="css/tailwind.min.css">
     <link rel="stylesheet" href="arcade/css/arcade.css">
+    <link rel="stylesheet" href="arcade/css/games.css">
     <script type="importmap">
     {
         "imports": {
@@ -206,6 +207,162 @@
 <div id="joystick" class="mobile-only"><div id="joystick-knob"></div></div>
 <button type="button" id="btn-interact" class="mobile-only">Interact</button>
 <button type="button" id="btn-jump" class="mobile-only">Jump</button>
+
+
+
+<div id="webgl-fallback" class="overlay-hidden">
+<div>
+<h2>WebGL is not available</h2>
+<p>Your browser could not start WebGL, so the 3D gym cannot load. Try a recent version of Chrome, Edge, Firefox or Safari with hardware acceleration turned on.</p>
+<p>In the meantime, you can build a real workout with the <a href="/workoutplanner.html">Workout Planner</a>.</p>
+</div>
+</div>
+
+
+</div>
+</section>
+
+<section id="panel-bodybuilding" class="game-panel" role="tabpanel" aria-label="Bodybuilding">
+  <div class="game-frame bb-frame">
+    <canvas id="canvas-bodybuilding" aria-label="Bodybuilding Champion game canvas"></canvas>
+    <div id="bb-overlay" class="overlay bb-overlay">
+      <h2>Bodybuilding Champion</h2>
+      <p><strong>Goal:</strong> build your physique rep by rep, then win the posing competition.</p>
+      <p><strong>Train:</strong> pick a muscle group (keys 1–5 or the buttons below), then press <strong>Space</strong> or tap <strong>REP</strong> to stop the marker in the green zone. Perfect = +3 muscle points, good = +1, miss = combo resets. 10 reps finish a set and earn coins.</p>
+      <p><strong>Compete:</strong> once you have trained at least 3 muscle groups, enter the competition — hold 3 poses steady by tapping REP / Space. Score 150+ to win the trophy and +50 coins.</p>
+      <p><strong>Tip:</strong> your weakest muscle counts double in your physique score, so train all 5 groups.</p>
+      <button type="button" id="btn-play-bodybuilding" class="btn-primary">Play</button>
+    </div>
+  </div>
+
+  <div class="bb-controls">
+    <div class="bb-muscles" role="group" aria-label="Choose a muscle group">
+      <button type="button" id="bb-muscle-chest" class="bb-muscle-btn bb-active" aria-pressed="true" aria-label="Train chest (key 1)">Chest <span class="bb-key">1</span></button>
+      <button type="button" id="bb-muscle-back" class="bb-muscle-btn" aria-pressed="false" aria-label="Train back (key 2)">Back <span class="bb-key">2</span></button>
+      <button type="button" id="bb-muscle-legs" class="bb-muscle-btn" aria-pressed="false" aria-label="Train legs (key 3)">Legs <span class="bb-key">3</span></button>
+      <button type="button" id="bb-muscle-arms" class="bb-muscle-btn" aria-pressed="false" aria-label="Train arms (key 4)">Arms <span class="bb-key">4</span></button>
+      <button type="button" id="bb-muscle-shoulders" class="bb-muscle-btn" aria-pressed="false" aria-label="Train shoulders (key 5)">Shoulders <span class="bb-key">5</span></button>
+    </div>
+    <button type="button" id="bb-btn-rep" class="bb-rep-btn" aria-label="Do a rep (Space key)">💪 REP</button>
+    <button type="button" id="bb-btn-compete" class="btn-primary bb-compete-btn" disabled>Enter Competition (0/3 trained)</button>
+    <button type="button" id="bb-btn-pause" class="btn-ghost bb-pause-btn" aria-label="Pause game">⏸ Pause</button>
+    <span class="bb-coins-pill" title="Shared arcade coins">🪙 <span data-coins-display>0</span></span>
+  </div>
+
+  <div class="bb-stats" aria-label="Physique stats">
+    <div class="bb-stat-row">
+      <span class="bb-stat-label">Chest</span>
+      <span class="bb-bar" role="progressbar" aria-label="Chest muscle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bb-statbar-chest" class="bb-bar-fill"></span></span>
+      <span id="bb-statval-chest" class="bb-stat-val">0</span>
+    </div>
+    <div class="bb-stat-row">
+      <span class="bb-stat-label">Back</span>
+      <span class="bb-bar" role="progressbar" aria-label="Back muscle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bb-statbar-back" class="bb-bar-fill"></span></span>
+      <span id="bb-statval-back" class="bb-stat-val">0</span>
+    </div>
+    <div class="bb-stat-row">
+      <span class="bb-stat-label">Legs</span>
+      <span class="bb-bar" role="progressbar" aria-label="Legs muscle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bb-statbar-legs" class="bb-bar-fill"></span></span>
+      <span id="bb-statval-legs" class="bb-stat-val">0</span>
+    </div>
+    <div class="bb-stat-row">
+      <span class="bb-stat-label">Arms</span>
+      <span class="bb-bar" role="progressbar" aria-label="Arms muscle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bb-statbar-arms" class="bb-bar-fill"></span></span>
+      <span id="bb-statval-arms" class="bb-stat-val">0</span>
+    </div>
+    <div class="bb-stat-row">
+      <span class="bb-stat-label">Shoulders</span>
+      <span class="bb-bar" role="progressbar" aria-label="Shoulders muscle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bb-statbar-shoulders" class="bb-bar-fill"></span></span>
+      <span id="bb-statval-shoulders" class="bb-stat-val">0</span>
+    </div>
+    <p class="bb-summary">
+      <span id="bb-reps">Reps 0 / 10</span>
+      <span id="bb-combo">Combo ×0</span>
+      <span id="bb-physique">Physique 0</span>
+      <span id="bb-best">Best 0</span>
+      <span id="bb-level">Level 1</span>
+    </p>
+  </div>
+</section>
+
+<section id="panel-workout-challenge" class="game-panel" role="tabpanel" aria-label="Workout Challenge">
+  <div class="game-frame wc-frame" id="wc-frame">
+    <canvas id="canvas-workout-challenge" class="wc-canvas" aria-label="Extreme Workout Challenge game area"></canvas>
+
+    <div class="wc-hud" aria-live="polite">
+      <span class="wc-hud-item wc-score" id="wc-score">Score: 0 &bull; Total: 0</span>
+      <span class="wc-hud-item wc-combo" id="wc-combo">Combo &mdash;</span>
+      <span class="wc-hud-item wc-timer" id="wc-timer">&mdash;</span>
+      <span class="wc-hud-item wc-round" id="wc-round">Round 1 &mdash; Jumping Jacks</span>
+      <span class="wc-hud-item wc-streak" id="wc-streak">Day streak: 0</span>
+      <span class="wc-hud-item wc-coins" title="Shared arcade coins">🪙 <span data-coins-display>0</span></span>
+    </div>
+
+    <p class="wc-status" id="wc-status">Press Play &mdash; 30 seconds, hit the green zone!</p>
+    <p class="wc-hint" id="wc-hint" aria-live="polite"></p>
+    <p class="wc-reps" id="wc-reps">Reps: 0 &bull; Perfect: 0 &bull; Good: 0</p>
+    <p class="wc-exercise" id="wc-exercise" aria-hidden="true">Jumping Jacks</p>
+
+    <div class="wc-controls">
+      <button type="button" class="wc-btn wc-btn-rep" id="wc-btn-rep" aria-label="Do a rep">REP</button>
+      <button type="button" class="wc-btn wc-btn-start" id="wc-btn-start-round" aria-label="Start the next round">Start Round</button>
+      <button type="button" class="wc-btn wc-btn-pause" id="wc-btn-pause" aria-label="Pause or resume the game">Pause</button>
+    </div>
+
+    <div class="wc-overlay overlay" id="wc-overlay">
+      <h2>Extreme Workout Challenge</h2>
+      <p><strong>How to play:</strong> each round lasts 30 seconds (HIIT rounds: 20 seconds, double points). A marker sweeps across the timing bar while a figure shows the exercise &mdash; Jumping Jacks, Push-ups, Squats, Burpees, then Mountain Climbers.</p>
+      <p>Press <strong>Space</strong> or tap the big <strong>REP</strong> button when the marker is in the <strong>green zone</strong> for a Perfect rep (+2 points) or the teal zone for a Good rep (+1). Outside the zones is a miss and your combo resets. Three misses in a row and you gas out &mdash; the round ends early and you can retry it.</p>
+      <p>Every 10-combo earns +5 bonus points. Each round you finish earns coins: your round points &divide; 10 (rounded down) + 5 coins. Later rounds are faster with a narrower green zone, and every 3rd round is a HIIT round.</p>
+      <p id="wc-best-line" class="wc-best-line">Best round: 0 pts &bull; Best total: 0 pts &bull; Day streak: 0</p>
+      <button type="button" class="btn-primary wc-btn-play" id="btn-play-workout-challenge">Play</button>
+    </div>
+  </div>
+
+  <details class="wc-howto">
+    <summary>How to play &mdash; Extreme Workout Challenge</summary>
+    <p>Timed 30-second rounds (20 seconds on HIIT rounds, with double points). Watch the timing bar: tap <strong>REP</strong> or press <strong>Space</strong> while the marker is in the green zone for a Perfect rep (+2), or the teal zone for a Good rep (+1). A miss resets your combo; 3 misses in a row ends the round early (&ldquo;gassed out&rdquo;) and you can retry it. Every 10-combo is +5 bonus points. Finished rounds pay coins (points &divide; 10 + 5). Your best round, best total and day streak are saved in your browser. No account, no download &mdash; keyboard and touch both work.</p>
+  </details>
+</section>
+
+<section id="panel-fitness-adventure" class="game-panel" role="tabpanel" aria-label="Fitness Adventure">
+  <div class="game-frame fa-frame">
+    <canvas id="canvas-fitness-adventure" aria-label="Fitness Adventure game area"></canvas>
+
+    <div class="fa-hud" aria-live="polite">
+      <span class="fa-pill fa-distance-pill" title="Distance run">🏃 <span id="fa-distance">0 m</span></span>
+      <span class="fa-pill fa-coins-pill" title="Coins collected this run">🪙 <span id="fa-coins">0</span></span>
+      <span class="fa-pill fa-hearts-pill" title="Hearts left" aria-label="Hearts left"><span id="fa-hearts">♥♥♥</span></span>
+      <span class="fa-pill fa-theme-pill" title="Course theme"><span id="fa-theme">Park</span></span>
+      <span class="fa-pill fa-wallet-pill" title="Shared arcade coins">🪙 <span data-coins-display>0</span></span>
+      <button type="button" id="fa-btn-pause" class="fa-pill fa-pause-btn" aria-label="Pause game">⏸ Pause</button>
+    </div>
+
+    <div id="fa-hint" class="fa-hint fa-hidden" role="status"></div>
+
+    <button id="btn-fa-jump" class="fa-jump-btn mobile-only" type="button" aria-label="Jump over obstacles">JUMP</button>
+
+    <div id="fa-overlay-instructions" class="fa-overlay" role="dialog" aria-labelledby="fa-instructions-title">
+      <h2 id="fa-instructions-title">Fitness Adventure</h2>
+      <p><strong>Goal:</strong> run as far as you can through the park, the gym street and the track. Jump the cones, benches, puddles and dumbbell racks — 3 hits and the run is over.</p>
+      <p><strong>Coins:</strong> gold coins are worth +1 coin each, protein shakes +5 coins. Coins go straight into your shared arcade wallet.</p>
+      <p><strong>Desktop:</strong> Space / ↑ / W to jump. <strong>Mobile:</strong> tap the JUMP button or tap the game area.</p>
+      <p class="fa-howto-note">Every 250 m the course changes and the pace picks up. Grab shakes for a speed glow!</p>
+      <button id="btn-play-fitness-adventure" class="fa-btn-primary" type="button">▶ Start running</button>
+    </div>
+
+    <div id="fa-overlay-gameover" class="fa-overlay fa-hidden" role="dialog" aria-labelledby="fa-gameover-title">
+      <h2 id="fa-gameover-title">Run over!</h2>
+      <p class="fa-go-stats">
+        Distance: <strong id="fa-go-distance">0 m</strong><br>
+        Coins earned: <strong id="fa-go-coins">+0 coins</strong><br>
+        <span id="fa-go-best">Best: 0 m</span>
+      </p>
+      <p id="fa-new-best" class="fa-new-best fa-hidden">🎉 New best distance!</p>
+      <button id="btn-fa-restart" class="fa-btn-primary" type="button">↻ Run again</button>
+    </div>
+  </div>
+</section>
 <div id="pause-overlay" class="overlay overlay-hidden">
 <div>
 <h2>Paused</h2>
@@ -237,49 +394,22 @@
 <span>Draw calls: <span id="fps-calls">0</span></span>
 <span>Triangles: <span id="fps-tris">0</span></span>
 </div>
-<div id="webgl-fallback" class="overlay-hidden">
-<div>
-<h2>WebGL is not available</h2>
-<p>Your browser could not start WebGL, so the 3D gym cannot load. Try a recent version of Chrome, Edge, Firefox or Safari with hardware acceleration turned on.</p>
-<p>In the meantime, you can build a real workout with the <a href="/workoutplanner.html">Workout Planner</a>.</p>
-</div>
-</div>
 <div id="toast" aria-live="polite"></div>
 <div id="achievement-toast" aria-live="polite"></div>
-</div>
-</section>
-
-<section id="panel-bodybuilding" class="game-panel" role="tabpanel" aria-label="Bodybuilding">
-<h2>Bodybuilding</h2>
-<p>Coming soon &mdash; build your physique rep by rep in the Bodybuilding game.</p>
-<p>Game 1 first: Gym Simulator is playable now while Bodybuilding is in development.</p>
-</section>
-
-<section id="panel-workout-challenge" class="game-panel" role="tabpanel" aria-label="Workout Challenge">
-<h2>Workout Challenge</h2>
-<p>Coming soon &mdash; timed workout challenges and streaks in the Workout Challenge game.</p>
-<p>Game 1 first: Gym Simulator is playable now while Workout Challenge is in development.</p>
-</section>
-
-<section id="panel-fitness-adventure" class="game-panel" role="tabpanel" aria-label="Fitness Adventure">
-<h2>Fitness Adventure</h2>
-<p>Coming soon &mdash; explore a fitness world and complete quests in the Fitness Adventure game.</p>
-<p>Game 1 first: Gym Simulator is playable now while Fitness Adventure is in development.</p>
-</section>
 </main>
 </div>
 <section aria-label="About the Gym Empire Arcade" style="position:relative;z-index:10;max-width:1100px;margin:0 auto;padding:2.5rem 1rem 1rem;color:#e2e8f0;">
 <h2 style="color:#ffffff;font-size:1.6rem;font-weight:700;margin:0 0 .75rem;">About the Gym Empire Arcade</h2>
-<p style="margin:0 0 1rem;line-height:1.7;">The Gym Empire Arcade is GymTranning&rsquo;s free games corner &mdash; a short break between workouts. Everything runs in your browser: no download, no signup, no account. Gym Simulator is playable now; Bodybuilding, Workout Challenge and Fitness Adventure are coming soon. Pick a game from the tabs above and play straight away, on a phone or a computer.</p>
+<p style="margin:0 0 1rem;line-height:1.7;">The Gym Empire Arcade is GymTranning&rsquo;s free games corner &mdash; a short break between workouts. Everything runs in your browser: no download, no signup, no account. All four games are playable now &mdash; Gym Simulator, Bodybuilding, Workout Challenge and Fitness Adventure. Pick a game from the tabs above and play straight away, on a phone or a computer. Coins earned in any game go into one shared arcade wallet, and your progress is saved in your browser.</p>
 <h3 style="color:#ffffff;font-size:1.2rem;font-weight:700;margin:1.5rem 0 .5rem;">The games</h3>
 <ul style="line-height:1.8;margin:0 0 1rem;padding-left:1.25rem;">
-<li><strong style="color:#ffffff;">Gym Simulator (playable now):</strong> explore a 3D gym, walk up to the equipment and train. Earn coins, level up and unlock new exercises as you play.</li>
-<li><strong style="color:#ffffff;">Bodybuilding (coming soon):</strong> build your physique rep by rep and grow your gym empire.</li>
-<li><strong style="color:#ffffff;">Workout Challenge (coming soon):</strong> timed workout challenges and streaks to test your fitness.</li>
-<li><strong style="color:#ffffff;">Fitness Adventure (coming soon):</strong> explore a fitness world and complete quests on your training journey.</li>
+<li><strong style="color:#ffffff;">Gym Simulator:</strong> explore a 3D gym, walk up to the equipment and train. Earn coins, level up and unlock new exercises as you play.</li>
+<li><strong style="color:#ffffff;">Bodybuilding:</strong> build your physique rep by rep &mdash; train all five muscle groups, then enter the posing competition and win the trophy.</li>
+<li><strong style="color:#ffffff;">Workout Challenge:</strong> timed 30-second workout rounds &mdash; hit the green zone for perfect reps, build combos and keep your day streak alive.</li>
+<li><strong style="color:#ffffff;">Fitness Adventure:</strong> run through the park, the gym street and the track &mdash; jump the obstacles, grab coins and protein shakes, and beat your best distance.</li>
 </ul>
 <h3 style="color:#ffffff;font-size:1.2rem;font-weight:700;margin:1.5rem 0 .5rem;">How to play</h3>
-<p style="margin:0 0 1rem;line-height:1.7;">Choose Gym Simulator using the tabs at the top of the arcade, then press Play. Move with the WASD or arrow keys; on a phone, use the on-screen joystick. Walk up to a machine and press Interact to start an exercise, then tap Rep for each rep and Finish set when you are done. Your coins and level are saved in your browser. The games are a bit of fun between sets &mdash; for the actual training, see the <a href="/workoutplanner.html" style="color:#6ee7b7;">Workout Planner</a> or the <a href="/blog.html" style="color:#6ee7b7;">Blog</a>.</p>
+<p style="margin:0 0 1rem;line-height:1.7;">Choose a game using the tabs at the top of the arcade, then press Play. Gym Simulator: move with the WASD or arrow keys (on a phone, use the on-screen joystick), walk up to a machine and press Interact to start an exercise, then tap Rep for each rep and Finish set when you are done. Bodybuilding and Workout Challenge: press Space or tap REP in time with the marker. Fitness Adventure: press Space or tap JUMP to jump the obstacles. Press Esc to pause any game, and F for fullscreen. The games are a bit of fun between sets &mdash; for the actual training, see the <a href="/workoutplanner.html" style="color:#6ee7b7;">Workout Planner</a> or the <a href="/blog.html" style="color:#6ee7b7;">Blog</a>.</p>
 </section>
 <nav aria-label="More from GymTranning" style="text-align:center;padding:1.5rem 1rem;position:relative;z-index:10">
 <a href="/" style="color:#6ee7b7;margin:0 .75rem;">Home</a>

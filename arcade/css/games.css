@@ -1,0 +1,627 @@
+/* games.css — GymTranning Arcade, Games 2-4 (Bodybuilding, Workout Challenge, Fitness Adventure)
+   Merged from the Phase-1 panel stylesheets (worker-g2/g3/g4, verbatim below)
+   plus small shell-integration rules at the end. Linked after arcade.css.
+   Shared classes (.overlay, .overlay-hidden, .btn-primary, .game-panel,
+   .mobile-only) come from arcade.css. No external URLs. */
+
+/* ===== Game 2: Bodybuilding Champion (worker-g2/panel.css, verbatim) ===== */
+/* panel.css — Game 2: Bodybuilding Champion (Worker G2)
+   All custom classes are bb- prefixed. Shared classes (.overlay,
+   .overlay-hidden, .btn-primary, .game-panel) come from arcade.css.
+   Navy (#0a1628) + teal (#14b8a6) to match the arcade style. */
+
+/* ---------- game frame / canvas ---------- */
+.bb-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-width: 960px;
+  margin: 0 auto;
+  background: #050b14;
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#canvas-bodybuilding {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.bb-overlay {
+  z-index: 30;
+}
+.bb-overlay p {
+  max-width: 560px;
+}
+
+/* ---------- controls ---------- */
+.bb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.bb-muscles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.bb-muscle-btn {
+  min-height: 48px;
+  min-width: 64px;
+  padding: 10px 14px;
+  border: 1px solid #1e3a5f;
+  border-radius: 10px;
+  background: #0f2240;
+  color: #e2e8f0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bb-muscle-btn:hover {
+  background: #12294d;
+  border-color: #0d9488;
+}
+.bb-muscle-btn:focus-visible {
+  outline: 2px solid #14b8a6;
+  outline-offset: 2px;
+}
+.bb-muscle-btn.bb-active,
+.bb-muscle-btn[aria-pressed="true"] {
+  background: #14b8a6;
+  border-color: #14b8a6;
+  color: #04211d;
+}
+.bb-key {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 5px;
+  margin-left: 4px;
+  border-radius: 5px;
+  background: rgba(5, 11, 20, 0.35);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.bb-rep-btn {
+  min-height: 64px;
+  min-width: 128px;
+  padding: 16px 32px;
+  border: none;
+  border-radius: 999px;
+  background: #14b8a6;
+  color: #04211d;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.bb-rep-btn:hover { background: #5eead4; }
+.bb-rep-btn:active { transform: scale(0.96); }
+.bb-rep-btn:focus-visible {
+  outline: 2px solid #5eead4;
+  outline-offset: 2px;
+}
+.bb-compete-btn {
+  min-height: 56px;
+  padding: 14px 24px;
+  font-size: 16px;
+}
+.bb-compete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- stats ---------- */
+.bb-stats {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: #0f2240;
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  color: #e2e8f0;
+}
+.bb-stat-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 36px;
+  gap: 8px;
+  align-items: center;
+  margin: 6px 0;
+}
+.bb-stat-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.bb-bar {
+  display: block;
+  height: 10px;
+  background: #1e3a5f;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bb-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #14b8a6;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.bb-stat-val {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+  color: #5eead4;
+}
+.bb-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #1e3a5f;
+  font-size: 15px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.bb-summary #bb-best { color: #fbbf24; }
+.bb-summary #bb-combo { color: #fbbf24; }
+
+/* ---------- responsive (390px phones) ---------- */
+@media (max-width: 600px) {
+  /* Taller frame on phones: figure on top, power bar below, no squish. */
+  .bb-frame { aspect-ratio: 3 / 4; }
+  .bb-rep-btn { flex: 1 1 100%; }
+  .bb-compete-btn { flex: 1 1 100%; }
+  .bb-muscle-btn { flex: 1 1 28%; font-size: 14px; padding: 10px 8px; }
+  .bb-stat-row { grid-template-columns: 76px 1fr 32px; }
+  .bb-summary { font-size: 14px; }
+  .bb-overlay h2 { font-size: 20px; }
+  .bb-overlay p { font-size: 14px; }
+}
+
+/* ===== Game 3: Extreme Workout Challenge (worker-g3/panel.css, verbatim) ===== */
+/* panel.css — Workout Challenge (Game 3) panel styles.
+   All classes are wc- prefixed. Navy (#0a1628) + teal (#14b8a6) to match
+   arcade.css. The shell's .game-panel / .game-frame / .overlay /
+   .overlay-hidden / .btn-primary classes are reused, not redefined. */
+
+.wc-frame {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  aspect-ratio: 16 / 10;
+}
+
+.wc-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ---------- HUD strip (top, over the canvas) ---------- */
+.wc-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.wc-hud-item {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(10, 22, 40, 0.82);
+  border: 1px solid #33507a;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wc-score { color: #fbbf24; }
+.wc-combo { color: #2dd4bf; }
+.wc-timer { color: #5eead4; }
+.wc-round { color: #e2e8f0; }
+.wc-streak { color: #fbbf24; }
+
+/* ---------- status / hint / rep lines (bottom, above controls) ---------- */
+.wc-status,
+.wc-hint,
+.wc-reps {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 92%;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(10, 22, 40, 0.88);
+  border: 1px solid #1e3a5f;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 20;
+}
+
+.wc-status { bottom: 118px; }
+.wc-hint {
+  bottom: 84px;
+  border-color: #fbbf24;
+  color: #fbbf24;
+}
+.wc-hint:empty { display: none; }
+.wc-reps { bottom: 50px; color: #94a3b8; font-size: 13px; }
+
+/* Exercise name is drawn on the canvas; keep the DOM copy for
+   screen readers / tests but out of the visual flow. */
+.wc-exercise {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- controls ---------- */
+.wc-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  z-index: 22;
+  padding: 0 12px;
+}
+
+.wc-btn {
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid #33507a;
+  background: rgba(10, 22, 40, 0.85);
+  color: #e2e8f0;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.wc-btn:hover { border-color: #14b8a6; color: #5eead4; }
+.wc-btn:focus-visible { outline: 2px solid #14b8a6; outline-offset: 2px; }
+.wc-btn:disabled { opacity: 0.45; cursor: default; }
+
+.wc-btn-rep {
+  min-width: 120px;
+  min-height: 64px;
+  padding: 14px 28px;
+  border: none;
+  background: #14b8a6;
+  color: #04211d;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.wc-btn-rep:hover { background: #5eead4; color: #04211d; }
+.wc-btn-rep:active { transform: scale(0.96); }
+
+.wc-btn-start,
+.wc-btn-pause {
+  min-width: 96px;
+}
+
+.wc-btn-play {
+  min-height: 52px;
+  padding: 13px 36px;
+  font-size: 18px;
+}
+
+/* ---------- instructions overlay ---------- */
+.wc-overlay {
+  z-index: 32;
+  overflow-y: auto;
+}
+
+.wc-overlay h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #5eead4;
+}
+
+.wc-overlay p {
+  margin: 0;
+  max-width: 560px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  font-size: 15px;
+}
+
+.wc-best-line {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+/* ---------- how-to details below the frame ---------- */
+.wc-howto {
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: #0f2240;
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.wc-howto summary {
+  color: #e2e8f0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wc-howto p { margin: 10px 0 0; }
+
+/* ---------- responsive: 390px phones ---------- */
+@media (max-width: 480px) {
+  .wc-frame { aspect-ratio: 9 / 11; }
+
+  .wc-hud { padding: 6px; gap: 4px; }
+  .wc-hud-item { font-size: 12px; padding: 4px 8px; }
+
+  .wc-status,
+  .wc-hint,
+  .wc-reps { font-size: 12px; max-width: 94%; }
+  .wc-status { bottom: 122px; }
+  .wc-hint { bottom: 90px; }
+  .wc-reps { bottom: 58px; }
+
+  .wc-btn-rep {
+    min-width: 110px;
+    min-height: 64px;
+    font-size: 20px;
+  }
+
+  .wc-btn { font-size: 14px; padding: 9px 14px; }
+
+  .wc-overlay h2 { font-size: 20px; }
+  .wc-overlay p { font-size: 14px; }
+}
+
+/* ===== Game 4: Fitness Adventure (worker-g4/panel.css, verbatim) ===== */
+/* panel.css — Fitness Adventure (Game 4) panel styles.
+   All classes prefixed fa-. Navy/teal GymTranning style, matching arcade.css.
+   The integrator inlines this into gym-empire-arcade.html alongside the panel
+   fragment. Uses the page's :root vars (--teal, --navy-2, --gold, --text,
+   --muted, --danger) with fallbacks so it also stands alone. */
+
+.fa-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-width: 960px;
+  margin: 0 auto;
+  background: #050b14;
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#canvas-fitness-adventure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ---------- HUD ---------- */
+.fa-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  z-index: 20;
+  pointer-events: none;
+}
+.fa-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 22, 40, 0.8);
+  border: 1px solid #33507a;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  color: #e2e8f0;
+}
+.fa-coins-pill { color: #fbbf24; }
+.fa-distance-pill { color: #5eead4; }
+.fa-hearts-pill { color: #f87171; letter-spacing: 1px; }
+.fa-theme-pill { color: #94a3b8; font-weight: 600; }
+
+/* ---------- hint ---------- */
+.fa-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 108px;
+  transform: translateX(-50%);
+  max-width: 88%;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(10, 22, 40, 0.88);
+  border: 1px solid #14b8a6;
+  color: #e2e8f0;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  z-index: 20;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fa-hidden { display: none !important; }
+
+/* ---------- overlays ---------- */
+.fa-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  background: rgba(5, 11, 20, 0.82);
+  color: #e2e8f0;
+  text-align: center;
+  z-index: 30;
+}
+.fa-overlay h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #5eead4;
+}
+.fa-overlay p {
+  margin: 0;
+  max-width: 520px;
+  line-height: 1.6;
+}
+.fa-howto-note { color: #94a3b8; font-size: 14px; }
+.fa-go-stats { font-size: 17px; line-height: 1.9; }
+.fa-new-best {
+  color: #fbbf24;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+/* ---------- buttons ---------- */
+.fa-btn-primary {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background: #14b8a6;
+  color: #04211d;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fa-btn-primary:hover { background: #5eead4; }
+.fa-btn-primary:focus-visible,
+.fa-jump-btn:focus-visible {
+  outline: 2px solid #5eead4;
+  outline-offset: 2px;
+}
+
+/* JUMP: big tap target, bottom-right, touch devices only (mobile-only
+   pattern from arcade.css: display none on fine pointers). */
+.fa-jump-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 24;
+  width: 76px;
+  height: 76px;
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: 50%;
+  border: 2px solid #14b8a6;
+  background: rgba(10, 22, 40, 0.8);
+  color: #5eead4;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+}
+.fa-jump-btn:active { transform: scale(0.94); background: rgba(20, 184, 166, 0.4); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 480px) {
+  .fa-hud { padding: 8px; gap: 6px; }
+  .fa-pill { font-size: 13px; padding: 5px 9px; }
+  .fa-hint { font-size: 13px; bottom: 104px; }
+  .fa-overlay h2 { font-size: 20px; }
+  .fa-overlay p { font-size: 14px; }
+  .fa-jump-btn { width: 68px; height: 68px; right: 12px; bottom: 12px; }
+  .fa-go-stats { font-size: 15px; }
+}
+
+/* ===== Shell integration (worker-w6) ===== */
+
+/* #arcade-stage is the positioning context for the shared stage-level
+   overlays (pause, settings, toasts, FPS meter) moved out of #game-frame. */
+#arcade-stage {
+  position: relative;
+}
+
+/* Shared frame class used by the three new panels. arcade.css only ever
+   defined #game-frame (Game 1, by id); without this, the absolutely
+   positioned HUD/controls inside the Workout Challenge frame (.wc-frame
+   declares no position itself) would anchor to the page instead of the
+   frame. Bodybuilding (.bb-frame) and Fitness Adventure (.fa-frame)
+   already declare position:relative themselves. */
+.game-frame {
+  position: relative;
+}
+.wc-frame {
+  position: relative;
+}
+
+/* Shared-wallet coins pills (one per new panel). The number itself lives
+   in the inner [data-coins-display] span, which the shell updates; the
+   coin emoji is a sibling so the shell never wipes it. */
+.bb-coins-pill,
+.wc-coins,
+.fa-wallet-pill {
+  color: #fbbf24;
+  font-weight: 700;
+}
+.bb-coins-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 22, 40, 0.8);
+  border: 1px solid #33507a;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* On-screen pause buttons for Games 2 and 4 (Game 3 already has its own).
+   Bound by the shell to the same pause/resume toggle as the gym HUD's
+   Pause button, so the shared pause overlay + Resume/Restart/Quit work
+   identically on every tab, including on phones with no Esc key. */
+.bb-pause-btn {
+  min-height: 48px;
+}
+.fa-pause-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  font-family: inherit;
+}

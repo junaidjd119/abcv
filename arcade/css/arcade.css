@@ -354,7 +354,16 @@
   #prompt { bottom: 150px; }
 }
 @media (pointer: fine) {
-  .mobile-only { display: none !important; }
+  /* No important flag here: the narrow-viewport rule below must win on
+     small desktop windows, and .overlay-hidden (important) must still
+     win for #btn-interact when no prompt is showing. */
+  .mobile-only { display: none; }
+}
+/* Touch controls also on narrow viewports, even with a fine pointer
+   (e.g. a 500px-wide desktop window): placed after the pointer:fine
+   rule so it wins at equal specificity. */
+@media (max-width: 820px) {
+  .mobile-only { display: block; }
 }
 @media (max-width: 480px) {
   .arcade-tab { min-width: 44%; font-size: 14px; padding: 9px 10px; }
@@ -362,6 +371,9 @@
   #hud-coins, #hud-level { font-size: 13px; padding: 5px 9px; }
   .hud-btn { padding: 6px 9px; font-size: 13px; }
   #prompt { font-size: 13px; bottom: 148px; }
+  /* FPS meter: top-right under the HUD so it cannot overlap the
+     exercise panel at the bottom. */
+  #fps-meter { top: 56px; left: auto; right: 8px; bottom: auto; }
   #exercise-panel { gap: 10px; padding: 10px 12px; bottom: 12px; }
   #btn-rep { padding: 12px 20px; font-size: 16px; }
   #rep-count { font-size: 14px; }

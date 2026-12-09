@@ -92,33 +92,33 @@
 
     <!-- Local Tailwind v4.3.3 + arcade styles (no CDN CSS) -->
     <link rel="stylesheet" href="css/tailwind.min.css">
-    <link rel="stylesheet" href="arcade/css/arcade.css?v=9">
-    <link rel="stylesheet" href="arcade/css/games.css?v=9">
+    <link rel="stylesheet" href="arcade/css/arcade.css?v=10">
+    <link rel="stylesheet" href="arcade/css/games.css?v=10">
     <script type="importmap">
     {
         "imports": {
             "three": "./arcade/vendor/three/three.module.js",
             "three/addons/": "./arcade/vendor/three/examples/jsm/",
-            "./arcade/js/arcade-shell.js": "./arcade/js/arcade-shell.js?v=9",
-            "./arcade/js/gym-simulator.js": "./arcade/js/gym-simulator.js?v=9",
-            "./arcade/js/bodybuilding.js": "./arcade/js/bodybuilding.js?v=9",
-            "./arcade/js/workout-challenge.js": "./arcade/js/workout-challenge.js?v=9",
-            "./arcade/js/fitness-adventure.js": "./arcade/js/fitness-adventure.js?v=9",
-            "./arcade/js/character.js": "./arcade/js/character.js?v=9",
-            "./arcade/js/glb-character.js": "./arcade/js/glb-character.js?v=9",
-            "./arcade/js/economy.js": "./arcade/js/economy.js?v=9",
-            "./arcade/js/audio-synth.js": "./arcade/js/audio-synth.js?v=9"
+            "./arcade/js/arcade-shell.js": "./arcade/js/arcade-shell.js?v=10",
+            "./arcade/js/gym-simulator.js": "./arcade/js/gym-simulator.js?v=10",
+            "./arcade/js/bodybuilding.js": "./arcade/js/bodybuilding.js?v=10",
+            "./arcade/js/workout-challenge.js": "./arcade/js/workout-challenge.js?v=10",
+            "./arcade/js/fitness-adventure.js": "./arcade/js/fitness-adventure.js?v=10",
+            "./arcade/js/character.js": "./arcade/js/character.js?v=10",
+            "./arcade/js/glb-character.js": "./arcade/js/glb-character.js?v=10",
+            "./arcade/js/economy.js": "./arcade/js/economy.js?v=10",
+            "./arcade/js/audio-synth.js": "./arcade/js/audio-synth.js?v=10"
         }
     }
     </script>
     <!-- NOTE (per-game upgrade, 2026-12-09): the import-map entries above
-         version every arcade module (?v=9). The service worker is
+         version every arcade module (?v=10). The service worker is
          cache-first, and unversioned module URLs let a new HTML page run
          stale JS indefinitely after a deploy (seen live after PR #98:
          new title/H1 but the old Gym module with "coming soon" treadmill).
          A new deploy bumps ?v= in this map, the script/CSS links below
          and sw.js together, so old and new code can never mix. -->
-    <script type="module" src="arcade/js/arcade-shell.js?v=9"></script>
+    <script type="module" src="arcade/js/arcade-shell.js?v=10"></script>
 
 <script type="application/ld+json">
 {
@@ -198,6 +198,7 @@
 </div>
 
 <div id="game-root">
+        <nav class="breadcrumb text-sm mb-6 flex gap-2" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span class="text-gray-600">Free Fitness Games Online | Gym Empire Arcade</span></nav>
         <h1>Free Fitness Games Online – Gym Empire Arcade</h1>
 <nav id="arcade-tabs" aria-label="Arcade games" role="tablist">
 <button type="button" class="arcade-tab tab-active" data-game="gym-simulator" role="tab" id="tab-gym-simulator" aria-controls="panel-gym-simulator" aria-selected="true" tabindex="0">Gym Simulator</button>
@@ -213,6 +214,7 @@
 <div id="hud">
 <span id="hud-coins">0</span>
 <span id="hud-level">Level 1</span>
+<span id="hud-music" hidden>♪ Music</span>
 <button type="button" id="btn-pause" class="hud-btn" aria-label="Pause game" title="Pause"><i class="fas fa-pause" aria-hidden="true"></i></button>
 <button type="button" id="btn-mute" class="hud-btn" aria-label="Mute sound" title="Mute"><i class="fas fa-volume-up" aria-hidden="true"></i></button>
 <button type="button" id="btn-fullscreen" class="hud-btn" aria-label="Toggle fullscreen" title="Fullscreen"><i class="fas fa-expand" aria-hidden="true"></i></button>

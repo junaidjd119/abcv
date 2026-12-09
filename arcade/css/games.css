@@ -958,3 +958,50 @@
 .bb-tally-table tr:last-child td { border-bottom: none; }
 .bb-tally-table .bb-tally-you { color: #5eead4; font-weight: 700; }
 .bb-tally-table .bb-tally-rival { color: #fbbf24; font-weight: 700; }
+
+/* ===== Enhancement round (2026-12-09, Worker C): game-feel juice ===== */
+
+/* Scale-pop, adapted from the Phaser 3 tween examples
+   (phaser3-examples/public/3.86/src/tweens/ — "change texture after
+   scale.js": a scale tween with yoyo, i.e. out and back). Here the same
+   out-and-back is a 0.28 s CSS keyframe on transform scale only, so it
+   costs nothing per frame and stays at 60 FPS; JS re-triggers it by
+   removing/re-adding the class (with a reflow in between). The combo
+   pill (.wc-hud-item, a flex item) and the stat value (.bb-stat-val, a
+   grid item) are both blockified by their containers, so transform
+   applies without any display change. */
+@keyframes ge-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+.wc-pop,
+.bb-pop {
+  animation: ge-pop 0.28s ease-out;
+}
+
+/* Bodybuilding Perfect flash: a gold wash over the timing-bar container
+   (.bb-frame), opacity-only, fading out in 0.4 s. The ::after overlay
+   is absolutely positioned inside the (already relative, overflow-hidden)
+   frame, pointer-events none, so it never moves layout or blocks taps.
+   The canvas-drawn Perfect glow/ring is untouched — this is only the
+   brief panel flash on top of it. */
+.bb-frame.bb-perfect-flash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(251, 191, 36, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  animation: bb-flash 0.4s ease-out;
+}
+@keyframes bb-flash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-pop,
+  .bb-pop { animation: none; }
+  .bb-frame.bb-perfect-flash::after { animation: none; }
+}

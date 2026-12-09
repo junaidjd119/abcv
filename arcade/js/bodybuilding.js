@@ -713,6 +713,29 @@ export class BodybuildingGame {
     if (rep && rep.classList) rep.classList.remove('pulse-hint');
   }
 
+  // C1 juice: briefly scale-pop the trained muscle's points counter
+  // (#bb-statval-<muscle>) when it increases. Same remove/reflow/
+  // re-add re-trigger as the Workout Challenge combo pop.
+  _popPoints() {
+    if (typeof document === 'undefined') return;
+    const el = document.getElementById('bb-statval-' + this.muscle);
+    if (!el || !el.classList) return;
+    el.classList.remove('bb-pop');
+    void el.offsetWidth; // reflow: re-adding the class restarts the animation
+    el.classList.add('bb-pop');
+  }
+
+  // C1 juice: brief gold flash over the frame on a Perfect rep — an
+  // overlay on the timing-bar container (.bb-frame, the canvas's
+  // parent), opacity-only, so it never moves layout or blocks taps.
+  _flashPerfect() {
+    const frame = this.canvas && this.canvas.parentElement;
+    if (!frame || !frame.classList) return;
+    frame.classList.remove('bb-perfect-flash');
+    void frame.offsetWidth; // reflow: re-adding the class restarts the animation
+    frame.classList.add('bb-perfect-flash');
+  }
+
   clearKeys() {
     this._keysDown.clear();
   }
@@ -831,6 +854,13 @@ export class BodybuildingGame {
       this.stats[this.muscle] = clamp(this.stats[this.muscle] + pts, 0, 100);
       this.totalPoints += pts;
     }
+    // C1 juice (enhancement round): pop the trained muscle's points
+    // counter on a points increase, and flash the frame on a Perfect —
+    // both class toggles only (see games.css for the transform/
+    // opacity-only animations). The canvas-drawn Perfect/Good glow is
+    // untouched; the flash is only the brief panel wash on top of it.
+    if (pts > 0) this._popPoints();
+    if (kind === 'perfect') this._flashPerfect();
     // Distinct rep animation for the trained muscle (see _drawFigure).
     this._repAnim = { muscle: this.muscle, t: 1 };
     // Re-randomise the sweep so the next rep cannot be rhythm-tapped.

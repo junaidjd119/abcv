@@ -45,6 +45,13 @@ const MUSIC_TUNES = {
     notes: _notes(220, [0, 0, 7, 0, 10, 0, 7, 12]),
     notes2: _notes(220, [0, 7, 0, 10, 12, 10, 7, 0]),
   },
+  // Skip Star (2026-12-10): 120 BPM, bouncy triangle — a skipping
+  // rhythm the player jumps along with.
+  'skip-star': {
+    bpm: 120, type: 'triangle', base: 262,
+    notes: _notes(262, [0, 7, 12, 7, 9, 7, 4, 2]),
+    notes2: _notes(262, [0, 12, 9, 7, 4, 7, 9, 12]),
+  },
 };
 
 function readSettings() {
@@ -350,9 +357,11 @@ export class AudioSynth {
         this._tone({ type: 'sine', freq: 311, at: 0.12, dur: 0.22, vol: 0.35 });
         break;
       case 'good':
-        // Bodybuilding Good rep: a soft mid blip, distinct from the
-        // Perfect chime below and from the plain 'rep' pop.
-        this._tone({ type: 'sine', freq: 660, dur: 0.1, vol: 0.35 });
+        // Plate Rush correct catch: a soft mid blip, distinct from the
+        // Perfect chime below and from the plain 'rep' pop. The pitch
+        // rises with the combo streak (opts.pitch, E3) so a long streak
+        // sounds rewarding, not identical to the first catch.
+        this._tone({ type: 'sine', freq: 660 * pitch, dur: 0.1, vol: 0.35 });
         break;
       case 'perfect':
         // Bodybuilding Perfect rep / Fitness Adventure power-up: a bright

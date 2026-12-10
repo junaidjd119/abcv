@@ -209,8 +209,8 @@
 /* ---------- objective line (always visible during play) ---------- */
 /* Sits below the frame so it can never cover the game's own canvas HUD.
    One plain line, per game: Plate Rush — "Catch foods in the right
-   part of your plate!"; Move Master — "Copy the coach — tap the
-   matching move on the beat!" */
+   part of your plate!"; Skip Star — "Jump the rope every time it
+   sweeps under your feet — don't trip!" */
 .game-objective {
   max-width: 960px;
   margin: 10px auto 0;
@@ -225,9 +225,9 @@
 }
 
 /* ---------- game controls slot + start bar ---------- */
-/* .game-controls is the slot games append their own buttons into
-   (Move Master: 4 big move buttons). Empty by default — no layout
-   shift when a game needs no DOM controls (Plate Rush). */
+/* .game-controls is the slot games append their own buttons into.
+   Empty by default — no layout shift when a game needs no DOM
+   controls (Plate Rush, Skip Star). */
 .game-controls {
   display: flex;
   flex-wrap: wrap;
@@ -365,7 +365,7 @@
 /* ================================================================
    Gym Empire header, game cards, stage grid + sidebar, immersive
    mode, mobile. (Kept from the AAA redesign; card themes are now
-   Plate Rush / Move Master.)
+   Plate Rush / Skip Star.)
    ================================================================ */
 
 /* ---------- compact header ---------- */
@@ -459,12 +459,12 @@
   font-weight: 800;
   line-height: 28px;
 }
-/* Distinct themes per game. Plate Rush: lime (fresh food). Move
-   Master: cyan (beat / movement). */
+/* Distinct themes per game. Plate Rush: lime (fresh food). Skip
+   Star: cyan (jump rope / movement). */
 .ge-card-plate { border-top: 3px solid var(--lime); }
 .ge-card-plate .ge-card-badge { color: var(--lime-soft); border-color: var(--lime); }
-.ge-card-move { border-top: 3px solid var(--cyan); }
-.ge-card-move .ge-card-badge { color: var(--cyan-soft); border-color: var(--cyan); }
+.ge-card-skip { border-top: 3px solid var(--cyan); }
+.ge-card-skip .ge-card-badge { color: var(--cyan-soft); border-color: var(--cyan); }
 #arcade-tabs .arcade-tab:hover { border-color: var(--lime); transform: translateY(-2px); }
 #arcade-tabs .arcade-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 #arcade-tabs .arcade-tab.tab-active {
@@ -473,7 +473,7 @@
   box-shadow: 0 0 0 1px var(--lime), 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 #arcade-tabs .arcade-tab.tab-active .ge-card-play { background: var(--lime); }
-.ge-card-move.tab-active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 8px 24px rgba(0, 0, 0, 0.35); }
+.ge-card-skip.tab-active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 8px 24px rgba(0, 0, 0, 0.35); }
 
 /* ---------- stage grid + sidebar (desktop) ---------- */
 #stage-grid { display: block; }
@@ -571,8 +571,8 @@ body.ge-playing #about-section { display: none; }
 @media (max-width: 480px) {
   /* Primary touch targets 52-64 px, secondary >=44 px. */
   .ge-card-play { min-height: 60px; }
-  #btn-play-plate-rush, #btn-play-move-master,
-  #btn-start-plate-rush, #btn-start-move-master { min-height: 56px; }
+  #btn-play-plate-rush, #btn-play-skip-star,
+  #btn-start-plate-rush, #btn-start-skip-star { min-height: 56px; }
   /* No horizontal overflow at 320/360/390/430 px. */
   #game-root, #arcade-stage, #stage-grid, #stage-main { max-width: 100%; min-width: 0; }
   #arcade-tabs .arcade-tab { flex-basis: 82vw; }

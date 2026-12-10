@@ -1,5 +1,5 @@
 // Service Worker for GymTranning - Offline Caching
-const CACHE_NAME = 'gymtranning-v15';  // bumped: arcade round 3 (Skip Star replaces Move Master; versioned arcade assets ?v=15 — a new deploy can never serve mixed old/new code); old v14 cache is evicted on activate
+const CACHE_NAME = 'gymtranning-v16';  // bumped: games section deleted 2026-12-10 (arcade page + game assets removed from precache); old v15 cache is evicted on activate
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -25,24 +25,6 @@ const STATIC_ASSETS = [
   '/sitemap.html',
   '/logo.png',
   '/logo_cropped.png',
-  // Arcade (2-game rebuild 2026-12-09, round 3 2026-12-10; precached
-  // so a fixed shell/game/CSS is never stale). All arcade assets are
-  // versioned (?v=15,
-  // matching the import map in gym-empire-arcade.html): the worker is
-  // cache-first, so only immutable versioned URLs are safe to precache —
-  // unversioned URLs let a new HTML page run stale JS indefinitely after
-  // a deploy (seen live after PR #98). The old 4 game files, character.js
-  // / glb-character.js, the GLB model and the Three.js GLTFLoader /
-  // SkeletonUtils are REMOVED from precache with the old games.
-  '/gym-empire-arcade.html',
-  '/arcade/js/arcade-shell.js?v=15',
-  '/arcade/js/plate-rush.js?v=15',
-  '/arcade/js/skip-star.js?v=15',
-  '/arcade/js/economy.js?v=15',
-  '/arcade/js/audio-synth.js?v=15',
-  '/arcade/js/athlete2d.js?v=15',
-  '/arcade/css/arcade.css?v=15',
-  '/arcade/css/games.css?v=15',
   'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap',
   'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap',
   'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap',

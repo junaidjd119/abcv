@@ -79,7 +79,7 @@
                 + '<div id="cookie-consent-banner" role="region" aria-label="Cookie consent" aria-live="polite" aria-describedby="cookie-consent-text" style="display:none; position:fixed; bottom:0; left:0; width:100%; min-height:80px; background:#111; color:#fff; z-index:9999; padding:20px; text-align:center; flex-wrap:wrap; align-items:center; justify-content:center; gap:20px; box-shadow: 0 -4px 10px rgba(0,0,0,0.3);"><p id="cookie-consent-text" style="margin:0; font-size:14px; max-width:800px; text-align:left;">We use cookies to improve your experience. By clicking "Accept All", you agree to our <a href="/cookie_policy.html" style="color:#00C9A7; text-decoration:underline;">Cookie Policy</a>.</p><div style="display:flex; gap:10px;"><button id="cookie-accept-btn" style="background:#0F766E; color:#fff; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-weight:bold;">Accept All</button><button id="cookie-decline-btn" style="background:transparent; color:#bbb; border:1px solid #777; padding:10px 20px; border-radius:5px; cursor:pointer;">Decline</button></div></div>'
                 + '<button type="button" id="cookie-settings-btn">Cookie Settings</button>';
             var fallbackLinks = {
-                'navbar-container': '<nav aria-label="Site navigation"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/medicines.html">Medicines</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/video-library.html">Video Library</a> | <a href="/recipes.html">Recipes</a> | <a href="/progress-tracker.html">Progress Tracker</a> | <a href="/start-here.html">Start Here</a> | <a href="/links.html">Partner Links</a></nav>',
+                'navbar-container': '<nav aria-label="Site navigation"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/workout-log.html">Workout Log</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/video-library.html">Video Library</a> | <a href="/recipes.html">Recipes</a> | <a href="/progress-tracker.html">Progress Tracker</a> | <a href="/start-here.html">Start Here</a> | <a href="/links.html">Partner Links</a></nav>',
                 'footer-container': footerFallback
             };
             if (fallbackLinks[containerId]) {
@@ -366,9 +366,9 @@
 
     // Load navbar + footer from the site root on every page (R033).
     // The old depth-based basePath ('../' for /blog/ only, './' otherwise)
-    // made every /medicines/* page fetch /medicines/navbar.html (404) and
+    // made every /blog/* page fetch /blog/navbar.html (404) and
     // fall back to plain links. Root-absolute paths work at any depth
-    // (root, /blog/*, /medicines/*).
+    // (root, /blog/*).
     loadComponent('navbar-container', '/navbar.html', initNavbarScripts);
     loadComponent('footer-container', '/footer.html', initCookieBanner);
 })();

@@ -4,10 +4,10 @@
  * (local); each game module is lazy-loaded (dynamic import) on first
  * visit to its tab.
  *
- * Games: 'plate-rush' (Plate Rush) and 'move-master' (Move Master).
+ * Games: 'plate-rush' (Plate Rush) and 'skip-star' (Skip Star).
  * Registry contract (agreed with the game workers): modulePath
- * './plate-rush.js?v=14' / './move-master.js?v=14', classes
- * PlateRushGame / MoveMasterGame, constructed `new Ctor(canvas, hooks)`
+ * './plate-rush.js?v=15' / './skip-star.js?v=15', classes
+ * PlateRushGame / SkipStarGame, constructed `new Ctor(canvas, hooks)`
  * then `await game.init()`, lifecycle start()/pause()/resume()/stop()/
  * dispose(). The shell owns the START buttons (overlay + start bar);
  * games must NOT bind btn-play-* / btn-start-* themselves.
@@ -23,7 +23,7 @@
  * localStorage directly (except the shared settings key, the legacy
  * ge_points migration below, and daily-mission rewards, paid through
  * economy.addCoins). Best scores live in ge_gym_best under the keys
- * 'plate-rush' and 'move-master' (read-modify-write, never clobbering
+ * 'plate-rush' and 'skip-star' (read-modify-write, never clobbering
  * other keys); the games write them too, and the shell re-applies the
  * same max() update from round-end events so the cards stay correct
  * even if a game only reports its score.
@@ -62,7 +62,11 @@ const CLEAR_SAVE_KEYS = [
   'ge_gym_setstats',
   // New games (2026-12-09): per-game saves.
   'ge_gym_plate',
-  'ge_gym_move',
+  // Round 3 (v15): Skip Star replaces Move Master; 'ge_gym_skip' is
+  // the live save. 'ge_gym_move' is intentionally NOT listed: the
+  // retired game's save stays on disk (never rendered, never reset by
+  // this change) — Clear Save must not wipe it.
+  'ge_gym_skip',
   // "How to play" seen flags: clearing the save re-shows the overlays.
   HOWTO_SEEN_KEY,
 ];
@@ -73,7 +77,7 @@ const GAME_REGISTRY = {
     id: 'plate-rush',
     title: 'Plate Rush',
     panelId: 'panel-plate-rush',
-    modulePath: './plate-rush.js?v=14',
+    modulePath: './plate-rush.js?v=15',
     className: 'PlateRushGame',
     canvasId: 'canvas-plate-rush',
     playButtonId: 'btn-play-plate-rush',
@@ -82,17 +86,17 @@ const GAME_REGISTRY = {
     overlayId: 'plate-rush-overlay',
     overlayHiddenClass: 'overlay-hidden',
   },
-  'move-master': {
-    id: 'move-master',
-    title: 'Move Master',
-    panelId: 'panel-move-master',
-    modulePath: './move-master.js?v=14',
-    className: 'MoveMasterGame',
-    canvasId: 'canvas-move-master',
-    playButtonId: 'btn-play-move-master',
-    startButtonId: 'btn-start-move-master',
-    howtoButtonId: 'btn-howto-move-master',
-    overlayId: 'move-master-overlay',
+  'skip-star': {
+    id: 'skip-star',
+    title: 'Skip Star',
+    panelId: 'panel-skip-star',
+    modulePath: './skip-star.js?v=15',
+    className: 'SkipStarGame',
+    canvasId: 'canvas-skip-star',
+    playButtonId: 'btn-play-skip-star',
+    startButtonId: 'btn-start-skip-star',
+    howtoButtonId: 'btn-howto-skip-star',
+    overlayId: 'skip-star-overlay',
     overlayHiddenClass: 'overlay-hidden',
   },
 };
@@ -265,15 +269,15 @@ const STAGE_SIDE_INFO = {
     ],
     controls: 'Left / Right arrow keys or mouse to move the plate. On a phone, drag anywhere on the screen. Esc to pause.',
   },
-  'move-master': {
-    title: 'Move Master',
+  'skip-star': {
+    title: 'Skip Star',
     objectives: [
-      'Watch the coach do a move',
-      'Tap the matching move button on the beat',
-      'Perfect on the beat = +3, Good = +1',
-      'Listen for "Coach says!" — only tap when the coach says',
+      'Jump the rope every time it sweeps under your feet',
+      'Perfect timing = +3, Good = +1, trip = miss',
+      'Watch the heart meter — green is healthy effort, red is too fast',
+      '3 trips end the round — 60 seconds, fast restart',
     ],
-    controls: 'Tap the move buttons, or press keys 1–4. Esc to pause.',
+    controls: 'Tap, click or press Space to jump when the rope is at your feet. Esc to pause.',
   },
 };
 
@@ -286,14 +290,14 @@ function stageSideProgressText(id) {
         ? 'Best score: ' + b + ' pts · Coins: ' + loadCoins()
         : 'No score yet — play to earn coins.';
     }
-    if (id === 'move-master') {
-      const b = best['move-master'];
-      const move = readJson('ge_gym_move', {});
+    if (id === 'skip-star') {
+      const b = best['skip-star'];
+      const skip = readJson('ge_gym_skip', {});
       const combo =
-        typeof move.bestCombo === 'number'
-          ? move.bestCombo
-          : typeof move.best_combo === 'number'
-            ? move.best_combo
+        typeof skip.bestCombo === 'number'
+          ? skip.bestCombo
+          : typeof skip.best_combo === 'number'
+            ? skip.best_combo
             : 0;
       if (typeof b === 'number' && b > 0) {
         return (
@@ -348,8 +352,8 @@ function updateCardBests() {
   try {
     const plate = best['plate-rush'];
     set('plate-rush', typeof plate === 'number' && plate > 0 ? 'Best ' + plate + ' pts' : 'No score yet');
-    const move = best['move-master'];
-    set('move-master', typeof move === 'number' && move > 0 ? 'Best ' + move + ' pts' : 'No score yet');
+    const skip = best['skip-star'];
+    set('skip-star', typeof skip === 'number' && skip > 0 ? 'Best ' + skip + ' pts' : 'No score yet');
   } catch (_e) { /* best lines stay at their defaults */ }
 }
 
@@ -441,17 +445,17 @@ const MISSION_DEFS = [
     },
   },
   {
-    id: 'move-50',
-    text: 'Score 50 in Move Master',
+    id: 'skip-50',
+    text: 'Score 50 in Skip Star',
     reward: 10,
-    // Best Move Master score of the day (max, never regressing): the
-    // shell records the max on every move-round-end event.
+    // Best Skip Star score of the day (max, never regressing): the
+    // shell records the max on every skip-round-end event.
     progress: function (state) {
-      return Math.min(50, Math.max(0, state.moveBest || 0));
+      return Math.min(50, Math.max(0, state.skipBest || 0));
     },
     target: 50,
     done: function (state) {
-      return (state.moveBest || 0) >= 50;
+      return (state.skipBest || 0) >= 50;
     },
   },
 ];
@@ -465,9 +469,9 @@ const ACHIEVEMENT_LABELS = {
   'plate-first-serve': 'First plate served in Plate Rush',
   'plate-100': 'Scored 100 in Plate Rush',
   'plate-golden': 'Caught a golden food in Plate Rush',
-  'move-first-perfect': 'First Perfect in Move Master',
-  'move-combo-10': 'Combo ×10 in Move Master',
-  'move-coach-says': 'Answered Coach Says in Move Master',
+  'skip-first-jump': 'First jump cleared in Skip Star',
+  'skip-50': 'Scored 50 in Skip Star',
+  'skip-perfect-10': '10 Perfect jumps in Skip Star',
 };
 
 function todayStr() {
@@ -506,7 +510,7 @@ function loadMissionState() {
       snapshot: { coins: 0 },
       claimed: {},
       plateServed: false,
-      moveBest: 0,
+      skipBest: 0,
     };
     // Snapshot the day's starting coin total from the last-seen record
     // (see MISSIONS_META_KEY), NOT the live total: this state can be
@@ -535,7 +539,7 @@ function loadMissionState() {
     }
     if (!stored.claimed || typeof stored.claimed !== 'object') stored.claimed = {};
     if (typeof stored.plateServed !== 'boolean') stored.plateServed = false;
-    if (typeof stored.moveBest !== 'number') stored.moveBest = 0;
+    if (typeof stored.skipBest !== 'number') stored.skipBest = 0;
   }
   // A truncated save (or an old one) can lack `claimed` entirely — default
   // it before anything reads it, or every coin update that touches
@@ -576,7 +580,7 @@ function missionProgress() {
       claimed: stored.claimed,
       coins: coins,
       plateServed: Boolean(stored.plateServed),
-      moveBest: typeof stored.moveBest === 'number' ? stored.moveBest : 0,
+      skipBest: typeof stored.skipBest === 'number' ? stored.skipBest : 0,
     },
   };
 }
@@ -592,7 +596,7 @@ function renderMissions() {
     ctx.stored.date,
     ctx.state.coins,
     ctx.state.plateServed ? 1 : 0,
-    ctx.state.moveBest,
+    ctx.state.skipBest,
     JSON.stringify(ctx.stored.claimed),
   ].join('|');
   if (sig === lastMissionSig) return;
@@ -657,28 +661,28 @@ function renderProgress() {
   if (!bests && !achEl) return;
   const best = readJson('ge_gym_best', {});
   const plate = readJson('ge_gym_plate', {});
-  const move = readJson('ge_gym_move', {});
+  const skip = readJson('ge_gym_skip', {});
   // Only the two live games' saves are read. The deleted games' save
   // keys are NOT read any more (their achievements no longer render);
   // the keys themselves are left on disk, untouched — no save reset.
-  const sig = JSON.stringify([loadCoins(), best, plate, move]);
+  const sig = JSON.stringify([loadCoins(), best, plate, skip]);
   if (sig === lastProgressSig) return;
   lastProgressSig = sig;
   if (bests) {
     while (bests.firstChild) bests.removeChild(bests.firstChild);
-    const moveCombo =
-      typeof move.bestCombo === 'number'
-        ? move.bestCombo
-        : typeof move.best_combo === 'number'
-          ? move.best_combo
+    const skipCombo =
+      typeof skip.bestCombo === 'number'
+        ? skip.bestCombo
+        : typeof skip.best_combo === 'number'
+          ? skip.best_combo
           : null;
     const rows = [
       ['Coins', String(loadCoins())],
       ['Plate Rush best score', String(typeof best['plate-rush'] === 'number' ? best['plate-rush'] : 0) + ' pts'],
-      ['Move Master best score', String(typeof best['move-master'] === 'number' ? best['move-master'] : 0) + ' pts'],
+      ['Skip Star best score', String(typeof best['skip-star'] === 'number' ? best['skip-star'] : 0) + ' pts'],
     ];
-    if (moveCombo !== null) {
-      rows.push(['Move Master best combo', '×' + moveCombo]);
+    if (skipCombo !== null) {
+      rows.push(['Skip Star best combo', '×' + skipCombo]);
     }
     rows.forEach(function (row) {
       const p = document.createElement('p');
@@ -698,7 +702,7 @@ function renderProgress() {
     while (achEl.firstChild) achEl.removeChild(achEl.firstChild);
     const all = []
       .concat(plate.achievements || [])
-      .concat(move.achievements || []);
+      .concat(skip.achievements || []);
     // Only achievements of the two live games render. An id the labels
     // do not know (e.g. a legacy id stored before the rebuild) is
     // dropped, never shown raw.
@@ -770,7 +774,7 @@ function updateBest(gameId, score) {
 /* ---------- game hooks (per-game contract) ---------- */
 
 // onEvent names: 'plate-round-end' {score, stars, served} and
-// 'move-round-end' {score, bestCombo, perfects}. The shell uses them to
+// 'skip-round-end' {score, bestCombo, perfects}. The shell uses them to
 // update bests + missions, then leaves the round: the round is over, so
 // the shell stops being "playing" (cards / missions / start bar come
 // back for an instant restart) and the music stops. The game keeps its
@@ -786,13 +790,13 @@ export function handleGameEvent(name, data) {
         saveMissionState(stored);
       }
     }
-  } else if (name === 'move-round-end') {
-    updateBest('move-master', data.score);
+  } else if (name === 'skip-round-end') {
+    updateBest('skip-star', data.score);
     if (typeof data.score === 'number' && Number.isFinite(data.score)) {
       const stored = loadMissionState();
-      const best = Math.max(stored.moveBest || 0, Math.floor(data.score));
-      if (best !== stored.moveBest) {
-        stored.moveBest = best;
+      const best = Math.max(stored.skipBest || 0, Math.floor(data.score));
+      if (best !== stored.skipBest) {
+        stored.skipBest = best;
         saveMissionState(stored);
       }
     }
@@ -906,6 +910,15 @@ function stopMusicTimer() {
 function markPlaying() {
   running = true;
   paused = false;
+  // The Play button keeps focus after the click, and the shell's
+  // keydown handler lets a focused button own Space/Enter (its native
+  // click). Skip Star jumps with Space, so blur the button here —
+  // otherwise Space does nothing until the player clicks the canvas.
+  try {
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
+  } catch (_e) { /* ignore */ }
   hide($('pause-overlay'));
   show($('hud'));
   setPlayingClass(true);
@@ -1454,7 +1467,7 @@ const STORAGE_SYNC_KEYS = [
   'ge_gym_missions_meta',
   'ge_gym_best',
   'ge_gym_plate',
-  'ge_gym_move',
+  'ge_gym_skip',
   // Legacy keys (read-only now, but an old tab may still write them).
   'ge_gym_sim_settings',
   'ge_gym_bodybuilding',
@@ -1645,7 +1658,7 @@ function bindUI() {
       return;
     }
     // A focused button owns Space/Enter: its native click handles the
-    // action (e.g. a Move Master move button -> exactly one tap).
+    // action (e.g. a game button -> exactly one tap).
     // Return before preventDefault (a prevented keydown would suppress
     // the click in per-spec browsers) and before dispatching to the
     // game (which would fire the same action a second time).

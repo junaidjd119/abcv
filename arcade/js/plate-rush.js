@@ -21,8 +21,8 @@
 // Kind framing: no food is ever called "bad". A wrong section is a gentle
 // bounce + hint ("Roti is grains!"). Junk is "sometimes food" — dodge it.
 
-import { drawAthlete } from './athlete2d.js?v=14';
-import { addCoins, getCoins } from './economy.js?v=14';
+import { drawAthlete } from './athlete2d.js?v=15';
+import { addCoins, getCoins } from './economy.js?v=15';
 
 // ---------------------------------------------------------------------------
 // Food data — curated, standard groups only. Ambiguous foods are EXCLUDED
@@ -832,10 +832,17 @@ export class PlateRushGame {
     this._hint = null; // {text, until}
     this._flash = 0; // red flash 0..1 after junk
     this._halfwayPlayed = false;
+    this._frenzyPlayed = false; // last-10-seconds Frenzy cue (E6)
     this._chefPose = 'idle';
     this._chefPoseUntil = 0;
     this._chefPhase = 0;
     this._serveFlash = 0;
+    this._plateSquash = 0; // plate squash timer after a catch (E7, ~120 ms)
+    this._shake = 0; // screen-shake timer after a junk catch (E7, ~150 ms)
+    this._shield = false; // combo shield: blocks one junk catch (E11)
+    this._quest = null; // { group, count } — one goal per round (E10)
+    this._flashSection = null; // { group, until, color } — section flash
+    this._lastPointerX = null; // last x for relative touch drag (E8)
 
     // Plate: centre x; target x for pointer/keyboard steering.
     this._plateCX = 240;
@@ -1022,18 +1029,36 @@ export class PlateRushGame {
       const p = self._pointerPos(ev);
       if (p && self._clickButton(p.x, p.y)) return;
       self._dragging = true;
-      if (p) self._plateTargetX = p.x;
+      if (p) {
+        if (ev.pointerType === 'touch' || ev.pointerType === 'pen') {
+          // E8: touch/pen steers by DELTA — the plate must not jump to
+          // the finger (the thumb would cover the plate). Remember
+          // where the finger landed; moves add the finger's delta.
+          self._lastPointerX = p.x;
+        } else {
+          self._plateTargetX = p.x;
+        }
+      }
       try { if (cv.setPointerCapture && ev.pointerId !== undefined) cv.setPointerCapture(ev.pointerId); } catch (_e) { /* ignore */ }
     });
     this._on(cv, 'pointermove', function (ev) {
       const p = self._pointerPos(ev);
       if (!p) return;
-      // Mouse: the plate follows the pointer. Touch/pen: only while dragging.
-      if ((ev.pointerType === 'mouse' || !ev.pointerType) || self._dragging) {
+      if (ev.pointerType === 'touch' || ev.pointerType === 'pen') {
+        // Relative drag: move the plate by how far the finger moved
+        // since the last event, so the thumb stays clear of the plate.
+        if (self._dragging && self._lastPointerX !== null && self._lastPointerX !== undefined) {
+          self._plateTargetX = clamp(
+            self._plateTargetX + (p.x - self._lastPointerX),
+            self._plateMinCX(), self._plateMaxCX());
+        }
+        self._lastPointerX = p.x;
+      } else if (ev.pointerType === 'mouse' || !ev.pointerType) {
+        // Mouse keeps absolute follow (it works — the cursor is small).
         self._plateTargetX = p.x;
       }
     });
-    const endDrag = function () { self._dragging = false; };
+    const endDrag = function () { self._dragging = false; self._lastPointerX = null; };
     this._on(cv, 'pointerup', endDrag);
     this._on(cv, 'pointercancel', endDrag);
     this._on(cv, 'pointerleave', endDrag);
@@ -1096,9 +1121,9 @@ export class PlateRushGame {
     } catch (_e) { /* ignore */ }
   }
 
-  _sfx(name) {
+  _sfx(name, opts) {
     try {
-      if (this._audio && typeof this._audio.play === 'function') this._audio.play(name);
+      if (this._audio && typeof this._audio.play === 'function') this._audio.play(name, opts);
     } catch (_e) { /* ignore */ }
   }
 
@@ -1148,13 +1173,13 @@ export class PlateRushGame {
     // was only ~36 px on a 360 px canvas — too narrow to read a label
     // or to land a food in the right section (the v13 live test saw
     // correct-looking catches score nothing). 0.52 gives ~47 px
-    // sections at 360 px and ~95 px on desktop, while the plate+glass
-    // unit still travels far enough to reach most of the screen.
+    // sections at 360 px and ~95 px on desktop. v15: the dairy glass
+    // is gone — dairy is a 5th plate section from L4, so the plate
+    // travels the full width and no spawn can sit past its reach.
     const plateW = clamp(this._w * 0.52, 180, 380);
     const plateH = clamp(this._h * 0.075, 34, 56);
     const plateY = this._h - plateH - 14;
-    const glassR = plateH * 0.62;
-    return { plateW: plateW, plateH: plateH, plateY: plateY, glassR: glassR };
+    return { plateW: plateW, plateH: plateH, plateY: plateY };
   }
 
   _plateMinCX() {
@@ -1162,10 +1187,13 @@ export class PlateRushGame {
   }
 
   _plateMaxCX() {
+    // v15: no dairy glass hanging off the right end, so the plate
+    // reaches the full width (E1/E5 — this also closes the right-edge
+    // dead zone where foods spawned past the plate's reach).
     const d = this._plateDims();
     return Math.max(
       this._plateMinCX(),
-      this._w - 6 - (d.glassR * 2 + 10) - d.plateW / 2
+      this._w - 6 - d.plateW / 2
     );
   }
 
@@ -1173,24 +1201,38 @@ export class PlateRushGame {
     return this._plateDims().plateY;
   }
 
-  // Centre x of a plate section ('vegetables'|'fruit'|'grains'|'protein')
-  // or of the dairy glass ('dairy'). Used by the harness and by hints.
+  // Plate sections for the current level: 4 up to L3, 5 from L4 when
+  // dairy unlocks (E1). The order is always GROUP_ORDER + dairy last,
+  // so the section a food belongs in never moves between levels.
+  _sectionGroups() {
+    return this.level >= 4
+      ? ['vegetables', 'fruit', 'grains', 'protein', 'dairy']
+      : GROUP_ORDER;
+  }
+
+  // Centre x of a plate section. Used by the harness and by hints.
   _sectionCenter(group) {
     const d = this._plateDims();
-    if (group === 'dairy') {
-      return {
-        x: this._plateCX + d.plateW / 2 + d.glassR + 10,
-        y: d.plateY + d.plateH / 2 - 4,
-        r: d.glassR,
-      };
-    }
-    const idx = GROUP_ORDER.indexOf(group);
-    const i = idx === -1 ? 0 : idx;
+    const groups = this._sectionGroups();
+    let idx = groups.indexOf(group);
+    if (idx === -1) idx = 0;
+    const n = groups.length;
     return {
-      x: this._plateCX - d.plateW / 2 + (d.plateW / 4) * (i + 0.5),
+      x: this._plateCX - d.plateW / 2 + (d.plateW / n) * (idx + 0.5),
       y: d.plateY + d.plateH / 2,
-      r: d.plateW / 8,
+      r: d.plateW / (n * 2),
     };
+  }
+
+  // Furthest x a food can spawn at and still be catchable: the plate's
+  // rightmost centre + half its width + the edge forgiveness in
+  // _targetAt (6 px + 0.6 * food radius). Spawns are clamped to this
+  // band (E5) so no future geometry change can spawn an unreachable
+  // food. `r` is the food radius (default: the standard spawn radius).
+  _maxCatchX(r) {
+    const d = this._plateDims();
+    const radius = typeof r === 'number' ? r : clamp(this._w * 0.045, 16, 26);
+    return this._plateMaxCX() + d.plateW / 2 + 6 + radius * 0.6;
   }
 
   // ---- round flow ---------------------------------------------------------
@@ -1232,12 +1274,20 @@ export class PlateRushGame {
     this._roundEnded = false;
     this._result = null;
     this._hint = null;
-    this._flashSection = null; // { group, until } — correct section flash
+    this._flashSection = null; // { group, until, color } — correct section flash
     this._flash = 0;
     this._halfwayPlayed = false;
+    this._frenzyPlayed = false;
     this._chefPose = 'idle';
     this._chefPoseUntil = 0;
     this._serveFlash = 0;
+    this._plateSquash = 0;
+    this._shake = 0;
+    this._shield = false;
+    // E10: one simple quest per round — catch 3 foods of one group the
+    // level actually spawns. Worth +10 bonus coins at round end.
+    const qGroups = (LEVELS[lv] || LEVELS[1]).slice();
+    this._quest = { group: pick(qGroups), count: 3 };
     this.state = 'playing';
     this._paused = false;
     this._ensureAudio();
@@ -1269,20 +1319,22 @@ export class PlateRushGame {
     }
   }
 
-  _burstConfetti(x, y, n) {
-    const colors = ['#b7f34a', '#22d3ee', '#fbbf24', '#f472b6', '#a855f7', '#ffffff'];
+  _burstConfetti(x, y, n, colors) {
+    const palette = colors && colors.length
+      ? colors
+      : ['#b7f34a', '#22d3ee', '#fbbf24', '#f472b6', '#a855f7', '#ffffff'];
     for (let i = 0; i < n; i++) {
       this._particles.push({
         x: x + rand(-30, 30), y: y + rand(-10, 10),
         vx: rand(-140, 140), vy: rand(-260, -40),
-        color: pick(colors), life: rand(0.7, 1.4), maxLife: 1.4,
+        color: pick(palette), life: rand(0.7, 1.4), maxLife: 1.4,
         size: rand(4, 8), rot: rand(0, Math.PI * 2), vr: rand(-6, 6),
       });
     }
   }
 
-  _popup(x, y, text, color) {
-    this._popups.push({ x: x, y: y, text: text, color: color || '#ffffff', life: 1.1 });
+  _popup(x, y, text, color, size) {
+    this._popups.push({ x: x, y: y, text: text, color: color || '#ffffff', life: 1.1, size: size || 20 });
   }
 
   // ---- spawning -----------------------------------------------------------
@@ -1299,13 +1351,28 @@ export class PlateRushGame {
   }
 
   _speedMul() {
-    let m = 1 + 0.12 * Math.floor(this._elapsed / 15);
+    // E6: tension arrives by ~30 s, not ~60 s. At 30 s the multiplier
+    // is 1.30, so with the 0.32xH base speed a food falls in ~2.4 s.
+    let m = 1 + 0.15 * Math.floor(this._elapsed / 15);
     if (this.level === 5) m *= 1.12;
     return m;
   }
 
   _spawnInterval() {
-    return Math.max(0.55, 1.15 - this._elapsed * 0.004);
+    // E6: 0.95 s at the start, tightening to 0.50 s by ~30 s.
+    return Math.max(0.50, 0.95 - this._elapsed * 0.015);
+  }
+
+  // True in the last 10 seconds of the round: double points, golden
+  // foods twice as likely, timer bar pulses gold (E6 Frenzy).
+  _isFrenzy() {
+    return this.state === 'playing' && this._elapsed >= ROUND_SECONDS - 10;
+  }
+
+  // Points for a correct catch at the current combo (E3): 10 base,
+  // +5 every 3 combo, capped at 25 (x3 -> 15, x6 -> 20, x9+ -> 25).
+  _comboPoints() {
+    return Math.min(25, POINTS_CORRECT + 5 * Math.floor(this.combo / 3));
   }
 
   // Spawn one falling food. `def` overrides (used by the harness):
@@ -1326,7 +1393,9 @@ export class PlateRushGame {
     }
     if (!entry) {
       const roll = Math.random();
-      if (!firstThree && this._elapsed > 10 && roll < 0.03) {
+      // Frenzy (last 10 s): golden foods are twice as likely (E6).
+      const goldenChance = this._isFrenzy() ? 0.06 : 0.03;
+      if (!firstThree && this._elapsed > 10 && roll < goldenChance) {
         kind = 'golden';
         entry = pick(PLATE_RUSH_GOLDEN);
       } else if (!firstThree && roll < this._junkShare()) {
@@ -1347,6 +1416,10 @@ export class PlateRushGame {
     }
     if (!kind) kind = 'food';
     const baseR = clamp(this._w * 0.045, 16, 26);
+    // E5: clamp random spawns to the plate's reachable band, so no food
+    // can ever spawn past where the plate can catch it. Harness-given
+    // x values (def.x) are left alone — the harness places foods.
+    const maxSpawnX = this._maxCatchX(baseR);
     const food = {
       id: entry.id,
       name: entry.name,
@@ -1355,11 +1428,11 @@ export class PlateRushGame {
       icon: entry.icon,
       c1: entry.c1,
       c2: entry.c2,
-      x: def.x !== undefined ? def.x : rand(30, Math.max(31, this._w - 30)),
+      x: def.x !== undefined ? def.x : rand(30, Math.max(31, Math.min(this._w - 30, maxSpawnX))),
       y: def.y !== undefined ? def.y : -30,
       vy: def.vy !== undefined
         ? def.vy
-        : this._h * 0.28 * this._speedMul() * (firstThree ? 0.55 : 1),
+        : this._h * 0.32 * this._speedMul() * (firstThree ? 0.55 : 1),
       r: def.r !== undefined ? def.r : baseR * (firstThree ? 1.3 : 1),
       rot: rand(-0.2, 0.2),
       vr: rand(-0.6, 0.6),
@@ -1372,8 +1445,10 @@ export class PlateRushGame {
   }
 
   _spawnBatch() {
+    // E6: two foods per batch arrive by ~30 s (a second food starts
+    // appearing from 15 s and is the norm by 30 s).
     const n = 1 +
-      (this._elapsed > 30 && Math.random() < 0.5 ? 1 : 0) +
+      (this._elapsed > 15 && Math.random() < (this._elapsed >= 30 ? 0.75 : 0.4) ? 1 : 0) +
       (this._elapsed > 60 && Math.random() < 0.35 ? 1 : 0);
     for (let i = 0; i < n; i++) this._spawnFood();
   }
@@ -1408,6 +1483,13 @@ export class PlateRushGame {
       this._sfx('halfway');
     }
 
+    // Frenzy cue (last 10 s): double points, more golden foods.
+    if (!this._frenzyPlayed && this._elapsed >= ROUND_SECONDS - 10) {
+      this._frenzyPlayed = true;
+      this._sfx('halfway');
+      this._toast('Frenzy! Double points for the last 10 seconds!');
+    }
+
     // Foods fall; catches resolve at the plate band.
     const d = this._plateDims();
     const plateTop = d.plateY;
@@ -1431,7 +1513,18 @@ export class PlateRushGame {
           continue;
         }
       }
-      if (f.y > this._h + 40) this._foods.splice(i, 1);
+      if (f.y > this._h + 40) {
+        // E4: a missed healthy food breaks the combo — no heart loss,
+        // just a small grey "Missed!" at the bottom edge. Junk falling
+        // past stays free (dodging it is already the right play).
+        // Bounced foods never reach here: their own branch above
+        // removes them, so a wrong-section bounce is NOT a miss.
+        if (f.kind === 'food' || f.kind === 'golden') {
+          this.combo = 0;
+          this._popup(clamp(f.x, 40, this._w - 40), this._h - 60, 'Missed!', '#94a3b8', 14);
+        }
+        this._foods.splice(i, 1);
+      }
     }
 
     // Particles / popups / flashes decay.
@@ -1452,6 +1545,8 @@ export class PlateRushGame {
     }
     if (this._flash > 0) this._flash = Math.max(0, this._flash - dt * 1.8);
     if (this._serveFlash > 0) this._serveFlash = Math.max(0, this._serveFlash - dt * 0.8);
+    if (this._plateSquash > 0) this._plateSquash = Math.max(0, this._plateSquash - dt);
+    if (this._shake > 0) this._shake = Math.max(0, this._shake - dt);
     if (this._hint && this._elapsed > this._hint.until) this._hint = null;
     if (this._chefPose !== 'idle' && this._elapsed > this._chefPoseUntil) {
       this._chefPose = 'idle';
@@ -1461,25 +1556,23 @@ export class PlateRushGame {
     if (this._elapsed >= ROUND_SECONDS) this._endRound('time');
   }
 
-  // Which plate target (if any) sits under x at the catch band:
-  // 'dairy' for the milk glass, else a plate-section group, else null.
+  // Which plate section (if any) sits under x at the catch band.
   // `r` is the food's radius: a food whose circle visually overlaps
   // the plate still resolves (to the section under its centre, clamped)
   // instead of silently falling through — v13 required the food's
   // CENTRE to be over the plate, so a food touching the plate edge
-  // scored nothing and looked like a broken catch.
+  // scored nothing and looked like a broken catch. From L4 there are
+  // 5 sections (dairy is the 5th); L1–L3 have 4.
   _targetAt(x, _y, r) {
     const d = this._plateDims();
-    const glass = this._sectionCenter('dairy');
-    const gdx = x - glass.x;
-    const gdy = (_y || 0) - glass.y;
-    if (gdx * gdx + gdy * gdy < Math.pow(d.glassR + 14, 2)) return 'dairy';
+    const groups = this._sectionGroups();
+    const n = groups.length;
     const left = this._plateCX - d.plateW / 2;
     const right = this._plateCX + d.plateW / 2;
     const reach = (typeof r === 'number' ? r : 0) * 0.6;
     if (x < left - 6 - reach || x > right + 6 + reach) return null;
-    const idx = clamp(Math.floor((x - left) / (d.plateW / 4)), 0, 3);
-    return GROUP_ORDER[idx];
+    const idx = clamp(Math.floor((x - left) / (d.plateW / n)), 0, n - 1);
+    return groups[idx];
   }
 
   // Returns true when the food should be removed, false when it stays
@@ -1487,14 +1580,23 @@ export class PlateRushGame {
   _resolveCatch(food, target) {
     const d = this._plateDims();
     if (food.kind === 'junk') {
-      this.hearts = Math.max(0, this.hearts - 1);
       this.combo = 0;
       this._flash = 1;
+      this._shake = 0.15; // E7: a junk catch shakes the screen briefly
       this._chefPose = 'fail';
       this._chefPoseUntil = this._elapsed + 1.2;
-      this._sfx('hurt');
-      this._popup(food.x, d.plateY - 30, 'Oops!', '#f87171');
-      this._toast(food.name + ' is a sometimes food — let it fall!');
+      // E11: a combo shield absorbs one junk catch instead of a heart.
+      if (this._shield) {
+        this._shield = false;
+        this._sfx('coin');
+        this._popup(food.x, d.plateY - 30, 'Shield saved you!', '#38bdf8');
+        this._toast('Your shield blocked ' + food.name + '!');
+      } else {
+        this.hearts = Math.max(0, this.hearts - 1);
+        this._sfx('hurt');
+        this._popup(food.x, d.plateY - 30, 'Oops!', '#f87171');
+        this._toast(food.name + ' is a sometimes food — let it fall!');
+      }
       this._updateHud();
       if (this.hearts <= 0) this._endRound('hearts');
       return true;
@@ -1515,19 +1617,58 @@ export class PlateRushGame {
         this._sfx('coin');
         this._toast('Water! +1 heart. Water helps you play!');
       }
+      // E7 juice on golden catches too: squash + chef bounce.
+      this._plateSquash = 0.12;
+      this._chefPose = 'victory';
+      this._chefPoseUntil = this._elapsed + 0.6;
       this._afterScore();
       this._updateHud();
       return true;
     }
     // Healthy food.
     if (food.group === target) {
-      this.score += POINTS_CORRECT;
       this.combo++;
+      // E3: the combo pays — 10, then +5 every 3 combo, capped at 25.
+      // E6 Frenzy (last 10 s): double points. E9: a dead-centre catch
+      // (middle 40% of its section) pays +5 more.
+      let pts = this._comboPoints();
+      if (this._isFrenzy()) pts *= 2;
+      const sec = this._sectionCenter(target);
+      const secW = this._plateDims().plateW / this._sectionGroups().length;
+      const perfect = Math.abs(food.x - sec.x) <= secW * 0.2;
+      if (perfect) pts += 5;
+      this.score += pts;
       this._correctByGroup[food.group] = (this._correctByGroup[food.group] || 0) + 1;
       this._landed.push({ food: food, group: food.group });
       if (this._landed.length > 12) this._landed.shift();
-      this._popup(food.x, d.plateY - 30, '+' + POINTS_CORRECT, '#b7f34a');
-      this._sfx('good');
+      // E7 juice: particle burst in the food's group colour, plate
+      // squash, the caught section flashes its group colour, and the
+      // chef does a small happy bounce on every catch.
+      const g = PLATE_RUSH_GROUPS[food.group];
+      this._burstConfetti(food.x, d.plateY - 20, 9, g ? [g.color, g.light, '#ffffff'] : undefined);
+      this._plateSquash = 0.12;
+      this._flashSection = { group: food.group, until: this._elapsed + 0.3, color: g ? g.color : undefined };
+      this._chefPose = 'victory';
+      this._chefPoseUntil = this._elapsed + 0.6;
+      if (perfect) {
+        this._popup(food.x, d.plateY - 30, 'PERFECT! +' + pts, '#facc15', 22);
+        this._sfx('perfect');
+      } else {
+        this._popup(food.x, d.plateY - 30, '+' + pts, '#b7f34a');
+        // E3: the catch sound rises in pitch as the combo builds.
+        this._sfx('good', { pitch: 1 + Math.min(this.combo, 12) * 0.05 });
+      }
+      // E3: big popup + chime at combo milestones.
+      if (this.combo === 3 || this.combo === 5 || this.combo === 10) {
+        this._popup(this._w / 2, this._h * 0.3, 'COMBO x' + this.combo + '!', '#22d3ee', 28);
+        this._sfx('perfect');
+      }
+      // E11: at combo x5 earn a shield (once per streak — it is spent
+      // on the next junk catch, so a new one only comes with a new x5).
+      if (this.combo === 5 && !this._shield) {
+        this._shield = true;
+        this._toast('Shield earned! It will block the next sometimes food.');
+      }
       this._afterScore();
       this._updateHud();
       return true;
@@ -1571,7 +1712,11 @@ export class PlateRushGame {
     this._roundEnded = true;
     this.state = 'result';
     const stars = this._wrong === 0 ? 3 : this._wrong <= 2 ? 2 : 1;
-    const coins = Math.floor(this.score / 10) + COINS_PER_SERVE * this._served + 5 * stars;
+    // E10: a completed round quest pays +10 bonus coins.
+    const questDone = this._quest
+      && (this._correctByGroup[this._quest.group] || 0) >= this._quest.count;
+    const questBonus = questDone ? 10 : 0;
+    const coins = Math.floor(this.score / 10) + COINS_PER_SERVE * this._served + 5 * stars + questBonus;
     // Bests per level.
     const prevBest = this.save.best[this.level] || 0;
     if (this.score > prevBest) this.save.best[this.level] = this.score;
@@ -1583,6 +1728,15 @@ export class PlateRushGame {
     }
     this._save();
     // Merge into the shared bests key — read-modify-write, never clobber.
+    // BEST-SCORE FIX (v15): ge_gym_best['plate-rush'] must be a NUMBER
+    // (the max score), like Move Master writes. v14 wrote an OBJECT
+    // {score, stars} here, but every shell reader (updateBest,
+    // stageSideProgressText, the HUD best line, the progress table)
+    // expects a number — so the shell read the object as prev=0 and
+    // overwrote it with the latest round's score, and the next round
+    // read prev.score off a number (undefined) and did the same.
+    // Legacy object values are migrated on read (take .score).
+    // Stars already live in this.save.stars — nothing is lost.
     try {
       let bests = {};
       const raw = storageGet(BEST_KEY);
@@ -1591,12 +1745,10 @@ export class PlateRushGame {
         if (parsed && typeof parsed === 'object') bests = parsed;
       }
       const prev = bests['plate-rush'];
-      const prevScore = prev && Number.isFinite(prev.score) ? prev.score : 0;
-      const prevStar = prev && Number.isFinite(prev.stars) ? prev.stars : 0;
-      bests['plate-rush'] = {
-        score: Math.max(prevScore, this.score),
-        stars: Math.max(prevStar, stars),
-      };
+      let prevScore = 0;
+      if (typeof prev === 'number' && Number.isFinite(prev)) prevScore = prev;
+      else if (prev && Number.isFinite(prev.score)) prevScore = prev.score;
+      bests['plate-rush'] = Math.max(prevScore, this.score);
       storageSet(BEST_KEY, JSON.stringify(bests));
     } catch (_e) { /* bests are best-effort */ }
     // Coins: only now, only once.
@@ -1626,6 +1778,7 @@ export class PlateRushGame {
       coins: coins, total: total, bestGroup: bestGroup,
       bestCount: bestCount, fact: fact, reason: reason,
       wrong: this._wrong, level: this.level,
+      questDone: questDone, questBonus: questBonus,
     };
     try { this.hooks.onEvent('plate-round-end', { score: this.score, stars: stars, served: this._served }); } catch (_e) { /* ignore */ }
     if (stars === 3) this._sfx('victory');
@@ -1713,6 +1866,11 @@ export class PlateRushGame {
     }
     ctx.fillRect(0, 0, W, H);
 
+    // E7: a junk catch shakes the screen briefly (~150 ms, a few px).
+    ctx.save();
+    if (this._shake > 0) {
+      ctx.translate(rand(-4, 4), rand(-3, 3));
+    }
     this._drawChef(ctx);
     if (this.state === 'playing' || this.state === 'paused') {
       this._drawFoods(ctx);
@@ -1733,6 +1891,7 @@ export class PlateRushGame {
     if (this.state === 'menu') this._drawMenu(ctx);
     else if (this.state === 'result') this._drawResult(ctx);
     else if (this.state === 'paused') this._drawPaused(ctx);
+    ctx.restore();
   }
 
   _drawChef(ctx) {
@@ -1763,27 +1922,63 @@ export class PlateRushGame {
     ctx.textAlign = 'left';
     ctx.fillText('Score ' + this.score, 12, 22);
     if (this.combo >= 2) {
+      // E3: the combo grows with the streak, so a long streak looks
+      // bigger than a short one.
+      const comboSize = 14 + Math.min(10, this.combo);
       ctx.fillStyle = '#22d3ee';
-      ctx.font = 'bold 14px sans-serif';
+      ctx.font = 'bold ' + comboSize + 'px sans-serif';
       ctx.fillText('Combo x' + this.combo, 12, 46);
     }
     // Timer bar (top-centre).
     const barW = Math.min(220, W * 0.42);
     const barX = (W - barW) / 2;
     const remain = clamp(1 - this._elapsed / ROUND_SECONDS, 0, 1);
+    const frenzy = this._isFrenzy();
     ctx.fillStyle = 'rgba(255,255,255,0.15)';
     ctx.fillRect(barX, 12, barW, 12);
-    ctx.fillStyle = remain > 0.33 ? '#b7f34a' : '#ef4444';
+    // E6 Frenzy: the timer bar pulses gold in the last 10 seconds.
+    ctx.fillStyle = frenzy
+      ? (Math.floor(this._elapsed * 4) % 2 === 0 ? '#facc15' : '#f59e0b')
+      : (remain > 0.33 ? '#b7f34a' : '#ef4444');
     ctx.fillRect(barX, 12, barW * remain, 12);
     ctx.fillStyle = '#f8fafc';
     ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(Math.max(0, Math.ceil(ROUND_SECONDS - this._elapsed)) + 's', W / 2, 42);
+    // E6 Frenzy label, else the E10 quest, under the timer.
+    if (frenzy) {
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('FRENZY! 2x points', W / 2, 60);
+    } else if (this._quest) {
+      const qg = PLATE_RUSH_GROUPS[this._quest.group];
+      const got = Math.min(this._quest.count, this._correctByGroup[this._quest.group] || 0);
+      const done = got >= this._quest.count;
+      ctx.fillStyle = done ? '#b7f34a' : '#cbd5e1';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Quest: Catch ' + this._quest.count + ' ' + (qg ? qg.label : '') + ' (' + got + '/' + this._quest.count + ')', W / 2, 60);
+    }
     // Hearts (top-right): canvas hearts, never emoji.
     const heartY = 22;
     for (let i = 0; i < MAX_HEARTS; i++) {
       const hx = W - 18 - i * 30;
       this._drawHeart(ctx, hx, heartY, 10, i < this.hearts ? '#ef4444' : 'rgba(255,255,255,0.18)');
+    }
+    // E11: a held combo shield shows as a small blue shield by the hearts.
+    if (this._shield) {
+      const sx = W - 18 - MAX_HEARTS * 30 - 16;
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.moveTo(sx, heartY - 10);
+      ctx.lineTo(sx + 9, heartY - 7);
+      ctx.lineTo(sx + 9, heartY + 2);
+      ctx.quadraticCurveTo(sx + 9, heartY + 10, sx, heartY + 13);
+      ctx.quadraticCurveTo(sx - 9, heartY + 10, sx - 9, heartY + 2);
+      ctx.lineTo(sx - 9, heartY - 7);
+      ctx.closePath();
+      ctx.fill();
     }
     // Level label (top-right, under hearts).
     ctx.fillStyle = '#94a3b8';
@@ -1805,39 +2000,54 @@ export class PlateRushGame {
     const d = this._plateDims();
     const left = this._plateCX - d.plateW / 2;
     const top = d.plateY;
+    // E7: plate squash — scale Y to 0.85 around the plate's bottom edge
+    // for ~120 ms after a catch.
+    ctx.save();
+    if (this._plateSquash > 0) {
+      const bottomY = top + d.plateH;
+      ctx.translate(0, bottomY);
+      ctx.scale(1, 0.85);
+      ctx.translate(0, -bottomY);
+    }
+    const groups = this._sectionGroups();
+    const n = groups.length;
+    const secW = d.plateW / n;
     // Landed foods sit on the plate (visible progress).
     const perSection = {};
     for (const l of this._landed) {
       perSection[l.group] = (perSection[l.group] || 0) + 1;
     }
-    for (let i = 0; i < 4; i++) {
-      const group = GROUP_ORDER[i];
+    for (let i = 0; i < n; i++) {
+      const group = groups[i];
       const g = PLATE_RUSH_GROUPS[group];
       ctx.fillStyle = g.color;
-      ctx.fillRect(left + (d.plateW / 4) * i, top, d.plateW / 4, d.plateH);
+      ctx.fillRect(left + secW * i, top, secW, d.plateH);
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       // Full group name, never truncated: v13 sliced labels to 6 chars
       // ("Vegeta", "Protei"). The font shrinks until the whole name
-      // fits the section (min 8 px); sections are wide enough now that
-      // desktop shows 12 px and a 360 px canvas shows ~9 px.
+      // fits the section (min 8 px at 4 sections, 7 px at 5 — the
+      // 5-section plate on a narrow phone is tight, so the longest
+      // names may bleed a couple of px into the next section).
       const label = g.label;
+      const minLabelSize = n === 5 ? 7 : 8;
       let labelSize = 12;
       ctx.font = 'bold ' + labelSize + 'px sans-serif';
-      const maxLabelW = d.plateW / 4 - 6;
+      const maxLabelW = secW - 4;
       try {
-        while (labelSize > 8 && ctx.measureText && ctx.measureText(label).width > maxLabelW) {
+        while (labelSize > minLabelSize && ctx.measureText && ctx.measureText(label).width > maxLabelW) {
           labelSize -= 1;
           ctx.font = 'bold ' + labelSize + 'px sans-serif';
         }
       } catch (_e) { /* measureText unavailable: keep 12 px */ }
-      ctx.fillText(label, left + (d.plateW / 4) * (i + 0.5), top + 10);
+      ctx.fillText(label, left + secW * (i + 0.5), top + 10);
       // Mini icons of landed foods in this section.
       const landedHere = this._landed.filter(function (l) { return l.group === group; });
-      const shown = landedHere.slice(-3);
+      const shown = landedHere.slice(n === 5 ? -2 : -3);
+      const gap = n === 5 ? 13 : 16;
       for (let j = 0; j < shown.length; j++) {
-        const sx = left + (d.plateW / 4) * (i + 0.5) + (j - (shown.length - 1) / 2) * 16;
+        const sx = left + secW * (i + 0.5) + (j - (shown.length - 1) / 2) * gap;
         drawFoodIcon(ctx, shown[j].food, sx, top + d.plateH - 14, 11);
       }
     }
@@ -1845,44 +2055,58 @@ export class PlateRushGame {
     ctx.strokeStyle = '#b7f34a';
     ctx.lineWidth = 3;
     ctx.strokeRect(left, top, d.plateW, d.plateH);
-    // Correct-section flash: after a wrong-section bounce, outline the
-    // section the food belonged in so the child sees where it goes.
+    // Section flash: after a wrong-section bounce, outline the section
+    // the food belonged in (lime, ~1.2 s); after a correct catch, flash
+    // the caught section in its own group colour briefly (E7).
     if (this._flashSection && this._elapsed < this._flashSection.until) {
-      const fi = GROUP_ORDER.indexOf(this._flashSection.group);
+      const fi = groups.indexOf(this._flashSection.group);
       if (fi >= 0) {
-        ctx.strokeStyle = '#b7f34a';
+        ctx.strokeStyle = this._flashSection.color || '#b7f34a';
         ctx.lineWidth = 4;
-        ctx.strokeRect(left + (d.plateW / 4) * fi, top, d.plateW / 4, d.plateH);
+        ctx.strokeRect(left + secW * fi, top, secW, d.plateH);
       }
     }
-    // Dairy milk glass beside the plate (5th target from level 4).
-    const glass = this._sectionCenter('dairy');
-    const dairyOn = this.level >= 4;
-    ctx.fillStyle = dairyOn ? 'rgba(59,130,246,0.25)' : 'rgba(255,255,255,0.07)';
-    ctx.beginPath();
-    ctx.arc(glass.x, glass.y, glass.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = dairyOn ? '#3b82f6' : 'rgba(255,255,255,0.25)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(glass.x, glass.y, glass.r, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.fillStyle = dairyOn ? '#ffffff' : 'rgba(255,255,255,0.45)';
-    ctx.fillRect(glass.x - glass.r * 0.55, glass.y - glass.r * 0.45, glass.r * 1.1, glass.r * 0.9);
-    ctx.fillStyle = dairyOn ? '#3b82f6' : 'rgba(255,255,255,0.45)';
-    ctx.font = 'bold 10px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(dairyOn ? 'Dairy' : 'L4', glass.x, glass.y + glass.r + 12);
+    ctx.restore();
   }
 
   _drawFoods(ctx) {
     for (const f of this._foods) {
       ctx.save();
       if (f.bounced) ctx.globalAlpha = Math.max(0, f.fade);
+      // E2: every falling food wears its group colour — the plate
+      // sections are colour-coded, so matching by colour must work.
+      // Healthy foods get a thick ring in their group colour, golden
+      // keeps gold, junk gets a dark-grey ring with a small "!".
+      let ring = null;
+      if (f.kind === 'food' && f.group && PLATE_RUSH_GROUPS[f.group]) {
+        ring = PLATE_RUSH_GROUPS[f.group].color;
+      } else if (f.kind === 'golden') {
+        ring = '#facc15';
+      } else if (f.kind === 'junk') {
+        ring = '#475569';
+      }
+      if (ring) {
+        ctx.strokeStyle = ring;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r + 5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       drawFoodIcon(ctx, f, f.x, f.y, f.r);
+      if (f.kind === 'junk') {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 14px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('!', f.x + f.r + 8, f.y - f.r - 4);
+      }
       // Name under the icon — the learning is in the name + group.
-      ctx.fillStyle = 'rgba(248,250,252,0.95)';
+      // The label sits on a pill tinted the same group colour (E2).
       ctx.font = 'bold 12px sans-serif';
+      const tw = ctx.measureText ? ctx.measureText(f.name).width : f.name.length * 7;
+      ctx.fillStyle = ring || 'rgba(15,23,42,0.85)';
+      ctx.fillRect(f.x - tw / 2 - 6, f.y + f.r + 2, tw + 12, 16);
+      ctx.fillStyle = f.kind === 'golden' ? '#0b1226' : '#ffffff';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(f.name, f.x, f.y + f.r + 10);
@@ -1909,7 +2133,7 @@ export class PlateRushGame {
       ctx.save();
       ctx.globalAlpha = clamp(p.life, 0, 1);
       ctx.fillStyle = p.color;
-      ctx.font = 'bold 20px sans-serif';
+      ctx.font = 'bold ' + (p.size || 20) + 'px sans-serif';
       ctx.fillText(p.text, p.x, p.y);
       ctx.restore();
     }
@@ -2029,6 +2253,7 @@ export class PlateRushGame {
       bestGroupLabel ? 'You filled ' + bestGroupLabel + ' best!' : 'You filled your plate!',
       'Food fact: ' + r.fact,
     ];
+    if (r.questDone) lines.push('Quest complete! +10 bonus coins');
     const panel = this._overlayPanel(ctx, 'Round over!', lines, [], true);
     // Stars (drawn, gold for earned, grey for missing). They sit in
     // the reserved row at py+62 — the score line starts at py+92 now,

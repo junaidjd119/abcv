@@ -1,4 +1,4 @@
-/* games.css — GymTranning Arcade, 2 new games (Plate Rush, Move Master)
+/* games.css — GymTranning Arcade, 2 new games (Plate Rush, Skip Star)
    Rebuilt 2026-12-09. Linked after arcade.css. Shared classes (.overlay,
    .overlay-hidden, .btn-primary, .game-panel, .game-frame,
    .game-objective, .game-startbar) come from arcade.css.
@@ -33,69 +33,16 @@
   touch-action: none;
 }
 
-/* ===== Move Master ===== */
+/* ===== Skip Star ===== */
 
-.move-frame {
+.skip-frame {
+  /* One-button jump game: the whole canvas is the jump control
+     (pointerdown anywhere jumps), so the frame keeps the shared 16:9
+     (3:4 on phones) geometry from arcade.css and needs no DOM buttons
+     at all. The rope, the athlete, the heart meter and the HUD are all
+     drawn on the canvas. */
   touch-action: none;
-}
-
-/* Move buttons (game-owned, appended by move-master.js into
-   #move-master-controls). Big thumb targets, 52–64 px tall, spaced
-   for fingers. The shell never binds these; the game does. */
-.game-controls .move-btn {
-  flex: 1 1 22%;
-  min-width: 72px;
-  min-height: 56px;
-  padding: 12px 10px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--navy-2);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 700;
   cursor: pointer;
-  touch-action: manipulation;
-}
-.game-controls .move-btn:hover:not(:disabled) {
-  background: var(--navy-3);
-  border-color: var(--lime);
-}
-.game-controls .move-btn:focus-visible {
-  outline: 2px solid var(--lime);
-  outline-offset: 2px;
-}
-.game-controls .move-btn.move-active {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: var(--lime-ink);
-}
-.game-controls .move-btn.move-perfect {
-  background: var(--cyan);
-  border-color: var(--cyan);
-  color: #082f49;
-}
-.game-controls .move-btn:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-.game-controls .move-key {
-  display: inline-block;
-  min-width: 18px;
-  padding: 1px 5px;
-  margin-left: 4px;
-  border-radius: 5px;
-  background: rgba(5, 11, 20, 0.35);
-  font-size: 12px;
-  font-weight: 700;
-  text-align: center;
-}
-
-@media (max-width: 480px) {
-  .game-controls .move-btn {
-    flex: 1 1 45%;
-    min-height: 64px;
-    font-size: 16px;
-  }
 }
 
 /* ===== Game-feel juice (shared, kept from the old arcade) ===== */

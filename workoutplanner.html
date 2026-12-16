@@ -1,893 +1,328 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="utf-8">
-<!-- Google Consent Mode & Analytics -->
-<script>
-  /* GA4 deferred: the inline gtag() stub below still queues
-     page_view + consent into window.dataLayer at parse time; this loader
-     fetches gtag.js only after the page has loaded (or 3 s after parse,
-     whichever is first) so the 183 KB download no longer competes with
-     render-critical resources. Analytics ID unchanged. */
-  (function () {
-    var done = false;
-    function loadGtag() {
-      if (done) return;
-      done = true;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T';
-      document.head.appendChild(s);
-    }
-    window.addEventListener('load', loadGtag);
-    setTimeout(loadGtag, 3000);
-  })();
-</script>
-<script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('consent', 'default', {
-            'ad_storage': 'denied',
-            'analytics_storage': 'denied',
-            'wait_for_update': 500
-        });
-
-        gtag('config', 'G-J3YYRQ301T');
-
-        let consent = null;
-        try { consent = localStorage.getItem('cookieConsent'); } catch (e) { /* private mode */ }
-        if (consent === 'accepted') {
-            gtag('consent', 'update', {
-                'ad_storage': 'granted',
-                'analytics_storage': 'granted'
-            });
-        }
-    </script>
-<link href="https://gymtranning.com/workoutplanner.html" rel="canonical">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Workout Planner – Custom Routines | GymTranning</title>
-<link href="/favicon.ico" rel="icon" type="image/x-icon">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link href="/manifest.json" rel="manifest">
 <meta name="description" content="Workout Planner: Generate a free custom workout routine tailored to your goals. Choose gym or home, muscle building or fat loss — instant plan with video demos.">
-<meta name="keywords" content="free workout planner, build custom exercise routines, personalized workout plan, workout routine generator, gymtranning">
-<meta content="index, follow, max-image-preview:large, max-video-preview:-1" name="robots">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://gymtranning.com https://www.googletagmanager.com https://i.ytimg.com https://huzzler.so https://foundrlist.com https://c.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://www.google-analytics.com https://c.clarity.ms; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;">
-<meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta content="GymTranning Editorial Team" name="author">
-<meta content="https://gymtranning.com/og-image.jpg" property="og:image">
-<meta content="en_US" property="og:locale">
-<meta content="640" property="og:image:width">
-<meta content="640" property="og:image:height">
-<!-- Open Graph -->
-<meta content="Free Workout Planner – Custom Routines | GymTranning" property="og:title">
-<meta content="Workout Planner: Generate a free custom workout routine tailored to your goals. Choose gym or home, muscle building or fat loss — instant plan with video demos." property="og:description">
-<meta content="website" property="og:type">
-<meta content="https://gymtranning.com/workoutplanner.html" property="og:url">
-<meta content="GymTranning" property="og:site_name">
-<!-- Twitter Card -->
-<meta content="summary_large_image" name="twitter:card">
-<meta content="Free Workout Planner – Custom Routines | GymTranning" name="twitter:title">
-<meta content="Workout Planner: Generate a free custom workout routine tailored to your goals. Choose gym or home, muscle building or fat loss — instant plan with video demos." name="twitter:description">
-<meta content="https://gymtranning.com/og-image.jpg" name="twitter:image">
-<!-- Resource Hints -->
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect">
-<link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect">
-<link crossorigin="" href="https://www.googletagmanager.com" rel="preconnect">
-<!-- JSON-LD Structured Data -->
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": "Barbell Bench Press",
-    "description": "Build a complete chest with science-based training. Upper, middle &amp; lower pec exercises, optimal angles &amp; progressive overload strategies for mass. Featured exercise video demo in the GymTranning free workout planner.",
-    "thumbnailUrl": "https://gymtranning.com/thumbnails/video-complete-chest-workout.jpg",
-    "contentUrl": "https://gymtranning.com/downloads/gym-workouts/Chest/Complete%20Chest%20Workout.mp4",
-    "embedUrl": "https://gymtranning.com/workoutplanner.html",
-    "uploadDate": "2026-03-03T12:00:00Z",
-    "duration": "PT20S",
-    "interactionStatistic": {
-        "@type": "InteractionCounter",
-        "interactionType": { "@type": "WatchAction" },
-        "userInteractionCount": 0
-    },
-    "publisher": {
-        "@type": "Organization",
-        "name": "GymTranning",
-        "url": "https://gymtranning.com/",
-        "logo": {
-            "@type": "ImageObject",
-            "url": "https://gymtranning.com/og-image.jpg"
-        }
-    }
-}
-</script>
-<!-- Video Object Structured Data for Video SEO -->
-<!-- Tailwind CSS -->
-<link as="style" href="css/tailwind.min.css" rel="preload">
-<link href="css/tailwind.min.css" rel="stylesheet">
-<!-- Fonts Stylesheet -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet">
-<!-- Font Awesome -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" rel="stylesheet">
-<noscript>
-</noscript>
-<style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f4f7fa;
-            color: #333;
-            justify-content: flex-start;
-        }
+<link rel="canonical" href="https://gymtranning.com/workoutplanner.html">
+<meta property="og:title" content="Free Workout Planner – Custom Routines | GymTranning">
+<meta property="og:description" content="Workout Planner: Generate a free custom workout routine tailored to your goals. Choose gym or home, muscle building or fat loss — instant plan with video demos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gymtranning.com/workoutplanner.html">
+<meta name="theme-color" content="#060a13">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/workoutplanner.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-J3YYRQ301T');</script>
+</head><body class="gt-v2">
+<a class="skip-link" href="#app">Skip to main content</a>
+<header class="shell"><div class="wrap nav">
+<a class="logo" href="/"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"></path></svg></span>Gym<span>Tranning</span></a>
+<a id="gtSearchBtn" href="/search.html" aria-label="Search GymTranning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a>
+<button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<nav id="mainNav">
+<a href="/" data-nav="home">Home</a>
+<span class="navitem"><a href="/exercises.html" data-nav="ex">Exercises</a><button type="button" class="gt-acc-toggle" aria-expanded="false" aria-controls="gt-submenu-0" aria-label="Exercises submenu">▾</button><span class="dropdown" id="gt-submenu-0"><span class="ddhead">TRAIN BY MUSCLE</span><span id="navCats"><a href="/categories/chest.html">Chest</a><a href="/categories/back.html">Back</a><a href="/categories/shoulders.html">Shoulders</a><a href="/categories/arms.html">Arms</a><a href="/categories/legs.html">Legs</a><a href="/categories/glutes.html">Glutes</a><a href="/categories/core.html">Core</a><a href="/categories/cardio-hiit.html">Cardio/HIIT</a><a href="/categories/mobility-stretching.html">Mobility/Stretching</a><a href="/categories/kegel.html">Kegel</a></span><a href="/exercises.html">All 500 exercises →</a></span></span>
+<span class="navitem"><a href="/tools.html" data-nav="planners" class="on">Planners</a><button type="button" class="gt-acc-toggle" aria-expanded="false" aria-controls="gt-submenu-1" aria-label="Planners submenu">▾</button><span class="dropdown" id="gt-submenu-1"><span class="ddhead">PLANNERS &amp; TOOLS</span>
+<a href="/workoutplanner.html">Workout Planner</a><a href="/dietplanner.html">Diet Planner</a>
+<a href="/workout-log.html">Workout Log</a><a href="/progress-tracker.html">Progress Tracker</a>
+<a href="/start-here.html">Start Here</a><a href="/tools.html">All tools →</a>
+<a href="/resources.html">Resources</a><a href="/about.html">About</a></span></span>
+<a href="/dietplanner.html" data-nav="diet">Diet Planner</a>
+<span class="navitem"><a href="/nutrition.html" data-nav="nutrition">Nutrition</a><button type="button" class="gt-acc-toggle" aria-expanded="false" aria-controls="gt-submenu-2" aria-label="Nutrition submenu">▾</button><span class="dropdown" id="gt-submenu-2"><span class="ddhead">EAT WELL</span>
+<a href="/nutrition.html">Nutrition Guide</a><a href="/recipes.html">Recipes</a></span></span>
+<span class="navitem"><a href="/health-calculators.html" data-nav="calc">Calculators</a><button type="button" class="gt-acc-toggle" aria-expanded="false" aria-controls="gt-submenu-3" aria-label="Calculators submenu">▾</button><span class="dropdown" id="gt-submenu-3"><span class="ddhead">POPULAR</span>
+<a href="/caloriecalculator.html">Calorie Calculator</a><a href="/tdee-calculator.html">TDEE Calculator</a>
+<a href="/bmi-calculator.html">BMI Calculator</a><a href="/macro-calculator.html">Macro Calculator</a>
+<a href="/bodyfat-calculator.html">Body Fat Calculator</a><a href="/protein-calculator.html">Protein Calculator</a>
+<a href="/health-calculators.html">All 46 calculators + 10 hubs →</a></span></span>
+<span class="navitem"><a href="/blog.html" data-nav="blog">Blog</a><button type="button" class="gt-acc-toggle" aria-expanded="false" aria-controls="gt-submenu-4" aria-label="Blog submenu">▾</button><span class="dropdown" id="gt-submenu-4"><span class="ddhead">CATEGORIES</span><span id="navBlogCats"><a href="/blog.html">Cardio</a><a href="/blog.html">Fat Loss</a><a href="/blog.html">Flexibility</a><a href="/blog.html">Guides</a><a href="/blog.html">Home Workouts</a><a href="/blog.html">Kegel</a><a href="/blog.html">Mindset</a><a href="/blog.html">Muscle Gain</a><a href="/blog.html">Nutrition</a><a href="/blog.html">Recovery</a><a href="/blog.html">Strength</a></span><a href="/blog.html">All 153 articles →</a></span></span>
+<a href="/search.html" data-nav="search" class="gt-nav-search">Search</a>
+</nav></div></header>
+<main id="app" class="wrap" tabindex="-1">
 
-        /* Animations */
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                box-shadow: 0 0 0 0 rgba(5, 100, 189, 0.4);
-            }
-
-            70% {
-                box-shadow: 0 0 0 12px rgba(5, 100, 189, 0);
-            }
-        }
-
-        @keyframes glowBar {
-
-            0%,
-            100% {
-                box-shadow: 0 0 6px rgba(5, 100, 189, 0.3);
-            }
-
-            50% {
-                box-shadow: 0 0 16px rgba(5, 100, 189, 0.7);
-            }
-        }
-
-        .anim-slide-up {
-            animation: slideUp 0.5s ease-out both;
-        }
-
-        .anim-fade-in {
-            animation: fadeIn 0.4s ease-out both;
-        }
-
-        .anim-pulse {
-            animation: pulse 2s infinite;
-        }
-
-        .anim-glow {
-            animation: glowBar 1.5s ease-in-out infinite;
-        }
-
-        .spin-fast {
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .anim-delay-1 {
-            animation-delay: 0.1s;
-        }
-
-        .anim-delay-2 {
-            animation-delay: 0.2s;
-        }
-
-        .anim-delay-3 {
-            animation-delay: 0.3s;
-        }
-
-        .anim-delay-4 {
-            animation-delay: 0.4s;
-        }
-
-        .hub-hero {
-            background: linear-gradient(135deg, #0e1d2b 0%, #1a365d 50%, #0e1d2b 100%);
-            background-size: cover;
-            background-position: center;
-            color: white;
-            border-bottom: 4px solid #0564bd;
-        }
-
-        .finder-box {
-            background: white;
-            border-radius: 4px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .category-card {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            cursor: pointer;
-            border: 1px solid #e2e8f0;
-        }
-
-        .category-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-            border-color: #0564bd;
-        }
-
-        .btn-mns {
-            background-color: #0564bd;
-            color: white;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        .btn-mns:hover {
-            background-color: #044d93;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(5, 100, 189, 0.3);
-        }
-
-        /* Difficulty Badges */
-        .badge-easy {
-            background: #047857;
-            color: white;
-        }
-
-        .badge-medium {
-            background: #b45309;
-            color: white;
-        }
-
-        .badge-hard {
-            background: #b91c1c;
-            color: white;
-        }
-
-        /* Search Box */
-        .search-highlight {
-            background: #fef08a;
-            border-radius: 2px;
-        }
-
-        /* Video fade */
-        .vid-reveal {
-            animation: fadeIn 0.3s ease-out;
-        }
-
-        .section-header {
-            font-family: 'Montserrat', sans-serif;
-            text-transform: uppercase;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-        }
-
-        .section-header::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 60px;
-            height: 2px;
-            background: #0564bd;
-        }
-
-        /* Program Page Styles */
-        .program-header {
-            background: #fff;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .stat-box {
-            border-right: 1px solid #eee;
-        }
-
-        .stat-box:last-child {
-            border-right: none;
-        }
-
-        .workout-bg-header {
-            background: #0e1d2b;
-            color: white;
-            padding: 1rem;
-            border-radius: 4px 4px 0 0;
-        }
-
-        .workout-table {
-            border-collapse: collapse;
-            width: 100%;
-        }
-
-        .workout-table th {
-            background: #f1f5f9;
-            color: #475569;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            font-weight: 700;
-            border-bottom: 2px solid #e2e8f0;
-        }
-
-        .workout-table td {
-            border-bottom: 1px solid #eee;
-            color: #334155;
-        }
-
-        .workout-table tr:hover {
-            background-color: #f8fafc;
-        }
-
-        .video-toggle {
-            color: #0564bd;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .video-toggle:hover {
-            color: #033c73;
-        }
-
-        /* Print Styles */
-        @media print {
-            body {
-                background: white;
-                color: black;
-            }
-
-            #navbar-container,
-            #hub-view,
-            #footer-container,
-            .no-print {
-                display: none !important;
-            }
-
-            #program-view {
-                display: block !important;
-            }
-
-            .program-header {
-                border-bottom: 2px solid #000;
-            }
-
-            .stat-box {
-                border: 1px solid #ccc;
-                padding: 10px;
-                margin-bottom: 10px;
-            }
-
-            .workout-table th {
-                background: #eee !important;
-                color: black !important;
-            }
-        }
-
-        /* Responsive Table */
-        @media (max-width: 768px) {
-            .stat-box {
-                border-right: none;
-                border-bottom: 1px solid #eee;
-                padding-bottom: 1rem;
-                margin-bottom: 1rem;
-            }
-
-            .workout-table,
-            .workout-table tbody,
-            .workout-table tr,
-            .workout-table td {
-                display: block;
-                width: 100%;
-                box-sizing: border-box;
-            }
-
-            .mobile-card-row {
-                display: flex;
-                flex-direction: column;
-                border: 1px solid #ddd;
-                margin-bottom: 1rem;
-                border-radius: 8px;
-                padding: 1rem;
-                background: white;
-            }
-
-            .mobile-card-row td {
-                text-align: left !important;
-                padding: 0.5rem 0 !important;
-                border-bottom: 1px solid #f1f5f9 !important;
-            }
-
-            .mobile-card-row td:last-child {
-                border-bottom: none !important;
-            }
-
-            .desktop-table-header {
-                display: none;
-            }
-
-            .mobile-label {
-                display: inline-block;
-                width: 70px;
-                font-weight: bold;
-                color: #64748b;
-            }
-        }
-
-        #footer-container {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            padding: 10px 0;
-        }
-            /* W9 (2026-12-07): .font-heading was used 11x but defined nowhere; it is the Montserrat heading face. */
-        .font-heading{font-family:'Montserrat',sans-serif}
-        /* W8 R076 spec (applied M3): headings in Montserrat, site pattern. */
-        h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
-</style>
-<style>lite-youtube { max-width: 100% !important; margin: 0 auto; }</style>
-
-
-
-
-
-
-
-
-
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Free Workout Planner: Build Custom Exercise Routines",
-    "description": "Generate a free custom workout routine tailored to your goals. Choose gym or home, muscle building or fat loss — instant plan with video demos.",
-    "url": "https://gymtranning.com/workoutplanner.html",
-    "about": {
-        "@type": "Thing",
-        "name": "Workout Planning and Exercise Routines"
-    },
-    "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "https://gymtranning.com/og-image.jpg"
-    },
-    "audience": {
-        "@type": "Audience",
-        "audienceType": "Fitness Enthusiasts"
-    }
-}
-</script>
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://gymtranning.com/"
-        },
-        {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Free Custom Workout Routine Generator",
-            "item": "https://gymtranning.com/workoutplanner.html"
-        }
-    ]
-}
-</script>
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "GymTranning",
-    "url": "https://gymtranning.com/",
-    "logo": {
-        "@type": "ImageObject",
-        "url": "https://gymtranning.com/og-image.jpg"
-    },
-    "sameAs": [
-        "https://www.facebook.com/people/gymtranning/61591330648204/"
-    ]
-}
-</script>
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Free Custom Workout Routine Generator",
-    "url": "https://gymtranning.com/workoutplanner.html",
-    "description": "Build your perfect custom fitness plan with HD video demos. 100+ exercises, 8 muscle groups, gym & home routines.",
-    "applicationCategory": "HealthApplication",
-    "operatingSystem": "Any",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    },
-    "author": {
-        "@type": "Person",
-        "name": "Ashraf Junaid",
-        "jobTitle": "Founder and Editor",
-        "url": "https://gymtranning.com/blog/author-gymtranning-editorial-team.html",
-        "worksFor": {"@id": "https://gymtranning.com/#organization"}
-    },
-    "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://gymtranning.com/workoutplanner.html?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-    }
-}
-</script>
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "How does the Workout Planner work?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Choose your location, target type, goal, experience level, and gender. Set your days per week. The planner generates a custom routine with video demonstrations for each exercise."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Can I customize the generated workout?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes! Use the Customize button on each day's workout to edit exercises, sets, and reps. You can add new exercises or remove ones you do not want."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Are the workout routines free?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Absolutely! All workout routines, video demonstrations, and the planner tool are completely free to use."
-            }
-        }
-    ]
-}
-</script>
-</head>
-<body class="min-h-screen flex flex-col bg-[#f4f7fa]">
-<a class="skip-link" href="#main-content" onblur="this.style.top='-100px'" onfocus="this.style.top='0'" style="position:absolute;top:-100px;left:1rem;z-index:9999;background:#2563eb;color:#fff;padding:0.75rem 1.5rem;border-radius:0 0 8px 8px;font-weight:700;font-size:1rem;text-decoration:none;transition:top 0.2s ease;">Skip to main content</a>
 <header>
-<div id="navbar-container"><noscript><nav aria-label="Site navigation" style="padding:1rem;text-align:center;"><a href="/">Home</a> | <a href="/workoutplanner.html">Workout Planner</a> | <a href="/dietplanner.html">Diet Planner</a> | <a href="/caloriecalculator.html">Calorie Calculator</a> | <a href="/nutrition.html">Nutrition</a> | <a href="/health-calculators.html">Health Calculators</a> | <a href="/blog.html">Blog</a> | <a href="/workout-log.html">Workout Log</a> | <a href="/sitemap.html">All Pages</a> | <a href="/search.html">Search</a> | <a href="/links.html">Partner Links</a></nav></noscript></div>
+
 </header>
-<!-- MAIN HUB VIEW -->
 <main id="main-content">
+<div class="wp4" id="wp4">
 <div id="hub-view">
-<!-- Hero Section -->
-<section class="hub-hero py-6 md:py-8 px-4">
-<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-<div class="text-center lg:text-left">
-<span class="bg-blue-600 text-white text-xs font-bold px-2 py-1 uppercase rounded mb-4 inline-block tracking-wider">Custom
-                        Plan Generator</span>
-<h1>Free Workout Planner — Create Your Custom Routine</h1>
-<p class="text-lg md:text-xl text-gray-300 mb-4 max-w-lg mx-auto lg:mx-0 font-light">This planner builds a custom workout plan for your goal — muscle building, fat loss, strength, or endurance — from your location (gym or home), experience level (beginner, intermediate, or advanced), and training frequency (3 to 6 days per week), with exercises, sets, and reps for each day. You can edit any day's exercises, sets, and reps with the Customize button, follow along in the Video Library, and track progress with the Progress Tracker.</p>
-<p class="gt-byline" style="font-size:0.875rem;color:#ffffff;margin:0.5rem 0 1rem;">By <a href="https://gymtranning.com/blog/author-gymtranning-editorial-team.html" style="color:#ffffff;font-weight:600;text-decoration:underline;">Ashraf Junaid</a>, founder and editor of GymTranning</p>
-<img src="images/heroes/hero-v3-workout-planner.jpg" alt="Create Your Workout - Free Workout Planner" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" class="hero-img">
-<p class="text-lg md:text-xl text-gray-300 mb-4 max-w-lg mx-auto lg:mx-0 font-light">Generate the
-                        perfect custom fitness plan tailored to your goals. Custom routines for muscle building, fat
-                        loss, strength, and endurance. Start transforming today!</p>
-<p class="text-base md:text-lg text-gray-300 mb-4 max-w-lg mx-auto lg:mx-0">Prefer to follow along on video? Browse the <a href="/video-library.html" style="color:#ffffff;font-weight:600;text-decoration:underline;">Video Library</a>, and keep track of your progress with the <a href="/progress-tracker.html" style="color:#ffffff;font-weight:600;text-decoration:underline;">Progress Tracker</a>.</p>
-<div class="seo-disclaimer" style="background:#FFFBEB;border-left:4px solid #F59E0B;padding:16px 24px;margin:24px 0;color:#1f2937;"><strong>Medical &amp; Fitness Disclaimer:</strong> The workout plans generated by this tool are for informational purposes and general fitness guidance only. They are not medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional before starting a new exercise program, especially if you have a medical condition, an injury, or you are pregnant.</div>
-<!-- Trust Signals -->
-<div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 mt-4">
-<div class="flex items-center gap-2">
-<i aria-hidden="true" class="fas fa-users text-blue-400 text-2xl"></i>
-<div class="text-left text-sm">
-<span class="block font-bold text-white uppercase">Free to Use</span>
-<span class="text-gray-400 text-xs">No Sign-Up Needed</span>
-</div>
-</div>
-<div class="flex items-center gap-2">
-<i aria-hidden="true" class="fas fa-shield-alt text-green-400 text-2xl"></i>
-<div class="text-left text-sm">
-<span class="block font-bold text-white uppercase">Custom Routines</span>
-<span class="text-gray-400 text-xs">Built Around Your Goals</span>
-</div>
-</div>
-</div>
-</div>
-<!-- The Finder Tool -->
-<div class="finder-box p-6 md:p-8 relative">
-<div class="absolute top-0 left-0 w-full h-1 bg-blue-600 rounded-t"></div>
-<h2>Choose Your Training Goal</h2>
-<form class="space-y-5" id="finder-form">
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<section class="wrap4">
+<div class="hero4">
 <div>
-<label class="block text-xs text-gray-500 uppercase font-bold mb-2" for="wp-location">Location</label>
-<select aria-label="Workout location" class="w-full bg-gray-50 border border-gray-300 rounded p-3 text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none font-bold" id="wp-location" name="location" onchange="populateMuscleOptions()">
+<span class="pill4"><span class="dot"></span>Custom Plan Generator · Live 3D</span>
+<h1>Free Workout Planner — <span class="grad">Create Your Custom Routine</span></h1>
+<p class="lede4">This planner builds a custom workout plan for your goal — muscle building, fat loss, strength, or endurance — from your location (gym or home), experience level (beginner, intermediate, or advanced), and training frequency (3 to 6 days per week), with exercises, sets, and reps for each day. You can edit any day's exercises, sets, and reps with the Customize button, follow along in the Video Library, and track progress with the Progress Tracker.</p>
+<p class="byline4">By <a href="/blog/author-gymtranning-editorial-team.html">Ashraf Junaid</a>, founder and editor of GymTranning</p>
+<div class="trust4">
+<span><i aria-hidden="true" class="fas fa-users"></i>Free to Use · No Sign-Up Needed</span>
+<span><i aria-hidden="true" class="fas fa-shield-alt"></i>Custom Routines · Built Around Your Goals</span>
+<span><i aria-hidden="true" class="fas fa-cube"></i>Every Exercise in Live 3D</span>
+</div>
+<div class="heroimg4">
+<img src="/images/heroes/hero-v3-workout-planner.jpg" data-img="images/heroes/hero-v3-workout-planner.jpg" alt="" class="" style="" loading="lazy">
+<div class="chips"><span><b>● LIVE 3D</b> form check on every exercise</span><span>Voice guide included</span><span>Tap any exercise to watch it move</span></div>
+</div>
+<div class="stats4">
+<div><b>500</b><span>3D Exercises</span></div>
+<div><b>4</b><span>Training Goals</span></div>
+<div><b>3–6</b><span>Days / Week</span></div>
+<div><b>100%</b><span>Free Forever</span></div>
+</div>
+<p class="lede4" style="margin-top:20px">Generate the perfect custom fitness plan tailored to your goals. Custom routines for muscle building, fat loss, strength, and endurance. Start transforming today!</p>
+<p class="lede4" style="font-size:15.5px">Prefer to follow along on video? Browse the <a href="/exercises.html" style="color:#fff;font-weight:700;text-decoration:underline">Video Library</a>, and keep track of your progress with the <a href="/progress-tracker.html" style="color:#fff;font-weight:700;text-decoration:underline">Progress Tracker</a>.</p>
+<div class="disclaimer4"><strong>Medical &amp; Fitness Disclaimer:</strong> The workout plans generated by this tool are for informational purposes and general fitness guidance only. They are not medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional before starting a new exercise program, especially if you have a medical condition, an injury, or you are pregnant.</div>
+</div>
+<div class="finder-box">
+<h2>Choose Your Training Goal</h2>
+<p class="sub4">Answer five quick questions — your week is built instantly, with live 3D on every exercise.</p>
+<form id="finder-form">
+<div class="fgrid">
+<div class="field4">
+<label for="wp-location">Location</label>
+<select aria-label="Workout location" id="wp-location" name="location" onchange="populateMuscleOptions()">
 <option value="gym">🏋️ Gym Workout</option>
 <option value="home">🏠 Home Workout</option>
 </select>
 </div>
-<div>
-<label class="block text-xs text-gray-500 uppercase font-bold mb-2" for="target-type-select">Target Type</label>
-<select aria-label="Target type" class="w-full bg-gray-50 border border-gray-300 rounded p-3 text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none font-bold" id="target-type-select" name="target_type" onchange="toggleMuscleSelect()">
+<div class="field4">
+<label for="target-type-select">Target Type</label>
+<select aria-label="Target type" id="target-type-select" name="target_type" onchange="toggleMuscleSelect()">
 <option value="full_body">Full Body Split</option>
 <option value="muscle_focus">Muscle Focus (Specific Area)</option>
 <option value="challenge">💪 30-Day HIIT Challenge</option>
 </select>
 </div>
 </div>
-<div class="hidden" id="muscle-select-container">
-<label class="block text-xs text-gray-500 uppercase font-bold mb-2" for="wp-target-muscle">Target Muscle</label>
-<select aria-label="Target muscle" class="w-full bg-gray-50 border border-gray-300 rounded p-3 text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none font-bold" id="wp-target-muscle" name="target_muscle">
+<div class="field4 hidden" id="muscle-select-container">
+<label for="wp-target-muscle">Target Muscle</label>
+<select aria-label="Target muscle" id="wp-target-muscle" name="target_muscle">
 <!-- Options populated by populateMuscleOptions() (FOCUS_MUSCLES) -->
 </select>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-<div>
-<label class="block text-xs text-gray-500 uppercase font-bold mb-2" for="wp-goal">Primary Goal</label>
-<select aria-label="Primary goal" class="w-full bg-gray-50 border border-gray-300 rounded p-3 text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none font-bold" id="wp-goal" name="goal">
+<div class="fgrid">
+<div class="field4">
+<label for="wp-goal">Primary Goal</label>
+<select aria-label="Primary goal" id="wp-goal" name="goal">
 <option value="muscle_gain">Build Muscle</option>
 <option value="fat_loss">Lose Fat</option>
 <option value="strength">Gain Strength</option>
 <option value="endurance">Endurance</option>
 </select>
 </div>
-<div>
-<label class="block text-xs text-gray-500 uppercase font-bold mb-2" for="wp-experience">Experience</label>
-<select aria-label="Experience level" class="w-full bg-gray-50 border border-gray-300 rounded p-3 text-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none font-bold" id="wp-experience" name="experience">
+<div class="field4">
+<label for="wp-experience">Experience</label>
+<select aria-label="Experience level" id="wp-experience" name="experience">
 <option value="beginner">Beginner</option>
 <option selected="" value="intermediate">Intermediate</option>
 <option value="advanced">Advanced</option>
 </select>
 </div>
 </div>
-<div>
-<label class="block text-xs text-gray-500 uppercase font-bold mb-2">Gender</label>
-<div class="grid grid-cols-2 gap-4">
-<label class="cursor-pointer">
-<input aria-label="Male" checked="" class="peer sr-only" name="gender" type="radio" value="male">
-<div class="bg-gray-50 border border-gray-300 rounded p-3 text-center text-gray-500 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition-all font-bold">
-<i aria-hidden="true" class="fas fa-male mr-2"></i> Male
-                                    </div>
+<div class="field4">
+<label>Gender</label>
+<div class="gender4">
+<label>
+<input aria-label="Male" checked="" name="gender" type="radio" value="male">
+<span class="gbtn male"><i aria-hidden="true" class="fas fa-male"></i> Male</span>
 </label>
-<label class="cursor-pointer">
-<input aria-label="Female" class="peer sr-only" name="gender" type="radio" value="female">
-<div class="bg-gray-50 border border-gray-300 rounded p-3 text-center text-gray-500 peer-checked:bg-pink-600 peer-checked:text-white peer-checked:border-pink-600 transition-all font-bold">
-<i aria-hidden="true" class="fas fa-female mr-2"></i> Female
-                                    </div>
+<label>
+<input aria-label="Female" name="gender" type="radio" value="female">
+<span class="gbtn female"><i aria-hidden="true" class="fas fa-female"></i> Female</span>
 </label>
 </div>
 </div>
-<div>
-<div class="flex justify-between mb-2">
-<label class="text-xs text-gray-500 uppercase font-bold" for="days-slider">Days Per Week</label>
-<span class="text-sm font-bold text-blue-600" id="days-display">4 Days</span>
+<div class="field4" style="margin-bottom:0">
+<div class="daysrow">
+<label for="days-slider">Days Per Week</label>
+<span id="days-display">4 Days</span>
 </div>
-<input aria-label="Days per week" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600" id="days-slider" max="6" min="1" name="days" oninput="document.getElementById('days-display').innerText = this.value == 1 ? '1 Day' : this.value + ' Days'" type="range" value="4">
-<div class="flex justify-between text-xs text-gray-600 mt-1">
-<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+<input aria-label="Days per week" id="days-slider" max="6" min="1" name="days" oninput="document.getElementById('days-display').innerText = this.value == 1 ? '1 Day' : this.value + ' Days'" type="range" value="4">
+<div class="daynums"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
 </div>
-</div>
-<button class="w-full btn-mns py-4 rounded text-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all flex justify-center items-center gap-2" id="generate-btn" type="submit">
-<span>Generate My Custom Plan</span> <i aria-hidden="true" class="fas fa-bolt text-yellow-300"></i>
+<button id="generate-btn" type="submit">
+<span>Generate My Custom Plan</span> <i aria-hidden="true" class="fas fa-bolt"></i>
 </button>
+<p class="formnote"><b>Free forever</b> · No sign-up · Plan ready in seconds</p>
 </form>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-<!-- Grid Items (Same as before) -->
-<div class="category-card bg-white rounded-lg p-6 text-center group" onclick="quickFind('muscle_gain')">
-<div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 text-blue-600 text-2xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
-<i aria-hidden="true" class="fas fa-dumbbell"></i>
-</div>
-<h3 class="font-bold text-gray-800 uppercase font-heading text-lg">Muscle Building</h3>
-<span class="text-xs text-gray-500">250+ Routines</span>
-</div>
-<div class="category-card bg-white rounded-lg p-6 text-center group" onclick="quickFind('fat_loss')">
-<div class="w-16 h-16 bg-orange-50 rounded-full flex items-center justify-center mx-auto mb-4 text-orange-500 text-2xl group-hover:bg-orange-500 group-hover:text-white transition-colors">
-<i aria-hidden="true" class="fas fa-fire"></i>
-</div>
-<h3 class="font-bold text-gray-800 uppercase font-heading text-lg">Fat Loss</h3>
-<span class="text-xs text-gray-500">120+ Routines</span>
-</div>
-<div class="category-card bg-white rounded-lg p-6 text-center group" onclick="quickFind('strength')">
-<div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4 text-red-600 text-2xl group-hover:bg-red-600 group-hover:text-white transition-colors">
-<i aria-hidden="true" class="fas fa-weight-hanging"></i>
-</div>
-<h3 class="font-bold text-gray-800 uppercase font-heading text-lg">Strength</h3>
-<span class="text-xs text-gray-500">80+ Routines</span>
-</div>
-<div class="category-card bg-white rounded-lg p-6 text-center group" onclick="quickFind('endurance')">
-<div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600 text-2xl group-hover:bg-green-600 group-hover:text-white transition-colors">
-<i aria-hidden="true" class="fas fa-running"></i>
-</div>
-<h3 class="font-bold text-gray-800 uppercase font-heading text-lg">Endurance</h3>
-<span class="text-xs text-gray-500">50+ Routines</span>
 </div>
 </div>
-</div>
-</div>
-</section>
-<!-- Categories Grid -->
-<section class="py-6 px-4 max-w-7xl mx-auto">
-<h2>Select Equipment</h2>
-
-</section>
-<!-- History Section (NEW) -->
-<section class="bg-white py-4 px-4 border-t border-gray-200">
-<div class="max-w-5xl mx-auto">
-<h2>Set Experience Level</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="history-grid">
-<!-- History items injected here -->
-<p class="text-gray-500 col-span-3 text-center py-4">No recent history found.</p>
-</div>
-</div>
-</section>
-</div>
-<!-- PROGRAM VIEW (Hidden Initially) -->
-<section aria-label="Generated Workout Routine" class="hidden" id="program-view">
-<!-- Breadcrumb -->
-<nav aria-label="Breadcrumb" class="bg-white border-b border-gray-200 py-3 px-4 shadow-sm relative z-10 no-print">
-<div class="max-w-7xl mx-auto flex items-center justify-between">
-<div class="flex items-center gap-2 text-sm text-gray-500 font-medium">
-<a class="hover:text-blue-600 flex items-center gap-1" href="#" onclick="showHub(); return false;" role="button"><i aria-hidden="true" class="fas fa-chevron-left text-xs"></i> Back to Hub</a>
-<span class="text-gray-300">|</span>
-<span class="text-blue-600 font-bold">Generated Routine</span>
-</div>
-</div>
-</nav>
-<!-- Program Header -->
-<div class="bg-white border-b border-gray-200 py-4 px-4 shadow-sm">
-<div class="max-w-6xl mx-auto">
-<h2 id="prog-title">Your Personalized Workout Plan</h2>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-gray-100 pt-8 mt-2">
-<div class="stat-box">
-<span class="block text-blue-600 text-xs font-bold uppercase mb-1">Main Goal</span>
-<strong class="text-xl text-gray-800 block font-heading" id="prog-goal">--</strong>
-</div>
-<div class="stat-box">
-<span class="block text-blue-600 text-xs font-bold uppercase mb-1">Workout Type</span>
-<strong class="text-xl text-gray-800 block font-heading" id="prog-type">--</strong>
-</div>
-<div class="stat-box">
-<span class="block text-blue-600 text-xs font-bold uppercase mb-1">Experience Level</span>
-<strong class="text-xl text-gray-800 block font-heading" id="prog-level">--</strong>
-</div>
-<div class="stat-box">
-<span class="block text-blue-600 text-xs font-bold uppercase mb-1">Days Per Week</span>
-<strong class="text-xl text-gray-800 block font-heading" id="prog-days">--</strong>
-</div>
-</div>
-<!-- Relocated Start Workout CTA -->
-<div class="mt-4 flex flex-wrap gap-4 items-center">
-<button id="start-btn" class="bg-blue-600 hover:bg-blue-700 text-white py-4 px-6 rounded-lg font-bold uppercase text-sm tracking-wide transition-all flex items-center gap-2 anim-pulse" onclick="startSession()" aria-label="Start workout session">
-<i aria-hidden="true" class="fas fa-play"></i> Start Workout
+<div class="goalgrid">
+<button type="button" class="goalcard g-muscle" onclick="quickFind('muscle_gain')">
+<span class="ic"><i aria-hidden="true" class="fas fa-dumbbell"></i></span>
+<h3>Muscle Building</h3><span>250+ Routines</span><span class="go">Build my plan →</span>
 </button>
-<button class="bg-gray-800 hover:bg-gray-700 text-white py-4 px-6 rounded-lg font-bold uppercase text-sm tracking-wide transition-all flex items-center gap-2" onclick="copyRoutine()">
-<i aria-hidden="true" class="fas fa-copy"></i> Copy Routine
-                    </button>
+<button type="button" class="goalcard g-fat" onclick="quickFind('fat_loss')">
+<span class="ic"><i aria-hidden="true" class="fas fa-fire"></i></span>
+<h3>Fat Loss</h3><span>120+ Routines</span><span class="go">Build my plan →</span>
+</button>
+<button type="button" class="goalcard g-strength" onclick="quickFind('strength')">
+<span class="ic"><i aria-hidden="true" class="fas fa-weight-hanging"></i></span>
+<h3>Strength</h3><span>80+ Routines</span><span class="go">Build my plan →</span>
+</button>
+<button type="button" class="goalcard g-endurance" onclick="quickFind('endurance')">
+<span class="ic"><i aria-hidden="true" class="fas fa-running"></i></span>
+<h3>Endurance</h3><span>50+ Routines</span><span class="go">Build my plan →</span>
+</button>
 </div>
-<!-- Stats Dashboard -->
-<div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-gray-100 pt-6" id="stats-dashboard">
-<div class="bg-blue-50 rounded-lg p-4 text-center">
-<i aria-hidden="true" class="fas fa-list-ol text-blue-600 text-xl mb-1"></i>
-<span class="block text-2xl font-black text-gray-800" id="stat-total-ex">0</span>
-<span class="text-[10px] text-gray-600 uppercase font-bold">Total Exercises</span>
+</section>
+
+<section class="wrap4 sec4" aria-label="Live 3D exercise studio">
+<div class="sechead4">
+<span class="pill4"><span class="dot"></span>Live 3D · Voice Guided</span>
+<h2 style="margin-top:14px">See every move in live 3D</h2>
+<p>Your plan is built from the same 500-exercise library. Generate a plan, then tap any exercise in your list and the character performs it right beside your schedule — rotate it, zoom in, slow it down and hear the voice guide before your first set.</p>
 </div>
-<div class="bg-green-50 rounded-lg p-4 text-center">
-<i aria-hidden="true" class="fas fa-layer-group text-green-600 text-xl mb-1"></i>
-<span class="block text-2xl font-black text-gray-800" id="stat-total-sets">0</span>
-<span class="text-[10px] text-gray-500 uppercase font-bold">Total Sets</span>
+<div class="studio4" id="wp4-studio-home">
+<div class="stagewrap4" id="wp4-stagewrap">
+<div class="stage" id="stage"><div class="vp viewport" id="gt3d-viewport">
+<div id="gt3d-posterwrap"><img data-b64="assets/posters/barbell-back-squat.webp.b64" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Barbell Back Squat 3D animation poster" style="width:100%;height:100%;object-fit:cover;display:block">
+<button type="button" id="gt3d-load" class="gtbtn" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)">▶ Play live 3D</button></div>
+<div id="gt3d-loading" class="hidden" role="status">Loading 3D…</div>
+<div id="gt3d-fallback" class="hidden"><p id="gt3d-fallbackText"></p></div></div>
+<div class="controls">
+<button type="button" id="gt3d-play" aria-label="Play or pause">▶</button>
+<input type="range" id="gt3d-scrub" min="0" max="100" value="0" aria-label="Animation progress">
+<span id="gt3d-phase"></span><span id="gt3d-reps"></span>
+<button type="button" id="gt3d-s05">0.5×</button><button type="button" id="gt3d-s10">1×</button>
+<button type="button" id="gt3d-reset" aria-label="Reset view">Reset</button>
+<button type="button" id="gt3d-mute" aria-label="Sound on or off">🔇 Sound off</button>
+<button type="button" data-gt-fullscreen="#stage" aria-label="Fullscreen">⛶ Fullscreen</button>
+</div></div>
 </div>
-<div class="bg-orange-50 rounded-lg p-4 text-center">
-<i aria-hidden="true" class="fas fa-clock text-orange-500 text-xl mb-1"></i>
-<span class="block text-2xl font-black text-gray-800" id="stat-duration">0 min</span>
-<span class="text-[10px] text-gray-500 uppercase font-bold">Est. Duration</span>
-</div>
-<div class="bg-purple-50 rounded-lg p-4 text-center">
-<i aria-hidden="true" class="fas fa-fire-flame-curved text-purple-600 text-xl mb-1"></i>
-<span class="block text-2xl font-black text-gray-800" id="stat-difficulty">--</span>
-<span class="text-[10px] text-gray-500 uppercase font-bold">Difficulty</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Search Bar -->
-<div class="max-w-6xl mx-auto pt-8 px-4 no-print">
-<div class="relative">
-<i aria-hidden="true" class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-600"></i>
-<input aria-label="Search exercises across all days" class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-medium text-gray-700 bg-white shadow-sm transition-all" id="exercise-search" oninput="filterExercises(this.value)" placeholder="Search exercises across all days..." type="text">
+<div class="nowplay4" id="wp4-nowplay">
+<span class="eyebrow4">● Now in 3D</span>
+<h3 id="wp4-now-name" aria-live="polite">Barbell Back Squat</h3>
+<div class="meta4" id="wp4-now-meta"><span>Legs</span><span>4 sets × 6-8 reps</span></div>
+<p class="tip4" id="wp4-now-tip">Brace hard, sit between your heels and drive the floor away. Tap any exercise in your generated plan and it appears here in live 3D.</p>
+<a class="fullguide4" id="wp4-now-link" href="/exercises/barbell-back-squat.html">Open the full Barbell Back Squat guide <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
+<div class="previewchips4">
+<p>Preview popular moves</p>
+<div class="row">
+<button type="button" class="pchip4 on" data-pv="barbell-back-squat" data-pvname="Barbell Back Squat">Squat</button>
+<button type="button" class="pchip4" data-pv="barbell-bench-press-flat" data-pvname="Barbell Bench Press">Bench Press</button>
+<button type="button" class="pchip4" data-pv="conventional-deadlift" data-pvname="Deadlift">Deadlift</button>
+<button type="button" class="pchip4" data-pv="push-up" data-pvname="Push-Up">Push-Up</button>
+<button type="button" class="pchip4" data-pv="bicep-curl" data-pvname="Bicep Curl">Bicep Curl</button>
+<button type="button" class="pchip4" data-pv="lateral-raise" data-pvname="Lateral Raise">Lateral Raise</button>
+<button type="button" class="pchip4" data-pv="plank" data-pvname="Plank">Plank</button>
 </div>
 </div>
-<!-- Program Content -->
-<div class="max-w-6xl mx-auto py-8 px-4 grid grid-cols-1 lg:grid-cols-3 gap-10">
-<!-- Main Schedule -->
-<section aria-label="Workout Schedule" class="lg:col-span-2 space-y-10" id="schedule-container">
+</div>
+</div>
+</section>
+
+<section class="wrap4 sec4">
+<div class="sechead4">
+<h2>Select Equipment</h2>
+<p>Training with a full gym, or at home with little to no equipment? Pick your setup — the planner only uses exercises you can actually do.</p>
+</div>
+<div class="equipgrid">
+<button type="button" class="equipcard on" id="equip-gym" onclick="wp4SetLocation('gym')">
+<span class="ic" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)"><i aria-hidden="true" class="fas fa-dumbbell"></i></span>
+<span><h3>Gym Workout</h3><p>Barbells, cables, machines and dumbbells — the full exercise library.</p></span>
+<span class="tick"><i aria-hidden="true" class="fas fa-check"></i></span>
+</button>
+<button type="button" class="equipcard" id="equip-home" onclick="wp4SetLocation('home')">
+<span class="ic" style="background:linear-gradient(135deg,#00c896,#00e5b0)"><i aria-hidden="true" class="fas fa-home"></i></span>
+<span><h3>Home Workout</h3><p>Bodyweight and minimal-equipment moves you can do anywhere.</p></span>
+<span class="tick"><i aria-hidden="true" class="fas fa-check"></i></span>
+</button>
+</div>
+</section>
+
+<section class="wrap4 sec4" style="padding-bottom:10px">
+<div class="sechead4">
+<h2>Set Experience Level</h2>
+<p>Your recent plans live here — reopen a saved custom routine, or adapt last week with progressive overload.</p>
+</div>
+<div class="historygrid" id="history-grid">
+<!-- History items injected here -->
+<p class="histempty">No recent history found.</p>
+</div>
+</section>
+</div>
+
+<section aria-label="Generated Workout Routine" class="hidden" id="program-view">
+<div class="wrap4">
+<div class="proghead4">
+<nav aria-label="Breadcrumb" class="crumb4">
+<a href="#" onclick="showHub(); return false;" role="button"><i aria-hidden="true" class="fas fa-chevron-left"></i> Back to Hub</a>
+<span>|</span><span class="here">Generated Routine</span>
+</nav>
+<h2 id="prog-title">Your Personalized Workout Plan</h2>
+<div class="progmeta4">
+<div><span>Main Goal</span><strong id="prog-goal">--</strong></div>
+<div><span>Workout Type</span><strong id="prog-type">--</strong></div>
+<div><span>Experience Level</span><strong id="prog-level">--</strong></div>
+<div><span>Days Per Week</span><strong id="prog-days">--</strong></div>
+</div>
+<div class="progactions4">
+<button id="start-btn" class="btn4 start" onclick="startSession()" aria-label="Start workout session"><i aria-hidden="true" class="fas fa-play"></i> Start Workout</button>
+<button class="btn4" id="copy-btn" onclick="copyRoutine()"><i aria-hidden="true" class="fas fa-copy"></i> Copy Routine</button>
+<button class="btn4" onclick="showHub()"><i aria-hidden="true" class="fas fa-search"></i> New Search</button>
+</div>
+<div class="tiles4" id="stats-dashboard">
+<div class="tile4 t1"><i aria-hidden="true" class="fas fa-list-ol"></i><b id="stat-total-ex">0</b><span>Total Exercises</span></div>
+<div class="tile4 t2"><i aria-hidden="true" class="fas fa-layer-group"></i><b id="stat-total-sets">0</b><span>Total Sets</span></div>
+<div class="tile4 t3"><i aria-hidden="true" class="fas fa-clock"></i><b id="stat-duration">0 min</b><span>Est. Duration</span></div>
+<div class="tile4 t4"><i aria-hidden="true" class="fas fa-fire-flame-curved"></i><b id="stat-difficulty">--</b><span>Difficulty</span></div>
+</div>
+<div class="search4 no-print">
+<i aria-hidden="true" class="fas fa-search"></i>
+<input aria-label="Search exercises across all days" id="exercise-search" oninput="filterExercises(this.value)" placeholder="Search exercises across all days..." type="text">
+</div>
+</div>
+<div class="proglayout4">
+<section aria-label="Workout Schedule" id="schedule-container">
 <!-- Injected Content -->
 </section>
-<!-- Sidebar -->
-<aside aria-label="Routine Information" class="space-y-8 no-print">
-<div class="bg-white p-6 rounded shadow-sm border-t-4 border-blue-600">
-<h3 class="font-heading font-bold text-2xl text-gray-800 mb-4 pb-2 border-b border-gray-100 uppercase">
-                        Routine Info</h3>
-<ul class="space-y-4 text-sm text-gray-600">
-<li class="flex justify-between items-center border-b border-gray-50 pb-2">
-<span class="font-bold text-gray-500 uppercase text-xs">Target Gender</span>
-<strong class="text-gray-900 bg-gray-100 px-2 py-1 rounded" id="prog-gender">--</strong>
-</li>
-<li class="flex justify-between items-center border-b border-gray-50 pb-2">
-<span class="font-bold text-gray-500 uppercase text-xs">Author</span>
-<strong class="text-gray-900 bg-gray-100 px-2 py-1 rounded">GymTranning Editorial Team</strong>
-</li>
+<aside aria-label="Routine Information" class="rail4 no-print">
+<div class="railsticky4" id="wp4-rail-studio"><!-- live 3D studio moves here --></div>
+<div class="railcard4">
+<h3>Routine Info</h3>
+<ul>
+<li><span>Target Gender</span><b id="prog-gender">--</b></li>
+<li><span>Author</span><b>GymTranning Editorial Team</b></li>
 </ul>
-<div class="mt-6 space-y-2">
-<button class="w-full bg-gray-800 text-white py-3 rounded font-bold hover:bg-gray-700 transition uppercase text-sm tracking-wide" onclick="window.print()"><i aria-hidden="true" class="fas fa-print mr-2"></i> Print</button>
-<button class="w-full bg-white border-2 border-blue-600 text-blue-600 py-3 rounded font-bold hover:bg-blue-50 transition uppercase text-sm tracking-wide" onclick="showHub()"><i aria-hidden="true" class="fas fa-search mr-2"></i> New Search</button>
+<div class="stack">
+<button class="btn4" onclick="window.print()"><i aria-hidden="true" class="fas fa-print"></i> Print</button>
+<button class="btn4" onclick="showHub()"><i aria-hidden="true" class="fas fa-search"></i> New Search</button>
 </div>
 </div>
-<div class="bg-blue-50 p-6 rounded border border-blue-100 text-center">
-<i aria-hidden="true" class="fas fa-info-circle text-3xl text-blue-600 mb-3"></i>
-<h3 class="font-heading font-bold text-xl text-gray-800 mb-2 uppercase">Need Help?</h3>
-<p class="text-sm text-gray-600 mb-4">Not sure how to perform an exercise? Click the "Watch" button
-                        next to any movement to see a video demonstration.</p>
+<div class="railcard4 help4">
+<i aria-hidden="true" class="fas fa-cube"></i>
+<h3>Need Help?</h3>
+<p>Not sure how to perform an exercise? Tap the exercise — or its <strong style="color:#fff">3D</strong> button — and watch it performed in live 3D beside your plan. The <strong style="color:#fff">Video</strong> button opens the classic video demonstration.</p>
 </div>
-<!-- FAQ Section for SEO -->
-<div class="bg-white p-6 rounded shadow-sm border border-gray-200">
-<h3 class="font-heading font-bold text-lg text-gray-800 mb-4 uppercase"><i aria-hidden="true" class="fas fa-question-circle text-blue-600 mr-2"></i>FAQ</h3>
-<details class="mb-3">
-<summary class="text-sm font-bold text-gray-700 cursor-pointer hover:text-blue-600">How does the
-                            Workout Planner work?</summary>
-<p class="text-xs text-gray-500 mt-2 pl-2 border-l-2 border-blue-200">Choose your location,
-                            target type, goal, experience level, gender, and days per week. The planner generates a
-                            custom routine with video demonstrations.</p>
-</details>
-<details class="mb-3">
-<summary class="text-sm font-bold text-gray-700 cursor-pointer hover:text-blue-600">Can I
-                            customize the generated workout?</summary>
-<p class="text-xs text-gray-500 mt-2 pl-2 border-l-2 border-blue-200">Yes! Use the Customize
-                            button on each day to edit exercises. Sets, reps, add new exercises, or remove ones you
-                            don't want.</p>
+<div class="railcard4 faq4">
+<h3><i aria-hidden="true" class="fas fa-question-circle" style="color:var(--sky)"></i> FAQ</h3>
+<details>
+<summary>How does the Workout Planner work?</summary>
+<p>Choose your location, target type, goal, experience level, gender, and days per week. The planner generates a custom routine with video demonstrations.</p>
 </details>
 <details>
-<summary class="text-sm font-bold text-gray-700 cursor-pointer hover:text-blue-600">Are the
-                            routines free?</summary>
-<p class="text-xs text-gray-500 mt-2 pl-2 border-l-2 border-blue-200">Absolutely! All workout
-                            routines, video demos, and the planner tool are completely free.</p>
+<summary>Can I customize the generated workout?</summary>
+<p>Yes! Use the Customize button on each day to edit exercises. Sets, reps, add new exercises, or remove ones you don't want.</p>
+</details>
+<details>
+<summary>Are the routines free?</summary>
+<p>Absolutely! All workout routines, video demos, and the planner tool are completely free.</p>
 </details>
 </div>
 </aside>
-<!-- SEO Content Section -->
-<section class="max-w-7xl mx-auto px-4 py-12 md:py-16 text-gray-800 bg-white mt-10 rounded-2xl shadow-sm border border-gray-100">
+</div>
+</div>
+</section>
+
+<div class="wrap4">
+<section class="seo4">
 <h2>Comprehensive Guide to Custom Workout Routine Generator</h2>
-<p class="text-lg text-gray-600 mb-8 leading-relaxed">Finding the right gym plan can be overwhelming. With our free personalized workout routine generator, you don't have to guess. Whether you want to build muscle, lose body fat, or increase your strength, our free tool creates a specialized training plan designed specifically for your experience level and goals.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-<div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+<p>Finding the right gym plan can be overwhelming. With our free personalized workout routine generator, you don't have to guess. Whether you want to build muscle, lose body fat, or increase your strength, our free tool creates a specialized training plan designed specifically for your experience level and goals.</p>
+<div class="seo2col">
+<div class="seobox blue">
 <h2>How to Create a Custom Workout Routine</h2>
-<ol class="list-decimal list-inside text-gray-700 space-y-2">
+<ol>
 <li><strong>Select your location:</strong> Gym or Home workouts.</li>
 <li><strong>Choose your goal:</strong> Muscle building, fat loss, or strength.</li>
 <li><strong>Set your level:</strong> Beginner, Intermediate, or Advanced.</li>
@@ -895,9 +330,9 @@
 <li><strong>Click Generate:</strong> Instantly get your custom fitness plan with exercises, sets, and reps.</li>
 </ol>
 </div>
-<div class="bg-green-50 p-6 rounded-xl border border-green-100">
+<div class="seobox green">
 <h2>Key Benefits of a Structured Workout Plan</h2>
-<ul class="list-disc list-inside text-gray-700 space-y-2">
+<ul>
 <li><strong>Targeted Muscle Growth:</strong> Hit all muscle groups optimally without overtraining.</li>
 <li><strong>Time Efficiency:</strong> Know exactly what to do when you step into the gym.</li>
 <li><strong>Progressive Overload:</strong> Structured routines allow you to track your lifts and get stronger.</li>
@@ -906,2008 +341,157 @@
 </div>
 </div>
 <h2>Common Questions About Workout Planning</h2>
-<div class="space-y-4">
-<div class="p-5 border border-gray-200 rounded-lg">
-<h3 class="font-bold text-lg text-[#0564bd]">How does the online workout planner work?</h3>
-<p class="text-gray-600 mt-2">Choose your location, target type, goal, experience level, and gender. Set your days per week. The planner generates a custom routine with video demonstrations.</p>
+<div class="seoqa">
+<div>
+<h3>How does the online workout planner work?</h3>
+<p>Choose your location, target type, goal, experience level, and gender. Set your days per week. The planner generates a custom routine with video demonstrations.</p>
 </div>
-<div class="p-5 border border-gray-200 rounded-lg">
-<h3 class="font-bold text-lg text-[#0564bd]">Can I customize the generated workout plan?</h3>
-<p class="text-gray-600 mt-2">Yes! Use the Customize button on each day's workout to edit exercises, sets, and reps. Add new exercises or remove the ones you do not want.</p>
+<div>
+<h3>Can I customize the generated workout plan?</h3>
+<p>Yes! Use the Customize button on each day's workout to edit exercises, sets, and reps. Add new exercises or remove the ones you do not want.</p>
 </div>
-<div class="p-5 border border-gray-200 rounded-lg">
-<h3 class="font-bold text-lg text-[#0564bd]">Are the workout routines free?</h3>
-<p class="text-gray-600 mt-2">Absolutely! All workout routines, video demonstrations, and the planner tool are completely free to use.</p>
+<div>
+<h3>Are the workout routines free?</h3>
+<p>Absolutely! All workout routines, video demonstrations, and the planner tool are completely free to use.</p>
 </div>
 </div>
 </section>
-</div></section>
-<section id="related-tools-guides" style="margin: 40px 0; padding: 25px; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #00C9A7;">
-<p style="margin-top:0; color:#2D3748;">Related Fitness Tools &amp; Popular Guides</p>
-<p style="color:#4A5568; margin-bottom:15px;">Explore our suite of science-backed tools and popular training resources:</p>
-<ul style="display:flex; flex-wrap:wrap; gap:15px; list-style:none; padding:0;">
-<li><a href="/dietplanner.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-utensils" aria-hidden="true" style="margin-right:6px;"></i>Diet Generator</a></li>
-<li><a href="/caloriecalculator.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-calculator" aria-hidden="true" style="margin-right:6px;"></i>Calorie Calculator</a></li>
-<li><a href="/nutrition.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-apple-alt" aria-hidden="true" style="margin-right:6px;"></i>Nutrition Guide</a></li>
-<li><a href="blog.html" style="color:#0F766E; font-weight:bold; text-decoration:none;">📝 Fitness Blog</a></li>
-<li><a href="/about.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-info-circle" aria-hidden="true" style="margin-right:6px;"></i>About GymTranning</a></li>
-<li><a href="contact.html" style="color:#0F766E; font-weight:bold; text-decoration:none;">📧 Contact Us</a></li>
-<li><a href="/faq.html" style="color:#0F766E; font-weight:bold; text-decoration:none;"><i class="fas fa-question-circle" aria-hidden="true" style="margin-right:6px;"></i>Frequently Asked Questions</a></li>
-<li><a href="top-7-back-exercises-for-muscle-growth.html" style="color:#0F766E; font-weight:bold; text-decoration:none;">Top 7 Back Exercises for Muscle Growth</a></li>
-<li><a href="max-heart-rate.html" style="color:#0F766E; font-weight:bold; text-decoration:none;">Max Heart Rate Calculator</a></li>
-<li><a href="blog/beginner-gym-workout-plan-pakistan.html" style="color:#0F766E; font-weight:bold; text-decoration:none;">Beginner Gym Workout Plan Pakistan</a></li>
-<li><a href="blog/home-workout-plan-pakistan.html" style="color:#0F766E; font-weight:bold; text-decoration:none;">Home Workout Plan Pakistan</a></li>
-<li><a href="blog/ultimate-guide-recovery-part-59.html" style="color:#0F766E; font-weight:bold; text-decoration:none;">Identifying CNS Exhaustion: Signs &amp; Recovery Tips</a></li>
+
+<section id="related-tools-guides" class="related4">
+<p class="rt">Related Fitness Tools &amp; Popular Guides</p>
+<p>Explore our suite of science-backed tools and popular training resources:</p>
+<ul>
+<li><a href="/dietplanner.html"><i class="fas fa-utensils" aria-hidden="true"></i>Diet Generator</a></li>
+<li><a href="/caloriecalculator.html"><i class="fas fa-calculator" aria-hidden="true"></i>Calorie Calculator</a></li>
+<li><a href="/nutrition.html"><i class="fas fa-apple-alt" aria-hidden="true"></i>Nutrition Guide</a></li>
+<li><a href="/blog.html">📝 Fitness Blog</a></li>
+<li><a href="/about.html"><i class="fas fa-info-circle" aria-hidden="true"></i>About GymTranning</a></li>
+<li><a href="/contact.html">📧 Contact Us</a></li>
+<li><a href="/faq.html"><i class="fas fa-question-circle" aria-hidden="true"></i>Frequently Asked Questions</a></li>
+<li><a href="/top-7-back-exercises-for-muscle-growth.html">Top 7 Back Exercises for Muscle Growth</a></li>
+<li><a href="/max-heart-rate.html">Max Heart Rate Calculator</a></li>
+<li><a href="/blog/beginner-gym-workout-plan-pakistan.html">Beginner Gym Workout Plan Pakistan</a></li>
+<li><a href="/blog/home-workout-plan-pakistan.html">Home Workout Plan Pakistan</a></li>
+<li><a href="/blog/ultimate-guide-recovery-part-59.html">Identifying CNS Exhaustion: Signs &amp; Recovery Tips</a></li>
 </ul>
-<p style="color:#4a5568; font-size:0.78rem; margin-top:12px; border-top:1px solid #e2e8f0; padding-top:12px;">
+<h4>More training angles</h4>
+<ul>
+<li><a href="/blog/ultimate-guide-strength-training-part-14.html">Mastering squat technique</a></li>
+<li><a href="/blog/leg-day-masterclass.html">Leg day masterclass: deep squatting</a></li>
+<li><a href="/blog/science-based-bicep-growth.html">Science-based bicep growth</a></li>
+<li><a href="/blog/complete-chest-development.html">Complete chest development</a></li>
+<li><a href="/blog/mastering-the-bench-press.html">Mastering the bench press</a></li>
+<li><a href="/blog/progressive-overload-guide.html">Progressive overload guide</a></li>
+<li><a href="/blog/ultimate-guide-cardio-part-11.html">Cardio training guide</a></li>
+<li><a href="/blog/kegel-exercises-complete-guide.html">Kegel exercises complete guide</a></li>
+<li><a href="/blog/ultimate-guide-home-workouts-part-12.html">Home workouts guide</a></li>
+<li><a href="/blog/overcoming-training-plateau.html">Overcoming a training plateau</a></li>
+<li><a href="/blog/ultimate-guide-mindset-part-88.html">Building a training routine that sticks</a></li>
+<li><a href="/top-5-bicep-exercises-for-muscle-growth.html">Top 5 bicep exercises for muscle growth</a></li>
+</ul>
+<p class="pol">
 <strong>Policies:</strong>
-<a href="privacy.html" style="color:#0F766E;">Privacy Policy</a> ·
-<a href="editorial-policy.html" style="color:#0F766E;">Editorial Policy</a> ·
-<a href="affiliate-disclosure.html" style="color:#0F766E;">Affiliate Disclosure</a> ·
-<a href="medical_disclaimer.html" style="color:#0F766E;">Medical Disclaimer</a>
-<br><span style="color:#4a5568; font-size:0.72rem;">Last Updated: July 28, 2026 | <a href="blog/author-gymtranning-editorial-team.html">GymTranning Editorial Team</a></span>
+<a href="/privacy.html">Privacy Policy</a> ·
+<a href="/editorial-policy.html">Editorial Policy</a> ·
+<a href="/affiliate-disclosure.html">Affiliate Disclosure</a> ·
+<a href="/medical_disclaimer.html">Medical Disclaimer</a>
+<br><span>Last Updated: July 28, 2026 | <a href="/blog/author-gymtranning-editorial-team.html">GymTranning Editorial Team</a></span>
 </p>
-
-<div style="margin-top:25px;">
-<h4 style="margin:0 0 10px;color:#2D3748;">More training angles</h4>
-<ul style="display:flex; flex-wrap:wrap; gap:15px; list-style:none; padding:0;">
-<li><a href="blog/ultimate-guide-strength-training-part-14.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">Mastering squat technique</a></li>
-<li><a href="blog/leg-day-masterclass.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">Leg day masterclass: deep squatting</a></li>
-<li><a href="blog/science-based-bicep-growth.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">Science-based bicep growth</a></li>
-<li><a href="blog/complete-chest-development.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">Complete chest development</a></li>
-<li><a href="blog/mastering-the-bench-press.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">Mastering the bench press</a></li>
-<li><a href="blog/progressive-overload-guide.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">Progressive overload guide</a></li>
-<li><a href="blog/ultimate-guide-cardio-part-11.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">Cardio training guide</a></li>
-<li><a href="blog/kegel-exercises-complete-guide.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">Kegel exercises complete guide</a></li>
-<li><a href="blog/ultimate-guide-home-workouts-part-12.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">Home workouts guide</a></li>
-<li><a href="blog/overcoming-training-plateau.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">Overcoming a training plateau</a></li>
-<li><a href="blog/ultimate-guide-mindset-part-88.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">Building a training routine that sticks</a></li>
-<li><a href="top-5-bicep-exercises-for-muscle-growth.html" style="color:#0f766e; font-weight:bold; text-decoration:none;">Top 5 bicep exercises for muscle growth</a></li>
-</ul>
-</div>
 </section>
+</div>
+</div>
 </main>
-<!-- Active Session Controls (Hidden Default) -->
-<div class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-40 hidden transform translate-y-full transition-transform duration-300 no-print" id="active-session-panel">
-<div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-<div class="flex items-center gap-4">
-<div class="text-center">
-<span class="block text-[10px] text-gray-600 uppercase font-bold tracking-wider">Rest Timer</span>
-<span class="text-2xl font-black text-gray-800 font-heading leading-none" id="timer-display">00:00</span>
+<div class="wp4-session hidden translate-y-full no-print" id="active-session-panel">
+<div class="in">
+<div class="timer"><small>Rest Timer</small><b id="timer-display">00:00</b></div>
+<div class="tbtns">
+<button onclick="startTimer(30)" aria-label="Add 30 seconds to timer">+30s</button>
+<button onclick="startTimer(60)" aria-label="Add 60 seconds to timer">+60s</button>
+<button class="stop" onclick="resetTimer()" aria-label="Reset timer"><i aria-hidden="true" class="fas fa-stop"></i></button>
 </div>
-<div class="flex gap-2">
-<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold py-2 px-3 rounded" onclick="startTimer(30)" aria-label="Add 30 seconds to timer">+30s</button>
-<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold py-2 px-3 rounded" onclick="startTimer(60)" aria-label="Add 60 seconds to timer">+60s</button>
-<button class="text-red-500 hover:text-red-700 text-xs font-bold px-2" onclick="resetTimer()" aria-label="Reset timer"><i aria-hidden="true" class="fas fa-stop"></i></button>
+<div class="prog">
+<div class="row"><span>Session Progress</span><span id="progress-text">0%</span></div>
+<div class="bar"><div id="progress-bar"></div></div>
 </div>
-</div>
-<div class="hidden md:flex flex-1 mx-8 flex-col justify-center">
-<div class="flex justify-between text-xs text-gray-500 mb-1 font-bold uppercase">
-<span>Session Progress</span>
-<span id="progress-text">0%</span>
-</div>
-<div class="w-full bg-gray-200 rounded-full h-2.5">
-<div class="bg-blue-600 h-2.5 rounded-full transition-all duration-500" id="progress-bar" style="width: 0%"></div>
+<button class="endbtn" onclick="endSession()">End</button>
 </div>
 </div>
-<button class="bg-red-600 hover:bg-red-700 text-white text-sm font-bold py-2 px-6 rounded uppercase tracking-wide" onclick="endSession()">End</button>
-</div>
-</div>
-<!-- Modal for Muscle Details -->
-<div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4" id="exercise-modal">
-<div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
-<button class="absolute top-4 right-4 text-gray-600 hover:text-gray-600" onclick="closeModal()" aria-label="Close modal"><i aria-hidden="true" class="fas fa-times text-xl"></i></button>
+<div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="wp4-modal hidden" id="exercise-modal">
+<div class="box">
+<button class="close" onclick="closeModal()" aria-label="Close modal"><i aria-hidden="true" class="fas fa-times"></i></button>
 <h2 id="modal-title">Exercise Details</h2>
-<span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-bold uppercase mb-4 inline-block" id="modal-muscle">Muscle
-                Group</span>
-<p class="text-gray-600 leading-relaxed mb-4" id="modal-tip">Exercise tip goes here...</p>
-<div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
-<p class="text-sm text-yellow-700 font-bold">💡 Pro Tip:</p>
-<p class="text-sm text-yellow-600">Focus on the mind-muscle connection and control the eccentric
-                    (negative) portion of the lift.</p>
+<span class="muscle" id="modal-muscle">Muscle Group</span>
+<p class="tip" id="modal-tip">Exercise tip goes here...</p>
+<div class="protip">
+<b>💡 Pro Tip:</b>
+<p>Focus on the mind-muscle connection and control the eccentric (negative) portion of the lift.</p>
 </div>
 </div>
 </div>
-<div id="footer-container"><noscript><nav aria-label="Footer links" style="padding:1rem;text-align:center;"><a href="/about.html">About</a> | <a href="/contact.html">Contact</a> | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms_of_service.html">Terms of Service</a> | <a href="/resources.html">Resources</a> | <a href="/sitemap.html">Site Map</a></nav></noscript></div>
-<script defer="" src="layout.js"></script>
-<script>
-        // --- Data & Logic ---
-        const slider = document.getElementById('days-slider');
-        const display = document.getElementById('days-display');
-        slider.oninput = () => display.textContent = `${slider.value} Days`;
 
-        const exerciseDB = {
-    "gym": {
-        "chest": [
-            {
-                "name": "Barbell Bench Press",
-                "sets": 4,
-                "reps": "6-8",
-                "tip": "Retract scapula, feet planted. Heavy compound movement.",
-                "localPath": "downloads/gym-workouts/Chest/Complete Chest Workout.mp4"
-            },
-            {
-                "name": "Incline Dumbbell Press",
-                "sets": 3,
-                "reps": "8-10",
-                "tip": "Target upper pecs. 30-45 degree incline.",
-                "localPath": "downloads/gym-workouts/Chest/Chest and Triceps Combo.mp4"
-            },
-            {
-                "name": "Cable Flyes",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Constant tension. Squeeze at the center.",
-                "localPath": "downloads/gym-workouts/Chest/Advanced Chest Techniques.mp4"
-            },
-            {
-                "name": "Dips (Chest)",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Lean forward to engage pecs.",
-            },
-            {
-                "name": "Decline Bench Press",
-                "sets": 3,
-                "reps": "8-10",
-                "tip": "Target lower chest fibers.",
-                "localPath": "downloads/gym-workouts/Chest/Decline Bench Techniques.mp4"
-            },
-        ],
-        "back": [
-            {
-                "name": "Deadlifts",
-                "sets": 4,
-                "reps": "5-7",
-                "tip": "Neutral spine. Drive through heels.",
-                "localPath": "downloads/gym-workouts/Legs/Barbell Deadlift Mastery.mp4"
-            },
-            {
-                "name": "Bent Over Barbell Rows",
-                "sets": 4,
-                "reps": "8-10",
-                "tip": "Pull to lower stomach. Squeeze lats.",
-                "localPath": "downloads/gym-workouts/Back/How to avoid back injuries.mp4"
-            },
-            {
-                "name": "Lat Pulldowns",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Drive elbows down. Wide grip.",
-                "localPath": "downloads/gym-workouts/Back/Master the lat pulldown.mp4"
-            },
-            {
-                "name": "Seated Cable Rows",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Keep torso still. Pull with back.",
-                "localPath": "downloads/gym-workouts/Back/Improve your posture with these exercises.mp4"
-            },
-            {
-                "name": "Pull-ups",
-                "sets": 3,
-                "reps": "Failure",
-                "tip": "Full ROM. Chin over bar. Dead hang.",
-                "localPath": "downloads/gym-workouts/Back/Back workout for endurance.mp4"
-            },
-            {
-                "name": "Face Pulls",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Target rear delts and traps.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0238.mp4"
-            },
-            {
-                "name": "T-Bar Rows",
-                "sets": 3,
-                "reps": "8-10",
-                "tip": "Mid-back thickness builder.",
-                "localPath": "downloads/gym-workouts/Back/Advanced back isolation exercises.mp4"
-            },
-            {
-                "name": "Single Arm DB Row",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Unilateral work. Full stretch at bottom.",
-                "localPath": "animated-videos/Calve/4.mp4"
-            }
-        ],
-        "legs": [
-            {
-                "name": "Barbell Back Squat",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "The king of all leg exercises — build quad, hamstring and glute mass with the classic barbell back squat.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0256.mp4"
-            },
-            {
-                "name": "Leg Press Machine",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Load up the leg press to target quads with reduced spinal load — perfect for quad isolation and volume.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0255.mp4"
-            },
-            {
-                "name": "Walking Lunges",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Improve single-leg strength, balance and glute activation with weighted walking lunges.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0259.mp4"
-            },
-            {
-                "name": "Leg Curl — Hamstring Focus",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Isolate and develop the hamstrings with controlled leg curls on the machine for balanced leg development.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0254.mp4"
-            },
-            {
-                "name": "Leg Extension — Quad Isolation",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Finish off your quads with leg extensions to achieve full quad development and muscle definition.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0253.mp4"
-            },
-        ],
-        "glutes": [
-            {
-                "name": "Cable Kickbacks",
-                "sets": 3,
-                "reps": "12-15 each",
-                "tip": "Keep the torso still and kick back under control for a full glute contraction.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0349.mp4"
-            },
-        ],
-        "calves": [
-        ],
-        "shoulders": [
-            {
-                "name": "Overhead Barbell Press",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "The foundational shoulder movement — press a barbell overhead to build overall shoulder mass and strength.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0222.mp4"
-            },
-            {
-                "name": "Dumbbell Shoulder Press",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Build equal shoulder strength and improve stability with dumbbell presses that allow natural joint movement.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0225.mp4"
-            },
-            {
-                "name": "Lateral Raises — Side Delts",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Isolate the lateral deltoid head to create wide, capped shoulders with controlled lateral raises.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0224.mp4"
-            },
-            {
-                "name": "Front Raises — Anterior Delt",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Target the front (anterior) deltoid for complete shoulder development and pressing strength.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0229.mp4"
-            },
-            {
-                "name": "Bent-Over Rear Delt Fly",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Hit the often-neglected rear deltoids for balanced shoulders and improved posture.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0233.mp4"
-            },
-            {
-                "name": "Arnold Press",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Use this classic rotational press to hit all three heads of the deltoid in one powerful movement.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0225.mp4"
-            },
-            {
-                "name": "Cable Lateral Raise",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Achieve constant tension on the side delts throughout the full range of motion with cable lateral raises.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0237.mp4"
-            },
-            {
-                "name": "Face Pulls — Rear Delt & Rotator Cuff",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Strengthen rear delts and rotator cuff with face pulls — essential for shoulder health and injury prevention.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0238.mp4"
-            },
-            {
-                "name": "Plate Front Raise",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Add variety to front delt training with plate front raises for enhanced mind-muscle connection.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0229.mp4"
-            },
-            {
-                "name": "Cable Front Raise",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Constant tension cable front raise to fully activate the anterior deltoid for size and strength.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0239.mp4"
-            },
-            {
-                "name": "Single-Arm Cable Lateral",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Single-arm cable lateral raises for improved muscle symmetry and unilateral side delt development.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0237.mp4"
-            },
-            {
-                "name": "DB Bent-Over Reverse Fly",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Target rear delts and upper back simultaneously for improved shoulder balance and aesthetics.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0233.mp4"
-            },
-            {
-                "name": "Shoulder Width Superset",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Superset lateral raises with overhead press for maximum side delt pump and width gains.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0244.mp4"
-            },
-            {
-                "name": "Cable Y-Raise — Lower Trap & Rear Delt",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Strengthen lower traps and rear delts with the Y-raise for improved scapular health and posture.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0245.mp4"
-            },
-            {
-                "name": "Band Pull-Aparts",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Use resistance bands to activate and strengthen rear delts and rotator cuff muscles efficiently.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0246.mp4"
-            },
-            {
-                "name": "Shoulder Finisher — Drop Set",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Finish your shoulder workout with a brutal drop set of lateral raises for maximum muscle fatigue and growth.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0252.mp4"
-            },
-        ],
-        "biceps": [
-            {
-                "name": "Dumbbell Curls",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Supinate at top for peak contraction.",
-                "localPath": "downloads/gym-workouts/Biceps/Biceps Blast for Bigger Arms.mp4"
-            },
-            {
-                "name": "Hammer Curls",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Neutral grip targets brachialis.",
-                "localPath": "downloads/gym-workouts/Biceps/Biceps Curl Strength Variations.mp4"
-            },
-            {
-                "name": "Cable Bicep Curls",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Constant tension. Peak squeeze.",
-                "localPath": "downloads/gym-workouts/Biceps/Cable Biceps Routine for Peak Contraction.mp4"
-            },
-            {
-                "name": "Concentration Curls",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Arm braced. Pure isolation.",
-                "localPath": "downloads/gym-workouts/Biceps/Dumbbell Curl Drop Set Challenge.mp4"
-            }
-        ],
-        "triceps": [
-            {
-                "name": "Close-Grip Bench Press",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Overload the triceps with the close-grip bench press — the best compound movement for triceps mass.",
-                "localPath": "downloads/gym-workouts/Biceps/Barbell Biceps Power Set.mp4"
-            },
-            {
-                "name": "Tricep Pushdown — Cable",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Isolate all three tricep heads with cable pushdowns using strict form and a full range of motion.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0190.mp4"
-            },
-            {
-                "name": "Overhead Tricep Extension",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Stretch and strengthen the long head of the tricep with overhead extensions for complete arm development.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0186.mp4"
-            },
-            {
-                "name": "Skull Crushers (EZ Bar)",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Build tricep mass and strength with skull crushers — a classic mass builder for the tricep long head.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0189.mp4"
-            },
-            {
-                "name": "Rope Pushdown",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Achieve maximum tricep peak contraction with the rope pushdown and thumbs-down finish position.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0191.mp4"
-            },
-            {
-                "name": "Dips — Tricep Focus",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Use parallel bar dips with upright torso to target the triceps for serious size and pushing strength.",
-            },
-            {
-                "name": "Kickbacks — Tricep Isolation",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Fully contract the tricep at the top of each rep with dumbbell kickbacks for shape and definition.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0195.mp4"
-            },
-            {
-                "name": "Single-Arm Overhead Extension",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Address tricep muscle imbalances and maximize long head stretch with unilateral overhead extensions.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0187.mp4"
-            },
-            {
-                "name": "Scapular Retraction Drill",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Activate and strengthen the scapular stabilizers — essential for healthy shoulders and proper posture.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0192.mp4"
-            },
-            {
-                "name": "Serratus & Scapular Push-Up",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Build serratus anterior strength and improve scapular winging with targeted push-up variations.",
-                "localPath": "downloads/home-workouts/Back/Home Scapular Strength.mp4"
-            },
-            {
-                "name": "Tricep Superset — Mass Builder",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Combine pushdowns with overhead extensions in a superset for maximum tricep volume and pump.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0194.mp4"
-            },
-            {
-                "name": "Tricep Finisher — Burnout Set",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "End your arm day with a high-rep tricep burnout to fully exhaust the muscle for maximum growth stimulus.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0195.mp4"
-            }
-        ],
-        "abs": [
-            {
-                "name": "Hanging Leg Raises",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "No swinging. Controlled movement.",
-                "localPath": "animated-videos/Abs/6.mp4"
-            },
-            {
-                "name": "Cable Crunches",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Kneel down. Round your spine.",
-                "localPath": "animated-videos/Abs/11.mp4"
-            },
-            {
-                "name": "Plank",
-                "sets": 3,
-                "reps": "60 sec",
-                "tip": "Straight line head to heels.",
-                "localPath": "downloads/home-workouts/shoulders/MVI_0303.mp4"
-            },
-        ],
-        "warmup": [
-            {
-                "name": "Dynamic Stretching",
-                "sets": 1,
-                "reps": "5 min",
-                "tip": "Full body warmup before workout.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0341.mp4"
-            },
-            {
-                "name": "Joint Mobility Routine",
-                "sets": 1,
-                "reps": "5 min",
-                "tip": "Ankles, hips, shoulders, wrists.",
-                "localPath": "downloads/gym-workouts/Stretching/Core Mobility and Stretch.mp4"
-            },
-            {
-                "name": "Resistance Band Warmup",
-                "sets": 1,
-                "reps": "5 min",
-                "tip": "Activate muscles before lifting.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0246.mp4"
-            },
-            {
-                "name": "Squat Prep Warmup",
-                "sets": 1,
-                "reps": "5 min",
-                "tip": "Hip and ankle mobility for squats.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0341.mp4"
-            }
-        ],
-        "stretch": [
-            {
-                "name": "Core Mobility & Stretch",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Target your spine and core with deep mobility movements that improve posture and reduce lower back tension.",
-                "localPath": "downloads/gym-workouts/Stretching/Core Mobility and Stretch.mp4"
-            },
-            {
-                "name": "Hip & Ankle Mobility",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Open up tight hips and improve ankle flexibility — essential for squats, deadlifts and athletic performance.",
-                "localPath": "downloads/gym-workouts/Stretching/Hip and Ankle Mobility.mp4"
-            },
-            {
-                "name": "Hamstring & Lower Back Stretch",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Deep stretch for hamstrings and lower back to relieve tension and improve flexibility.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0352.mp4"
-            },
-            {
-                "name": "Quad & Hip Flexor Stretch",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Lengthen tight quads and hip flexors — crucial for athletes who sit for long periods.",
-                "localPath": "animated-videos/Calve/2.mp4"
-            },
-            {
-                "name": "Thoracic Spine Mobility",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Improve thoracic spine rotation and extension for a healthier, more mobile upper back.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0364.mp4"
-            },
-            {
-                "name": "Glute & Piriformis Stretch",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Release tension in the glutes and piriformis muscle to reduce hip tightness and sciatic pain.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0353.mp4"
-            },
-            {
-                "name": "Calf & Achilles Stretch",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Stretch the calves and Achilles tendon to prevent tightness and improve lower leg mobility.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0361.mp4"
-            },
-            {
-                "name": "Lat & Side Body Stretch",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Elongate the lats and stretch the side body for improved pull day recovery and overhead mobility.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0357.mp4"
-            },
-            {
-                "name": "Adductor & Groin Stretch",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Open up the inner thighs and groin — vital for leg day recovery and squat depth.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0345.mp4"
-            },
-            {
-                "name": "Spinal Decompression Stretch",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Decompress the spine with gentle traction movements to relieve pressure after heavy compound lifts.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0362.mp4"
-            },
-            {
-                "name": "Wrist & Forearm Flexibility",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Improve wrist mobility and forearm flexibility — essential for bench press and overhead movements.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0365.mp4"
-            },
-            {
-                "name": "Active Recovery Flow",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "A gentle active recovery stretch routine to keep blood flowing and muscles supple on rest days.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0366.mp4"
-            },
-            {
-                "name": "Morning Flex Routine",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Start your day right with this morning flexibility routine that loosens stiff muscles and energizes your body.",
-                "localPath": "downloads/gym-workouts/Stretching/Morning Flex Routine.mp4"
-            },
-            {
-                "name": "Post-Workout Cool Down",
-                "sets": 1,
-                "reps": "5-10 min",
-                "tip": "Reduce muscle soreness and improve recovery with this complete cool down stretch after your workout.",
-                "localPath": "downloads/gym-workouts/Stretching/Post-Workout Cool Down.mp4"
-            }
-        ],
-        "kalai": [
-            {
-                "name": "Wrist Curls & Reverse Curls",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Build wrist flexor and extensor strength with controlled curls using a barbell or dumbbell.",
-                "localPath": "downloads/gym-workouts/kalai/MVI_0202.mp4"
-            },
-            {
-                "name": "Forearm Pronation & Supination",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Improve forearm rotation strength and stability — key for better grip on pulling and pushing movements.",
-                "localPath": "downloads/gym-workouts/kalai/MVI_0203.mp4"
-            },
-            {
-                "name": "Grip Strength & Wrist Stability",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Develop crushing grip strength and wrist stability for deadlifts, rows, and all pulling exercises.",
-                "localPath": "downloads/gym-workouts/kalai/MVI_0204.mp4"
-            },
-            {
-                "name": "Reverse Barbell Curls",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Overhand-grip curls hit the brachioradialis and forearm extensors.",
-                "localPath": "downloads/gym-workouts/kalai/MVI_0203.mp4"
-            }
-        ]
-    },
-    "home": {
-        "chest": [
-            {
-                "name": "Standard Pushups",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Classic chest builder. Core tight.",
-                "localPath": "downloads/gym-workouts/Chest/Bodyweight Chest Workout.mp4"
-            },
-            {
-                "name": "Decline Pushups",
-                "sets": 3,
-                "reps": "10-15",
-                "tip": "Feet elevated. Target upper chest.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0346.mp4"
-            },
-            {
-                "name": "Incline Pushups",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Hands elevated. Lower chest focus.",
-                "localPath": "downloads/home-workouts/shoulders/MVI_0306.mp4"
-            },
-        ],
-        "back": [
-            {
-                "name": "Superman Hold",
-                "sets": 3,
-                "reps": "15",
-                "tip": "Lower back and spinal erectors.",
-                "localPath": "downloads/gym-workouts/Stretching/Morning Flex Routine.mp4"
-            },
-            {
-                "name": "Back Extensions",
-                "sets": 3,
-                "reps": "15",
-                "tip": "Floor version. Spinal erectors.",
-                "localPath": "downloads/gym-workouts/Stretching/Morning Flex Routine.mp4"
-            },
-            {
-                "name": "Scapular Pushups",
-                "sets": 3,
-                "reps": "15",
-                "tip": "Shoulder blade protraction only.",
-                "localPath": "downloads/home-workouts/Back/Home Scapular Strength.mp4"
-            },
-            {
-                "name": "Bird Dog",
-                "sets": 3,
-                "reps": "12 each",
-                "tip": "Opposite arm/leg extend. Core stability.",
-                "localPath": "downloads/home-workouts/shoulders/MVI_0304.mp4"
-            },
-            {
-                "name": "Prone Cobra",
-                "sets": 3,
-                "reps": "12",
-                "tip": "Lift chest off floor. Hold briefly.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0362.mp4"
-            }
-        ],
-        "legs": [
-            {
-                "name": "Bodyweight Squats",
-                "sets": 3,
-                "reps": "20-25",
-                "tip": "Feet shoulder width. Deep squat.",
-                "localPath": "animated-videos/Legs/2.mp4"
-            },
-            {
-                "name": "Jump Squats",
-                "sets": 3,
-                "reps": "15",
-                "tip": "Explosive power. Land softly.",
-                "localPath": "animated-videos/Legs/1.mp4"
-            },
-        ],
-        "shoulders": [
-            {
-                "name": "Dumbbell Lateral Raise",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Isolate the side deltoids at home with controlled lateral raises for wider, capped shoulders.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0224.mp4"
-            },
-            {
-                "name": "Dumbbell Shoulder Press",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Build overall shoulder mass and strength with seated or standing dumbbell shoulder press at home.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0225.mp4"
-            },
-            {
-                "name": "Front Raise — Anterior Delt",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Target the front deltoid head with dumbbell front raises for complete shoulder development.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0229.mp4"
-            },
-            {
-                "name": "Bent-Over Rear Delt Fly",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Hit the rear deltoids at home with bent-over flies for balanced, injury-resistant shoulders.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0233.mp4"
-            },
-            {
-                "name": "Arnold Press at Home",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Rotate through all three deltoid heads with the Arnold press using dumbbells at home.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0225.mp4"
-            },
-            {
-                "name": "Band Pull-Aparts",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Use a resistance band to strengthen rear delts and improve shoulder health and posture.",
-                "localPath": "downloads/gym-workouts/shoulder/MVI_0246.mp4"
-            },
-            {
-                "name": "Shoulder Burnout Superset",
-                "sets": 3,
-                "reps": "10-12",
-                "tip": "Finish your home shoulder workout with a superset burnout — lateral raises + front raise combo.",
-                "localPath": "downloads/home-workouts/shoulders/MVI_0306.mp4"
-            }
-        ],
-        "arms": [
-            {
-                "name": "Tricep Dips (Chair)",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Elbows close to body.",
-                "localPath": "animated-videos/Arm/2.mp4"
-            },
-            {
-                "name": "Bicep Curls (Bands/Weights)",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Isolate. No swinging.",
-                "localPath": "downloads/gym-workouts/Biceps/Biceps Blast for Bigger Arms.mp4"
-            },
-            {
-                "name": "Tricep Kickbacks",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Full extension. Squeeze triceps.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0195.mp4"
-            },
-            {
-                "name": "Close Grip Pushups",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Hands narrow. Tricep emphasis.",
-                "localPath": "downloads/home-workouts/Arm/Arm Blaster Routine.mp4"
-            },
-            {
-                "name": "Hammer Curls",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Neutral grip. Brachialis focus.",
-                "localPath": "downloads/gym-workouts/Biceps/Biceps Curl Strength Variations.mp4"
-            },
-            {
-                "name": "Bench Dips",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Feet on floor for easier. Elevated for harder.",
-                "localPath": "animated-videos/Arm/2.mp4"
-            },
-            {
-                "name": "Inchworms",
-                "sets": 3,
-                "reps": "10",
-                "tip": "Walk hands out to plank, then back.",
-                "localPath": "downloads/home-workouts/Arm/Isolation Exercises for Arms.mp4"
-            }
-        ],
-        "biceps": [
-            {
-                "name": "Alternating Dumbbell Curls",
-                "sets": 3,
-                "reps": "10-12 each",
-                "tip": "Strict curls: elbows pinned, full range, squeeze at the top.",
-                "localPath": "downloads/gym-workouts/Biceps/Biceps Blast for Bigger Arms.mp4"
-            },
-            {
-                "name": "Concentration Curls",
-                "sets": 3,
-                "reps": "12-15 each",
-                "tip": "Elbow braced on the inner thigh for strict, isolated bicep work.",
-                "localPath": "downloads/gym-workouts/Biceps/Dumbbell Curl Drop Set Challenge.mp4"
-            },
-        ],
-        "abs": [
-            {
-                "name": "Bicycle Crunches",
-                "sets": 3,
-                "reps": "20",
-                "tip": "Rotate torso. Controlled pace.",
-                "localPath": "animated-videos/Abs/7.mp4"
-            },
-            {
-                "name": "Leg Raises",
-                "sets": 3,
-                "reps": "15",
-                "tip": "Lower back pressed to floor.",
-                "localPath": "animated-videos/Abs/1.mp4"
-            },
-            {
-                "name": "Plank Hold",
-                "sets": 3,
-                "reps": "60 sec",
-                "tip": "Static hold. Straight line.",
-                "localPath": "downloads/home-workouts/shoulders/MVI_0303.mp4"
-            },
-            {
-                "name": "Mountain Climbers",
-                "sets": 3,
-                "reps": "30 sec",
-                "tip": "Fast feet. Upper body stable.",
-                "localPath": "animated-videos/Abs/8.mp4"
-            },
-            {
-                "name": "Reverse Crunches",
-                "sets": 3,
-                "reps": "15",
-                "tip": "Knees to chest. Lower abs focus.",
-                "localPath": "downloads/home-workouts/Abs/7 Min Abs Workout.mp4"
-            },
-            {
-                "name": "Flutter Kicks",
-                "sets": 3,
-                "reps": "30 sec",
-                "tip": "Small rapid kicks. Lower abs.",
-                "localPath": "downloads/home-workouts/Abs/7 Min Abs Workout.mp4"
-            },
-        ],
-        "glutes": [
-            {
-                "name": "Donkey Kicks",
-                "sets": 3,
-                "reps": "15 each",
-                "tip": "Tabletop position. Push heel up.",
-                "localPath": "downloads/gym-workouts/Stretching/MVI_0349.mp4"
-            },
-            {
-                "name": "Sumo Squats",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Wide stance. Glutes and inner thighs.",
-                "localPath": "downloads/home-workouts/Butt/Glute Pump in 15 No Gear Needed.mp4"
-            },
-        ],
-        "calves": [
-            {
-                "name": "Ankle Mobility Drill",
-                "sets": 2,
-                "reps": "10 each",
-                "tip": "Improve ankle dorsiflexion.",
-                "localPath": "downloads/gym-workouts/Stretching/Hip and Ankle Mobility.mp4"
-            }
-        ],
-        "warmup": [
-            {
-                "name": "Full Body Dynamic Warm-Up",
-                "sets": 1,
-                "reps": "5 min",
-                "tip": "Get your whole body moving with this dynamic warm-up — perfect before any home workout session.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0341.mp4"
-            },
-            {
-                "name": "Joint Mobility Warm-Up",
-                "sets": 1,
-                "reps": "5 min",
-                "tip": "Lubricate every joint from neck to ankles with this joint circulation warm-up routine.",
-                "localPath": "downloads/gym-workouts/Stretching/Core Mobility and Stretch.mp4"
-            },
-            {
-                "name": "Cardio Activation Warm-Up",
-                "sets": 1,
-                "reps": "5 min",
-                "tip": "Raise your heart rate and body temperature with this light cardio warm-up before high intensity training.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0344.mp4"
-            },
-            {
-                "name": "Hip & Leg Activation",
-                "sets": 1,
-                "reps": "5 min",
-                "tip": "Wake up the glutes, hip flexors and leg muscles with targeted activation drills before lower body workouts.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0345.mp4"
-            },
-            {
-                "name": "Upper Body Warm-Up",
-                "sets": 1,
-                "reps": "5 min",
-                "tip": "Activate shoulders, chest and arms before upper body workouts with this targeted warm-up sequence.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0346.mp4"
-            },
-            {
-                "name": "Core Activation Warm-Up",
-                "sets": 1,
-                "reps": "5 min",
-                "tip": "Activate your core and stabilizer muscles before any workout to improve performance and protect your spine.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0347.mp4"
-            },
-            {
-                "name": "5-Minute Quick Warm-Up",
-                "sets": 1,
-                "reps": "5 min",
-                "tip": "Short on time? This 5-minute full body warm-up gets you ready to train fast and effectively.",
-                "localPath": "downloads/home-workouts/warm-up/MVI_0348.mp4"
-            }
-        ],
-        "stretch": [
-            {
-                "name": "Core Flexibility Path",
-                "sets": 1,
-                "reps": "10 min",
-                "tip": "Stretch your abdominals and lower back to improve posture and reduce stiffness through targeted core flexibility work.",
-                "localPath": "downloads/home-workouts/Stretching/Core Flexibility Path.mp4"
-            },
-            {
-                "name": "Daily Full Body Stretching",
-                "sets": 1,
-                "reps": "10 min",
-                "tip": "A complete daily stretching routine for every major muscle group — perfect for morning or evening flexibility maintenance.",
-                "localPath": "downloads/home-workouts/Stretching/Daily Stretching.mp4"
-            },
-            {
-                "name": "Lower Body Deep Stretch",
-                "sets": 1,
-                "reps": "10 min",
-                "tip": "Deeply stretch hamstrings, glutes, hip flexors and calves to relieve tightness and improve leg mobility.",
-                "localPath": "downloads/home-workouts/Stretching/Lower Body Deep Stretch.mp4"
-            },
-            {
-                "name": "Office Worker Stretch Break",
-                "sets": 1,
-                "reps": "10 min",
-                "tip": "Counter the effects of prolonged sitting with targeted stretches for the neck, back, hips and shoulders.",
-                "localPath": "downloads/home-workouts/Stretching/Office Worker Stretch Break.mp4"
-            },
-            {
-                "name": "Total Body Mobility Flow",
-                "sets": 1,
-                "reps": "10 min",
-                "tip": "A flowing mobility sequence that moves every joint through its full range — great for active recovery days.",
-                "localPath": "downloads/gym-workouts/Stretching/Hip and Ankle Mobility.mp4"
-            }
-        ],
-        "triceps": [
-            {
-                "name": "Dumbbell Overhead Tricep Extension",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Stretch and build the long head of the tricep with overhead extensions for complete arm mass.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0186.mp4"
-            },
-            {
-                "name": "Bench Dips — Tricep Overload",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Use a chair or bench for dips that effectively overload the triceps without any gym equipment.",
-                "localPath": "downloads/home-workouts/triceps/MVI_0315.mp4"
-            },
-            {
-                "name": "Dumbbell Kickbacks",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Fully contract and define the triceps with dumbbell kickbacks for sharp arm definition at home.",
-                "localPath": "downloads/gym-workouts/tri-scps/MVI_0195.mp4"
-            },
-            {
-                "name": "Chair Tricep Dips — Feet Elevated",
-                "sets": 3,
-                "reps": "12-15",
-                "tip": "Feet up on a second chair for extra load on the triceps.",
-                "localPath": "downloads/home-workouts/triceps/MVI_0315.mp4"
-            },
-        ],
-        "kalai": [
-            {
-                "name": "Wrist Curls",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Forearms on your thighs, curl the weight up with the wrists only.",
-                "localPath": "downloads/gym-workouts/kalai/MVI_0202.mp4"
-            },
-            {
-                "name": "Reverse Wrist Curls",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Palms down: curl the back of the hand up to train the extensors.",
-                "localPath": "downloads/gym-workouts/kalai/MVI_0202.mp4"
-            },
-            {
-                "name": "Forearm Pronation & Supination",
-                "sets": 3,
-                "reps": "15-20",
-                "tip": "Rotate a light dumbbell side to side for wrist stability and grip.",
-                "localPath": "downloads/gym-workouts/kalai/MVI_0203.mp4"
-            },
-            {
-                "name": "Farmer's Carry",
-                "sets": 3,
-                "reps": "40 steps",
-                "tip": "Walk tall holding heavy dumbbells — builds crushing grip and forearms.",
-                "localPath": "downloads/gym-workouts/leg/MVI_0259.mp4"
-            },
-            {
-                "name": "Dead Hang",
-                "sets": 3,
-                "reps": "20-30 sec",
-                "tip": "Hang from a bar with straight arms to build grip endurance.",
-                "localPath": "animated-videos/Back/1.mp4"
-            },
-        ]
-    }
-};
 
-        const splits = {
-            1: ["Full Body Session"],
-            2: ["Upper Body", "Lower Body"],
-            3: ["Push Day", "Pull Day", "Leg Day"],
-            4: ["Upper Power", "Lower Power", "Upper Hypertrophy", "Lower Hypertrophy"],
-            5: ["Chest & Triceps", "Back & Biceps", "Shoulders & Abs", "Legs", "Rest/Active"],
-            6: ["Push", "Pull", "Legs", "Push", "Pull", "Legs"]
-        };
 
-        // P0 fix (2026-12-06): explicit day-title -> muscle map.
-        // The old code keyword-matched the day title, which broke three
-        // ways: "Push Day" contains "push" (triceps) but not "chest", so
-        // push days were triceps-only; "Rest/Active" and "Full Body
-        // Session" matched nothing, so the chest+back fallback fired and
-        // a rest day became a heavy back workout while a "full body" day
-        // trained no lower body. A rest day maps to [] (no exercises).
-        const dayMuscleMap = {
-            "full body session": ["chest", "back", "legs", "shoulders", "abs"],
-            "upper body": ["chest", "back", "shoulders", "biceps", "triceps"],
-            "lower body": ["legs", "glutes", "abs"],
-            "push day": ["chest", "shoulders", "triceps"],
-            "push": ["chest", "shoulders", "triceps"],
-            "pull day": ["back", "biceps"],
-            "pull": ["back", "biceps"],
-            "leg day": ["legs", "glutes", "abs"],
-            "legs": ["legs", "glutes", "abs"],
-            "upper power": ["chest", "back", "shoulders", "biceps", "triceps"],
-            "upper hypertrophy": ["chest", "back", "shoulders", "biceps", "triceps"],
-            "lower power": ["legs", "glutes", "abs"],
-            "lower hypertrophy": ["legs", "glutes", "abs"],
-            "chest & triceps": ["chest", "triceps"],
-            "back & biceps": ["back", "biceps"],
-            "shoulders & abs": ["shoulders", "abs"],
-            "rest/active": []
-        };
 
-        // Focus options (2026-12-06): only muscles with >=5 exercises
-        // in that location's DB are offered as a Muscle Focus. The 77
-        // unfixable exercises were removed, so 12 (location, muscle)
-        // combos can no longer fill a 6-exercise focus day; offering
-        // them would generate a short day. This list is the single
-        // source of truth for the UI select (populateMuscleOptions)
-        // and for the generator guard in generateProgram. To offer a
-        // new focus muscle later (e.g. Kegel, once its videos exist),
-        // add its key here AND a DB group with >=5 exercises AND its
-        // label in FOCUS_LABELS.
-        const FOCUS_MUSCLES = {
-            gym: ["chest", "back", "legs", "shoulders", "arms", "triceps", "stretch"],
-            home: ["back", "shoulders", "arms", "abs", "stretch", "warmup", "kalai"]
-        };
-        const FOCUS_LABELS = {
-            chest: "Chest", back: "Back", legs: "Legs", shoulders: "Shoulders",
-            arms: "Arms", biceps: "Biceps", triceps: "Triceps", abs: "Abs / Core",
-            glutes: "Glutes", calves: "Calves", kalai: "Wrists / Forearms",
-            warmup: "Warmup", stretch: "Stretching"
-        };
 
-        // Repopulate the Target Muscle select with only the focus
-        // muscles that work for the chosen location. Called on load
-        // and whenever the location changes; if the current selection
-        // is no longer offered, it resets to the first offered muscle.
-        function populateMuscleOptions() {
-            const locSel = document.getElementById('wp-location');
-            const muscleSel = document.getElementById('wp-target-muscle');
-            if (!muscleSel) return;
-            const loc = (locSel && locSel.value) || 'gym';
-            const allowed = FOCUS_MUSCLES[loc] || FOCUS_MUSCLES.gym;
-            const current = muscleSel.value;
-            muscleSel.innerHTML = allowed.map(function (m) {
-                return '<option value="' + m + '">' + (FOCUS_LABELS[m] || m) + '</option>';
-            }).join('');
-            if (allowed.indexOf(current) === -1) {
-                muscleSel.value = allowed[0];
-            } else {
-                muscleSel.value = current;
-            }
-        }
 
-        // Resolve one muscle key to real exercises for a location.
-        // The gym and home DBs are asymmetric: gym has no arms group
-        // (arms -> biceps+triceps), home has no biceps group (now added
-        // 2026-12-06) and no kalai group (now added). Anything unmapped
-        // falls back to the direct group (possibly empty).
-        function resolveMusclePool(sourceDB, muscle) {
-            if (muscle === 'arms') {
-                if (sourceDB.arms) return [...sourceDB.arms];
-                return [...(sourceDB.biceps || []), ...(sourceDB.triceps || [])];
-            }
-            return [...(sourceDB[muscle] || [])];
-        }
 
-        // Balanced pick: round-robin across the day's muscle groups so
-        // every listed muscle contributes at least one exercise (a plain
-        // shuffle+slice of the combined pool could still return zero of
-        // one muscle by chance). Groups are shuffled first, then dealt
-        // one at a time until n exercises are picked. Within a group,
-        // names already picked are skipped: the same exercise name can
-        // sit in two groups, and without the skip the day would shrink
-        // below n after dedup.
-        function pickBalanced(sourceDB, muscles, n) {
-            const pools = muscles
-                .map(m => shuffleArray(resolveMusclePool(sourceDB, m)))
-                .filter(p => p.length > 0);
-            const picked = [];
-            const seen = new Set();
-            const idx = pools.map(() => 0);
-            let progress = true;
-            while (picked.length < n && progress) {
-                progress = false;
-                for (let g = 0; g < pools.length; g++) {
-                    if (picked.length >= n) break;
-                    while (idx[g] < pools[g].length && seen.has(pools[g][idx[g]].name)) idx[g]++;
-                    if (idx[g] < pools[g].length) {
-                        seen.add(pools[g][idx[g]].name);
-                        picked.push(pools[g][idx[g]]);
-                        idx[g]++;
-                        progress = true;
-                    }
-                }
-            }
-            return picked;
-        }
-
-        // Navigation
-        function showHub() {
-            document.getElementById('program-view').classList.add('hidden');
-            document.getElementById('hub-view').classList.remove('hidden');
-            window.scrollTo(0, 0);
-            renderHistory();
-        }
-
-        // Logic Helpers
-        function toggleMuscleSelect() {
-            const type = document.getElementById('target-type-select').value;
-            const container = document.getElementById('muscle-select-container');
-            if (type === 'muscle_focus') {
-                container.classList.remove('hidden');
-            } else {
-                container.classList.add('hidden');
-            }
-        }
-
-        // Quick Find
-        function quickFind(goal) {
-            document.querySelector(`select[name="goal"]`).value = goal;
-            document.querySelector('.finder-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        // Form Submit with Loading Simulation
-        document.getElementById('finder-form').onsubmit = (e) => {
-            e.preventDefault();
-            const form = e.target;
-            const data = Object.fromEntries(new FormData(form));
-            const btn = document.getElementById('generate-btn');
-            const originalHTML = btn.innerHTML;
-
-            // Disable button and show loading state
-            btn.disabled = true;
-            btn.classList.add('opacity-80', 'cursor-not-allowed');
-            btn.innerHTML = '<span>Analyzing Profile...</span> <i class="fas fa-spinner spin-fast" aria-hidden="true"></i>';
-
-            // Show loading steps
-            setTimeout(() => {
-                if (btn.innerText.includes('Analyzing')) btn.innerHTML = '<span>Scanning Database...</span> <i class="fas fa-spinner spin-fast text-blue-300" aria-hidden="true"></i>';
-            }, 800);
-
-            setTimeout(() => {
-                if (btn.innerText.includes('Scanning')) btn.innerHTML = '<span>Optimizing Routine...</span> <i class="fas fa-cogs spin-fast text-yellow-300" aria-hidden="true"></i>';
-            }, 1600);
-
-            setTimeout(() => {
-                btn.disabled = false;
-                btn.classList.remove('opacity-80', 'cursor-not-allowed');
-                btn.innerHTML = originalHTML;
-                generateProgram(data);
-            }, 2400);
-        };
-
-        // Modal Logic
-        function openModal(name, tip, muscle) {
-            var modal = document.getElementById('exercise-modal');
-            modal._gtReturnFocus = document.activeElement;
-            document.getElementById('modal-title').textContent = name;
-            document.getElementById('modal-tip').textContent = tip;
-            document.getElementById('modal-muscle').textContent = muscle.toUpperCase();
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            var closeBtn = modal.querySelector('[aria-label="Close modal"]');
-            if (closeBtn) closeBtn.focus();
-        }
-
-        function closeModal() {
-            var modal = document.getElementById('exercise-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            if (modal._gtReturnFocus && modal._gtReturnFocus.focus) modal._gtReturnFocus.focus();
-        }
-
-        // W9 (2026-12-07): exercise-modal keyboard support - Escape closes, Tab cycles inside the dialog.
-        document.addEventListener('keydown', function (e) {
-            var modal = document.getElementById('exercise-modal');
-            if (!modal || modal.classList.contains('hidden')) return;
-            if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
-            if (e.key !== 'Tab') return;
-            var focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-            if (!focusable.length) return;
-            var first = focusable[0], last = focusable[focusable.length - 1];
-            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        });
-
-        let isEditMode = false;
-        let currentProgram = null;
-
-        // --- Gamification State ---
-        let userXP = parseInt(localStorage.getItem('gt_user_xp')) || 0;
-
-        function updateGamificationUI() {
-            const level = Math.floor(userXP / 100) + 1;
-            // P0 fix (2026-12-06): no #user-xp / #user-level element exists
-            // anywhere on the page (or in the navbar/footer), so the old
-            // unguarded deref threw a TypeError on every page load and
-            // inside endSession -> awardXP, killing the "Workout logged!"
-            // alert and the reload. XP is still saved to localStorage;
-            // only the display update is skipped when the elements are absent.
-            const xpEl = document.getElementById('user-xp');
-            if (xpEl) xpEl.textContent = `${userXP} XP`;
-            const levelEl = document.getElementById('user-level');
-            if (levelEl) levelEl.textContent = level;
-        }
-
-        function awardXP(amount) {
-            userXP += amount;
-            localStorage.setItem('gt_user_xp', userXP);
-            updateGamificationUI();
-
-            // Check for level up
-            const oldLevel = Math.floor((userXP - amount) / 100) + 1;
-            const newLevel = Math.floor(userXP / 100) + 1;
-            if (newLevel > oldLevel) {
-                setTimeout(() => {
-                    alert(`🎉 LEVEL UP! You are now Level ${newLevel}! Keep crushing those workouts.`);
-                    playBeep(600, 200, "square");
-                    setTimeout(() => playBeep(800, 300, "square"), 250);
-                }, 1000);
-            }
-        }
-
-        function shuffleArray(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-            return array;
-        }
-
-        function toggleEditMode(dayIndex) {
-            isEditMode = !isEditMode;
-            if (!isEditMode) saveCustomRoutine();
-            renderSchedule();
-        }
-
-        function saveCustomRoutine() {
-            if (currentProgram) {
-                localStorage.setItem('gt_custom_routine', JSON.stringify(currentProgram));
-            }
-        }
-
-        function deleteExercise(dayIndex, exIndex) {
-            currentProgram.days[dayIndex].data.splice(exIndex, 1);
-            renderSchedule();
-        }
-
-        function updateExField(dayIndex, exIndex, field, value) {
-            currentProgram.days[dayIndex].data[exIndex][field] = value;
-        }
-
-        function addExercise(dayIndex) {
-            const location = currentProgram.meta.location || 'gym';
-            const db = exerciseDB[location];
-            const categories = Object.keys(db).join(', ');
-            const muscle = prompt(`Which muscle group? (${categories})`, Object.keys(db)[0]);
-            if (!muscle || !db[muscle]) return;
-            const list = db[muscle].map((ex, i) => `${i}: ${ex.name}`).join("\n");
-            const choice = prompt(`Choose exercise (number):\n${list}`);
-
-            if (choice !== null && db[muscle][parseInt(choice)]) {
-                const newEx = { ...db[muscle][parseInt(choice)] };
-                currentProgram.days[dayIndex].data.push(newEx);
-                renderSchedule();
-            }
-        }
-
-        function generateProgram(data) {
-            document.getElementById('hub-view').classList.add('hidden');
-            const view = document.getElementById('program-view');
-            view.classList.remove('hidden');
-
-            const location = data.location || 'gym';
-            const sourceDB = exerciseDB[location];
-            const targetType = data.target_type || 'full_body';
-
-            // Focus guard (2026-12-06): clamp a stale/invalid focus to
-            // the first offered muscle for this location, so a focus
-            // day is never short. (The UI only offers FOCUS_MUSCLES;
-            // this covers a saved/stale form value.)
-            const focusMuscle = targetType === 'muscle_focus'
-                ? ((FOCUS_MUSCLES[location] || FOCUS_MUSCLES.gym).includes(data.target_muscle)
-                    ? data.target_muscle
-                    : (FOCUS_MUSCLES[location] || FOCUS_MUSCLES.gym)[0])
-                : null;
-
-            // Reset Edit Mode on new generate
-            isEditMode = false;
-
-            // Header Info
-            let progTitle = `${data.days} Day ${data.goal.replace('_', ' ')} Power Routine`;
-            if (targetType === 'muscle_focus') {
-                progTitle = `${data.days} Day Focused ${focusMuscle.toUpperCase()} Program`;
-            } else if (targetType === 'challenge') {
-                progTitle = `30-Day HIIT Performance Challenge`;
-            }
-
-            document.getElementById('prog-title').textContent = progTitle;
-            document.getElementById('prog-goal').textContent = data.goal.replace('_', ' ').toUpperCase();
-            document.getElementById('prog-type').textContent = location.toUpperCase() + (targetType === 'challenge' ? " Challenge" : " Routine");
-            document.getElementById('prog-level').textContent = data.experience.charAt(0).toUpperCase() + data.experience.slice(1);
-            document.getElementById('prog-days').textContent = targetType === 'challenge' ? "30" : data.days;
-            document.getElementById('prog-gender').textContent = data.gender.charAt(0).toUpperCase() + data.gender.slice(1);
-
-            // Prepare Program Data
-            currentProgram = {
-                title: progTitle,
-                meta: data,
-                days: []
-            };
-
-            if (targetType === 'challenge') {
-                renderChallenge(document.getElementById('schedule-container'));
-                return;
-            }
-
-            const numDays = parseInt(data.days);
-            const userSplit = splits[numDays] || splits[3];
-
-            userSplit.forEach((dayTitle, i) => {
-                let dayData = [];
-                if (targetType === 'muscle_focus') {
-                    const muscle = focusMuscle;
-                    const primaryMoves = shuffleArray(resolveMusclePool(sourceDB, muscle)).slice(0, 5);
-                    dayData = primaryMoves;
-                    if (sourceDB.abs && sourceDB.abs.length > 0) {
-                        // Add one abs finisher that is not already in the
-                        // day (for an abs focus the 5 primaries are abs, so
-                        // a blind random pick would often duplicate one and
-                        // the dedup below would shrink the day to 5).
-                        const existing = new Set(dayData.map(e => e.name));
-                        const spareAbs = shuffleArray([...sourceDB.abs]).find(a => !existing.has(a.name));
-                        if (spareAbs) dayData.push(spareAbs);
-                    }
-                } else {
-                    // Explicit map: no keyword matching, no chest+back
-                    // fallback. A rest day's muscle list is [] -> no
-                    // exercises (rendered as a rest card, see
-                    // renderSchedule). An unknown title falls back to a
-                    // genuine full-body mix so no day is ever empty
-                    // by accident.
-                    const muscles = dayMuscleMap[dayTitle.toLowerCase()];
-                    if (muscles === undefined) {
-                        dayData = pickBalanced(sourceDB, ["chest", "back", "legs", "shoulders", "abs"], 6);
-                    } else if (muscles.length === 0) {
-                        dayData = [];
-                    } else {
-                        dayData = pickBalanced(sourceDB, muscles, 6);
-                    }
-                }
-                // Name-based dedup (the old reference-based Set missed the
-                // same exercise name held by two groups).
-                dayData = dayData.filter((ex, idx, arr) => arr.findIndex(e => e.name === ex.name) === idx);
-                currentProgram.days.push({ title: dayTitle, data: dayData });
-            });
-
-            saveToHistory(progTitle, data.goal);
-            renderSchedule();
-            updateStatsDashboard();
-        }
-
-        function getDifficultyBadge(exercises) {
-            const totalSetsDay = exercises.reduce((sum, ex) => sum + (parseInt(ex.sets) || 0), 0);
-            if (totalSetsDay >= 20) return '<span class="badge-hard text-[10px] px-2 py-1 rounded-full font-bold uppercase">Hard</span>';
-            if (totalSetsDay >= 12) return '<span class="badge-medium text-[10px] px-2 py-1 rounded-full font-bold uppercase">Medium</span>';
-            return '<span class="badge-easy text-[10px] px-2 py-1 rounded-full font-bold uppercase">Easy</span>';
-        }
-
-        function getEstDuration(exercises) {
-            const totalSets = exercises.reduce((s, ex) => s + (parseInt(ex.sets) || 0), 0);
-            return Math.round(totalSets * 2.5); // ~2.5 min per set avg
-        }
-
-        function getNoteKey(dayIdx, exIdx) { return `gt_note_${dayIdx}_${exIdx}`; }
-        function saveNote(dayIdx, exIdx, val) { localStorage.setItem(getNoteKey(dayIdx, exIdx), val); }
-        function getNote(dayIdx, exIdx) { return localStorage.getItem(getNoteKey(dayIdx, exIdx)) || ''; }
-
-        function renderSchedule() {
-            const container = document.getElementById('schedule-container');
-            container.innerHTML = '';
-
-            currentProgram.days.forEach((day, i) => {
-                const dayCard = document.createElement('article');
-                dayCard.className = `anim-slide-up anim-delay-${Math.min(i + 1, 4)}`;
-                // P0 fix (2026-12-06): a rest day has no exercises — render
-                // a rest card, not an empty workout table.
-                if (day.data.length === 0) {
-                    dayCard.innerHTML = `
-                    <div class="mb-4 flex flex-wrap justify-between items-center gap-3">
-                        <div class="flex items-center gap-3">
-                            <h3>${day.title}</h3>
-                            <span class="badge-easy text-[10px] px-2 py-1 rounded-full font-bold uppercase">Rest</span>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm p-6">
-                        <p class="text-gray-700 font-bold">Rest &amp; recover — no workout scheduled today.</p>
-                        <p class="text-gray-600 text-sm mt-2">Light active recovery only if you feel fresh: an easy walk, gentle stretching, or foam rolling. Your muscles grow while you rest.</p>
-                    </div>
-                `;
-                    container.appendChild(dayCard);
-                    return;
-                }
-                const badge = getDifficultyBadge(day.data);
-                const estMin = getEstDuration(day.data);
-                dayCard.innerHTML = `
-                    <div class="mb-4 flex flex-wrap justify-between items-center gap-3">
-                        <div class="flex items-center gap-3">
-                            <h3>${day.title}</h3>
-                            ${badge}
-                            <span class="text-xs text-gray-600 font-bold"><i class="fas fa-clock mr-1" aria-hidden="true"></i>~${estMin} min</span>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                        <div class="overflow-x-auto">
-                        <table class="workout-table">
-                            <caption>Exercises for this workout day with sets, reps and video preview</caption>
-                            <thead class="desktop-table-header">
-                                <tr>
-                                    <th class="p-4 text-left">Exercise</th>
-                                    <th class="p-4 text-center">Sets</th>
-                                    <th class="p-4 text-center">Reps</th>
-                                    <th class="p-4 text-right no-print">Preview</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${day.data.map((ex, idx) => {
-                    const note = getNote(i, idx);
-                    return `
-                                    <tr class="mobile-card-row" data-exercise="${ex.name.toLowerCase()}">
-                                        <td class="p-4 font-bold md:font-medium text-gray-800 cursor-pointer hover:text-blue-600 transition" 
-                                            onclick="openModal('${ex.name.replace(/'/g, "\\'")}', '${ex.tip.replace(/'/g, "\\'")}', 'Multiple')"
-                                            data-label="Exercise">
-                                            <div class="flex items-center gap-2">
-                                                ${isEditMode ? `<button onclick="event.stopPropagation(); deleteExercise(${i}, ${idx})" class="text-red-500 hover:text-red-700 mr-2" aria-label="Delete exercise"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>` : ''}
-                                                <span><span class="mobile-label md:hidden">Exercise:</span> ${ex.name} <i class="fas fa-info-circle text-xs text-blue-300 ml-1" aria-hidden="true"></i></span>
-                                            </div>
-                                            ${note ? `<div class="text-[11px] text-gray-600 mt-1 italic"><i class="fas fa-sticky-note mr-1" aria-hidden="true"></i>${note}</div>` : ''}
-                                        </td>
-                                        <td class="p-4 text-center font-bold text-gray-600" data-label="Sets">
-                                            <span class="mobile-label md:hidden">Sets:</span> 
-                                            ${isEditMode ? `<input aria-label="text input" type="text" value="${ex.sets}" class="w-12 text-center border rounded p-1" onchange="updateExField(${i}, ${idx}, 'sets', this.value)">` : ex.sets}
-                                        </td>
-                                        <td class="p-4 text-center font-bold text-gray-600" data-label="Reps">
-                                            <span class="mobile-label md:hidden">Reps:</span> 
-                                            ${isEditMode ? `<input aria-label="text input" type="text" value="${ex.reps}" class="w-20 text-center border rounded p-1" onchange="updateExField(${i}, ${idx}, 'reps', this.value)">` : ex.reps}
-                                        </td>
-                                        <td class="p-4 text-right no-print" data-label="Watch">
-                                             ${ex.localPath ? `<span onclick="toggleVid('${i}-${idx}')" class="video-toggle text-sm font-bold uppercase tracking-wider"><i class="fas fa-video text-blue-600 mr-1" aria-hidden="true"></i> Watch</span>` : ''}
-                                             ${isEditMode ? `<div class="mt-2"><input aria-label="text input" type="text" placeholder="Add note..." value="${note}" class="w-full text-xs border rounded p-1 text-gray-500" onchange="saveNote(${i}, ${idx}, this.value)"></div>` : ''}
-                                        </td>
-                                    </tr>
-                                    ${ex.localPath ? `<tr id="vid-${i}-${idx}" class="hidden bg-gray-50 border-b border-gray-200 no-print vid-reveal">
-                                        <td colspan="4" class="p-4">
-                                            <div class="max-w-xl mx-auto rounded overflow-hidden shadow">
-                                                <video controls preload="none" width="100%" class="rounded shadow"><source src="${ex.localPath.split('/').map(s=>encodeURIComponent(s)).join('/')}" type="video/mp4"></video>
-                                            </div>
-                                        </td>
-                                    </tr>` : ''}`;
-                }).join('')}
-                            </tbody>
-                        </table>
-                        </div>
-                    </div>
-                `;
-                container.appendChild(dayCard);
-            });
-            updateStatsDashboard();
-        }
-
-        function renderChallenge(container) {
-            container.classList.remove('lg:col-span-2');
-            container.classList.add('lg:col-span-3'); // Full width for challenge
-
-            const challengeHTML = `
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3">
-                    ${Array.from({ length: 30 }, (_, i) => `
-                        <div class="challenge-day p-4 bg-white border border-gray-200 rounded-lg text-center cursor-pointer hover:border-blue-500 transition shadow-sm relative group overflow-hidden" onclick="startChallengeDay(${i + 1})">
-                            <div class="absolute top-0 left-0 w-full h-1 bg-gray-100 group-hover:bg-blue-600"></div>
-                            <span class="block text-xs font-bold text-gray-600 uppercase mb-1">Day</span>
-                            <span class="text-3xl font-black text-gray-800">${i + 1}</span>
-                            <div class="mt-2 text-[10px] font-bold text-blue-600 uppercase">Start <i class="fas fa-play text-[8px]" aria-hidden="true"></i></div>
-                        </div>
-                    `).join('')}
-                </div>
-                <div class="mt-4 p-6 bg-blue-600 rounded-xl text-white shadow-xl">
-                    <h2>30-Day HIIT Challenge</h2>
-                    <p class="text-blue-100 text-sm">Click a day to start your 3-minute HIIT session. Follow the interactive prompts and complete your sets to level up. Inspired by darebee.com performance tracks.</p>
-                </div>
-            `;
-            container.innerHTML = challengeHTML;
-        }
-
-        function startChallengeDay(day) {
-            // Updated HIIT Moves with Correct Video Mappings
-            const challengeMoves = [
-                { name: "High Knees", localPath: "downloads/home-workouts/warm-up/MVI_0341.mp4", reps: "45 sec", sets: 1, tip: "Get knees up to waist level." },
-                { name: "Burpees", localPath: "animated-videos/Legs/1.mp4", reps: "45 sec", sets: 1, tip: "Explosive movement." },
-                { name: "Mountain Climbers", localPath: "animated-videos/Abs/8.mp4", reps: "45 sec", sets: 1, tip: "Fast feet, hands under shoulders." },
-                { name: "Jump Squats", localPath: "animated-videos/Legs/2.mp4", reps: "45 sec", sets: 1, tip: "Explosive energy." },
-                { name: "Plank Jacks", localPath: "downloads/home-workouts/Abs/Core Stability Workout.mp4", reps: "45 sec", sets: 1, tip: "Core and cardio combined." },
-                { name: "Bicycle Crunches", localPath: "animated-videos/Abs/7.mp4", reps: "45 sec", sets: 1, tip: "Target your obliques." }
-            ];
-
-            // Re-render the daily task in active mode
-            const container = document.getElementById('schedule-container');
-            container.innerHTML = `
-                <div class="bg-white rounded-lg border border-gray-200 p-8 shadow-sm">
-                    <h2>Today's HIIT Circuit</h2>
-                    <div class="overflow-x-auto">
-                    <table class="workout-table w-full">
-                         <caption>Today's HIIT circuit moves with duration and video preview</caption>
-                         <tbody>
-                            ${challengeMoves.map((ex, idx) => `
-                                <tr class="border-b mobile-card-row">
-                                    <td class="p-4 font-bold md:font-medium text-gray-800">${ex.name}</td>
-                                    <td class="p-4 text-center font-bold text-gray-600">${ex.reps}</td>
-                                    <td class="p-4 text-right no-print">
-                                        <span onclick="toggleVid('c-${idx}')" class="video-toggle text-sm font-bold uppercase tracking-wider"><i class="fas fa-video text-blue-600 mr-1" aria-hidden="true"></i> Watch</span>
-                                    </td>
-                                </tr>
-                                <tr id="vid-c-${idx}" class="hidden bg-gray-50 border-b border-gray-200 no-print">
-                                    <td colspan="3" class="p-4">
-                                        <div class="max-w-xl mx-auto rounded overflow-hidden shadow">
-                                            <video controls preload="none" width="100%" class="rounded shadow"><source src="${ex.localPath.split('/').map(s=>encodeURIComponent(s)).join('/')}" type="video/mp4"></video>
-                                        </div>
-                                    </td>
-                                </tr>
-                            `).join('')}
-                         </tbody>
-                    </table>
-                    </div>
-                </div>
-            `;
-            window.scrollTo(0, 0);
-        }
-
-        window.toggleVid = (id) => {
-            document.getElementById(`vid-${id}`).classList.toggle('hidden');
-        }
-
-        // --- App-Like Features Logic ---
-        let activeTimer = null;
-        let totalSets = 0;
-        let completedSets = 0;
-        let audioCtx = null;
-
-        function startSession() {
-            document.body.classList.add('active-mode');
-            const panel = document.getElementById('active-session-panel');
-            panel.classList.remove('hidden');
-            setTimeout(() => { panel.classList.remove('translate-y-full'); }, 10);
-
-            // Add glow to progress bar
-            const pb = document.getElementById('progress-bar');
-            if (pb) pb.classList.add('anim-glow');
-            // Stop pulse on start button
-            const sb = document.getElementById('start-btn');
-            if (sb) sb.classList.remove('anim-pulse');
-
-            // Add interactive checkboxes to all workout tables
-            const rows = document.querySelectorAll('.workout-table tbody tr.mobile-card-row');
-            totalSets = rows.length;
-            completedSets = 0;
-            updateProgress();
-
-            rows.forEach((row, idx) => {
-                const lastCell = row.cells[row.cells.length - 1];
-                if (lastCell && !lastCell.querySelector('.done-label')) {
-                    const doneHTML = `
-                        <label class="flex items-center justify-end gap-2 cursor-pointer group mt-2 done-label border-t pt-2 border-gray-100">
-                            <span class="text-[10px] font-bold text-gray-600 group-hover:text-blue-600 uppercase">Mark Done</span>
-                            <input aria-label="checkbox input" type="checkbox" onchange="toggleSet(this)" class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 shadow-sm">
-                        </label>
-                    `;
-                    lastCell.insertAdjacentHTML('beforeend', doneHTML);
-                }
-            });
-        }
-
-        function toggleVidRow(btn) {
-            const row = btn.closest('tr');
-            const vidRow = row.nextElementSibling;
-            if (vidRow) vidRow.classList.toggle('hidden');
-        }
-
-        function endSession() {
-            // P0 fix (2026-12-07): the old confirm() gate was the first
-            // statement here. Automated browsers auto-dismiss native
-            // dialogs, so confirm() returned false and endSession()
-            // returned silently -- no alert, no reload -- exactly what
-            // the 2026-12-07 P0 live test saw (twice). A human hitting
-            // Cancel got the same silent no-op with zero feedback.
-            // Gate removed: End now always logs the workout, shows the
-            // XP alert and reloads, in real and automated browsers alike.
-            // Award XP based on sets completed (10 XP per set)
-            if (completedSets > 0) {
-                const xpEarned = completedSets * 10;
-                awardXP(xpEarned);
-                alert(`Workout logged! You earned ${xpEarned} XP for completing ${completedSets} sets.`);
-            }
-
-            location.reload();
-        }
-
-        function toggleSet(cb) {
-            const row = cb.closest('tr');
-            if (cb.checked) {
-                row.classList.add('row-completed');
-                completedSets++;
-                playBeep(800, 150, "sine"); // Success beep
-            } else {
-                row.classList.remove('row-completed');
-                completedSets--;
-            }
-            updateProgress();
-        }
-
-        function updateProgress() {
-            const pct = totalSets === 0 ? 0 : Math.round((completedSets / totalSets) * 100);
-            document.getElementById('progress-bar').style.width = `${pct}%`;
-            document.getElementById('progress-text').innerText = `${pct}%`;
-
-            // Celebration if 100%
-            if (pct === 100) {
-                playBeep(400, 100, "square");
-                setTimeout(() => playBeep(600, 100, "square"), 150);
-                setTimeout(() => playBeep(800, 300, "square"), 300);
-                alert("WORKOUT COMPLETE! Great job!");
-            }
-        }
-
-        function startTimer(seconds) {
-            clearInterval(activeTimer);
-            let remaining = seconds;
-            updateTimerDisplay(remaining);
-
-            activeTimer = setInterval(() => {
-                remaining--;
-                updateTimerDisplay(remaining);
-                if (remaining <= 0) {
-                    clearInterval(activeTimer);
-                    playBeep(440, 600, "triangle"); // Timer End
-                }
-            }, 1000);
-        }
-
-        function resetTimer() {
-            clearInterval(activeTimer);
-            updateTimerDisplay(0);
-        }
-
-        function updateTimerDisplay(sec) {
-            const m = Math.floor(sec / 60).toString().padStart(2, '0');
-            const s = (sec % 60).toString().padStart(2, '0');
-            document.getElementById('timer-display').innerText = `${m}:${s}`;
-        }
-
-        function playBeep(freq, duration, type) {
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-
-                osc.type = type || "sine";
-                osc.frequency.value = freq;
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                osc.start();
-
-                // Fade out
-                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + (duration / 1000));
-
-                setTimeout(() => {
-                    osc.stop();
-                }, duration);
-            } catch (e) { console.log('Audio error:', e); }
-        }
-
-        // History Logic
-        function saveToHistory(title, goal) {
-            let history = JSON.parse(localStorage.getItem('gt_workout_history') || '[]');
-            const newEntry = { title, goal, date: new Date().toLocaleDateString() };
-            // Avoid duplicates at top
-            if (history.length > 0 && history[0].title === title) return;
-
-            history.unshift(newEntry);
-            if (history.length > 5) history.pop();
-            localStorage.setItem('gt_workout_history', JSON.stringify(history));
-        }
-
-        function renderHistory() {
-            const grid = document.getElementById('history-grid');
-            const history = JSON.parse(localStorage.getItem('gt_workout_history') || '[]');
-            const custom = localStorage.getItem('gt_custom_routine');
-
-            let html = '';
-
-            if (custom) {
-                const cData = JSON.parse(custom);
-                html += `
-                    <div class="col-span-full mb-4 space-y-3">
-                        <button onclick="loadCustomRoutine()" class="w-full bg-green-600 hover:bg-green-700 text-white p-4 rounded-xl shadow-lg border-2 border-green-400 flex justify-between items-center group transition-all">
-                            <div class="text-left">
-                                <span class="block text-xs font-bold text-green-200 uppercase tracking-widest">SAVED CUSTOM ROUTINE FOUND</span>
-                                <span class="text-xl font-black uppercase">${cData.title}</span>
-                            </div>
-                            <div class="bg-white/20 p-2 rounded-full group-hover:scale-110 transition"><i class="fas fa-arrow-right" aria-hidden="true"></i></div>
-                        </button>
-                        <button onclick="adaptCustomRoutine()" class="w-full bg-blue-100 hover:bg-blue-200 text-blue-800 p-3 rounded-xl border border-blue-200 flex justify-center items-center gap-2 group transition-all text-sm font-bold uppercase tracking-wide">
-                            <i class="fas fa-level-up-alt text-blue-600 group-hover:-translate-y-1 transition-transform" aria-hidden="true"></i> Adapt Plan for Next Week (Progressive Overload)
-                        </button>
-                    </div>
-                    <div class="col-span-full border-b border-gray-100 mb-6 pb-2">
-                        <h3 class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Recent Activity</h3>
-                    </div>
-                `;
-            }
-
-            if (history.length === 0 && !custom) {
-                grid.innerHTML = '<p class="text-gray-600 col-span-3 text-center py-4 italic">No recent workouts found. Create one now!</p>';
-                return;
-            }
-
-            html += history.map(h => `
-                <div class="bg-gray-50 border border-gray-200 p-4 rounded hover:border-blue-400 transition cursor-pointer" onclick="quickFind('${h.goal}')">
-                    <h5 class="font-bold text-gray-800 text-sm mb-1">${h.title}</h5>
-                    <div class="flex justify-between items-center text-xs text-gray-500">
-                        <span class="uppercase font-bold text-blue-500">${h.goal.replace('_', ' ')}</span>
-                        <span>${h.date}</span>
-                    </div>
-                </div>
-            `).join('');
-
-            grid.innerHTML = html;
-        }
-
-        function loadCustomRoutine() {
-            const custom = localStorage.getItem('gt_custom_routine');
-            if (custom) {
-                currentProgram = JSON.parse(custom);
-                document.getElementById('hub-view').classList.add('hidden');
-                document.getElementById('program-view').classList.remove('hidden');
-
-                // Set Header Info from custom meta
-                const data = currentProgram.meta;
-                document.getElementById('prog-title').textContent = currentProgram.title;
-                document.getElementById('prog-goal').textContent = data.goal.replace('_', ' ').toUpperCase();
-                document.getElementById('prog-type').textContent = (data.location || 'GYM').toUpperCase() + (data.target_type === 'challenge' ? " CHALLENGE" : " CUSTOM");
-                document.getElementById('prog-level').textContent = data.experience.charAt(0).toUpperCase() + data.experience.slice(1);
-                document.getElementById('prog-days').textContent = data.target_type === 'challenge' ? "30" : data.days;
-
-                if (data.target_type === 'challenge') {
-                    renderChallenge(document.getElementById('schedule-container'));
-                } else {
-                    renderSchedule();
-                }
-                window.scrollTo(0, 0);
-            }
-        }
-
-        function adaptCustomRoutine() {
-            const custom = localStorage.getItem('gt_custom_routine');
-            if (custom) {
-                currentProgram = JSON.parse(custom);
-
-                // Progressive Overload Logic
-                let changesMade = 0;
-                currentProgram.days.forEach(day => {
-                    day.data.forEach(ex => {
-                        // Randomly choose to increment sets or reps for progressive overload
-                        const boost = Math.random();
-                        if (boost > 0.6) {
-                            // Increment Sets
-                            let currentSets = parseInt(String(ex.sets).match(/\d+/)?.[0] || 3);
-                            if (currentSets < 5) {
-                                ex.sets = currentSets + 1;
-                                changesMade++;
-                            }
-                        } else if (boost > 0.2) {
-                            // Increment Reps
-                            if (typeof ex.reps === 'string' && ex.reps.includes('-')) {
-                                const parts = ex.reps.split('-');
-                                ex.reps = `${parseInt(parts[0]) + 2}-${parseInt(parts[1]) + 2}`;
-                                changesMade++;
-                            } else {
-                                let currentReps = parseInt(String(ex.reps).match(/\d+/)?.[0] || 10);
-                                ex.reps = currentReps + 2;
-                                changesMade++;
-                            }
-                        }
-                    });
-                });
-
-                currentProgram.title = currentProgram.title + " (Adapted)";
-
-                alert(`Progressive Overload Complete: Increased difficulty on ${changesMade} exercises across your routine.`);
-
-                document.getElementById('hub-view').classList.add('hidden');
-                document.getElementById('program-view').classList.remove('hidden');
-
-                const data = currentProgram.meta;
-                document.getElementById('prog-title').textContent = currentProgram.title;
-                document.getElementById('prog-goal').textContent = data.goal.replace('_', ' ').toUpperCase();
-                document.getElementById('prog-type').textContent = (data.location || 'GYM').toUpperCase() + " ADAPTED";
-                document.getElementById('prog-level').textContent = data.experience.charAt(0).toUpperCase() + data.experience.slice(1);
-                document.getElementById('prog-days').textContent = data.days;
-
-                renderSchedule();
-                saveCustomRoutine(); // Save the new adapted routine
-                window.scrollTo(0, 0);
-            }
-        }
-
-        // --- New Feature Functions ---
-        function updateStatsDashboard() {
-            if (!currentProgram || !currentProgram.days) return;
-            let totalEx = 0, totalSets = 0;
-            currentProgram.days.forEach(day => {
-                totalEx += day.data.length;
-                day.data.forEach(ex => { totalSets += parseInt(ex.sets) || 0; });
-            });
-            const estDuration = Math.round(totalSets * 2.5);
-            const avgSetsPerDay = totalSets / (currentProgram.days.length || 1);
-            let diff = 'Easy';
-            if (avgSetsPerDay >= 20) diff = 'Hard';
-            else if (avgSetsPerDay >= 12) diff = 'Medium';
-
-            const el = (id) => document.getElementById(id);
-            if (el('stat-total-ex')) el('stat-total-ex').textContent = totalEx;
-            if (el('stat-total-sets')) el('stat-total-sets').textContent = totalSets;
-            if (el('stat-duration')) el('stat-duration').textContent = estDuration + ' min';
-            if (el('stat-difficulty')) el('stat-difficulty').textContent = diff;
-        }
-
-        function filterExercises(query) {
-            const q = query.toLowerCase().trim();
-            const rows = document.querySelectorAll('#schedule-container tr[data-exercise]');
-            rows.forEach(row => {
-                const name = row.getAttribute('data-exercise') || '';
-                const vidRow = row.nextElementSibling;
-                if (q === '' || name.includes(q)) {
-                    row.style.display = '';
-                    if (vidRow && vidRow.id && vidRow.id.startsWith('vid-')) { /* keep hidden state */ }
-                } else {
-                    row.style.display = 'none';
-                    if (vidRow && vidRow.id && vidRow.id.startsWith('vid-')) vidRow.style.display = 'none';
-                }
-            });
-        }
-
-        function copyRoutine() {
-            if (!currentProgram) return;
-            let text = `${currentProgram.title}\n${'='.repeat(40)}\n\n`;
-            currentProgram.days.forEach((day, i) => {
-                text += `Day ${i + 1}: ${day.title}\n${'-'.repeat(30)}\n`;
-                day.data.forEach(ex => {
-                    text += `  - ${ex.name} - ${ex.sets} sets x ${ex.reps} reps\n`;
-                });
-                text += '\n';
-            });
-            navigator.clipboard.writeText(text).then(() => {
-                const btn = event.target.closest('button');
-                const orig = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-check mr-2" aria-hidden="true"></i> Copied!';
-                btn.classList.replace('bg-gray-800', 'bg-green-600');
-                setTimeout(() => { btn.innerHTML = orig; btn.classList.replace('bg-green-600', 'bg-gray-800'); }, 2000);
-            }).catch(() => { btn.innerHTML = orig; btn.classList.replace('bg-green-600', 'bg-gray-800'); });
-        }
-
-        // Init
-        window.onload = () => {
-            renderHistory();
-            updateGamificationUI();
-            populateMuscleOptions();
-        };
-    </script>
-<!-- Service Worker Registration -->
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
-      .then(reg => console.log('[SW] Registered:', reg.scope))
-      .catch(err => console.log('[SW] Registration failed:', err));
-  });
-}
-</script>
+</main>
+<footer class="shell"><div class="wrap cols" data-gt11="1">
+<div style="max-width:330px"><div class="logo"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"></path></svg></span>Gym<span>Tranning</span></div>
+<p style="margin:12px 0 0">500 exercises in live 3D with voice guidance, 46 health calculators + 10 hubs, 153 articles and free planners.</p>
+<p style="margin:10px 0 0"><a href="mailto:gymtranning@gmail.com" style="display:inline;color:var(--teal);font-weight:700">gymtranning@gmail.com</a></p></div>
+<div><h4>Categories</h4><div id="footCats"><a href="/categories/chest.html">Chest</a><a href="/categories/back.html">Back</a><a href="/categories/shoulders.html">Shoulders</a><a href="/categories/arms.html">Arms</a><a href="/categories/legs.html">Legs</a><a href="/categories/glutes.html">Glutes</a><a href="/categories/core.html">Core</a><a href="/categories/cardio-hiit.html">Cardio/HIIT</a><a href="/categories/mobility-stretching.html">Mobility/Stretching</a><a href="/categories/kegel.html">Kegel</a></div></div>
+<div><h4>Calculators</h4>
+<a href="/caloriecalculator.html">Calorie Calculator</a>
+<a href="/tdee-calculator.html">TDEE Calculator</a>
+<a href="/bmi-calculator.html">BMI Calculator</a>
+<a href="/macro-calculator.html">Macro Calculator</a>
+<a href="/bodyfat-calculator.html">Body Fat Calculator</a>
+<a href="/health-calculators.html">All 46 calculators + 10 hubs</a></div>
+<div><h4>Planners</h4>
+<a href="/workoutplanner.html">Workout Planner</a>
+<a href="/dietplanner.html">Diet Planner</a>
+<a href="/workout-log.html">Workout Log</a>
+<a href="/progress-tracker.html">Progress Tracker</a>
+<a href="/exercises.html">Exercise Library</a></div>
+<div><h4>Nutrition</h4>
+<a href="/nutrition.html">Nutrition Guide</a>
+<a href="/recipes.html">Recipes</a>
+<a href="/caloriecalculator.html">Calorie Calculator</a>
+<a href="/macro-calculator.html">Macro Calculator</a>
+<a href="/blog.html">Blog</a></div>
+<div data-gt10="1"><h4>Company</h4>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/faq.html">FAQ</a>
+<a href="/privacy.html">Privacy Policy</a>
+<a href="/terms_of_service.html">Terms of Service</a>
+<a href="/medical_disclaimer.html">Medical Disclaimer</a>
+<a href="/links.html">Partner Links</a>
+<a href="/sitemap.html">Sitemap</a>
+<a href="/cookie_policy.html">Cookie Policy</a><a href="/accessibility.html">Accessibility</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/affiliate-disclosure.html">Affiliate Disclosure</a><a href="/medical-review-policy.html">Medical Review Policy</a></div>
+<div><h4 style="margin-top: 0px;">Blog categories</h4><div id="footBlogCats"><a href="/">Cardio</a><a href="/">Fat Loss</a><a href="/">Flexibility</a><a href="/">Guides</a><a href="/">Home Workouts</a><a href="/">Kegel</a><a href="/">Mindset</a><a href="/">Muscle Gain</a><a href="/">Nutrition</a><a href="/">Recovery</a><a href="/">Strength</a></div>
+<h4 style="margin-top:18px">Follow</h4>
+<a href="https://www.facebook.com/profile.php?id=61591330648204" target="_blank" rel="noopener">Facebook</a>
+<a href="https://www.youtube.com/@junaidashraf4288" target="_blank" rel="noopener">YouTube</a></div></div>
+<div class="wrap"><div class="badges">
+<span style="font-weight:800;color:var(--txt)">Featured on</span>
+<a href="https://huzzler.so/products/uW3uVNH5cA/gymtranning-com?utm_source=huzzler_product_website&amp;utm_medium=badge&amp;utm_campaign=free_listing" target="_blank" rel="noopener">Huzzler</a>
+<a href="https://foundrlist.com/product/gymtranning?utm_source=badge&amp;utm_medium=embed" target="_blank" rel="noopener">FoundrList</a>
+<a href="https://fazier.com" target="_blank" rel="noopener">Fazier</a>
+<a href="https://viesearch.com/2bnxn/gymtranning" target="_blank" rel="noopener">Viesearch</a>
+<a href="https://tools.launchllama.co/?utm_source=badge&amp;utm_medium=referral" target="_blank" rel="noopener">Launch Llama</a>
+</div>
+<div class="footbar"><span>© GymTranning — Train smart, stay strong.</span><span><a href="/privacy.html" style="display:inline">Privacy</a> · <a href="/terms_of_service.html" style="display:inline">Terms</a> · <a href="/contact.html" style="display:inline">Contact</a> · <a href="https://gymtranning.com" target="_blank" rel="noopener" style="display:inline;color:var(--teal);font-weight:700">gymtranning.com</a></span></div></div></footer>
+<script defer src="assets/js/formula.js"></script>
+<script defer src="assets/js/shell.js"></script>
+<script defer src="assets/js/shell-nav.js"></script>
+<script defer src="assets/js/validation.js"></script>
+<script defer src="assets/js/nutrition-db.js"></script>
+<script defer src="assets/js/user-data.js"></script>
+<script defer src="assets/js/fixes.js"></script>
+<script defer src="assets/js/exercise-meta.js"></script>
+<script defer src="assets/js/workout-engine.js"></script>
+<script defer src="assets/js/workoutplanner.js"></script>
+<script defer src="assets/js/fullscreen.js"></script>
 </body></html>

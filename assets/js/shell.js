@@ -153,4 +153,10 @@
   });
 })();
 
-(function(){document.addEventListener('click',function(e){var b=e.target.closest('.gtvideo-thumb');if(!b)return;var v=document.getElementById('exVideo');if(!v)return;document.querySelectorAll('.gtvideo-thumb').forEach(function(x){x.classList.remove('active')});b.classList.add('active');v.src=b.dataset.src;var c=document.getElementById('exVideoCap');if(c)c.textContent=b.dataset.cap;v.load();v.play().catch(function(){});});})();
+(function(){document.addEventListener('click',function(e){var b=e.target.closest('.gtvideo-thumb');if(!b)return;var v=document.getElementById('exVideo');if(!v)return;document.querySelectorAll('.gtvideo-thumb').forEach(function(x){x.classList.remove('active')});b.classList.add('active');v.src=b.dataset.src;if(b.dataset.poster){fetch(b.dataset.poster).then(function(r){return r.text()}).then(function(t){v.poster='data:image/webp;base64,'+t.trim()}).catch(function(){});}var c=document.getElementById('exVideoCap');if(c)c.textContent=b.dataset.cap;v.load();v.play().catch(function(){});});})();
+
+/* video-poster-fix: hidden Video tab thumbs IntersectionObserver se load nahi hote thay;
+   tab khulte hi saare thumb posters hydrate karo. */
+(function(){document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#tabVideo'))return;
+ document.querySelectorAll('.gtvideo-thumb img[data-b64]').forEach(function(img){if(img.dataset.vdone)return;img.dataset.vdone='1';
+  fetch(img.getAttribute('data-b64')).then(function(r){return r.text()}).then(function(t){img.src='data:image/webp;base64,'+t.trim()}).catch(function(){});});});})();

@@ -152,3 +152,5 @@
     if(first&&first.src)img.src=first.src;
   });
 })();
+
+(function(){document.addEventListener('click',function(e){var b=e.target.closest('.gtvideo-thumb');if(!b)return;var v=document.getElementById('exVideo');if(!v)return;document.querySelectorAll('.gtvideo-thumb').forEach(function(x){x.classList.remove('active')});b.classList.add('active');v.src=b.dataset.src;var c=document.getElementById('exVideoCap');if(c)c.textContent=b.dataset.cap;v.load();v.play().catch(function(){});});})();

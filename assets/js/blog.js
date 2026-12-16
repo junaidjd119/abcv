@@ -80,7 +80,7 @@
       if (countEl) {
         countEl.textContent = filtering
           ? list.length + (list.length === 1 ? " page" : " pages") + (activeCat !== "All" ? " in " + activeCat : "") + (query ? ' matching "' + query + '"' : "")
-          : "164 pages (153 articles + 11 guides) — showing " + Math.min(shown, list.length);
+          : "164 pages (153 articles + 10 category guides + author page) — showing " + Math.min(shown, list.length);
       }
       if (emptyEl) emptyEl.style.display = list.length ? "none" : "block";
       if (moreBtn) {
@@ -174,20 +174,70 @@
       .catch(function(){img.classList.add('poster-failed');});
   }
   function scan(root){
+    /* Section E: video poster wahi cache use kare jo img poster ka hai
+       (exercise page par same .b64 pehle 2x fetch+decode hota tha). */
     document.querySelectorAll('video[data-b64-poster]:not([data-b64done])').forEach(function(v){
-      v.dataset.b64done='1';
-      fetch(v.getAttribute('data-b64-poster')).then(function(r){return r.text();})
-        .then(function(t){v.poster='data:image/webp;base64,'+t.trim();}).catch(function(){});
+      var u=v.getAttribute('data-b64-poster'); v.dataset.b64done='1';
+      if(!cache[u])cache[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.text();});
+      cache[u].then(function(t){v.poster='data:image/webp;base64,'+t.trim();}).catch(function(){});
     });
     var imgs=(root||document).querySelectorAll('img[data-b64]:not([data-b64done])');
-    if(!('IntersectionObserver' in window)){imgs.forEach(load);return;}
+    /* Section E: LCP poster (hero/exercise) IntersectionObserver ka wait na
+       kare — foran load ho. Baqi lazy posters ke liye rootMargin 600->300px
+       taake below-fold posters initial load mein na aayein. */
+    var lazy=[];
+    imgs.forEach(function(i){
+      if(i.id==='heroPoster'||i.id==='exPoster'||i.getAttribute('fetchpriority')==='high')load(i);
+      else lazy.push(i);
+    });
+    if(!('IntersectionObserver' in window)){lazy.forEach(load);return;}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:'600px'});
-    imgs.forEach(function(i){io.observe(i);});
+      if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:'300px'});
+    lazy.forEach(function(i){io.observe(i);});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){scan();});
   else scan();
   new MutationObserver(function(ms){ms.forEach(function(m){
     m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n.parentNode||document);});});})
     .observe(document.documentElement,{childList:true,subtree:true});
+})();
+
+/* Live-audit fixes 2026-12-16 (sections A+C): mobile logo clip, table
+   overflow, 3D controls wrap. Injected here so site.css stays untouched
+   (calculator CSS work is happening there in parallel). */
+(function () {
+  if (window.__gtAuditFixes) return; window.__gtAuditFixes = 1;
+  var css = [
+    '@media(max-width:860px){header.shell .wrap{padding-left:14px!important;padding-right:14px!important}',
+    'header.shell .logo{margin-left:0!important;flex-shrink:0}}',
+    'main table{max-width:100%}',
+    'main table::-webkit-scrollbar{height:6px}',
+    'main table::-webkit-scrollbar-thumb{background:rgba(45,212,191,.55);border-radius:99px}',
+    '.gt-table-hint{display:none;font-size:12px;color:#94a3b8;margin:6px 2px 0}',
+    '@media(max-width:640px){.gt-table-hint.gt-on{display:block}',
+    '.controls{flex-wrap:wrap}.controls button{white-space:nowrap}',
+    '.stage .controls{grid-template-areas:"play mute scrub pct" "s05 s10 reset fs"!important}',
+    '#fsBtn{grid-area:fs}.gt5-top{bottom:92px!important}}'
+  ].join('');
+  var st = document.createElement('style');
+  st.id = 'gt-audit-fixes'; st.textContent = css;
+  document.head.appendChild(st);
+  function wrapTables() {
+    /* Tables already scroll internally (site.css display:block +
+       overflow-x:auto); the audit issue was no affordance. Add a
+       swipe hint under any table wider than its box. */
+    document.querySelectorAll('main table, article table').forEach(function (t) {
+      if (t.closest('.gt5-table-wrap') || t.dataset.gtHint) return;
+      if (t.scrollWidth > t.clientWidth + 4) {
+        t.dataset.gtHint = '1';
+        var h = document.createElement('p');
+        h.className = 'gt-table-hint gt-on';
+        h.textContent = 'Swipe sideways to see the full table →';
+        t.parentNode.insertBefore(h, t.nextSibling);
+      }
+    });
+  }
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', wrapTables);
+  else wrapTables();
 })();

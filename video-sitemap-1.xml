@@ -1,620 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url>
-    <loc>https://gymtranning.com/blog/advanced-back-isolation.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-back-workout-for-muscle-growth.jpg</video:thumbnail_loc>
-      <video:title>Single Arm DB Row</video:title>
-      <video:description>3D Back Development: Advanced Isolation Techniques. Exercise demonstrations: T-Bar Rows, Single Arm DB Row, Bent Over Barbell Rows.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Back%20workout%20for%20muscle%20growth.mp4</video:content_loc>
-      <video:duration>18</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/advanced-back-isolation.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/building-mid-back-thickness-with-rows.jpg</video:thumbnail_loc>
-      <video:title>Bent Over Barbell Rows</video:title>
-      <video:description>3D Back Development: Advanced Isolation Techniques. Exercise demonstrations: T-Bar Rows, Single Arm DB Row, Bent Over Barbell Rows.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Build%20a%20stronger%20back%20with%20rows.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/building-mid-back-thickness-with-rows.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/building-mid-back-thickness-with-rows.jpg</video:thumbnail_loc>
-      <video:title>Bent Over Barbell Rows</video:title>
-      <video:description>Building Mid-Back Thickness with Rows: The Ultimate Guide. Exercise demonstrations: Bent Over Barbell Rows, Seated Cable Rows, Building Mid - Part 3.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Build%20a%20stronger%20back%20with%20rows.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/building-mid-back-thickness-with-rows.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-advanced-back-workout-techniques.jpg</video:thumbnail_loc>
-      <video:title>Building Mid - Part 3</video:title>
-      <video:description>Building Mid-Back Thickness with Rows: The Ultimate Guide. Exercise demonstrations: Bent Over Barbell Rows, Seated Cable Rows, Building Mid - Part 3.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Advanced%20back%20workout%20techniques.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/building-mid-back-thickness-with-rows.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-back-workout-for-muscle-growth.jpg</video:thumbnail_loc>
-      <video:title>Seated Cable Rows</video:title>
-      <video:description>Building Mid-Back Thickness with Rows: The Ultimate Guide. Exercise demonstrations: Bent Over Barbell Rows, Seated Cable Rows, Building Mid - Part 3.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Back%20workout%20for%20muscle%20growth.mp4</video:content_loc>
-      <video:duration>18</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/complete-chest-development.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-complete-chest-workout.jpg</video:thumbnail_loc>
-      <video:title>Barbell Bench Press</video:title>
-      <video:description>Complete Chest Development. Exercise demonstrations: Barbell Bench Press, Dumbbell Pullover, Decline Bench Press.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Chest/Complete%20Chest%20Workout.mp4</video:content_loc>
-      <video:duration>20</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/complete-chest-development.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-chest-fly-variations.jpg</video:thumbnail_loc>
-      <video:title>Dumbbell Pullover</video:title>
-      <video:description>Complete Chest Development. Exercise demonstrations: Barbell Bench Press, Dumbbell Pullover, Decline Bench Press.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Chest/Chest%20Fly%20Variations.mp4</video:content_loc>
-      <video:duration>18</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/complete-chest-development.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-decline-bench-techniques.jpg</video:thumbnail_loc>
-      <video:title>Decline Bench Press</video:title>
-      <video:description>Complete Chest Development. Exercise demonstrations: Barbell Bench Press, Dumbbell Pullover, Decline Bench Press.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Chest/Decline%20Bench%20Techniques.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/complete-chest-development.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0186.jpg</video:thumbnail_loc>
-      <video:title>Best Triceps Exercises</video:title>
-      <video:description>Complete Chest Development. Exercise demonstrations: Barbell Bench Press, Dumbbell Pullover, Decline Bench Press, Best Triceps Exercises.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/tri-scps/MVI_0186.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/correcting-posture-exercises.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-improve-your-posture-with-these-exercises.jpg</video:thumbnail_loc>
-      <video:title>Correcting Posture Exercises: The Complete Guide to Fixing &quot;Tech Neck&quot;</video:title>
-      <video:description>Watch exercise demonstration for Correcting Posture Exercises: The Complete Guide to Fixing &quot;Tech Neck&quot; at GymTranning.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Improve%20your%20posture%20with%20these%20exercises.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/correcting-posture-exercises.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-mobility-and-stretch.jpg</video:thumbnail_loc>
-      <video:title>Jump Squat</video:title>
-      <video:description>Watch exercise demonstration for Core Mobility &amp; Stretch at GymTranning.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/deadlift-masterclass-strength-safety.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-how-to-avoid-back-injuries.jpg</video:thumbnail_loc>
-      <video:title>Strength &amp; Safety - Complete Guide - Part 3</video:title>
-      <video:description>Deadlift Masterclass: Strength, Safety &amp; Technique. Exercise demonstrations: Deadlifts, Strength &amp; Safety - Complete Guide - Part 2, Strength &amp; Safety - Complete Guide - Part 3.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/How%20to%20avoid%20back%20injuries.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/hiit-vs-liss.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-high-intensity-abs.jpg</video:thumbnail_loc>
-      <video:title>HIIT vs. LISS: Which Cardio is Best for Fat Loss? - Part 1</video:title>
-      <video:description>GymTranning Fitness Guide. Exercise demonstrations: HIIT vs. LISS: Which Cardio is Best for Fat Loss? - Part 1, HIIT vs. LISS: Which Cardio is Best for Fat Loss? - Part 2, 5-Minute Quick Warm-Up.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Abs/Advanced%20Abs%20Training.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/hiit-vs-liss.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0348.jpg</video:thumbnail_loc>
-      <video:title>Marching in Place Warm-Up</video:title>
-      <video:description>GymTranning Fitness Guide. Exercise demonstrations: HIIT vs. LISS: Which Cardio is Best for Fat Loss? - Part 1, HIIT vs. LISS: Which Cardio is Best for Fat Loss? - Part 2, 5-Minute Quick Warm-Up.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0348.mp4</video:content_loc>
-      <video:duration>12</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/home-gym-budget.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0341.jpg</video:thumbnail_loc>
-      <video:title>Lateral Lunge Warm-Up</video:title>
-      <video:description>Building a Home Gym on a Budget: The Ultimate Guide. Exercise demonstrations: Full Body Dynamic Warm-Up, Reverse Snow Angels, Mountain Climbers.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0341.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/home-gym-budget.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-home-back-workout.jpg</video:thumbnail_loc>
-      <video:title>Reverse Snow Angels</video:title>
-      <video:description>Building a Home Gym on a Budget: The Ultimate Guide. Exercise demonstrations: Full Body Dynamic Warm-Up, Reverse Snow Angels, Mountain Climbers.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Back/10-Minute%20Back%20Workout.mp4</video:content_loc>
-      <video:duration>12</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/home-gym-budget.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-no-equipment-abs.jpg</video:thumbnail_loc>
-      <video:title>Mountain Climbers</video:title>
-      <video:description>Building a Home Gym on a Budget: The Ultimate Guide. Exercise demonstrations: Full Body Dynamic Warm-Up, Reverse Snow Angels, Mountain Climbers.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Abs/No%20Equipment%20ABS.mp4</video:content_loc>
-      <video:duration>14</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/home-workout-essentials.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0341.jpg</video:thumbnail_loc>
-      <video:title>Lateral Lunge Warm-Up</video:title>
-      <video:description>Home Workout Essentials: Building a Physique Without a Gym. Exercise demonstrations: Full Body Dynamic Warm-Up, Bodyweight Squats, Full Body Dynamic Warm-Up.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0341.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/home-workout-essentials.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-bodyweight-lower-body-workout.jpg</video:thumbnail_loc>
-      <video:title>Bodyweight Squats</video:title>
-      <video:description>Home Workout Essentials: Building a Physique Without a Gym. Exercise demonstrations: Full Body Dynamic Warm-Up, Bodyweight Squats, Full Body Dynamic Warm-Up.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Legs/20-Minute%20No-Equipment%20Leg%20Day.mp4</video:content_loc>
-      <video:duration>13</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/hydration-strategies.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0348.jpg</video:thumbnail_loc>
-      <video:title>Marching in Place Warm-Up</video:title>
-      <video:description>GymTranning Fitness Guide. Exercise demonstrations: 5-Minute Quick Warm-Up, Hip &amp; Leg Activation, Morning Flex Routine.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0348.mp4</video:content_loc>
-      <video:duration>12</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/hydration-strategies.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0345.jpg</video:thumbnail_loc>
-      <video:title>Seated Butterfly Stretch</video:title>
-      <video:description>GymTranning Fitness Guide. Exercise demonstrations: 5-Minute Quick Warm-Up, Hip &amp; Leg Activation, Morning Flex Routine.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/warm-up/MVI_0345.mp4</video:content_loc>
-      <video:duration>11</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/hydration-strategies.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-morning-flex-routine.jpg</video:thumbnail_loc>
-      <video:title>Superman Hold</video:title>
-      <video:description>GymTranning Fitness Guide. Exercise demonstrations: 5-Minute Quick Warm-Up, Hip &amp; Leg Activation, Morning Flex Routine.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Morning%20Flex%20Routine.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/mastering-the-bench-press.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dumbbell-chest-press-variations.jpg</video:thumbnail_loc>
-      <video:title>Incline Dumbbell Press</video:title>
-      <video:description>Mastering the Bench Press: The King of Upper Body Lifts. Exercise demonstrations: Dips (Chest), Incline Dumbbell Press, Chest Press Machine.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Chest/Dumbbell%20Chest%20Press%20Variations.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/mastering-the-bench-press.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-chest-workout-for-beginners.jpg</video:thumbnail_loc>
-      <video:title>Chest Press Machine</video:title>
-      <video:description>Mastering the Bench Press: The King of Upper Body Lifts. Exercise demonstrations: Dips (Chest), Incline Dumbbell Press, Chest Press Machine.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Chest/Chest%20Workout%20for%20Beginners.mp4</video:content_loc>
-      <video:duration>18</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/mastering-the-bench-press.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0315.jpg</video:thumbnail_loc>
-      <video:title>Dips (Chest)</video:title>
-      <video:description>Mastering the Bench Press: The King of Upper Body Lifts. Exercise demonstrations: Dips (Chest), Incline Dumbbell Press, Chest Press Machine.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/triceps/MVI_0315.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/mastering-the-lat-pulldown.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-master-the-lat-pulldown.jpg</video:thumbnail_loc>
-      <video:title>Lat Pulldowns</video:title>
-      <video:description>Mastering the Lat Pulldown: Secret to a V-Taper. Exercise demonstrations: Lat Pulldowns, Pull-ups, Mastering the Lat Pulldown: Secret to a V-Taper - Part 3.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Master%20the%20lat%20pulldown.mp4</video:content_loc>
-      <video:duration>17</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/mastering-the-lat-pulldown.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-back-workout-for-endurance.jpg</video:thumbnail_loc>
-      <video:title>Mastering the Lat Pulldown: Secret to a V-Taper - Part 3</video:title>
-      <video:description>Mastering the Lat Pulldown: Secret to a V-Taper. Exercise demonstrations: Lat Pulldowns, Pull-ups, Mastering the Lat Pulldown: Secret to a V-Taper - Part 3.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Back%20workout%20for%20endurance.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/mobility-drills-squats.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-hip-and-ankle-mobility.jpg</video:thumbnail_loc>
-      <video:title>Hip &amp; Ankle Mobility</video:title>
-      <video:description>Mobility Drills for Better Squats: Unlock Your Depth. Exercise demonstrations: Hip &amp; Ankle Mobility, Hip &amp; Ankle Mobility, Squat Prep Warmup.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Hip%20and%20Ankle%20Mobility.mp4</video:content_loc>
-      <video:duration>11</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/overcoming-training-plateau.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-core-and-glute-activation.jpg</video:thumbnail_loc>
-      <video:title>Core &amp; Glute Activation</video:title>
-      <video:description>Overcoming a Training Plateau: The Ultimate Guide. Exercise demonstrations: Core &amp; Glute Activation, Overcoming a Training Plateau: The Ultimate Guide - Part 2, Decline Pushups.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Warmup/Dynamic%20Warm%20Up.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/overcoming-training-plateau.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-heavy-overhead-press.jpg</video:thumbnail_loc>
-      <video:title>Overcoming a Training Plateau: The Ultimate Guide - Part 2</video:title>
-      <video:description>Overcoming a Training Plateau: The Ultimate Guide. Exercise demonstrations: Core &amp; Glute Activation, Overcoming a Training Plateau: The Ultimate Guide - Part 2, Decline Pushups.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Shoulders/Heavy%20Overhead%20Press.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/overcoming-training-plateau.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-advanced-chest-techniques.jpg</video:thumbnail_loc>
-      <video:title>Decline Pushups</video:title>
-      <video:description>Overcoming a Training Plateau: The Ultimate Guide. Exercise demonstrations: Core &amp; Glute Activation, Overcoming a Training Plateau: The Ultimate Guide - Part 2, Decline Pushups.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Chest/Advanced%20Chest%20Techniques.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/recovery-rest-days.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-daily-stretching.jpg</video:thumbnail_loc>
-      <video:title>Superman Hold</video:title>
-      <video:description>A complete daily stretching routine for every major muscle group - perfect for morning or evening flexibility maintenance.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Daily%20Stretching.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/science-based-bicep-growth.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-biceps-blast-for-bigger-arms.jpg</video:thumbnail_loc>
-      <video:title>Dumbbell Curls</video:title>
-      <video:description>Build bigger biceps with science. Learn how shoulder position, grip variation, and brachialis training maximize arm growth based on exercise physiology.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Biceps/Biceps%20Blast%20for%20Bigger%20Arms.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/science-of-muscle-recovery.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dyanmic-flow-stretching.jpg</video:thumbnail_loc>
-      <video:title>Jump Squat</video:title>
-      <video:description>Understand the biology of muscle recovery Ã¢â‚¬â€ the mTOR pathway, cell swelling, and inflammation. Learn how to optimize protein synthesis for faster gains.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/science-of-muscle-recovery.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-hip-and-ankle-mobility.jpg</video:thumbnail_loc>
-      <video:title>Hip &amp; Ankle Mobility</video:title>
-      <video:description>Understand the biology of muscle recovery Ã¢â‚¬â€ the mTOR pathway, cell swelling, and inflammation. Learn how to optimize protein synthesis for faster gains.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Hip%20and%20Ankle%20Mobility.mp4</video:content_loc>
-      <video:duration>11</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/sleep-muscle-connection.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-office-worker-stretch-break.jpg</video:thumbnail_loc>
-      <video:title>Superman Hold</video:title>
-      <video:description>Sleep is your most powerful muscle-building supplement. Learn how HGH pulses, circadian rhythms, and sleep hygiene directly impact your muscle growth.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Daily%20Stretching.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/sleep-muscle-connection.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-morning-flex-routine.jpg</video:thumbnail_loc>
-      <video:title>Superman Hold</video:title>
-      <video:description>Sleep is your most powerful muscle-building supplement. Learn how HGH pulses, circadian rhythms, and sleep hygiene directly impact your muscle growth.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Morning%20Flex%20Routine.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/targeting-three-deltoid-heads.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-dumbbell-lateral-raises-mastery.jpg</video:thumbnail_loc>
-      <video:title>3D Shoulders: How to Build All Three Deltoid Heads - Part 1</video:title>
-      <video:description>Build capped 3D shoulders by targeting all three deltoid heads. Front raise, lateral raise, and rear delt fly technique guide with scapular mechanics.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Shoulders/Dumbbell%20Lateral%20Raises%20Mastery.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/targeting-three-deltoid-heads.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-arnold-press-for-shoulder-mass.jpg</video:thumbnail_loc>
-      <video:title>3D Shoulders: How to Build All Three Deltoid Heads - Part 2</video:title>
-      <video:description>Build capped 3D shoulders by targeting all three deltoid heads. Front raise, lateral raise, and rear delt fly technique guide with scapular mechanics.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Shoulders/Arnold%20Press%20for%20Shoulder%20Mass.mp4</video:content_loc>
-      <video:duration>14</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/targeting-three-deltoid-heads.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-face-pulls-for-posture.jpg</video:thumbnail_loc>
-      <video:title>Face Pulls</video:title>
-      <video:description>Build capped 3D shoulders by targeting all three deltoid heads. Front raise, lateral raise, and rear delt fly technique guide with scapular mechanics.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Shoulders/Shoulder%20Health%20and%20Stability.mp4</video:content_loc>
-      <video:duration>16</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/leg-day-masterclass.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0254.jpg</video:thumbnail_loc>
-      <video:title>Lying Leg Curl</video:title>
-      <video:description>Leg Day Masterclass: The Science of Building Massive Legs. Exercise demonstrations: Leg Day Masterclass: The Science of Building.. - Part 2, Leg Day Masterclass: The Science of Building.. - Part 3.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0254.mp4</video:content_loc>
-      <video:duration>21</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/leg-day-masterclass.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0255.jpg</video:thumbnail_loc>
-      <video:title>Leg Press Machine</video:title>
-      <video:description>Leg Day Masterclass: The Science of Building Massive Legs. Exercise demonstrations: Leg Day Masterclass: The Science of Building.. - Part 2, Leg Day Masterclass: The Science of Building.. - Part 3.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0255.mp4</video:content_loc>
-      <video:duration>19</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/progressive-overload-guide.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-back-workout-for-muscle-growth.jpg</video:thumbnail_loc>
-      <video:title>Seated Cable Rows</video:title>
-      <video:description>Progressive Overload: The Only Way to Grow. Exercise demonstrations: Seated Cable Rows, Progressive Overload: The Only Way to Grow - Part 3.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Back%20workout%20for%20muscle%20growth.mp4</video:content_loc>
-      <video:duration>18</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url><url>
-    <loc>https://gymtranning.com/blog/progressive-overload-guide.html</loc>
-    <video:video>
-      <video:thumbnail_loc>https://gymtranning.com/thumbnails/video-mvi-0245.jpg</video:thumbnail_loc>
-      <video:title>Single-Arm Cable Lateral Raise</video:title>
-      <video:description>Progressive Overload: The Only Way to Grow. Exercise demonstrations: Seated Cable Rows, Progressive Overload: The Only Way to Grow - Part 3.</video:description>
-      <video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0245.mp4</video:content_loc>
-      <video:duration>18</video:duration>
-      <video:publication_date>2026-03-03T12:00:00Z</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader>GymTranning</video:uploader>
-    </video:video>
-  </url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://gymtranning.com/exercises/push-up.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Push-Up</video:title><video:description>Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/animated-videos/Abs/10.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Push-Up</video:title><video:description>Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/animated-videos/Abs/3.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Push-Up</video:title><video:description>Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/animated-videos/Abs/5.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Push-Up</video:title><video:description>Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/animated-videos/Arm/3.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Push-Up</video:title><video:description>Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/animated-videos/Arm/4.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Push-Up</video:title><video:description>Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Back%20training%20for%20beginners.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Push-Up</video:title><video:description>Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Shoulders/Heavy%20Overhead%20Press.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Push-Up</video:title><video:description>Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Abs/Advanced%20Abs%20Training.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Push-Up</video:title><video:description>Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Butt/Booty%20Burner%20Bodyweight%20Glutes%20Challenge.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Push-Up</video:title><video:description>Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Legs/20-Minute%20No-Equipment%20Leg%20Day.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/incline-push-up.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Incline Push-Up</video:title><video:description>Incline Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/animated-videos/Back/2.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Incline Push-Up</video:title><video:description>Incline Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Advanced%20back%20isolation%20exercises.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Incline Push-Up</video:title><video:description>Incline Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Shoulders/Arnold%20Press%20for%20Shoulder%20Mass.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Incline Push-Up</video:title><video:description>Incline Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0220.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Incline Push-Up</video:title><video:description>Incline Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Back/Home%20Scapular%20Strength.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Incline Push-Up</video:title><video:description>Incline Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/shoulders/MVI_0306.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/knee-push-up.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Knee Push-Up</video:title><video:description>Knee Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/animated-videos/Abs/2.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Knee Push-Up</video:title><video:description>Knee Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Abs/ABS%20for%20Runners.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/wide-push-up.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Wide Push-Up</video:title><video:description>Wide Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/animated-videos/Arm/1.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Wide Push-Up</video:title><video:description>Wide Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Chest/Bodyweight%20Chest%20Workout.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Wide Push-Up</video:title><video:description>Wide Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Abs/No%20Equipment%20ABS.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/dumbbell-bench-press.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Dumbbell Bench Press</video:title><video:description>Dumbbell Bench Press exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Chest/Chest%20Sculpting%20Workout.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Dumbbell Bench Press</video:title><video:description>Dumbbell Bench Press exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Chest/Complete%20Chest%20Workout.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Dumbbell Bench Press</video:title><video:description>Dumbbell Bench Press exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Chest/Pec%20Deck%20Mastery.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/dumbbell-fly.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Dumbbell Fly</video:title><video:description>Dumbbell Fly exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Chest/Decline%20Bench%20Techniques.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/pull-up.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Pull-Up</video:title><video:description>Pull-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Back%20workout%20for%20endurance.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Pull-Up</video:title><video:description>Pull-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Legs/Lying%20Leg%20Curls%20for%20Hamstrings.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Pull-Up</video:title><video:description>Pull-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Back/10-Minute%20Back%20Workout.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/dumbbell-row.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Chest-Supported Dumbbell Row</video:title><video:description>Dumbbell Row exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Back/Power%20up%20with%20back%20pull-ups.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/dumbbell-shoulder-press.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Seated Dumbbell Shoulder Press</video:title><video:description>Dumbbell Shoulder Press exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0222.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Dumbbell Shoulder Press</video:title><video:description>Dumbbell Shoulder Press exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0225.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/lateral-raise.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Dumbbell Lateral Raise</video:title><video:description>Lateral Raise exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0224.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/pike-push-up.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Pike Push-Up</video:title><video:description>Pike Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Post-Workout%20Cool%20Down.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Pike Push-Up</video:title><video:description>Pike Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Triceps/Best%20Triceps%20Exercises.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Pike Push-Up</video:title><video:description>Pike Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Abs/Beginner%20ABS%20Routine.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Pike Push-Up</video:title><video:description>Pike Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Arm/Isolation%20Exercises%20for%20Arms.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Pike Push-Up</video:title><video:description>Pike Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Office%20Worker%20Stretch%20Break.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Pike Push-Up</video:title><video:description>Pike Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/shoulders/MVI_0301.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/front-raise.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Front Raise</video:title><video:description>Front Raise exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/shoulder/MVI_0229.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/bicep-curl.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Dumbbell Bicep Curl</video:title><video:description>Bicep Curl exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/tri-scps/MVI_0184.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Dumbbell Bicep Curl</video:title><video:description>Bicep Curl exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/tri-scps/MVI_0185.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/hammer-curl.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Plate Hammer Curl</video:title><video:description>Hammer Curl exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Biceps/Ultimate%20Gym%20Biceps%20Builder.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/concentration-curl.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Concentration Curl</video:title><video:description>Concentration Curl exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Biceps/Dumbbell%20Curl%20Drop%20Set%20Challenge.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/close-grip-push-up.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Close-Grip Push-Up</video:title><video:description>Close-Grip Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Abs/Cool%20Down%20for%20ABS.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Close-Grip Push-Up</video:title><video:description>Close-Grip Push-Up exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Arm/Arm%20Blaster%20Routine.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/squat.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Bodyweight Squat</video:title><video:description>Squat exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/animated-videos/Calve/1.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Bodyweight Squat</video:title><video:description>Squat exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/Core%20Mobility%20and%20Stretch.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Bodyweight Squat</video:title><video:description>Squat exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/leg/MVI_0258.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Bodyweight Squat</video:title><video:description>Squat exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Calve/At-Home%20Calf%20Burner%20-%20No%20Equipment.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Bodyweight Squat</video:title><video:description>Squat exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Stretching/Core%20Flexibility%20Path.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/lunge.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Forward Lunge</video:title><video:description>Lunge exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/animated-videos/Butt/1.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Forward Lunge</video:title><video:description>Lunge exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/animated-videos/Calve/3.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Forward Lunge</video:title><video:description>Lunge exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/animated-videos/Legs/3.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Forward Lunge</video:title><video:description>Lunge exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Butt/10-Min%20Booty%20Activation%20Warm-Up.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Forward Lunge</video:title><video:description>Lunge exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Calve/Home%20Calves%20Routine%20for%20Bigger%20Lower%20Legs.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Forward Lunge</video:title><video:description>Lunge exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/home-workouts/Legs/Glutes%20Hamstrings%20Activation.mp4</video:content_loc></video:video>
+  </url>
+  <url><loc>https://gymtranning.com/exercises/donkey-kick.html</loc>
+    <video:video><video:thumbnail_loc>https://gymtranning.com/og-image.jpg</video:thumbnail_loc><video:title>Donkey Kick</video:title><video:description>Donkey Kick exercise video guide on GymTranning.</video:description><video:content_loc>https://gymtranning.com/downloads/gym-workouts/Stretching/MVI_0349.mp4</video:content_loc></video:video>
+  </url>
+</urlset>

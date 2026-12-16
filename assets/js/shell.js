@@ -38,8 +38,8 @@
     var u=img.getAttribute('data-b64'); if(!u||img.dataset.b64done)return;
     img.dataset.b64done='1';
     if(!cache[u])cache[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.text();});
-    cache[u].then(function(t){img.src='data:image/webp;base64,'+t.trim();})
-      .catch(function(){img.classList.add('poster-failed');});
+    cache[u].then(function(t){img.src='data:image/webp;base64,'+t.trim();img.style.display='';})
+      .catch(function(){if(img.dataset.fallback){img.src=img.dataset.fallback;}else{img.classList.add('poster-failed');}});
   }
   function scan(root){
     /* Section E: video poster wahi cache use kare jo img poster ka hai

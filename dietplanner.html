@@ -9,10 +9,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gymtranning.com/dietplanner.html">
 <meta name="theme-color" content="#060a13">
+<link rel="preload" as="image" href="/images/heroes/hero-v3-diet-planner.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/dietplanner.css">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3YYRQ301T"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-J3YYRQ301T');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500});try{if(localStorage.getItem('gt-consent')==='granted'){gtag('consent','update',{'ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted','analytics_storage':'granted'});}}catch(e){}</script>
+<script defer src="assets/js/gtag-lazy.js"></script>
 </head><body class="gt-v2">
 <a class="skip-link" href="#app">Skip to main content</a>
 <header class="shell"><div class="wrap nav">
@@ -52,7 +53,7 @@
 <div class="hero-content" style="max-width: 800px; margin: 0 auto">
 <h1>Free Diet Planner</h1>
 <p class="gt-byline" style="font-size:0.875rem;color:#ffffff;margin:0.5rem 0 1rem;">By <a href="/blog/author-gymtranning-editorial-team.html" style="color:#ffffff;font-weight:600;text-decoration:underline;">Ashraf Junaid</a>, founder and editor of GymTranning &middot; <a href="https://www.facebook.com/people/gymtranning/61591330648204/" target="_blank" rel="noopener" target="_blank" rel="noopener noreferrer" style="color:#ffffff;font-weight:600;text-decoration:underline;">Follow us on Facebook</a> &middot; Published 29 June 2026 &middot; Updated 8 December 2026</p>
-<img src="/images/heroes/hero-v3-diet-planner.jpg" data-img="images/heroes/hero-v3-diet-planner.jpg" alt="" class="hero-img" style="" loading="lazy">
+<img src="/images/heroes/hero-v3-diet-planner.jpg" data-img="images/heroes/hero-v3-diet-planner.jpg" alt="" class="hero-img" style="" loading="eager" width="1600" height="900" fetchpriority="high" decoding="async">
 <p class="hero-subtitle" style="font-size: 1.1rem; margin-bottom: 0; opacity: .9">The GymTranning Diet Planner is a free tool that generates personalized meal plans for muscle gain, weight loss or maintenance, complete with macros and grocery lists. It calculates your TDEE with scientific formulas, lets you swap meals, and supports vegetarian, vegan and health-condition filters.</p>
 <p style="font-size:1rem;margin-top:0.75rem;">Looking for ready-made meals instead? Browse <a href="/recipes.html" style="color:#ffffff;font-weight:600;text-decoration:underline;">Recipes</a> for planned meals with full macros.</p>
 </div>
@@ -187,6 +188,19 @@
 <button class="btn-generate" id="btn-generate" onclick="runGenerate()">
 <i aria-hidden="true" class="fas fa-magic"></i> Generate Meal Plan
         </button>
+<script>/* Generate must never silently do nothing: the real runGenerate
+   arrives with deferred dietplanner.js, so an early tap on a slow phone
+   used to throw and vanish. Queue the tap until the real function lands. */
+if(typeof window.runGenerate!=='function'){var gtDietStub=function(){
+  var btn=document.getElementById('btn-generate');
+  if(btn){btn.disabled=true;btn.innerHTML='Loading planner\u2026';}
+  var tries=0;var iv=setInterval(function(){tries++;
+    if(typeof window.runGenerate==='function'&&window.runGenerate!==gtDietStub){
+      clearInterval(iv);if(btn)btn.disabled=false;window.runGenerate();}
+    else if(tries>100){clearInterval(iv);
+      if(btn){btn.disabled=false;btn.innerHTML='Generate Meal Plan';}
+      alert('The planner is still loading. Please check your connection and tap Generate again.');}
+  },100);};window.runGenerate=gtDietStub;}</script>
 <button class="btn-secondary" onclick="clearPlan()">
 <i aria-hidden="true" class="fas fa-trash-alt"></i> Clear Plan
         </button>
@@ -421,17 +435,17 @@
 <a href="/links.html">Partner Links</a>
 <a href="/sitemap.html">Sitemap</a>
 <a href="/cookie_policy.html">Cookie Policy</a><a href="/accessibility.html">Accessibility</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/affiliate-disclosure.html">Affiliate Disclosure</a><a href="/medical-review-policy.html">Medical Review Policy</a></div>
-<div><h4 style="margin-top: 0px;">Blog categories</h4><div id="footBlogCats"><a href="/">Cardio</a><a href="/">Fat Loss</a><a href="/">Flexibility</a><a href="/">Guides</a><a href="/">Home Workouts</a><a href="/">Kegel</a><a href="/">Mindset</a><a href="/">Muscle Gain</a><a href="/">Nutrition</a><a href="/">Recovery</a><a href="/">Strength</a></div>
+<div><h4 style="margin-top: 0px;">Blog categories</h4><div id="footBlogCats"><a href="/blog/category-cardio.html">Cardio</a><a href="/blog/category-fat-loss.html">Fat Loss</a><a href="/blog/category-flexibility.html">Flexibility</a><a href="/blog.html?cat=Guides">Guides</a><a href="/blog/category-home-workouts.html">Home Workouts</a><a href="/blog/kegel-exercises-complete-guide.html">Kegel</a><a href="/blog/category-mindset.html">Mindset</a><a href="/blog/category-muscle-gain.html">Muscle Gain</a><a href="/blog/category-nutrition.html">Nutrition</a><a href="/blog/category-recovery.html">Recovery</a><a href="/blog/category-strength-training.html">Strength</a></div>
 <h4 style="margin-top:18px">Follow</h4>
 <a href="https://www.facebook.com/profile.php?id=61591330648204" target="_blank" rel="noopener">Facebook</a>
 <a href="https://www.youtube.com/@junaidashraf4288" target="_blank" rel="noopener">YouTube</a></div></div>
 <div class="wrap"><div class="badges">
 <span style="font-weight:800;color:var(--txt)">Featured on</span>
-<a href="https://huzzler.so/products/uW3uVNH5cA/gymtranning-com?utm_source=huzzler_product_website&amp;utm_medium=badge&amp;utm_campaign=free_listing" target="_blank" rel="noopener">Huzzler</a>
-<a href="https://foundrlist.com/product/gymtranning?utm_source=badge&amp;utm_medium=embed" target="_blank" rel="noopener">FoundrList</a>
-<a href="https://fazier.com" target="_blank" rel="noopener">Fazier</a>
-<a href="https://viesearch.com/2bnxn/gymtranning" target="_blank" rel="noopener">Viesearch</a>
-<a href="https://tools.launchllama.co/?utm_source=badge&amp;utm_medium=referral" target="_blank" rel="noopener">Launch Llama</a>
+<a href="https://huzzler.so/products/uW3uVNH5cA/gymtranning-com?utm_source=huzzler_product_website&amp;utm_medium=badge&amp;utm_campaign=free_listing" target="_blank" rel="nofollow noopener">Huzzler</a>
+<a href="https://foundrlist.com/product/gymtranning?utm_source=badge&amp;utm_medium=embed" target="_blank" rel="nofollow noopener">FoundrList</a>
+<a href="https://fazier.com" target="_blank" rel="nofollow noopener">Fazier</a>
+<a href="https://viesearch.com/2bnxn/gymtranning" target="_blank" rel="nofollow noopener">Viesearch</a>
+<a href="https://tools.launchllama.co/?utm_source=badge&amp;utm_medium=referral" target="_blank" rel="nofollow noopener">Launch Llama</a>
 </div>
 <div class="footbar"><span>© GymTranning — Train smart, stay strong.</span><span><a href="/privacy.html" style="display:inline">Privacy</a> · <a href="/terms_of_service.html" style="display:inline">Terms</a> · <a href="/contact.html" style="display:inline">Contact</a> · <a href="https://gymtranning.com" target="_blank" rel="noopener" style="display:inline;color:var(--teal);font-weight:700">gymtranning.com</a></span></div></div></footer>
 <script defer src="assets/js/formula.js"></script>
@@ -444,4 +458,6 @@
 <script defer src="assets/js/diet-engine.js"></script>
 <script defer src="assets/js/dietplanner.js"></script>
 <script defer src="assets/js/fullscreen.js"></script>
+<div id="gt-consent-banner" role="dialog" aria-label="Cookie consent" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0b1220;color:#fff;border:1px solid #2dd4bf;border-radius:12px;padding:14px 16px;font:14px/1.5 system-ui,sans-serif;max-width:640px;margin:auto;box-shadow:0 8px 30px rgba(0,0,0,.4)"><p style="margin:0 0 10px">We use cookies for analytics (Google Analytics). Accept to allow analytics cookies, or reject to keep them off. See our <a href="/privacy.html" style="color:#2dd4bf">Privacy Policy</a> and <a href="/cookie_policy.html" style="color:#2dd4bf">Cookie Policy</a>.</p><button id="gt-consent-accept" style="background:#2dd4bf;color:#04211d;border:0;border-radius:8px;padding:8px 18px;font-weight:700;cursor:pointer;margin-right:8px">Accept</button><button id="gt-consent-reject" style="background:transparent;color:#fff;border:1px solid #94a3b8;border-radius:8px;padding:8px 18px;cursor:pointer">Reject</button></div>
+<script>(function(){var b=document.getElementById('gt-consent-banner');var choice=null;try{choice=localStorage.getItem('gt-consent');}catch(e){}if(!choice){b.style.display='block';}function set(v){try{localStorage.setItem('gt-consent',v);}catch(e){}if(window.gtag){gtag('consent','update',{'ad_storage':v,'ad_user_data':v,'ad_personalization':v,'analytics_storage':v});}b.style.display='none';}document.getElementById('gt-consent-accept').addEventListener('click',function(){set('granted');});document.getElementById('gt-consent-reject').addEventListener('click',function(){set('denied');});})();</script>
 </body></html>

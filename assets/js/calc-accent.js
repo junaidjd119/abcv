@@ -193,7 +193,19 @@
     });
   }
 
-  function init() { initOrb(); watchResults(); initReveal(); initHubFilter(); }
+  /* Shared validation + stale-result guard (assets/js/validation.js) was
+     never loaded on multipage calculator pages, so invalid input left the
+     previous result standing with no warning. Load it here — this file is
+     the one script every calculator page already includes. */
+  function loadValidation() {
+    if (window.__gt4 || document.querySelector('script[src$="validation.js"]')) return;
+    var s = document.createElement('script');
+    s.src = 'assets/js/validation.js';
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
+  function init() { initOrb(); watchResults(); initReveal(); initHubFilter(); loadValidation(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

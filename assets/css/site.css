@@ -2545,10 +2545,10 @@ body.gt-nav-open{overflow:hidden!important}
 /* Batch 4 — calculators (2026-12-14). Overflow, contrast, validation/stale states.
    Verified source: All-Phases report Phase 6. Formulas untouched. */
 /* Inline validation + stale-result presentation (consistent across calculators) */
-.gt4-error{background:#fff1f2;border:1.5px solid #e11d48;color:#881337;border-radius:14px;padding:13px 16px;margin:14px 0;font-size:15px;line-height:1.5}
+.gt4-error{background:#fff1f2;border:1.5px solid #e11d48;color:#881337!important;border-radius:14px;padding:13px 16px;margin:14px 0;font-size:15px;line-height:1.5}
 .gt4-error strong{display:block;margin-bottom:4px}
 .gt4-error ul{margin:0;padding-left:20px}
-body.gt-calc main#app .gt4-invalid{border-color:#e11d48!important;outline:2px solid rgba(225,29,72,.35);outline-offset:1px}
+body.gt-calc main .gt4-invalid{border-color:#e11d48!important;outline:2px solid rgba(225,29,72,.35);outline-offset:1px}
 .gt4-stale{opacity:.62;outline:2px dashed #d97706;outline-offset:3px}
 .gt4-stale-note{background:#fffbeb;border:1.5px solid #d97706;color:#78350f;border-radius:10px;padding:9px 12px;margin:0 0 12px;font-size:14px;font-weight:700;opacity:1}
 /* Breadcrumb current item was dark grey on near-black (measured 2.33:1) */
@@ -2566,58 +2566,58 @@ body.gt-route-caloriecalculator .calorie-preview-card .value{color:#0f766e}
 body.gt-calc .risk-category h2,body.gt-calc .risk-category h3,
 body.gt-calc .stage-section h2{color:#0f1e33}
 /* Consistent control touch targets */
-body.gt-calc main#app .tab-btn{min-height:44px}
+body.gt-calc main .tab-btn{min-height:44px}
 /* Batch 9: result/meal/info cards on the category gradient get dark
    glass backing so white text passes >=4.5:1 on every category. */
-body.gt-calc main#app .results .result-card,body.gt-calc main#app .results .macro-card,
-body.gt-calc main#app .results .metric-card,body.gt-calc main#app .result-box .result-card,
-body.gt-calc main#app .result-box .macro-card,body.gt-calc main#app .result-box .metric-card,
-body.gt-calc main#app .result-section .result-card,body.gt-calc main#app .result-section .macro-card,
-body.gt-calc main#app .result-section .metric-card,body.gt-calc main#app .meal-card,
-body.gt-calc main#app .info-card{background:rgba(6,10,19,.58)!important;color:#fff!important;
+body.gt-calc main .results .result-card,body.gt-calc main .results .macro-card,
+body.gt-calc main .results .metric-card,body.gt-calc main .result-box .result-card,
+body.gt-calc main .result-box .macro-card,body.gt-calc main .result-box .metric-card,
+body.gt-calc main .result-section .result-card,body.gt-calc main .result-section .macro-card,
+body.gt-calc main .result-section .metric-card,body.gt-calc main .meal-card,
+body.gt-calc main .info-card{background:rgba(6,10,19,.58)!important;color:#fff!important;
   border:1px solid rgba(255,255,255,.35)}
-body.gt-calc main#app .results .result-card *,body.gt-calc main#app .results .macro-card *,
-body.gt-calc main#app .results .metric-card *,body.gt-calc main#app .result-box .result-card *,
-body.gt-calc main#app .result-box .macro-card *,body.gt-calc main#app .result-section .macro-card *,
-body.gt-calc main#app .meal-card *,body.gt-calc main#app .info-card *{color:#fff!important}
+body.gt-calc main .results .result-card *,body.gt-calc main .results .macro-card *,
+body.gt-calc main .results .metric-card *,body.gt-calc main .result-box .result-card *,
+body.gt-calc main .result-box .macro-card *,body.gt-calc main .result-section .macro-card *,
+body.gt-calc main .meal-card *,body.gt-calc main .info-card *{color:#fff!important}
 /* Darken the result panel gradient itself so plain white headings,
    links and body text pass without chip backgrounds. */
-body.gt-calc main#app .result-box,body.gt-calc main#app .result-display,
-body.gt-calc main#app .conversion-result,body.gt-calc main#app .hba1c-result,
-body.gt-calc main#app .result-section,body.gt-calc main#app .results{
+body.gt-calc main .result-box,body.gt-calc main .result-display,
+body.gt-calc main .conversion-result,body.gt-calc main .hba1c-result,
+body.gt-calc main .result-section,body.gt-calc main .results{
   background:linear-gradient(rgba(6,10,19,.40),rgba(6,10,19,.40)),
   radial-gradient(520px 260px at 50% -70px,rgba(255,255,255,.10),transparent 65%),
   linear-gradient(140deg,var(--cat-deep) 0%,var(--cat1) 55%,var(--cat2) 115%)!important}
-body.gt-calc main#app .calc-tools-btn,body.gt-calc main#app .calc-tools-clear{
+body.gt-calc main .calc-tools-btn,body.gt-calc main .calc-tools-clear{
   background:rgba(6,10,19,.58)!important;color:#fff!important;
   border:1px solid rgba(255,255,255,.45)!important}
-body.gt-calc main#app .btn-secondary,body.gt-calc main#app .reset-btn{min-height:44px}
+body.gt-calc main .btn-secondary,body.gt-calc main .reset-btn{min-height:44px}
 /* 360px overflow fixes: calorie form (was right edge 389), iron RDA table
    (was 444), cancer-risk-factors small text (was 378) */
 @media(max-width:760px){
-  body.gt-calc main#app .main-layout{flex-direction:column!important}
-  body.gt-calc main#app .main-layout>.content{width:100%!important;max-width:100%!important}
-  body.gt-calc main#app .calorie-calculator-container{grid-template-columns:1fr!important;width:100%!important;padding:16px!important}
-  body.gt-calc main#app .tab-content{width:100%!important;max-width:100%!important}
-  body.gt-calc main#app .main-layout{width:100%!important}
-  body.gt-calc main#app .calorie-input-section,
-  body.gt-calc main#app .calorie-preview-section{min-width:0!important;width:auto!important;max-width:100%!important;margin-inline:0!important}
-  body.gt-calc main#app .input-row{flex-wrap:wrap}
-  body.gt-calc main#app .input-group{min-width:0;flex:1 1 140px}
-  body.gt-calc main#app .content{padding:16px!important}
-  body.gt-calc main#app .calorie-input-section,body.gt-calc main#app .calorie-preview-section{padding:16px!important}
+  body.gt-calc main .main-layout{flex-direction:column!important}
+  body.gt-calc main .main-layout>.content{width:100%!important;max-width:100%!important}
+  body.gt-calc main .calorie-calculator-container{grid-template-columns:1fr!important;width:100%!important;padding:16px!important}
+  body.gt-calc main .tab-content{width:100%!important;max-width:100%!important}
+  body.gt-calc main .main-layout{width:100%!important}
+  body.gt-calc main .calorie-input-section,
+  body.gt-calc main .calorie-preview-section{min-width:0!important;width:auto!important;max-width:100%!important;margin-inline:0!important}
+  body.gt-calc main .input-row{flex-wrap:wrap}
+  body.gt-calc main .input-group{min-width:0;flex:1 1 140px}
+  body.gt-calc main .content{padding:16px!important}
+  body.gt-calc main .calorie-input-section,body.gt-calc main .calorie-preview-section{padding:16px!important}
 }
 @media(max-width:640px){
-  body.gt-calc main#app table{display:table!important;width:100%;min-width:520px;max-width:none}
-  body.gt-calc main#app .gt5-table-wrap{max-width:100%}
-  body.gt-calc main#app .gt5-table-wrap table{margin:0}
-  body.gt-calc main#app caption{box-sizing:border-box}
-  body.gt-calc main#app th,body.gt-calc main#app td{padding:8px 10px!important;font-size:13.5px;white-space:normal!important;overflow-wrap:normal;word-break:normal}
-  body.gt-calc main#app caption{white-space:normal;overflow-wrap:anywhere;max-width:100%}
-  body.gt-calc main#app .checklist-item{flex-wrap:wrap}
-  body.gt-calc main#app .checklist-item small{overflow-wrap:anywhere;min-width:0;max-width:100%}
-  body.gt-calc main#app img{max-width:100%}
-  body.gt-calc main#app input,body.gt-calc main#app select,body.gt-calc main#app textarea{max-width:100%}
+  body.gt-calc main table{display:table!important;width:100%;min-width:520px;max-width:none}
+  body.gt-calc main .gt5-table-wrap{max-width:100%}
+  body.gt-calc main .gt5-table-wrap table{margin:0}
+  body.gt-calc main caption{box-sizing:border-box}
+  body.gt-calc main th,body.gt-calc main td{padding:8px 10px!important;font-size:13.5px;white-space:normal!important;overflow-wrap:normal;word-break:normal}
+  body.gt-calc main caption{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  body.gt-calc main .checklist-item{flex-wrap:wrap}
+  body.gt-calc main .checklist-item small{overflow-wrap:anywhere;min-width:0;max-width:100%}
+  body.gt-calc main img{max-width:100%}
+  body.gt-calc main input,body.gt-calc main select,body.gt-calc main textarea{max-width:100%}
 }
 
 /* batch5Css */
@@ -2821,9 +2821,9 @@ input.gt6-invalid,select.gt6-invalid{outline:3px solid rgba(244,63,94,.75)!impor
 .gt6-stale{border:1px solid #fbbf24;background:rgba(251,191,36,.12);color:#fef3c7;
   border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px;line-height:1.55}
 @media(max-width:640px){
-  body.gt-route-dietplanner main#app table{width:100%!important;max-width:100%}
-  body.gt-route-dietplanner main#app th,
-  body.gt-route-dietplanner main#app td{overflow-wrap:anywhere;font-size:14px}
+  body.gt-route-dietplanner main table{width:100%!important;max-width:100%}
+  body.gt-route-dietplanner main th,
+  body.gt-route-dietplanner main td{overflow-wrap:anywhere;font-size:14px}
   .dashboard table{max-width:100%}
   .dashboard th,.dashboard td{padding:8px 6px!important;overflow-wrap:anywhere}
   .g-items{grid-template-columns:minmax(0,1fr)!important}
@@ -2950,31 +2950,31 @@ main#app .seo-article{color:#1e293b}
 main#app .seo-article h2,main#app .seo-article h3,main#app .seo-article h4{color:#0f172a}
 main#app .seo-article p,main#app .seo-article li{color:#334155}
 main#app .seo-article a{color:#0369a1}
-body.gt-calc main#app .gt-byline,body.gt-calc main#app .hero-subtitle{color:#fff}
-body.gt-calc main#app .gt-byline a{color:#fff}
+body.gt-calc main .gt-byline,body.gt-calc main .hero-subtitle{color:#fff}
+body.gt-calc main .gt-byline a{color:#fff}
 body.gt-route-nutrition main#app .breadcrumb a{color:#047857}
 main#app .nv-chip,main#app .nv-preset{color:#052e16}
 main#app .btn-generate{background-image:linear-gradient(135deg,rgb(29,78,216),rgb(3,105,161))}
 main#app .sidebar .input-suffix{color:#a8bdd6}
-body.gt-calc main#app .gt-byline,body.gt-calc main#app .hero-subtitle,
-body.gt-calc main#app .gt-byline a{color:#fff!important}
-body.gt-nutrition-v4 main#app .breadcrumb a{color:#047857!important}
+body.gt-calc main .gt-byline,body.gt-calc main .hero-subtitle,
+body.gt-calc main .gt-byline a{color:#fff!important}
+body.gt-nutrition-v4 main .breadcrumb a{color:#047857!important}
 main#app .nv-chip{color:#fff}
 main#app .nv-chip.p{background-image:linear-gradient(135deg,rgb(20,83,45),rgb(21,128,61))}
 main#app .nv-chip.c{background-image:linear-gradient(135deg,rgb(146,64,14),rgb(180,83,9))}
 main#app .nv-chip.f{background-image:linear-gradient(135deg,rgb(157,23,77),rgb(190,18,60))}
 main#app .nav-link.active{background-image:linear-gradient(135deg,rgb(21,128,61),rgb(15,118,110))}
 main#app .sidebar .input-suffix span{color:#a8bdd6}
-body.gt-route-dietplanner main#app .sidebar .form-group p{color:#a8bdd6}
-body.gt-route-dietplanner main#app .breadcrumb a{color:#94a3b8!important}
+body.gt-route-dietplanner main .sidebar .form-group p{color:#a8bdd6}
+body.gt-route-dietplanner main .breadcrumb a{color:#94a3b8!important}
 main#app .nav-link.active{background-image:linear-gradient(135deg,rgb(21,128,61),rgb(15,118,110))!important}
 main#app .nv-preset{color:#fff;background-image:linear-gradient(135deg,rgb(21,128,61),rgb(15,118,110))!important}
-body.gt-nutrition-v4 main#app .gt-dates{color:#fff!important}
+body.gt-nutrition-v4 main .gt-dates{color:#fff!important}
 /* Batch 9: fixed header (sticky broke under the drawer scroll-lock,
    leaving the open drawer off-screen when opened mid-page). */
 body{padding-top:65px}
-body.gt-route-dietplanner main#app .sidebar .form-group p{color:#a8bdd6!important}
-body.gt-route-dietplanner main#app .breadcrumb span{color:#94a3b8!important}
+body.gt-route-dietplanner main .sidebar .form-group p{color:#a8bdd6!important}
+body.gt-route-dietplanner main .breadcrumb span{color:#94a3b8!important}
 main#app .seo-article .seo-disclaimer{color:#7c2d12!important}
 main#app .seo-article .seo-disclaimer strong{color:#7c2d12!important}
 
@@ -2996,7 +2996,7 @@ main#app .seo-article .seo-disclaimer strong{color:#7c2d12!important}
 .gt-s1-cta button{flex:1 1 220px;min-height:48px}
 .gt-s1-height-cm{display:flex;gap:8px;align-items:end}.gt-s1-height-cm input{min-height:44px}
 /* inline #4a5568 on light surfaces measures 7.53:1; batch4 measured-fix handles dark/gradient contexts */
-body.gt-route-caloriecalculator main#app .gender-option[aria-pressed="true"]{outline:3px solid #f59e0b;outline-offset:2px}
+body.gt-route-caloriecalculator main .gender-option[aria-pressed="true"]{outline:3px solid #f59e0b;outline-offset:2px}
 .gt-s1-banner{margin:12px 0;padding:12px 14px;border-radius:12px;background:#ecfdf5;color:#064e3b;border:1px solid #6ee7b7;line-height:1.55}
 @media(max-width:480px){.gt-s1-bar button{flex:1 1 42%}.gt-s1-grid{grid-template-columns:1fr 1fr}}
 
@@ -3005,9 +3005,9 @@ body.gt-route-caloriecalculator main#app .gender-option[aria-pressed="true"]{out
 
 .gt-diet-note{margin:12px 0;padding:12px 14px;border-radius:12px;background:#fff7ed;color:#7c2d12;border:1px solid #fdba74;line-height:1.55}
 .gt-diet-ok{background:#ecfdf5;color:#064e3b;border-color:#6ee7b7}
-body.gt-route-dietplanner main#app .chip{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;cursor:pointer}
-body.gt-route-dietplanner main#app .chip:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-body.gt-route-dietplanner main#app input,body.gt-route-dietplanner main#app select{font-size:16px;min-height:44px}
+body.gt-route-dietplanner main .chip{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;cursor:pointer}
+body.gt-route-dietplanner main .chip:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+body.gt-route-dietplanner main input,body.gt-route-dietplanner main select{font-size:16px;min-height:44px}
 .gt-diet-empty{padding:16px;border:1px dashed #94a3b8;border-radius:12px;color:#1f2937;background:#f8fafc;line-height:1.55}
 .gt-diet-tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .gt-diet-tags span{background:#ecfdf5;color:#064e3b;border:1px solid #6ee7b7;border-radius:999px;padding:2px 8px;font-size:.8rem}
@@ -3502,24 +3502,24 @@ body{padding-top:65px}
 /* Calculator tables: every cell + nested text on a known dark surface.
    (Generic main table th/td already dark from the contrast batch;
    this closes caption/tfoot/nested/zebra/link gaps on gt-calc pages.) */
-body.gt-calc main#app table{background:#0f1a2d!important;color:#e8f0fc!important;
+body.gt-calc main table{background:#0f1a2d!important;color:#e8f0fc!important;
   border:1px solid rgba(148,197,255,.28)!important}
-body.gt-calc main#app table caption{color:#c3d2e8!important;background:transparent!important;
+body.gt-calc main table caption{color:#c3d2e8!important;background:transparent!important;
   text-align:left;padding:10px 12px;font-weight:700}
-body.gt-calc main#app table th{background:#0d2c38!important;color:#ffffff!important;
+body.gt-calc main table th{background:#0d2c38!important;color:#ffffff!important;
   border-color:rgba(148,197,255,.28)!important}
-body.gt-calc main#app table td,body.gt-calc main#app table tfoot td,
-body.gt-calc main#app table tfoot th{background:#0f1a2d!important;color:#e8f0fc!important;
+body.gt-calc main table td,body.gt-calc main table tfoot td,
+body.gt-calc main table tfoot th{background:#0f1a2d!important;color:#e8f0fc!important;
   border-color:rgba(148,197,255,.16)!important}
-body.gt-calc main#app table tbody tr:nth-child(even) td{background:#132238!important}
-body.gt-calc main#app table td p,body.gt-calc main#app table td span,
-body.gt-calc main#app table td li,body.gt-calc main#app table td strong,
-body.gt-calc main#app table td b,body.gt-calc main#app table td small,
-body.gt-calc main#app table th span,body.gt-calc main#app table th strong{
+body.gt-calc main table tbody tr:nth-child(even) td{background:#132238!important}
+body.gt-calc main table td p,body.gt-calc main table td span,
+body.gt-calc main table td li,body.gt-calc main table td strong,
+body.gt-calc main table td b,body.gt-calc main table td small,
+body.gt-calc main table th span,body.gt-calc main table th strong{
   color:#e8f0fc!important;background:transparent!important}
-body.gt-calc main#app table th p,body.gt-calc main#app table th small{color:#ffffff!important}
-body.gt-calc main#app table td a,body.gt-calc main#app table th a{color:#5eead4!important}
-body.gt-calc main#app .gt5-table-wrap{background:#0d1626!important}
+body.gt-calc main table th p,body.gt-calc main table th small{color:#ffffff!important}
+body.gt-calc main table td a,body.gt-calc main table th a{color:#5eead4!important}
+body.gt-calc main .gt5-table-wrap{background:#0d1626!important}
 /* Print: hide every interactive/sticky/fixed chrome piece the earlier
    print block missed. Content, tables and plan days still print. */
 @media print{
@@ -3532,10 +3532,10 @@ body.gt-calc main#app .gt5-table-wrap{background:#0d1626!important}
   .goalgrid,.equipgrid,.day-nav,.main-tabs,.water-tracker,.chip-group,
   .swap-area,.btn-swap{display:none!important}
   main#app [id]{scroll-margin-top:0}
-  body.gt-calc main#app table,body.gt-calc main#app table th,
-  body.gt-calc main#app table td,body.gt-calc main#app table caption,
-  body.gt-calc main#app table td p,body.gt-calc main#app table td span,
-  body.gt-calc main#app table td strong{background:#fff!important;color:#111!important}
+  body.gt-calc main table,body.gt-calc main table th,
+  body.gt-calc main table td,body.gt-calc main table caption,
+  body.gt-calc main table td p,body.gt-calc main table td span,
+  body.gt-calc main table td strong{background:#fff!important;color:#111!important}
   html body main#app .gt-wo-row{background:#fff!important;color:#111!important;border:1px solid #bbb!important}
   html body main#app .gt-wo-row a,html body main#app .gt-wo-row strong{color:#111!important;background:transparent!important}
 }
@@ -3583,116 +3583,116 @@ html body.gt-calc{
     radial-gradient(880px 500px at -12% 6%,rgba(29,78,216,.15),transparent 55%),#060a13!important;
   color:#eef4ff!important;color-scheme:dark}
 /* hero + result: navy shell, category = glow + edge only */
-html body.gt-calc main#app .calculator-header,
-html body.gt-calc main#app .section-header,
-html body.gt-calc main#app .hero-section,
-html body.gt-calc main#app .result-box,html body.gt-calc main#app .result-display,
-html body.gt-calc main#app .conversion-result,html body.gt-calc main#app .hba1c-result,
-html body.gt-calc main#app .result-section,html body.gt-calc main#app .results{
+html body.gt-calc main .calculator-header,
+html body.gt-calc main .section-header,
+html body.gt-calc main .hero-section,
+html body.gt-calc main .result-box,html body.gt-calc main .result-display,
+html body.gt-calc main .conversion-result,html body.gt-calc main .hba1c-result,
+html body.gt-calc main .result-section,html body.gt-calc main .results{
   background-color:#0a1730!important;
   background-image:radial-gradient(560px 300px at 88% -60px,color-mix(in srgb,var(--cat1) 22%,transparent),transparent 62%),
     radial-gradient(640px 420px at 6% 100%,rgba(0,229,176,.14),transparent 60%),
     linear-gradient(160deg,#0a1730 0%,#060a13 78%)!important;
   border:1px solid rgba(0,229,176,.28)!important;border-top:3px solid var(--cat1)!important;
   color:#eef4ff!important;box-shadow:0 24px 60px rgba(0,0,0,.5)!important}
-html body.gt-calc main#app .calculator-header .icon,
-html body.gt-calc main#app .section-header .icon{
+html body.gt-calc main .calculator-header .icon,
+html body.gt-calc main .section-header .icon{
   background:linear-gradient(150deg,#111d33,#0d1626)!important;color:var(--cat-ink)!important;
   border:1px solid color-mix(in srgb,var(--cat1) 55%,transparent);
   box-shadow:0 14px 34px rgba(0,0,0,.45)!important}
 /* working surfaces */
-html body.gt-calc main#app .calc-card,html body.gt-calc main#app .input-section,
-html body.gt-calc main#app .conversion-section,html body.gt-calc main#app .hba1c-section,
-html body.gt-calc main#app .educational-section,html body.gt-calc main#app .calculator-info,
-html body.gt-calc main#app .calorie-calculator-container,html body.gt-calc main#app .reference-ranges,
-html body.gt-calc main#app .sidebar,html body.gt-calc.gt-wide main#app .main-layout .content,
-html body.gt-calc main#app .category-card,html body.gt-calc main#app .related-calc-card,
-html body.gt-calc main#app .bg-white,html body.gt-calc main#app .bg-slate-50,
-html body.gt-calc main#app .bg-gray-50,html body.gt-calc main#app .bg-gray-100{
+html body.gt-calc main .calc-card,html body.gt-calc main .input-section,
+html body.gt-calc main .conversion-section,html body.gt-calc main .hba1c-section,
+html body.gt-calc main .educational-section,html body.gt-calc main .calculator-info,
+html body.gt-calc main .calorie-calculator-container,html body.gt-calc main .reference-ranges,
+html body.gt-calc main .sidebar,html body.gt-calc.gt-wide main .main-layout .content,
+html body.gt-calc main .category-card,html body.gt-calc main .related-calc-card,
+html body.gt-calc main .bg-white,html body.gt-calc main .bg-slate-50,
+html body.gt-calc main .bg-gray-50,html body.gt-calc main .bg-gray-100{
   background-color:#0d1626!important;
   background-image:linear-gradient(180deg,#111d33,#0d1626)!important;
   border:1px solid rgba(148,197,255,.16)!important;color:#c3d2e8!important;
   box-shadow:0 18px 44px rgba(0,0,0,.42)!important}
-html body.gt-calc main#app .calc-card::before,html body.gt-calc main#app .input-section::before,
-html body.gt-calc main#app .conversion-section::before,html body.gt-calc main#app .hba1c-section::before{
+html body.gt-calc main .calc-card::before,html body.gt-calc main .input-section::before,
+html body.gt-calc main .conversion-section::before,html body.gt-calc main .hba1c-section::before{
   height:3px!important;background:linear-gradient(90deg,var(--cat1),#00e5b0)!important}
-html body.gt-calc main#app .category-card,html body.gt-calc main#app .related-calc-card{
+html body.gt-calc main .category-card,html body.gt-calc main .related-calc-card{
   border-top:3px solid var(--rc,var(--cat1))!important} /* rainbow --rc rotation -> keep, it's now just an edge */
-html body.gt-calc main#app h1,html body.gt-calc main#app h2,html body.gt-calc main#app h3,
-html body.gt-calc main#app h4,html body.gt-calc main#app strong{color:#ffffff!important}
-html body.gt-calc main#app p,html body.gt-calc main#app li,html body.gt-calc main#app td,
-html body.gt-calc main#app .related-calc-desc,html body.gt-calc main#app .category-card p{color:#c3d2e8!important}
-html body.gt-calc main#app .text-slate-500,html body.gt-calc main#app .text-slate-400,
-html body.gt-calc main#app .text-gray-600,html body.gt-calc main#app .text-gray-500{color:#a9bcd6!important}
-html body.gt-calc main#app a{color:#5eead4!important}
-html body.gt-calc main#app .calc-card a,html body.gt-calc main#app .educational-section a,
-html body.gt-calc main#app .calculator-info a,html body.gt-calc main#app .text-primary{color:var(--cat-ink)!important}
+html body.gt-calc main h1,html body.gt-calc main h2,html body.gt-calc main h3,
+html body.gt-calc main h4,html body.gt-calc main strong{color:#ffffff!important}
+html body.gt-calc main p,html body.gt-calc main li,html body.gt-calc main td,
+html body.gt-calc main .related-calc-desc,html body.gt-calc main .category-card p{color:#c3d2e8!important}
+html body.gt-calc main .text-slate-500,html body.gt-calc main .text-slate-400,
+html body.gt-calc main .text-gray-600,html body.gt-calc main .text-gray-500{color:#a9bcd6!important}
+html body.gt-calc main a{color:#5eead4!important}
+html body.gt-calc main .calc-card a,html body.gt-calc main .educational-section a,
+html body.gt-calc main .calculator-info a,html body.gt-calc main .text-primary{color:var(--cat-ink)!important}
 /* inner tinted cards / faq / interpretation */
-html body.gt-calc main#app .reference-card,html body.gt-calc main#app .stage-card,
-html body.gt-calc main#app .iron-card,html body.gt-calc main#app .risk-card,
-html body.gt-calc main#app .protein-card,html body.gt-calc main#app .interpret-card,
-html body.gt-calc main#app .calorie-goal-card,html body.gt-calc main#app .calorie-preview-card,
-html body.gt-calc main#app .faq-item,html body.gt-calc main#app .trimester-info,
-html body.gt-calc main#app .timeline-info,html body.gt-calc main#app .risk-ranges,
-html body.gt-calc main#app .protein-ranges,html body.gt-calc main#app .iron-sources,
-html body.gt-calc main#app .interpretation,html body.gt-calc main#app .checklist-item,
-html body.gt-calc main#app .metric-card,html body.gt-calc main#app .macro-card{
+html body.gt-calc main .reference-card,html body.gt-calc main .stage-card,
+html body.gt-calc main .iron-card,html body.gt-calc main .risk-card,
+html body.gt-calc main .protein-card,html body.gt-calc main .interpret-card,
+html body.gt-calc main .calorie-goal-card,html body.gt-calc main .calorie-preview-card,
+html body.gt-calc main .faq-item,html body.gt-calc main .trimester-info,
+html body.gt-calc main .timeline-info,html body.gt-calc main .risk-ranges,
+html body.gt-calc main .protein-ranges,html body.gt-calc main .iron-sources,
+html body.gt-calc main .interpretation,html body.gt-calc main .checklist-item,
+html body.gt-calc main .metric-card,html body.gt-calc main .macro-card{
   background-color:#111d33!important;background-image:none!important;
   border:1px solid rgba(148,197,255,.16)!important;border-top:3px solid var(--cat1)!important;
   color:#c3d2e8!important}
-html body.gt-calc main#app .faq-question{color:#ffffff!important}
-html body.gt-calc main#app .faq-answer{color:#c3d2e8!important}
-html body.gt-calc main#app .result-card{background:rgba(148,197,255,.07)!important;
+html body.gt-calc main .faq-question{color:#ffffff!important}
+html body.gt-calc main .faq-answer{color:#c3d2e8!important}
+html body.gt-calc main .result-card{background:rgba(148,197,255,.07)!important;
   border:1px solid rgba(148,197,255,.2)!important;color:#eef4ff!important}
-html body.gt-calc main#app .value,html body.gt-calc main#app .range-value,
-html body.gt-calc main#app .goal-value,html body.gt-calc main#app .macro-value{color:#5eead4!important}
-html body.gt-calc main#app .result-score,html body.gt-calc main#app .result-value{color:#ffffff!important}
+html body.gt-calc main .value,html body.gt-calc main .range-value,
+html body.gt-calc main .goal-value,html body.gt-calc main .macro-value{color:#5eead4!important}
+html body.gt-calc main .result-score,html body.gt-calc main .result-value{color:#ffffff!important}
 /* disclaimer: dark amber, not cream */
-html body.gt-calc main#app .medical-disclaimer-banner,html body.gt-calc main#app .medical-disclaimer,
-html body.gt-calc main#app .critical-warning,html body.gt-calc main#app .cancer-warning,
-html body.gt-calc main#app .pregnancy-warning,html body.gt-calc main#app .pregnancy-notice,
-html body.gt-calc main#app .limitations-box,html body.gt-calc main#app .educational-disclaimer{
+html body.gt-calc main .medical-disclaimer-banner,html body.gt-calc main .medical-disclaimer,
+html body.gt-calc main .critical-warning,html body.gt-calc main .cancer-warning,
+html body.gt-calc main .pregnancy-warning,html body.gt-calc main .pregnancy-notice,
+html body.gt-calc main .limitations-box,html body.gt-calc main .educational-disclaimer{
   background-color:#2a1c08!important;background-image:none!important;
   border:1px solid rgba(245,158,11,.45)!important;border-left:6px solid #f59e0b!important;color:#ffd9a8!important}
-html body.gt-calc main#app .medical-disclaimer-banner *,html body.gt-calc main#app .medical-disclaimer *{color:#ffd9a8!important}
-html body.gt-calc main#app .medical-disclaimer-banner a,html body.gt-calc main#app .medical-disclaimer a{color:#fbbf24!important}
+html body.gt-calc main .medical-disclaimer-banner *,html body.gt-calc main .medical-disclaimer *{color:#ffd9a8!important}
+html body.gt-calc main .medical-disclaimer-banner a,html body.gt-calc main .medical-disclaimer a{color:#fbbf24!important}
 /* forms */
-html body.gt-calc main#app input[type=number],html body.gt-calc main#app input[type=text],
-html body.gt-calc main#app input[type=date],html body.gt-calc main#app input[type=email],
-html body.gt-calc main#app select,html body.gt-calc main#app textarea,html body.gt-calc main#app .input-field{
+html body.gt-calc main input[type=number],html body.gt-calc main input[type=text],
+html body.gt-calc main input[type=date],html body.gt-calc main input[type=email],
+html body.gt-calc main select,html body.gt-calc main textarea,html body.gt-calc main .input-field{
   background:#0a1424!important;color:#eef4ff!important;border:1.5px solid rgba(148,197,255,.28)!important;color-scheme:dark}
-html body.gt-calc main#app input::placeholder{color:#7c8fab!important}
-html body.gt-calc main#app input:focus,html body.gt-calc main#app select:focus,html body.gt-calc main#app textarea:focus{
+html body.gt-calc main input::placeholder{color:#7c8fab!important}
+html body.gt-calc main input:focus,html body.gt-calc main select:focus,html body.gt-calc main textarea:focus{
   border-color:#00e5b0!important;outline:none;box-shadow:0 0 0 3px rgba(0,229,176,.2)!important}
-html body.gt-calc main#app select option{background:#0d1626;color:#eef4ff}
-html body.gt-calc main#app label{color:#eef4ff!important}
-html body.gt-calc main#app .gender-option,html body.gt-calc main#app .tab-btn{
+html body.gt-calc main select option{background:#0d1626;color:#eef4ff}
+html body.gt-calc main label{color:#eef4ff!important}
+html body.gt-calc main .gender-option,html body.gt-calc main .tab-btn{
   background:#111d33!important;color:#a9bcd6!important;border:1.5px solid rgba(148,197,255,.22)!important}
-html body.gt-calc main#app .gender-option.selected,html body.gt-calc main#app .gender-option.active,
-html body.gt-calc main#app .tab-btn.active,html body.gt-calc main#app .checklist-item:has(input:checked){
+html body.gt-calc main .gender-option.selected,html body.gt-calc main .gender-option.active,
+html body.gt-calc main .tab-btn.active,html body.gt-calc main .checklist-item:has(input:checked){
   background:rgba(0,229,176,.14)!important;color:#ffffff!important;border-color:#00e5b0!important}
-html body.gt-calc main#app input[type=range]{accent-color:#00e5b0}
-html body.gt-calc main#app .progress-container,html body.gt-calc main#app .calorie-progress{background:#16233a!important}
-html body.gt-calc main#app .progress-bar,html body.gt-calc main#app .calorie-progress-fill{
+html body.gt-calc main input[type=range]{accent-color:#00e5b0}
+html body.gt-calc main .progress-container,html body.gt-calc main .calorie-progress{background:#16233a!important}
+html body.gt-calc main .progress-bar,html body.gt-calc main .calorie-progress-fill{
   background:linear-gradient(90deg,#0f766e,#00e5b0)!important}
 /* buttons: shell teal primary (dark text on bright teal = 10.1:1), ghost secondary */
-html body.gt-calc main#app .btn-calculate,html body.gt-calc main#app .btn-primary{
+html body.gt-calc main .btn-calculate,html body.gt-calc main .btn-primary{
   background:linear-gradient(92deg,#00e5b0,#37c8ff)!important;color:#04241b!important;
   box-shadow:0 14px 32px rgba(0,229,176,.28)!important}
-html body.gt-calc main#app .btn-secondary,html body.gt-calc main#app .reset-btn,
-html body.gt-calc main#app .cross-links a,html body.gt-calc main#app .toggle-btn{
+html body.gt-calc main .btn-secondary,html body.gt-calc main .reset-btn,
+html body.gt-calc main .cross-links a,html body.gt-calc main .toggle-btn{
   background:#111d33!important;color:#c3d2e8!important;border:1.5px solid rgba(148,197,255,.3)!important}
-html body.gt-calc main#app .calc-badge,html body.gt-calc main#app .calculator-count,
-html body.gt-calc main#app .badge{background:rgba(0,229,176,.12)!important;color:#5eead4!important;
+html body.gt-calc main .calc-badge,html body.gt-calc main .calculator-count,
+html body.gt-calc main .badge{background:rgba(0,229,176,.12)!important;color:#5eead4!important;
   border:1px solid rgba(0,229,176,.4)!important}
-html body.gt-calc main#app .category-icon,html body.gt-calc main#app .calc-icon{
+html body.gt-calc main .category-icon,html body.gt-calc main .calc-icon{
   background:linear-gradient(150deg,#16233a,#0d1626)!important;color:var(--cat-ink)!important;
   border:1px solid color-mix(in srgb,var(--cat1) 50%,transparent);box-shadow:none!important}
 /* inline-style leftovers the old system patched toward light ink */
-html body.gt-calc main#app [style*="color:#2563eb"],html body.gt-calc main#app [style*="color: #2563eb"]{color:#5eead4!important}
-html body.gt-calc main#app [style*="color:#64748b"],html body.gt-calc main#app [style*="color: #64748b"],
-html body.gt-calc main#app [style*="color:#334155"],html body.gt-calc main#app [style*="color: #334155"],
-html body.gt-calc main#app [style*="color:#1e293b"],html body.gt-calc main#app [style*="color: #1e293b"]{color:#c3d2e8!important}
+html body.gt-calc main [style*="color:#2563eb"],html body.gt-calc main [style*="color: #2563eb"]{color:#5eead4!important}
+html body.gt-calc main [style*="color:#64748b"],html body.gt-calc main [style*="color: #64748b"],
+html body.gt-calc main [style*="color:#334155"],html body.gt-calc main [style*="color: #334155"],
+html body.gt-calc main [style*="color:#1e293b"],html body.gt-calc main [style*="color: #1e293b"]{color:#c3d2e8!important}
 
 /* ===== nutrition -> shell (re-token v4) ===== */
 html body.gt-nutrition-v4{
@@ -3704,89 +3704,89 @@ html body.gt-nutrition-v4{
   background:radial-gradient(900px 460px at 92% -80px,rgba(0,229,176,.12),transparent 60%),
     radial-gradient(760px 420px at -8% 12%,rgba(29,78,216,.15),transparent 58%),#060a13!important;
   color:#c3d2e8!important;color-scheme:dark}
-html body.gt-nutrition-v4 main#app h1,html body.gt-nutrition-v4 main#app h2,
-html body.gt-nutrition-v4 main#app h3,html body.gt-nutrition-v4 main#app h4,
-html body.gt-nutrition-v4 main#app strong{color:#ffffff!important}
-html body.gt-nutrition-v4 main#app p,html body.gt-nutrition-v4 main#app li{color:#c3d2e8!important}
-html body.gt-nutrition-v4 main#app a{color:#5eead4!important}
-html body.gt-nutrition-v4 main#app a:hover{color:#99f6e4!important}
+html body.gt-nutrition-v4 main h1,html body.gt-nutrition-v4 main h2,
+html body.gt-nutrition-v4 main h3,html body.gt-nutrition-v4 main h4,
+html body.gt-nutrition-v4 main strong{color:#ffffff!important}
+html body.gt-nutrition-v4 main p,html body.gt-nutrition-v4 main li{color:#c3d2e8!important}
+html body.gt-nutrition-v4 main a{color:#5eead4!important}
+html body.gt-nutrition-v4 main a:hover{color:#99f6e4!important}
 /* hero: shell navy + leaf glow (was full green) */
-html body.gt-nutrition-v4 main#app .hero-section,
-html body.gt-nutrition-v4 main#app .calculator-header,
-html body.gt-nutrition-v4 main#app .section-header{
+html body.gt-nutrition-v4 main .hero-section,
+html body.gt-nutrition-v4 main .calculator-header,
+html body.gt-nutrition-v4 main .section-header{
   background-color:#0a1730!important;
   background-image:radial-gradient(640px 340px at 88% 0%,rgba(74,222,128,.18),transparent 60%),
     radial-gradient(560px 360px at 4% 100%,rgba(0,229,176,.14),transparent 62%),
     linear-gradient(160deg,#0a1730 0%,#060a13 78%)!important;
   border:1px solid rgba(0,229,176,.28)!important;border-top:3px solid #22c55e!important;color:#eef4ff!important}
-html body.gt-nutrition-v4 main#app .hero-subtitle{color:#c3d2e8!important;opacity:1!important}
-html body.gt-nutrition-v4 main#app .gt-dates,html body.gt-nutrition-v4 main#app .gt-byline{color:#a9bcd6!important}
+html body.gt-nutrition-v4 main .hero-subtitle{color:#c3d2e8!important;opacity:1!important}
+html body.gt-nutrition-v4 main .gt-dates,html body.gt-nutrition-v4 main .gt-byline{color:#a9bcd6!important}
 /* surfaces (token consumers + hard-coded light rules) */
-html body.gt-nutrition-v4 main#app [class*="card"],html body.gt-nutrition-v4 main#app .faq-item,
-html body.gt-nutrition-v4 main#app .calculator-section,html body.gt-nutrition-v4 main#app .input-section,
-html body.gt-nutrition-v4 main#app details,html body.gt-nutrition-v4 main#app .bg-white,
-html body.gt-nutrition-v4 main#app .nv-widget,html body.gt-nutrition-v4 main#app article.nutrition-guide,
-html body.gt-nutrition-v4 main#app .faq-section,html body.gt-nutrition-v4 main#app .content-section>section,
-html body.gt-nutrition-v4 main#app .selection-info,html body.gt-nutrition-v4 main#app .food-card,
-html body.gt-nutrition-v4 main#app .added-food-item,html body.gt-nutrition-v4 main#app .selected-food-item,
-html body.gt-nutrition-v4 main#app .history-item,html body.gt-nutrition-v4 main#app .empty-state,
-html body.gt-nutrition-v4 main#app .gt5-macros,html body.gt-nutrition-v4 main#app .gt-nut-bars,
-html body.gt-nutrition-v4 main#app section[aria-labelledby="nutrition-topics-heading"]{
+html body.gt-nutrition-v4 main [class*="card"],html body.gt-nutrition-v4 main .faq-item,
+html body.gt-nutrition-v4 main .calculator-section,html body.gt-nutrition-v4 main .input-section,
+html body.gt-nutrition-v4 main details,html body.gt-nutrition-v4 main .bg-white,
+html body.gt-nutrition-v4 main .nv-widget,html body.gt-nutrition-v4 main article.nutrition-guide,
+html body.gt-nutrition-v4 main .faq-section,html body.gt-nutrition-v4 main .content-section>section,
+html body.gt-nutrition-v4 main .selection-info,html body.gt-nutrition-v4 main .food-card,
+html body.gt-nutrition-v4 main .added-food-item,html body.gt-nutrition-v4 main .selected-food-item,
+html body.gt-nutrition-v4 main .history-item,html body.gt-nutrition-v4 main .empty-state,
+html body.gt-nutrition-v4 main .gt5-macros,html body.gt-nutrition-v4 main .gt-nut-bars,
+html body.gt-nutrition-v4 main section[aria-labelledby="nutrition-topics-heading"]{
   background-color:#0d1626!important;background-image:linear-gradient(180deg,#111d33,#0d1626)!important;
   border:1px solid rgba(148,197,255,.16)!important;color:#c3d2e8!important;
   box-shadow:0 18px 44px rgba(0,0,0,.42)!important}
-html body.gt-nutrition-v4 main#app .nv-widget{border-top:3px solid #22c55e!important}
-html body.gt-nutrition-v4 main#app .nv-widget::before{
+html body.gt-nutrition-v4 main .nv-widget{border-top:3px solid #22c55e!important}
+html body.gt-nutrition-v4 main .nv-widget::before{
   background:linear-gradient(90deg,#22c55e,#00e5b0,#37c8ff)!important;height:3px!important}
-html body.gt-nutrition-v4 main#app .faq-item{border-left:3px solid #22c55e!important}
-html body.gt-nutrition-v4 main#app .faq-question{color:#ffffff!important}
-html body.gt-nutrition-v4 main#app .faq-answer,html body.gt-nutrition-v4 main#app .faq-answer p{color:#c3d2e8!important}
-html body.gt-nutrition-v4 main#app .nutrition-guide h2{border-bottom:3px solid #22c55e!important}
-html body.gt-nutrition-v4 main#app .nutrition-guide h3{color:#86efac!important}
-html body.gt-nutrition-v4 main#app .nutrition-guide h4{color:#fbbf24!important}
+html body.gt-nutrition-v4 main .faq-item{border-left:3px solid #22c55e!important}
+html body.gt-nutrition-v4 main .faq-question{color:#ffffff!important}
+html body.gt-nutrition-v4 main .faq-answer,html body.gt-nutrition-v4 main .faq-answer p{color:#c3d2e8!important}
+html body.gt-nutrition-v4 main .nutrition-guide h2{border-bottom:3px solid #22c55e!important}
+html body.gt-nutrition-v4 main .nutrition-guide h3{color:#86efac!important}
+html body.gt-nutrition-v4 main .nutrition-guide h4{color:#fbbf24!important}
 /* food database */
-html body.gt-nutrition-v4 main#app .food-name,html body.gt-nutrition-v4 main#app .item-name,
-html body.gt-nutrition-v4 main#app .added-food-item .item-name{color:#ffffff!important}
-html body.gt-nutrition-v4 main#app .food-calories,html body.gt-nutrition-v4 main#app .nv-kcal,
-html body.gt-nutrition-v4 main#app .nv-kcal span{color:#fbbf24!important}
-html body.gt-nutrition-v4 main#app .item-calories,html body.gt-nutrition-v4 main#app .added-food-item .item-calories,
-html body.gt-nutrition-v4 main#app .calories-label,html body.gt-nutrition-v4 main#app .text-muted{color:#a9bcd6!important}
-html body.gt-nutrition-v4 main#app .food-card.selected{outline:2.5px solid #00e5b0!important;background-image:none!important;background-color:#0b2e25!important}
-html body.gt-nutrition-v4 main#app .gt5-macros h3{color:#ffffff!important}
-html body.gt-nutrition-v4 main#app .gt5-macro-grid b{color:#5eead4!important}
-html body.gt-nutrition-v4 main#app .gt5-macro-grid span,html body.gt-nutrition-v4 main#app .gt5-macros small{color:#a9bcd6!important}
-html body.gt-nutrition-v4 main#app #gtNutBars .gt-nut-bar-row,
-html body.gt-nutrition-v4 main#app #gtNutBars .gt-nut-bar-row b{color:#c3d2e8!important}
-html body.gt-nutrition-v4 main#app .gt-nut-track,html body.gt-nutrition-v4 main#app .nv-track{background:#16233a!important}
-html body.gt-nutrition-v4 main#app .calculator-section p.h6{color:#eef4ff!important}
+html body.gt-nutrition-v4 main .food-name,html body.gt-nutrition-v4 main .item-name,
+html body.gt-nutrition-v4 main .added-food-item .item-name{color:#ffffff!important}
+html body.gt-nutrition-v4 main .food-calories,html body.gt-nutrition-v4 main .nv-kcal,
+html body.gt-nutrition-v4 main .nv-kcal span{color:#fbbf24!important}
+html body.gt-nutrition-v4 main .item-calories,html body.gt-nutrition-v4 main .added-food-item .item-calories,
+html body.gt-nutrition-v4 main .calories-label,html body.gt-nutrition-v4 main .text-muted{color:#a9bcd6!important}
+html body.gt-nutrition-v4 main .food-card.selected{outline:2.5px solid #00e5b0!important;background-image:none!important;background-color:#0b2e25!important}
+html body.gt-nutrition-v4 main .gt5-macros h3{color:#ffffff!important}
+html body.gt-nutrition-v4 main .gt5-macro-grid b{color:#5eead4!important}
+html body.gt-nutrition-v4 main .gt5-macro-grid span,html body.gt-nutrition-v4 main .gt5-macros small{color:#a9bcd6!important}
+html body.gt-nutrition-v4 main #gtNutBars .gt-nut-bar-row,
+html body.gt-nutrition-v4 main #gtNutBars .gt-nut-bar-row b{color:#c3d2e8!important}
+html body.gt-nutrition-v4 main .gt-nut-track,html body.gt-nutrition-v4 main .nv-track{background:#16233a!important}
+html body.gt-nutrition-v4 main .calculator-section p.h6{color:#eef4ff!important}
 /* inputs / tabs / presets / buttons */
-html body.gt-nutrition-v4 main#app input:not([type=range]):not([type=checkbox]):not([type=radio]),
-html body.gt-nutrition-v4 main#app select,html body.gt-nutrition-v4 main#app textarea,
-html body.gt-nutrition-v4 main#app .form-control{
+html body.gt-nutrition-v4 main input:not([type=range]):not([type=checkbox]):not([type=radio]),
+html body.gt-nutrition-v4 main select,html body.gt-nutrition-v4 main textarea,
+html body.gt-nutrition-v4 main .form-control{
   background:#0a1424!important;color:#eef4ff!important;border:1.5px solid rgba(148,197,255,.28)!important;color-scheme:dark}
-html body.gt-nutrition-v4 main#app input::placeholder{color:#7c8fab!important}
-html body.gt-nutrition-v4 main#app .input-group-text{background:#111d33!important;color:#a9bcd6!important;border-color:rgba(148,197,255,.28)!important}
-html body.gt-nutrition-v4 main#app label{color:#eef4ff!important}
-html body.gt-nutrition-v4 main#app .nav-tabs .nav-link,html body.gt-nutrition-v4 main#app .nv-preset,
-html body.gt-nutrition-v4 main#app .gt-nut-chips button{
+html body.gt-nutrition-v4 main input::placeholder{color:#7c8fab!important}
+html body.gt-nutrition-v4 main .input-group-text{background:#111d33!important;color:#a9bcd6!important;border-color:rgba(148,197,255,.28)!important}
+html body.gt-nutrition-v4 main label{color:#eef4ff!important}
+html body.gt-nutrition-v4 main .nav-tabs .nav-link,html body.gt-nutrition-v4 main .nv-preset,
+html body.gt-nutrition-v4 main .gt-nut-chips button{
   background:#111d33!important;background-image:none!important;color:#c3d2e8!important;
   border:1.5px solid rgba(148,197,255,.25)!important}
-html body.gt-nutrition-v4 main#app .nav-link.active,html body.gt-nutrition-v4 main#app .nv-preset[aria-pressed="true"]{
+html body.gt-nutrition-v4 main .nav-link.active,html body.gt-nutrition-v4 main .nv-preset[aria-pressed="true"]{
   background:linear-gradient(92deg,#00e5b0,#37c8ff)!important;color:#04241b!important;border-color:transparent!important}
-html body.gt-nutrition-v4 main#app .btn-primary,html body.gt-nutrition-v4 main#app .btn-calculate,
-html body.gt-nutrition-v4 main#app button[type="submit"]{
+html body.gt-nutrition-v4 main .btn-primary,html body.gt-nutrition-v4 main .btn-calculate,
+html body.gt-nutrition-v4 main button[type="submit"]{
   background:linear-gradient(92deg,#00e5b0,#37c8ff)!important;color:#04241b!important;border:0!important;
   box-shadow:0 14px 32px rgba(0,229,176,.28)!important}
-html body.gt-nutrition-v4 main#app .badge-custom,html body.gt-nutrition-v4 main#app .section-header .badge{
+html body.gt-nutrition-v4 main .badge-custom,html body.gt-nutrition-v4 main .section-header .badge{
   background:rgba(74,222,128,.14)!important;color:#86efac!important;border:1px solid rgba(74,222,128,.45)!important}
-html body.gt-nutrition-v4 main#app .nv-links a{background:#111d33!important;border:1px solid rgba(148,197,255,.16)!important;
+html body.gt-nutrition-v4 main .nv-links a{background:#111d33!important;border:1px solid rgba(148,197,255,.16)!important;
   border-left:3px solid #22c55e!important;color:#eef4ff!important}
-html body.gt-nutrition-v4 main#app .medical-disclaimer-banner,
-html body.gt-nutrition-v4 main#app [class*="disclaimer"]{
+html body.gt-nutrition-v4 main .medical-disclaimer-banner,
+html body.gt-nutrition-v4 main [class*="disclaimer"]{
   background-color:#2a1c08!important;background-image:none!important;
   border:1px solid rgba(245,158,11,.45)!important;color:#ffd9a8!important}
-html body.gt-nutrition-v4 main#app .medical-disclaimer-banner *,
-html body.gt-nutrition-v4 main#app [class*="disclaimer"] *{color:#ffd9a8!important}
+html body.gt-nutrition-v4 main .medical-disclaimer-banner *,
+html body.gt-nutrition-v4 main [class*="disclaimer"] *{color:#ffd9a8!important}
 /* breadcrumb was dark-green-on-cream (#065f46) in 3 overlay layers */
 html body.gt-route-nutrition main#app .breadcrumb,html body.gt-route-nutrition main#app .breadcrumb a,
 html body.gt-route-nutrition main#app .breadcrumb span,html body.gt-route-nutrition main#app .breadcrumb .text-gray-600{
@@ -3809,23 +3809,23 @@ html body.gt-route-nutrition main#app .breadcrumb a:hover{color:#5eead4!importan
   header.shell #mainNav .dropdown a:last-child{grid-column:1/-1}     /* "All 46 calculators + 10 hubs →" full row */
 }
 
-html body.gt-route-dietplanner main#app .faq-item{
+html body.gt-route-dietplanner main .faq-item{
   background-color:#0d1626!important;background-image:linear-gradient(180deg,#111d33,#0d1626)!important;
   border:1px solid rgba(148,197,255,.16)!important;border-left:3px solid #00e5b0!important;
   border-radius:16px!important;padding:18px 20px!important;margin:0 0 12px!important}
-html body.gt-route-dietplanner main#app .faq-question{color:#ffffff!important}
-html body.gt-route-dietplanner main#app .faq-answer{color:#c3d2e8!important}
-html body.gt-route-dietplanner main#app .faq-answer a{color:#5eead4!important}
+html body.gt-route-dietplanner main .faq-question{color:#ffffff!important}
+html body.gt-route-dietplanner main .faq-answer{color:#c3d2e8!important}
+html body.gt-route-dietplanner main .faq-answer a{color:#5eead4!important}
 @media screen{footer.shell{display:block!important;visibility:visible!important}}
 
-html body.gt-route-dietplanner main#app .unit-toggle,html body.gt-route-dietplanner main#app .btn-swap{
+html body.gt-route-dietplanner main .unit-toggle,html body.gt-route-dietplanner main .btn-swap{
   background:#111d33!important;color:#5eead4!important;border:1px solid rgba(0,229,176,.45)!important;min-height:44px}
 
-html body.gt-calc main#app .calculator-header,html body.gt-calc main#app .section-header{isolation:isolate}
-html body.gt-calc main#app .gt-calc-accent{width:64px;height:64px;top:1rem;right:1rem;opacity:.5;z-index:0}
-@media(max-width:1024px){html body.gt-calc main#app .gt-calc-accent{display:none!important}}
+html body.gt-calc main .calculator-header,html body.gt-calc main .section-header{isolation:isolate}
+html body.gt-calc main .gt-calc-accent{width:64px;height:64px;top:1rem;right:1rem;opacity:.5;z-index:0}
+@media(max-width:1024px){html body.gt-calc main .gt-calc-accent{display:none!important}}
 @media(min-width:1025px){
-  html body.gt-calc main#app .calculator-header h1,html body.gt-calc main#app .section-header h1{
+  html body.gt-calc main .calculator-header h1,html body.gt-calc main .section-header h1{
     padding-inline:84px;text-wrap:balance}}
 /* breadcrumb: wrap, never clip (beats gt12 nowrap) */
 html body main#app .breadcrumb,html body main#app .crumbs{
@@ -3837,11 +3837,11 @@ html body main#app .crumbs a,html body main#app .crumbs span{
 html body main#app .breadcrumb .current{color:#eef4ff!important;font-weight:700}
 /* byline + intro restored on phones (fold cost accepted; content must not vanish) */
 @media(max-width:700px){
-  html body.gt-calc main#app .gt-byline{white-space:normal!important;overflow:visible!important;
+  html body.gt-calc main .gt-byline{white-space:normal!important;overflow:visible!important;
     text-overflow:clip!important;font-size:12.5px!important;line-height:1.5!important;color:#c3d2e8!important}
-  html body.gt-calc main#app .calculator-header>p:not(.gt-byline),
-  html body.gt-calc main#app .hero-section .hero-subtitle{display:block!important}
-  html body.gt-calc main#app .calculator-header,html body.gt-calc main#app .hero-section{
+  html body.gt-calc main .calculator-header>p:not(.gt-byline),
+  html body.gt-calc main .hero-section .hero-subtitle{display:block!important}
+  html body.gt-calc main .calculator-header,html body.gt-calc main .hero-section{
     padding:1.6rem 1.1rem 1.4rem!important}}
 
 html body.gt-route-nutrition main#app .hero-section{overflow:hidden}
@@ -3899,14 +3899,14 @@ html body main#app .gt-nut-basis{color:#a9bcd6!important}
   html body main#app .calculator-header,html body main#app .hero-section,
   html body main#app .calc-card,html body main#app .faq-item{forced-color-adjust:auto}}
 @media print{
-  html body.gt-calc main#app .calc-card,html body.gt-calc main#app .input-section,
-  html body.gt-calc main#app .educational-section,html body.gt-nutrition-v4 main#app .nv-widget,
-  html body.gt-nutrition-v4 main#app article.nutrition-guide,html body main#app .faq-item{
+  html body.gt-calc main .calc-card,html body.gt-calc main .input-section,
+  html body.gt-calc main .educational-section,html body.gt-nutrition-v4 main .nv-widget,
+  html body.gt-nutrition-v4 main article.nutrition-guide,html body main#app .faq-item{
     background:#fff!important;color:#111!important;border:1px solid #bbb!important;box-shadow:none!important}
-  html body.gt-calc main#app p,html body.gt-calc main#app li,html body.gt-nutrition-v4 main#app p,
-  html body.gt-nutrition-v4 main#app li,html body main#app .faq-answer{color:#111!important}
-  html body.gt-calc main#app h1,html body.gt-calc main#app h2,html body.gt-calc main#app h3,
-  html body.gt-nutrition-v4 main#app h2,html body.gt-nutrition-v4 main#app h3,
+  html body.gt-calc main p,html body.gt-calc main li,html body.gt-nutrition-v4 main p,
+  html body.gt-nutrition-v4 main li,html body main#app .faq-answer{color:#111!important}
+  html body.gt-calc main h1,html body.gt-calc main h2,html body.gt-calc main h3,
+  html body.gt-nutrition-v4 main h2,html body.gt-nutrition-v4 main h3,
   html body main#app .faq-question{color:#000!important}
   html body.gt-route-nutrition main#app .hero-section img.gt-hero-img{transform:none!important}}
 
@@ -3928,11 +3928,11 @@ html body.gt-route-nutrition main#app .hero-section img.gt-hero-img{
   html body.gt-route-nutrition main#app .hero-section img.gt-hero-img{
     transform:scale(2.08)!important;transform-origin:100% 50%!important}}
 /* disclaimer inner white island -> dark amber throughout */
-html body.gt-calc main#app .medical-disclaimer-banner .content,
-html body.gt-calc main#app .medical-disclaimer .content,
-html body main#app .medical-disclaimer-banner .content{
+html body.gt-calc main .medical-disclaimer-banner .content,
+html body.gt-calc main .medical-disclaimer .content,
+html body.gt-calc main .medical-disclaimer-banner .content{
   background:transparent!important;background-image:none!important;color:#ffd9a8!important}
-html body main#app .medical-disclaimer-banner .icon{
+html body.gt-calc main .medical-disclaimer-banner .icon{
   background:rgba(245,158,11,.18)!important;color:#fbbf24!important}
 html body.gt-route-nutrition main#app .hero-section img.gt-hero-img.gt13-clean-hero{
   transform:none!important;clip-path:none!important;object-position:center!important}
@@ -3967,9 +3967,9 @@ footer.shell a:hover{color:#5eead4!important}
 .breadcrumb,.breadcrumb a,.breadcrumb span,.crumbs,.crumbs a{color:#c3d2e8!important}
 body.gt-route-nutrition .breadcrumb,body.gt-route-nutrition .breadcrumb a,body.gt-route-nutrition .breadcrumb span{color:#065f46!important}
 /* Tables: dark theme cells (diet planner + article headers were white/light on light) */
-main#app table th{background:#0d2c38!important;color:#ffffff!important}
-main#app table td{background:#0f1a2d!important;color:#e8f0fc!important}
-main#app table td a,main#app table th a{color:#5eead4!important}
+body.gt-calc main table th,body.gt-nutrition-v4 main table th,main#app table th{background:#0d2c38!important;color:#ffffff!important}
+body.gt-calc main table td,body.gt-nutrition-v4 main table td,main#app table td{background:#0f1a2d!important;color:#e8f0fc!important}
+body.gt-calc main table td a,body.gt-calc main table th a,main#app table td a,main#app table th a{color:#5eead4!important}
 /* Nutrition (light page) */
 body.gt-route-nutrition .food-calories{color:#9a3412!important}
 body.gt-route-nutrition .nutrition-guide h4{color:#9a3412!important}
@@ -4044,8 +4044,144 @@ html body[class] #related-tools-guides span{color:#eef4ff!important}
 html body[class] #related-tools-guides a{color:#5eead4!important}
 
 /* Round 4: two-ID boost so related-tools links stay light on the dark card
-   even where route rules (body.gt-nutrition-v4 main#app a) compete. */
+   even where route rules (body.gt-nutrition-v4 main a) compete. */
 html body[class] main#app #related-tools-guides{background:#0d1626!important;color:#eef4ff!important}
 html body[class] main#app #related-tools-guides p,html body[class] main#app #related-tools-guides li,
 html body[class] main#app #related-tools-guides span{color:#eef4ff!important}
 html body[class] main#app #related-tools-guides a{color:#5eead4!important}
+
+/* ===== Live-audit Section B contrast fix 2026-12-16 =====
+   Root cause: multipage pages render <main id="main-content"> while the
+   dark calculator shell above was scoped to main#app, so light-theme page
+   cards stayed white under forced light text (white-on-white, 1.0-1.5:1).
+   Selectors broadened to main; rules below cover leftovers measured with
+   headless Chromium (WCAG AA: 4.5 normal / 3 large). */
+html body.gt-calc main .gt4-error,html body.gt-calc main .gt4-error strong,
+html body.gt-calc main .gt4-error li,html body.gt-nutrition-v4 main .gt4-error,
+html body.gt-nutrition-v4 main .gt4-error strong,html body.gt-nutrition-v4 main .gt4-error li{color:#881337!important}
+html body.gt-calc main .gt4-stale-note,html body.gt-calc main .gt4-stale-note *{color:#78350f!important}
+/* Inline light-theme leftovers inside calculators (macro result cards etc):
+   white/#f8f9fa inline backgrounds become dark cards, text already light. */
+html body.gt-calc main [style*="background: white"],html body.gt-calc main [style*="background:white"],
+html body.gt-calc main [style*="background: #fff"],html body.gt-calc main [style*="background:#fff"],
+html body.gt-calc main [style*="background: #f8f9fa"],html body.gt-calc main [style*="background:#f8f9fa"],
+html body.gt-calc main [style*="background: #f8fafc"],html body.gt-calc main [style*="background:#f8fafc"]{
+  background-color:#111d33!important;background-image:none!important;color:#c3d2e8!important}
+html body.gt-calc main small{color:#a9bcd6!important}
+html body.gt-calc main [id$="-instructions"]{color:#c3d2e8!important}
+html body.gt-calc main .gt-table-hint{color:#a9bcd6!important}
+html body.gt-calc main table caption{color:#c3d2e8!important}
+/* Nutrition calculator/guide inputs: page CSS re-lightens them to white
+   while --nv-ink is now white (white-on-white selects). Dark inputs. */
+html body.gt-nutrition-v4 main input[type][class],html body.gt-nutrition-v4 main select[class][id],
+html body.gt-nutrition-v4 main textarea[class][id],html body.gt-nutrition-v4 main input[class],
+html body.gt-nutrition-v4 main select[class],html body.gt-nutrition-v4 main textarea[class]{
+  background:#0a1424!important;color:#eef4ff!important;border:1.5px solid rgba(148,197,255,.28)!important;color-scheme:dark}
+html body.gt-nutrition-v4 main input::placeholder{color:#93a9c4!important}
+html body.gt-nutrition-v4 .bg-white{background:#0d1626!important}
+html body.gt-nutrition-v4 main .selection-info,html body.gt-nutrition-v4 main .empty-state,
+html body.gt-nutrition-v4 main .selected-food-item,html body.gt-nutrition-v4 main .history-item{
+  background:#111d33!important;border-color:rgba(148,197,255,.25)!important}
+/* Diet planner: muted token was slate-500 on dark cards (2.95-3.54:1) */
+html body.gt-route-dietplanner main .sum-lbl{color:#a9bcd6!important}
+/* Workout planner: faint token + sky-gradient link (white on #0ea5e9 = 2.77) */
+html body.gt-route-workoutplanner{--faint:#a9bcd6}
+html body.gt-route-workoutplanner .wp4 .byline4{color:#a9bcd6!important}
+html body.gt-route-workoutplanner .wp4 .nowplay4 .fullguide4{
+  background:linear-gradient(92deg,#0369a1,#1d4ed8)!important;color:#ffffff!important}
+
+/* Diet planner muted labels sit on dark cards; the white SEO article
+   below keeps dark text (token is shared, so scope by context). */
+html body.gt-route-dietplanner main .m-pill span,html body.gt-route-dietplanner main .grocery-hdr p{color:#a9bcd6!important}
+html body.gt-route-dietplanner main .seo-article strong{color:#0f172a!important}
+html body.gt-route-dietplanner main .seo-article p,html body.gt-route-dietplanner main .seo-article li,
+html body.gt-route-dietplanner main .seo-article ul{color:#475569!important}
+html body.gt-route-dietplanner main .seo-article h2,html body.gt-route-dietplanner main .seo-article h3,
+html body.gt-route-dietplanner main .seo-article h4{color:#0f172a!important}
+html body.gt-route-dietplanner main .seo-article a{color:#0369a1!important}
+html body.gt-route-dietplanner main .seo-disclaimer,html body.gt-route-dietplanner main .seo-disclaimer strong{color:#7c2d12!important}
+html body.gt-calc main .reference-table{background-color:#0d1626!important;background-image:linear-gradient(180deg,#111d33,#0d1626)!important;color:#c3d2e8!important;border:1px solid rgba(148,197,255,.16)!important}
+html body.gt-route-dietplanner main .seo-article .faq-question{color:#ffffff!important}
+html body.gt-route-dietplanner main .seo-article .faq-answer,html body.gt-route-dietplanner main .seo-article .faq-answer p{color:#c3d2e8!important}
+html body.gt-route-dietplanner main .seo-article .faq-answer a{color:#5eead4!important}
+html body.gt-route-workoutplanner .stats4 span{color:#a9bcd6!important}
+html body.gt-route-workoutplanner .previewchips4 p{color:#a9bcd6!important}
+/* Reference-card <value> + utility text colours were dark-on-dark */
+html body.gt-calc main value,html body.gt-nutrition-v4 main value{color:#eef4ff!important}
+html body.gt-calc main value span,html body.gt-nutrition-v4 main value span{color:#a9bcd6!important}
+html body.gt-calc main .text-slate-800,html body.gt-calc main .text-slate-900,
+html body.gt-nutrition-v4 main .text-slate-800,html body.gt-nutrition-v4 main .text-slate-900{color:#eef4ff!important}
+html body.gt-calc main .text-slate-500,html body.gt-calc main .text-slate-600,
+html body.gt-calc main .text-gray-500,html body.gt-calc main .text-gray-600,
+html body.gt-nutrition-v4 main .text-slate-500,html body.gt-nutrition-v4 main .text-gray-600{color:#a9bcd6!important}
+html body.gt-calc main .text-teal-700,html body.gt-calc main .text-teal-600{color:#5eead4!important}
+html body.gt-calc main .text-sky-600,html body.gt-calc main .text-blue-600{color:#7dd3fc!important}
+html body.gt-calc main .text-amber-600,html body.gt-calc main .text-orange-600{color:#fbbf24!important}
+html body.gt-calc main .text-emerald-700,html body.gt-calc main .text-green-600,
+html body.gt-calc main .text-green-700{color:#6ee7b7!important}
+html body.gt-calc main .text-pink-600{color:#f9a8d4!important}
+html body.gt-calc main .text-red-500,html body.gt-calc main .text-red-600{color:#fca5a5!important}
+html body.gt-calc main .text-purple-600{color:#c4b5fd!important}
+html body.gt-calc main a{color:#5eead4!important}
+/* notice/warning white islands */
+html body.gt-calc main [class*="notice"] .content,html body.gt-calc main [class*="warning"] .content,
+html body.gt-calc main [class*="disclaimer"] .content{background:transparent!important;background-image:none!important;color:#ffd9a8!important}
+html body.gt-calc main [class*="notice"] strong,html body.gt-calc main [class*="warning"] strong{color:#ffd9a8!important}
+html body.gt-calc main .limitations-section{background-color:#0d1626!important;
+  background-image:linear-gradient(180deg,#111d33,#0d1626)!important;color:#c3d2e8!important;
+  border:1px solid rgba(148,197,255,.16)!important;border-radius:16px;padding:1.25rem}
+html body.gt-calc main .limitations-section li,html body.gt-calc main .limitations-section p{color:#c3d2e8!important;background:transparent!important}
+/* bright chips/buttons: dark text on bright fills */
+html body main .nv-chip.p,html body main .nv-chip.c,html body main .nv-chip.f{color:#0b1220!important}
+html body main .btn-primary,html body main .btn-white,html body main #gt3d-load{color:#201000!important}
+html body.gt-nutrition-v4 main input,html body.gt-nutrition-v4 main select,html body.gt-nutrition-v4 main textarea{
+  background:#0a1424!important;color:#eef4ff!important;color-scheme:dark}
+html body.gt-nutrition-v4 main .input-group-text{background:#111d33!important;color:#a9bcd6!important}
+html body.gt-nutrition-v4 main .calories-label{color:#a9bcd6!important}
+html body.gt-nutrition-v4 main .nutrition-guide h4,html body.gt-route-nutrition main .nutrition-guide h4{color:#fdba74!important}
+html body.gt-calc main .batch-c-see-also,html body.gt-nutrition-v4 main .batch-c-see-also{
+  background:#111d33!important;color:#c3d2e8!important}
+/* Grand-fix rules assumed .bg-white cards stay white; shell now darkens
+   them, so flip those utility colours with higher specificity. */
+html body.gt-calc main .bg-white .text-slate-800,html body.gt-calc main .result-box .text-slate-800,
+html body.gt-calc main .bg-white .text-slate-900{color:#eef4ff!important}
+html body.gt-calc main .bg-white .text-slate-500,html body.gt-calc main .bg-white .text-gray-600,
+html body.gt-calc main .bg-white span{color:#a9bcd6!important}
+html body.gt-calc main .bg-white .text-emerald-700{color:#6ee7b7!important}
+html body.gt-calc main .bg-white .text-sky-600{color:#7dd3fc!important}
+html body.gt-calc main .bg-white .text-amber-600{color:#fbbf24!important}
+html body.gt-calc main .bg-white .text-teal-700{color:#5eead4!important}
+html body.gt-calc main .nv-intro,html body.gt-nutrition-v4 main .nv-intro{color:#c3d2e8!important}
+html body.gt-calc main .btn.btn-primary,html body.gt-static main .btn.btn-primary,
+html body main .btn-white,html body main #gt3d-load{color:#201000!important}
+html body main .nv-chip.p{background:#15803d!important;color:#ffffff!important}
+html body main .nv-chip.c{background:#b45309!important;color:#ffffff!important}
+html body main .nv-chip.f{background:#be185d!important;color:#ffffff!important}
+/* nutrition guide page is dark now; old light-page route rules flipped */
+html body.gt-route-nutrition main#app section>ul>li>a,html body.gt-route-nutrition main#app a{color:#5eead4!important}
+html body.gt-route-nutrition main#app .nutrition-guide h4{color:#fdba74!important}
+html body.gt-nutrition-v4 main#app [class*="disclaimer"]{background-color:#2a1c08!important;background-image:none!important;color:#ffd9a8!important}
+html body.gt-nutrition-v4 main#app [class*="disclaimer"] *{color:#ffd9a8!important}
+html body.gt-calc main [style*="background: #f1f5f9"],html body.gt-calc main [style*="background:#f1f5f9"],
+html body.gt-calc main [style*="background: #eff6ff"],html body.gt-calc main [style*="background:#eff6ff"],
+html body.gt-calc main [style*="background: #f0fdf4"],html body.gt-calc main [style*="background:#f0fdf4"]{
+  background-color:#111d33!important;background-image:none!important;color:#c3d2e8!important}
+html body.gt-calc main .stage-section,html body.gt-calc main .risk-category{
+  background-color:#0d1626!important;background-image:linear-gradient(180deg,#111d33,#0d1626)!important;
+  color:#c3d2e8!important;border:1px solid rgba(148,197,255,.16)!important;border-radius:16px}
+html body.gt-calc main .stage-section h2,html body.gt-calc main .risk-category h2,
+html body.gt-calc main .risk-category h3{color:#ffffff!important}
+html body.gt-calc main .calorie-progress-labels,html body.gt-calc main .calorie-progress-labels span{color:#a9bcd6!important}
+html body.gt-nutrition-v4 main .nv-scale span,html body.gt-nutrition-v4 main .nv-widget span:not(.nv-chip):not(.nv-kicker){color:#a9bcd6!important}
+html body.gt-calc main .category-card span{color:#a9bcd6!important}
+
+html body main .nv-kicker{background:#0b2e25!important;color:#5eead4!important}
+html body.gt-nutrition-v4 main .calories-label{color:#ffffff!important}
+html body.gt-nutrition-v4 main [style*="background: #f8fafc"],html body.gt-nutrition-v4 main [style*="background:#f8fafc"],
+html body.gt-nutrition-v4 main [style*="background: white"],html body.gt-nutrition-v4 main [style*="background:white"]{
+  background-color:#111d33!important;background-image:none!important;color:#c3d2e8!important}
+html body.gt-hub main a span{color:#a9bcd6!important}
+html body.gt-nutrition-v4 main .food-card .calories-label{color:#a9bcd6!important}
+html body.gt-nutrition-v4 main .total-calories .calories-label{color:#052e16!important;font-weight:800}
+html body.gt-nutrition-v4 main .total-calories{background:linear-gradient(135deg,#14532d,#115e59)!important}
+html body.gt-nutrition-v4 main .total-calories .calories-label{color:#dcfce7!important}

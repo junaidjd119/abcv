@@ -6,7 +6,7 @@
   if(window.__gt4)return; window.__gt4=1;
   var CALC_RE=/calculate|convert|classify|analy[sz]e|estimate|evaluate|track trimester/i;
   var hasResult=false, liveTimer=null;
-  function mainEl(){return document.querySelector('main#app');}
+  function mainEl(){return document.querySelector('main#app')||document.querySelector('main#main-content')||document.querySelector('main');}
   function slug(){var m=location.pathname.match(/\/([\w-]+)\.html/);return m?m[1]:'';}
   function visible(el){if(!el)return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden';}
   /* Calculator category per slug (same map as calc-accent.js in the repo).
@@ -175,6 +175,9 @@
       if(hasW)checkField(w,errs);
       if(hasH)checkField(h,errs);
       if(!hasBmi&&!(hasW&&hasH))errs.push({el:w||bmi,msg:'Please enter your pre-pregnancy weight and height, or enter your BMI directly.'});}
+    var bfW=document.getElementById('bfWaist'),bfN=document.getElementById('bfNeck');
+    if(bfW&&bfN&&bfW.value&&bfN.value&&Number(bfW.value)<=Number(bfN.value)&&!errs.some(function(e){return e.el===bfW||e.el===bfN;}))
+      errs.push({el:bfW,msg:'Waist circumference should be larger than neck circumference. Please check both measurements.'});
     [['systolicInput','diastolicInput'],['mapSys','mapDia'],['pSys','pDia']].forEach(function(pair){
       var a=document.getElementById(pair[0]),b=document.getElementById(pair[1]);
       if(a&&b&&a.value&&b.value&&Number(a.value)<=Number(b.value)&&!errs.some(function(e){return e.el===a||e.el===b;}))
@@ -202,6 +205,12 @@
         note.className='gt4-stale-note';note.textContent='Previous result \u2014 inputs changed. Calculate again to update.';
         el.insertBefore(note,el.firstChild);}
       el.classList.add('gt4-stale');});}
+  var staleTimer=null;
+  function resultSnapshot(){return resultEls().map(function(el){
+      var t=el.textContent;var note=el.querySelector(':scope > .gt4-stale-note');
+      if(note)t=t.replace(note.textContent,'');return t;}).join('|');}
+  function scheduleStale(){var before=resultSnapshot();clearTimeout(staleTimer);
+    staleTimer=setTimeout(function(){if(resultSnapshot()===before)markStale();else clearStale();},450);}
   function clearStale(){var main=mainEl();if(!main)return;
     main.querySelectorAll('.gt4-stale-note').forEach(function(e){e.remove();});
     main.querySelectorAll('.gt4-stale').forEach(function(e){e.classList.remove('gt4-stale');});}
@@ -240,11 +249,11 @@
         if(errs.length){showErrors(errs,fields()[0]);markStale();}
         else{clearErrors();clearStale();hasResult=true;}
       },500);return;}
-    if(hasResult)markStale();
+    if(hasResult)scheduleStale();
   },true);
   document.addEventListener('change',function(e){
     var main=mainEl();if(!main||!main.contains(e.target))return;
-    if(hasResult&&calcButton())markStale();
+    if(hasResult&&calcButton())scheduleStale();
   },true);
   window.addEventListener('hashchange',function(){
     setRoute();setTimeout(setRoute,60);setTimeout(scheduleFix,600);});
@@ -253,6 +262,7 @@
      the router rewrites body.className) + hashchange; contrast/table wrap
      by the debounced main observer. */
   function boot(){setRoute();var main=mainEl();
+    setTimeout(function(){if(resultEls().length)hasResult=true;},700);
     if(window.MutationObserver){
       if(main)new MutationObserver(function(){scheduleFix();}).observe(main,{childList:true,subtree:true});
       new MutationObserver(function(){syncRoute();})

@@ -519,7 +519,7 @@ body.gt-v2 .input-group-text{background:var(--surface2)!important;color:var(--mu
 body.gt-v2 button.bg-blue-600,body.gt-v2 a.bg-blue-600,body.gt-v2 button.bg-blue-700,body.gt-v2 a.bg-blue-700,
 body.gt-v2 .btn-primary,body.gt-v2 .btn-action,
 body.gt-v2 button[type=submit],body.gt-v2 .btn-white{
-background:linear-gradient(135deg,var(--orange1),var(--orange2))!important;color:#fff!important;border:0!important;
+background:linear-gradient(135deg,var(--orange1),var(--orange2))!important;color:#201000!important;border:0!important;
 border-radius:999px!important;font-weight:800;min-height:50px;
 box-shadow:0 12px 30px rgba(255,90,42,.32);transition:transform .18s,box-shadow .18s}
 body.gt-v2 button.bg-blue-600:hover,body.gt-v2 a.bg-blue-600:hover,body.gt-v2 .btn-primary:hover,body.gt-v2 button[type=submit]:hover{
@@ -650,7 +650,7 @@ background:radial-gradient(760px 420px at 78% 8%,rgba(0,229,176,.18),transparent
 linear-gradient(160deg,#0a1730,#060a13)!important;color:var(--text)!important}
 body.gt-v2 .hero-section img,body.gt-v2 .hub-hero img{display:block;margin-left:auto;margin-right:auto;
 max-width:min(56rem,100%);width:100%;height:auto;max-height:460px;object-fit:cover}
-.gt3d button#gt3d-load{background:linear-gradient(135deg,var(--orange1),var(--orange2))!important;color:#fff!important;border:0!important}
+.gt3d button#gt3d-load{background:linear-gradient(135deg,var(--orange1),var(--orange2))!important;color:#201000!important;border:0!important}
 body.gt-v2 header.site nav.main a{color:var(--muted)}
 body.gt-v2 header.site nav.main a:hover{color:#fff}
 body.gt-v2 footer.site a{color:var(--muted)}

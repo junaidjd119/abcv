@@ -1,21 +1,11 @@
-/* Section A contrast fixes — screenshot QA 2026-12-16 found, in the shared
-   homepage site.css cascade: calculator inputs white text on #f8fafc,
-   metric cards pale text on white, calculator-info pale on white.
-   Scoped to multipage calculator pages only; homepage untouched. */
-body.gt-multipage.gt-calc input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-body.gt-multipage.gt-calc select,
-body.gt-multipage.gt-calc textarea{color:#0f172a!important}
-body.gt-multipage.gt-calc input::placeholder,
-body.gt-multipage.gt-calc textarea::placeholder{color:#64748b!important;opacity:1}
-body.gt-multipage .metric-card{background:#fff!important;color:#334155!important}
-body.gt-multipage .metric-card *{color:#334155!important}
-body.gt-multipage .calculator-info,
-body.gt-multipage .calculator-info p{color:#334155!important}
-body.gt-multipage .calc-card{color:#1e293b}
-body.gt-multipage .calc-card p{color:#475569}
-body.gt-multipage.gt-calc main form label{color:#334155!important}
-body.gt-multipage.gt-calc .tab-content h3,
-body.gt-multipage.gt-calc .calc-card h2,
-body.gt-multipage.gt-calc .calc-card h3{color:#0f172a!important}
-body.gt-multipage.gt-calc main form label strong,
-body.gt-multipage.gt-calc main form label span{color:#1e293b!important}
+/* Section B contrast fix 2026-12-16 — replaces the Section A partial
+   patch. That patch re-lightened inputs/metric cards/labels because the
+   dark calculator shell in site.css never applied on multipage pages
+   (scoped to main#app; multipage pages use <main id="main-content">).
+   Shell selectors are now broadened to `main`, so the light overrides
+   would fight it (dark text on dark cards) and are removed. Verified
+   by measured WCAG contrast audit + screenshots, 1280 + 390. */
+
+/* Breadcrumb must wrap on phones instead of clipping the last crumb. */
+body.gt-multipage .breadcrumb{display:flex!important;flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important;row-gap:2px}
+body.gt-multipage .breadcrumb .current{white-space:normal}

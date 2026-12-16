@@ -1,43 +1,46 @@
 # GymTranning.com
 
-
-> GymTranning is a free fitness website with science-based workout plans,
-
-> nutrition guides, diet plans for Pakistan, and interactive health and
-
-> fitness calculators. Content is in English, with a focus on practical
-
-> guidance for Pakistani gym-goers (local foods, PKR prices).
-
+> GymTranning is a free fitness website with 500 exercises (495 with live 3D
+> animations and voice guides, plus 5 Kegel guided-practice pages), 45 health
+> calculators plus 10 calculator hubs, 153 blog articles, workout and diet
+> planners, nutrition guides and 40 recipes. 202 workout videos are spread
+> across 94 exercise pages. Content is in English, with practical guidance
+> for Pakistani gym-goers (local foods, PKR prices) and an international
+> audience. The sitemap lists 753 indexable pages.
 
 ## Key pages
 
-
-- [Home](https://gymtranning.com/): workout plans, nutrition tools, calculators and blog
-
+- [Home](https://gymtranning.com/): 500 exercises in 3D, workout plans, nutrition tools, calculators and blog
+- [All 500 Exercises](https://gymtranning.com/exercises.html): exercise library by muscle group, level and equipment — 495 in live 3D with voice guide
+- [Exercise & Video Library](https://gymtranning.com/video-library.html): all 500 exercises, with 202 workout videos across 94 exercise pages
+- [Tools, Calculators & Planners](https://gymtranning.com/tools.html): all 45 calculators, 10 hubs and the planners in one place
 - [Workout Planner](https://gymtranning.com/workoutplanner.html): build custom workout routines
-
 - [Diet Planner](https://gymtranning.com/dietplanner.html): personalised meal plans with macros and grocery lists
-
 - [Calorie Calculator](https://gymtranning.com/caloriecalculator.html): TDEE and BMR
-
-- [Blog](https://gymtranning.com/blog.html): training, nutrition, recovery and mindset guides
-
-- [About](https://gymtranning.com/about.html): what GymTranning is and its editorial approach
-
-- [Editorial Policy](https://gymtranning.com/editorial-policy.html): writing standards, review process and fact-checking
-
-- [Author: GymTranning Editorial Team](https://gymtranning.com/blog/author-gymtranning-editorial-team.html)
-
-- [Contact](https://gymtranning.com/contact.html): gymtranning@gmail.com
-- [Video Library](https://gymtranning.com/video-library.html): all 210 workout videos by category, with a link to watch each video
+- [Nutrition](https://gymtranning.com/nutrition.html): nutrition guides and food database
+- [Blog](https://gymtranning.com/blog.html): 153 articles — training, nutrition, recovery and mindset guides
+- [Recipes](https://gymtranning.com/recipes.html): 40 healthy meals with calories and macros
 - [Start Here](https://gymtranning.com/start-here.html): beginner on-ramp - assess with calculators, build a workout and diet plan, read beginner guides
 - [Progress Tracker](https://gymtranning.com/progress-tracker.html): workout progress saved in this browser — total XP, level, recent plans and streaks
-- [Recipes](https://gymtranning.com/recipes.html): 40 healthy meals from the diet planner — breakfasts, lunches, dinners and snacks with calories and macros
+- [About](https://gymtranning.com/about.html): what GymTranning is and its editorial approach
+- [Editorial Policy](https://gymtranning.com/editorial-policy.html): writing standards, review process and fact-checking
+- [Author: GymTranning Editorial Team](https://gymtranning.com/blog/author-gymtranning-editorial-team.html)
+- [Contact](https://gymtranning.com/contact.html): gymtranning@gmail.com
 
+## Exercise categories (500 exercises)
 
-## Calculators
+- [Chest exercises](https://gymtranning.com/categories/chest.html): 55 exercises
+- [Back exercises](https://gymtranning.com/categories/back.html): 65 exercises
+- [Shoulders exercises](https://gymtranning.com/categories/shoulders.html): 55 exercises
+- [Arms exercises](https://gymtranning.com/categories/arms.html): 65 exercises
+- [Legs exercises](https://gymtranning.com/categories/legs.html): 85 exercises
+- [Glutes exercises](https://gymtranning.com/categories/glutes.html): 45 exercises
+- [Core exercises](https://gymtranning.com/categories/core.html): 60 exercises
+- [Cardio & HIIT exercises](https://gymtranning.com/categories/cardio-hiit.html): 35 exercises
+- [Mobility & Stretching exercises](https://gymtranning.com/categories/mobility-stretching.html): 30 exercises
+- [Kegel exercises](https://gymtranning.com/categories/kegel.html): 5 exercises
 
+## Calculators (45 calculators + 10 hubs)
 
 - [Calorie Calculator (TDEE & BMR)](https://gymtranning.com/caloriecalculator.html)
 
@@ -131,9 +134,7 @@
 
 - Full list: [Health Calculators](https://gymtranning.com/health-calculators.html)
 
-
 ## Diet plans for Pakistan
-
 
 - [1500 Calorie Diet Plan Pakistan](https://gymtranning.com/blog/1500-calorie-diet-plan-pakistan.html)
 
@@ -155,35 +156,20 @@
 
 - [Ramadan Diet Plan Pakistan](https://gymtranning.com/blog/ramadan-diet-plan-pakistan.html)
 
-
 ## Blog categories
 
-
 - [Cardio](https://gymtranning.com/blog/category-cardio.html)
-
 - [Fat Loss](https://gymtranning.com/blog/category-fat-loss.html)
-
 - [Muscle Gain](https://gymtranning.com/blog/category-muscle-gain.html)
-
 - [Strength Training](https://gymtranning.com/blog/category-strength-training.html)
-
 - [Nutrition](https://gymtranning.com/blog/category-nutrition.html)
-
 - [Recovery](https://gymtranning.com/blog/category-recovery.html)
-
 - [Flexibility](https://gymtranning.com/blog/category-flexibility.html)
-
 - [Home Workouts](https://gymtranning.com/blog/category-home-workouts.html)
-
 - [Mindset](https://gymtranning.com/blog/category-mindset.html)
-
 - [Supplements](https://gymtranning.com/blog/category-supplements.html)
-
 
 ## Optional
 
-
-- [Sitemap](https://gymtranning.com/sitemap.xml) (281 URLs)
-
-- [Video sitemap](https://gymtranning.com/video-sitemap.xml) (544 exercise videos)
-
+- [Sitemap](https://gymtranning.com/sitemap.xml) (753 URLs)
+- [Video sitemap](https://gymtranning.com/video-sitemap.xml) (202 videos across 94 exercise pages, plus the video library page)

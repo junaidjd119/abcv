@@ -4185,3 +4185,45 @@ html body.gt-nutrition-v4 main .food-card .calories-label{color:#a9bcd6!importan
 html body.gt-nutrition-v4 main .total-calories .calories-label{color:#052e16!important;font-weight:800}
 html body.gt-nutrition-v4 main .total-calories{background:linear-gradient(135deg,#14532d,#115e59)!important}
 html body.gt-nutrition-v4 main .total-calories .calories-label{color:#dcfce7!important}
+
+/* ===== Design Phase 1 (2026-12-16): polish layer, CSS only, no URL/title/SEO change ===== */
+::selection{background:rgba(0,229,176,.35);color:#fff}
+:focus-visible{outline:3px solid rgba(0,229,176,.85);outline-offset:2px;border-radius:6px}
+h1,h2,h3{text-wrap:balance}
+main p,main li{text-wrap:pretty}
+/* Hero: character head was cropped by object-fit:cover centering */
+#heroPoster{object-position:center 12%!important;color:transparent;font-size:0}
+@media(max-width:640px){.gthero .vp{aspect-ratio:4/3.6}}
+/* Cookie banner: compact on phone so it does not cover the page */
+#gt-consent-banner{border-radius:16px!important}
+#gt-consent-banner button{min-height:44px}
+@media(max-width:640px){
+ #gt-consent-banner{left:10px!important;right:10px!important;bottom:10px!important;padding:12px 14px!important;font-size:13px!important;line-height:1.45!important}
+ #gt-consent-banner p{margin:0 0 8px!important}
+}
+/* Images: dark placeholder, no alt-text flash while lazy images load */
+main img{background-color:#0d1626}
+.card img,.bgimg,.thumb img{color:transparent;font-size:0}
+/* Cards: one hover/focus behaviour everywhere (desktop pointer only) */
+@media(hover:hover){
+ .card:hover{transform:translateY(-3px);border-color:rgba(0,229,176,.45);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+}
+.card:focus-within{border-color:rgba(0,229,176,.6)}
+/* Disclaimer contrast (audit: teal/yellow on amber was 1.31-1.72) */
+.gt-top-disclaimer{background:rgba(245,158,11,.12)!important;border-color:rgba(245,158,11,.55)!important;color:#fde68a!important}
+.gt-top-disclaimer strong{color:#fbbf24}
+body .disclaimer{color:#a9bcd6}
+/* Phone: 16px form text stops iOS auto-zoom; tables scroll instead of breaking layout */
+@media(max-width:640px){
+ input,select,textarea{font-size:16px}
+ main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .wrap{padding:0 16px}
+ .lede{font-size:16.5px}
+ .stats{gap:18px}
+ .gtbtn{min-height:48px}
+ select{text-overflow:ellipsis}
+}
+@media(prefers-reduced-motion:reduce){
+ .gt-reveal{opacity:1!important;transform:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+}

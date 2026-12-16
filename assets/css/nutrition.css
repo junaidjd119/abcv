@@ -1066,3 +1066,10 @@ body.gt-nutrition-v4 main .total-calories .calories-label{color:#dcfce7!importan
 body.gt-nutrition-v4 main .calculator-section .d-grid{display:grid;gap:10px}
 body.gt-nutrition-v4 main .calculator-section .btn{width:100%;white-space:normal}
 
+/* Design Phase 1: stat chips white text was 2.15-2.28 contrast; darken gradient ends */
+.nv-chip.p{background:linear-gradient(135deg,#14532d,#15803d)}
+.nv-chip.c{background:linear-gradient(135deg,#92400e,#b45309)}
+.nv-chip.f{background:linear-gradient(135deg,#9d174d,#be185d)}
+@media(max-width:640px){
+ body.gt-nutrition-v4 .hero-section{padding-top:28px;padding-bottom:28px}
+}

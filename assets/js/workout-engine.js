@@ -170,6 +170,19 @@ function persist(){
  if(!current||STAGE<9)return;
  try{localStorage.setItem("gt_custom_routine",JSON.stringify(current));}catch(e){}
 }
+/* Record the generated plan in gt_workout_history (same key/shape the
+   old planner used and the Progress Tracker reads: max 5 entries,
+   {title, goal, date}). The engine previously saved only the routine,
+   so the tracker showed 0 plans / "No plans recorded" after generating. */
+function saveHistory(title,goal){
+ try{
+  var history=JSON.parse(localStorage.getItem("gt_workout_history")||"[]");
+  if(!Array.isArray(history))history=[];
+  if(history.length&&history[0]&&history[0].title===title)return;
+  history.unshift({title:title,goal:goal,date:new Date().toLocaleDateString()});
+  localStorage.setItem("gt_workout_history",JSON.stringify(history.slice(0,5)));
+ }catch(e){}
+}
 function note(html,cls){
  var n=$("gtWoNote");
  if(!n){n=document.createElement("div");n.id="gtWoNote";var v=$("program-view");if(v)v.parentNode.insertBefore(n,v);}
@@ -446,7 +459,7 @@ document.addEventListener("submit",function(e){
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
  var input=readInput();
  current=generate(input,Date.now());
- render();persist();
+ render();persist();saveHistory(current.title,input.goal);
  var view=$("program-view");if(view)view.scrollIntoView({behavior:"smooth"});
 },true);
 document.addEventListener("click",function(e){

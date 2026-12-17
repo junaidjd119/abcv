@@ -20,19 +20,22 @@ document.getElementById("gt3d-posterwrap").classList.remove("hidden");});});})()
 ;
 
 /*
- * Progress Tracker — reads ONLY the localStorage keys written by
- * workoutplanner.html. Key reference (workoutplanner.html, main b9799ba1):
- *   gt_user_xp         line 2200 (read) / 2218 (write) — plain integer string
- *   gt_workout_history line 2694 (read) / 2701 (write) — JSON array, max 5,
- *                      entries { title, goal, date } (date = locale string)
- *   gt_custom_routine  line 2249 (write) / 2707, 2751, 2775 (read) — JSON
- *                      { title, meta, days: [{ title, data: [exercise] }] }
- *   gt_note_<day>_<ex> line 2384 (key builder) / 2385-2386 — plain strings
- * Level rule (planner lines 2202, 2222-2223): level = floor(XP / 100) + 1.
- * XP rule (planner lines 2606-2608): 10 XP per completed set on End.
- * History is written when a plan is GENERATED (line 2372 saveToHistory),
- * not when a workout is finished. The planner stores no per-day XP, no
- * per-session set counts and no completion dates, so none are shown here.
+ * Progress Tracker — reads ONLY the localStorage keys written by the
+ * Workout Planner. Two planner generations write gt_custom_routine:
+ *   old (workoutplanner.js): { title, meta: { goal, location, experience },
+ *                      days: [{ title, data: [exercise] }] }
+ *   new engine (workout-engine.js, version 2): { version: 2, title,
+ *                      meta: { goal, level, equipment, days },
+ *                      days: [{ title, exercises: [exercise], totalSets }] }
+ * Both shapes are read here so routines saved before this fix still show.
+ *   gt_user_xp         plain integer string
+ *   gt_workout_history JSON array, max 5, entries { title, goal, date }
+ *                      (date = locale string), written on plan generate
+ *   gt_note_<day>_<ex> plain strings
+ * Level rule: level = floor(XP / 100) + 1. XP rule: 10 XP per completed
+ * set on End. History is written when a plan is GENERATED, not when a
+ * workout is finished. The planner stores no per-day XP, no per-session
+ * set counts and no completion dates, so none are shown here.
  */
 (function () {
     'use strict';
@@ -135,9 +138,12 @@ document.getElementById("gt3d-posterwrap").classList.remove("hidden");});});})()
         }
         var totalEx = 0, totalSets = 0;
         routine.days.forEach(function (day) {
-            if (!Array.isArray(day.data)) return;
-            totalEx += day.data.length;
-            day.data.forEach(function (ex) { totalSets += parseInt(ex.sets, 10) || 0; });
+            /* Old planner: day.data; new engine (version 2): day.exercises. */
+            var exercises = Array.isArray(day.data) ? day.data
+                : (Array.isArray(day.exercises) ? day.exercises : null);
+            if (!exercises) return;
+            totalEx += exercises.length;
+            exercises.forEach(function (ex) { totalSets += parseInt(ex.sets, 10) || 0; });
         });
         /* Same formulas as the planner: ~2.5 min per set (line 2380) and
          * difficulty from average sets per day (updateStatsDashboard). */
@@ -154,8 +160,11 @@ document.getElementById("gt3d-posterwrap").classList.remove("hidden");});});})()
         metaLine.className = 'history-meta';
         var bits = [];
         if (meta.goal) bits.push('Goal: ' + String(meta.goal).replace(/_/g, ' '));
-        if (meta.location) bits.push('Location: ' + String(meta.location));
-        if (meta.experience) bits.push('Level: ' + String(meta.experience));
+        /* Old planner meta: location/experience. Engine meta: equipment/level. */
+        var location = meta.location || meta.equipment;
+        var experience = meta.experience || meta.level;
+        if (location) bits.push('Location: ' + String(location).replace(/_/g, ' '));
+        if (experience) bits.push('Level: ' + String(experience).replace(/_/g, ' '));
         bits.push(routine.days.length + (routine.days.length === 1 ? ' day' : ' days'));
         bits.push(totalEx + (totalEx === 1 ? ' exercise' : ' exercises'));
         bits.push(totalSets + (totalSets === 1 ? ' set' : ' sets'));
@@ -179,9 +188,28 @@ document.getElementById("gt3d-posterwrap").classList.remove("hidden");});});})()
         el('stat-routine-note').textContent = totalEx + (totalEx === 1 ? ' exercise' : ' exercises') + ' across ' + routine.days.length + (routine.days.length === 1 ? ' day' : ' days') + (noteCount > 0 ? ' · ' + noteCount + (noteCount === 1 ? ' exercise note' : ' exercise notes') + ' saved.' : '.');
     }
 
-    function renderHistory(history) {
+    function renderHistory(history, routine) {
         var list = el('history-list');
         list.innerHTML = '';
+        if (history.length === 0 && routine) {
+            /* Routine saved before the planner recorded history on
+             * generate: show the saved plan itself instead of claiming
+             * no plan exists. No date is stored, so none is invented. */
+            var item = document.createElement('div');
+            item.className = 'history-item';
+            var title = document.createElement('h3');
+            title.textContent = routine.title;
+            item.appendChild(title);
+            var metaLine = document.createElement('div');
+            metaLine.className = 'history-meta';
+            var saved = document.createElement('span');
+            saved.textContent = 'Saved routine';
+            metaLine.appendChild(saved);
+            item.appendChild(metaLine);
+            list.appendChild(item);
+            el('history-note').textContent = 'This plan was saved before plan history was recorded; new plans you generate will be listed here with their dates.';
+            return;
+        }
         if (history.length === 0) {
             var p = document.createElement('p');
             p.textContent = 'No plans recorded yet. Generate a plan in the Workout Planner and it will show up here.';
@@ -238,7 +266,9 @@ document.getElementById("gt3d-posterwrap").classList.remove("hidden");});});})()
         bar.setAttribute('aria-valuenow', String(xpIntoLevel));
         bar.setAttribute('aria-valuetext', xpIntoLevel + ' of 100 XP towards Level ' + (level + 1));
 
-        el('stat-plans').textContent = String(history.length);
+        /* A saved routine proves at least one plan was generated, even
+         * if it predates history recording. */
+        el('stat-plans').textContent = String(Math.max(history.length, routine ? 1 : 0));
 
         var streakInfo = computeStreak(history);
         if (streakInfo.streak === null) {
@@ -252,7 +282,7 @@ document.getElementById("gt3d-posterwrap").classList.remove("hidden");});});})()
         }
 
         renderRoutine(routine);
-        renderHistory(history);
+        renderHistory(history, routine);
     }
 
     function clearData() {

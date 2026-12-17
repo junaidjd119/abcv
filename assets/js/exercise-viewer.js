@@ -66,9 +66,44 @@ import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
 import { buildRig, BENCH, normName } from './pose-engine-chest.mjs';
 
+/* Live viewers by viewport element. Browsers cap the number of live
+   WebGL contexts (often ~8-16 per tab/process); every viewer that is
+   never torn down keeps its context, so after enough 3D pages/tabs
+   `new THREE.WebGLRenderer()` starts throwing and the viewer falls
+   back to a black box. Registering each viewer lets a second init on
+   the same viewport replace the first instead of stacking contexts,
+   and pagehide teardown (below) frees the context on navigation. */
+const liveViewers = new WeakMap();
+/* Set when a viewer is torn down by pagehide. Registered once at
+   module level (not per viewer) because destroy() aborts the
+   viewer's own listeners — including any pageshow handler it added. */
+let tornDownOnPagehide = false;
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && tornDownOnPagehide) window.location.reload();
+});
+
 export function initViewer(cfgIn) {
   let cfg = cfgIn;
   const viewport = document.getElementById(cfg.viewportId);
+  // Double-init guard: replace any viewer already on this viewport.
+  if (viewport && liveViewers.has(viewport)) {
+    try { liveViewers.get(viewport).destroy(); } catch (e) { /* already gone */ }
+    liveViewers.delete(viewport);
+  }
+  /* Every listener this viewer adds goes through listen() so destroy()
+     can remove them all with one abort() — no leaked window/document
+     handlers accumulating across exercise pages. */
+  const listenerAbort = new AbortController();
+  const listen = (target, type, fn, opts) =>
+    target.addEventListener(type, fn, { ...(opts || {}), signal: listenerAbort.signal });
+  let destroyViewer = null; // assigned once the scene exists (below)
+  // Free the WebGL context when the page goes away. If the page is
+  // restored from the back/forward cache the viewer is already torn
+  // down and callers still hold the old handle, so reload once to get
+  // a clean, working viewer instead of a dead black box.
+  listen(window, 'pagehide', () => {
+    if (destroyViewer) { tornDownOnPagehide = true; destroyViewer(); }
+  });
   const fallback = document.getElementById(cfg.fallbackId);
   const fallbackText = document.getElementById(cfg.fallbackTextId);
   const loading = document.getElementById(cfg.loadingId);
@@ -81,10 +116,32 @@ export function initViewer(cfgIn) {
   const resetBtn = document.getElementById(cfg.resetBtnId);
   const muteBtn = document.getElementById(cfg.muteBtnId);
 
-  const showFallback = (msg) => {
+  // Clear any fallback/retry left by a previous viewer on this stage.
+  if (fallback) {
+    fallback.style.display = 'none';
+    const staleRetry = fallback.querySelector('.gt-viewer-retry');
+    if (staleRetry) staleRetry.remove();
+  }
+  if (loading) loading.style.display = '';
+  const showFallback = (msg, onRetry) => {
     if (loading) loading.style.display = 'none';
     if (fallbackText) fallbackText.textContent = msg;
-    if (fallback) fallback.style.display = 'block';
+    if (fallback) {
+      fallback.style.display = 'block';
+      const old = fallback.querySelector('.gt-viewer-retry');
+      if (old) old.remove();
+      if (onRetry) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gt-viewer-retry';
+        btn.textContent = 'Try again';
+        btn.style.cssText = 'display:block;margin:12px auto 0;padding:8px 20px;' +
+          'border-radius:999px;border:1px solid currentColor;background:transparent;' +
+          'color:inherit;font:inherit;cursor:pointer;';
+        btn.addEventListener('click', () => { btn.remove(); onRetry(); });
+        fallback.appendChild(btn);
+      }
+    }
   };
 
   /* ---- Voice: auto-play is ALWAYS muted (user order 2026-12-14) ----
@@ -175,8 +232,8 @@ export function initViewer(cfgIn) {
       voiceAudio.pause();
     }
   }
-  voiceAudio.addEventListener('ended', () => { voiceFinished = true; });
-  voiceAudio.addEventListener('error', () => {
+  listen(voiceAudio, 'ended', () => { voiceFinished = true; });
+  listen(voiceAudio, 'error', () => {
     // Ignore errors from a src we have already replaced (fast switching).
     if (voiceSrc && voiceAudio.currentSrc && voiceAudio.currentSrc !== voiceSrc &&
         !voiceSrc.startsWith('data:')) return;
@@ -184,12 +241,12 @@ export function initViewer(cfgIn) {
   });
   // Background tab: rAF stops the animation, so the voice must stop too;
   // it resumes on return if the animation is still in playing state.
-  document.addEventListener('visibilitychange', () => {
+  listen(document, 'visibilitychange', () => {
     if (document.hidden) voiceAudio.pause();
     else syncVoice(false);
   });
   if (muteBtn) {
-    muteBtn.addEventListener('click', () => {
+    listen(muteBtn, 'click', () => {
       voiceMuted = !voiceMuted;
       if (!voiceMuted) { audioUnlocked = true; voiceAudio.muted = false; loadVoiceOnUnmute(); }
       updateMuteBtn(); syncVoice(true);
@@ -217,8 +274,19 @@ export function initViewer(cfgIn) {
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   } catch (e) {
-    showFallback('This 3D animation needs WebGL. Please open it in a modern browser (Chrome, Edge, Firefox or Safari).');
-    return { setPlaying: () => {}, pause: () => {}, destroy: () => {} };
+    // Renderer creation can fail on a fully WebGL-capable browser when
+    // too many live WebGL contexts are already open (many 3D tabs or
+    // pages). Say that, and offer a retry, instead of claiming the
+    // browser lacks WebGL.
+    const failed = {
+      setPlaying: () => {}, pause: () => {},
+      destroy: () => { listenerAbort.abort(); voiceAudio.pause(); },
+    };
+    if (viewport) liveViewers.set(viewport, failed);
+    showFallback('The 3D animation could not start. This usually happens when ' +
+      'many 3D tabs or pages are open at once — close a few, then try again.',
+      () => initViewer(cfg));
+    return failed;
   }
   // v5: cap pixel ratio harder on small screens — full DPR 2 on phones
   // costs battery/heat for little visible gain on the stage.
@@ -230,6 +298,16 @@ export function initViewer(cfgIn) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.14;
   viewport.appendChild(renderer.domElement);
+  // GPU reset / context eviction: stop cleanly and offer a fresh
+  // viewer instead of leaving a frozen black canvas.
+  listen(renderer.domElement, 'webglcontextlost', (e) => {
+    e.preventDefault();
+    cancelAnimationFrame(rafId);
+    voiceAudio.pause();
+    showFallback('The 3D animation was interrupted (graphics context lost). ' +
+      'Close other 3D tabs if this keeps happening, then try again.',
+      () => { if (destroyViewer) destroyViewer(); initViewer(cfg); });
+  });
 
   const scene = new THREE.Scene();
   {
@@ -1506,12 +1584,13 @@ export function initViewer(cfgIn) {
   let destroyed = false;
 
   function setPlaying(next) {
+    if (destroyed) return;
     if (!ready) wantPlaying = next; // e.g. Video tab pauses during load
     playing = next;
     if (playBtn) playBtn.innerHTML = playing ? '&#10074;&#10074; Pause' : '&#9654; Play';
     syncVoice(next); // explicit Play replays a finished clip from the start
   }
-  if (playBtn) playBtn.addEventListener('click', () => {
+  if (playBtn) listen(playBtn, 'click', () => {
     if (!playing) enableSound(); // explicit Play tap = sound on
     setPlaying(!playing);
   });
@@ -1523,7 +1602,7 @@ export function initViewer(cfgIn) {
   let scrubbing = false;
   let scrubWasPlaying = false;
   if (scrub) {
-    scrub.addEventListener('input', () => {
+    listen(scrub, 'input', () => {
       if (!scrubbing) { scrubbing = true; scrubWasPlaying = playing; }
       phase = scrub.value / 1000;
       prevPhase = phase;
@@ -1531,7 +1610,7 @@ export function initViewer(cfgIn) {
       poseCurrent(phase);
       if (phaseLabel) phaseLabel.textContent = Math.round(phase * 100) + '%';
     });
-    scrub.addEventListener('change', () => {
+    listen(scrub, 'change', () => {
       const resume = scrubbing && scrubWasPlaying;
       scrubbing = false; scrubWasPlaying = false;
       if (resume) setPlaying(true);
@@ -1543,11 +1622,11 @@ export function initViewer(cfgIn) {
     if (btnB) btnB.classList.remove('active');
   }
   if (speed05 && speed10) {
-    speed05.addEventListener('click', () => setSpeed(0.5, speed05, speed10));
-    speed10.addEventListener('click', () => setSpeed(1, speed10, speed05));
+    listen(speed05, 'click', () => setSpeed(0.5, speed05, speed10));
+    listen(speed10, 'click', () => setSpeed(1, speed10, speed05));
   }
-  if (resetBtn) resetBtn.addEventListener('click', () => { controls.reset(); });
-  window.addEventListener('keydown', (e) => {
+  if (resetBtn) listen(resetBtn, 'click', () => { controls.reset(); });
+  listen(window, 'keydown', (e) => {
     if (e.code === 'Space' && !/INPUT|BUTTON/.test(document.activeElement.tagName)) {
       e.preventDefault();
       if (!playing) enableSound();
@@ -1562,7 +1641,7 @@ export function initViewer(cfgIn) {
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }
-  window.addEventListener('resize', resize);
+  listen(window, 'resize', resize);
   /* Fullscreen (button in the controls row, wired by the shared
      fullscreen.js helper): entering/leaving must re-size the canvas
      and camera aspect without touching animation or voice. The
@@ -1574,10 +1653,10 @@ export function initViewer(cfgIn) {
     requestAnimationFrame(resize);
     setTimeout(resize, 350);
   };
-  document.addEventListener('gt-fullscreen-change', onFullscreenChange);
-  document.addEventListener('fullscreenchange', onFullscreenChange);
-  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
-  window.addEventListener('orientationchange', onFullscreenChange);
+  listen(document, 'gt-fullscreen-change', onFullscreenChange);
+  listen(document, 'fullscreenchange', onFullscreenChange);
+  listen(document, 'webkitfullscreenchange', onFullscreenChange);
+  listen(window, 'orientationchange', onFullscreenChange);
   let viewportRO = null;
   if ('ResizeObserver' in window) {
     viewportRO = new ResizeObserver(() => resize());
@@ -1692,6 +1771,7 @@ export function initViewer(cfgIn) {
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
   loadAnimation().then((data) => {
+    if (destroyed) return; // torn down while loading (navigation)
     anim = data;
     animReady = Boolean(data && data.keyframes && data.keyframes.length > 0);
     fetch(cfg.modelUrl + '.b64', { cache: 'force-cache' })
@@ -1702,7 +1782,7 @@ export function initViewer(cfgIn) {
         const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
         return new Response(stream).arrayBuffer();
       })
-      .then(buf => loader.parse(buf, '', (gltf) => {
+      .then(buf => { if (destroyed) return; loader.parse(buf, '', (gltf) => {
       try {
         const model = gltf.scene;
         modelRoot.add(model);
@@ -1725,7 +1805,7 @@ export function initViewer(cfgIn) {
       }
       }, (err) => {
         showFallback('The 3D model could not be loaded. Error: ' + (err && err.message ? err.message : err));
-      }))
+      }); })
       .catch(err => {
         showFallback('The 3D model could not be loaded. Error: ' + (err && err.message ? err.message : err));
       });
@@ -1766,7 +1846,44 @@ export function initViewer(cfgIn) {
     setPlaying(!REDUCED); // switched exercise auto-plays, voice follows
     return true;
   }
-  return {
+  /* Idempotent teardown: stop the loop, remove every listener this
+     viewer added, dispose GPU resources and force-release the WebGL
+     context so the next 3D page/tab can create one. Safe to call
+     more than once and from pagehide. */
+  let destroyDone = false;
+  destroyViewer = () => {
+    if (destroyDone) return;
+    destroyDone = true;
+    destroyed = true;
+    playing = false;
+    cancelAnimationFrame(rafId);
+    listenerAbort.abort();
+    if (viewportRO) viewportRO.disconnect();
+    try { controls.dispose(); } catch (e) { /* already disposed */ }
+    voiceAudio.pause();
+    if (voiceAudio.src && voiceAudio.src.startsWith('blob:')) {
+      URL.revokeObjectURL(voiceAudio.src);
+    }
+    voiceAudio.removeAttribute('src');
+    try { voiceAudio.load(); } catch (e) { /* no src to reset */ }
+    scene.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      const mats = Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []);
+      for (const m of mats) {
+        for (const v of Object.values(m)) {
+          if (v && v.isTexture) v.dispose();
+        }
+        m.dispose();
+      }
+      if (o.skeleton && o.skeleton.dispose) o.skeleton.dispose();
+    });
+    if (scene.background && scene.background.isTexture) scene.background.dispose();
+    renderer.dispose();
+    try { renderer.forceContextLoss(); } catch (e) { /* context already lost */ }
+    renderer.domElement.remove();
+    if (viewport && liveViewers.get(viewport) === api) liveViewers.delete(viewport);
+  };
+  const api = {
     setPlaying,
     setAnimation,
     getState: () => ({ phase, playing, reps, ready, voiceMuted,
@@ -1799,18 +1916,8 @@ export function initViewer(cfgIn) {
         radius: ballProp.radius, attach: ballProp.cfg.attach || 'bothHands' } : null,
     }),
     pause() { setPlaying(false); },
-    destroy() {
-      destroyed = true;
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('orientationchange', onFullscreenChange);
-      document.removeEventListener('gt-fullscreen-change', onFullscreenChange);
-      document.removeEventListener('fullscreenchange', onFullscreenChange);
-      document.removeEventListener('webkitfullscreenchange', onFullscreenChange);
-      if (viewportRO) viewportRO.disconnect();
-      voiceAudio.pause();
-      voiceAudio.removeAttribute('src');
-      renderer.dispose();
-    },
+    destroy() { destroyViewer(); },
   };
+  if (viewport) liveViewers.set(viewport, api);
+  return api;
 }

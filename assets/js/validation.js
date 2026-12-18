@@ -243,6 +243,9 @@
     if(/search|note/i.test((e.target.id||'')+' '+(e.target.className||'')+' '+(e.target.placeholder||'')+' '+(e.target.getAttribute&&e.target.getAttribute('aria-label')||'')))return;
     var el=e.target;
     if(el.classList&&el.classList.contains('gt4-invalid')){el.classList.remove('gt4-invalid');el.removeAttribute('aria-invalid');}
+    /* Fix #12: an error box must not linger after the input is corrected;
+       re-check on input and clear it as soon as everything validates. */
+    if(main.querySelector('.gt4-error')&&!validate().length)clearErrors();
     if(!calcButton()&&fields().length){ /* live converter: validate as you type */
       clearTimeout(liveTimer);liveTimer=setTimeout(function(){
         var errs=validate();

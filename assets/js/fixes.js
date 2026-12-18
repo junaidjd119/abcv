@@ -23,7 +23,7 @@
       if(i.hasAttribute('data-slug')||i.hasAttribute('data-img'))return;
       if(!i.getAttribute('src')||(i.complete&&i.naturalWidth===0))i.style.display='none';});
     /* search placeholders fit phone width */
-    document.querySelectorAll('input[placeholder^="Search exercises"],input[placeholder^="Search workouts"]').forEach(function(i){
+    document.querySelectorAll('input[placeholder^="Search exercises"]:not(#exercise-search),input[placeholder^="Search workouts"]').forEach(function(i){
       i.placeholder='Search exercises, calculators\u2026';});
   }
   /* Batch 9: event-driven, no permanent polling. */

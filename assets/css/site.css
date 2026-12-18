@@ -4227,3 +4227,38 @@ body .disclaimer{color:#a9bcd6}
  .gt-reveal{opacity:1!important;transform:none!important;transition:none!important}
  html{scroll-behavior:auto}
 }
+
+/* Fix #11: broken/late images, stuck previews, cookie banner overlap.
+   Visible states only -- alt attributes stay meaningful for screen
+   readers, they just never render as a text box in a thumbnail. */
+/* "Loading preview…" pill only while a poster fetch is actually in
+   flight; before that the gradient fallback visual shows, and a failed
+   poster says so instead of loading forever. */
+.card .thumb::after{display:none}
+.card .thumb.poster-loading::after{display:block}
+.card .thumb.poster-failed::after,
+.card .thumb:has(img.poster-failed)::after{display:block;content:"Preview unavailable"}
+.card .thumb:has(img.loaded)::after{display:none!important}
+.card .thumb.static-thumb::after{display:none!important}
+/* Alt text must not render as content in any thumbnail/card/hero slot
+   (previously only .card/.thumb were covered; related-article and
+   video thumbs showed long alt text as a visible box when late). */
+.gt-related-card img,.blog-card img,.article-card img,.article-thumb img,
+.related-thumb,img.related-thumb,.gtvideo-thumb img,.hero-img,.gt-hero-img,
+img[data-b64],img[data-slug]{color:transparent;font-size:0}
+/* Failed plain thumbnails reveal the card's fallback background. */
+.gt-related-card img.poster-failed,.blog-card img.poster-failed,
+.article-card img.poster-failed{opacity:0}
+.gt-related-card:has(img.poster-failed),
+.blog-card:has(img.poster-failed){background:linear-gradient(160deg,#17304d,#0d1c2e)}
+/* Long card titles wrap instead of truncating against the thumbnail. */
+.card h3,.gt-related-card h3{overflow-wrap:break-word}
+/* Cookie banner: reserve scroll room while it is visible so it never
+   permanently covers homepage/category cards, and cap its height on
+   small screens. The banner markup is inline on every page; its script
+   toggles inline display, which is what :has() keys off. */
+#gt-consent-banner{max-height:45vh;overflow-y:auto;left:auto!important;right:12px;max-width:min(420px,calc(100vw - 24px))!important}
+body:has(#gt-consent-banner[style*="display: block"]){padding-bottom:200px}
+@media(max-width:640px){
+  body:has(#gt-consent-banner[style*="display: block"]){padding-bottom:260px}
+}

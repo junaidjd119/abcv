@@ -37,7 +37,47 @@ var LEVELS={beginner:{label:"Beginner",ex:6,setsDay:16,weekly:60,allow:["Beginne
  advanced:{label:"Advanced",ex:7,setsDay:28,weekly:140,allow:["Beginner","Intermediate","Advanced"]}};
 function metaList(){var M=window.__META__||[];return Array.isArray(M)?M:Object.entries(M).map(([slug,v])=>Object.assign({slug:slug},v));}
 function metaBySlug(slug){return metaList().find(e=>e.slug===slug);}
+function isMobility(ex){return /stretch|opener|child'?s pose|cat-cow/i.test(ex.name);}
+function isHold(ex){return /\bhold\b|wall sit|dead hang/i.test(ex.name);}
+function isPlank(ex){return /plank/i.test(ex.name)&&!/row|drag|tap|reach|leg lift|walkout|up-down|with lift/i.test(ex.name);}
+/* Meta carries prescription as a string ("3 sets x 30 seconds per side"),
+   not setsInfo: parse it so holds/mobility are timed, never reps. */
+function timedRx(ex){
+ var str=ex.sets||"",m=str.match(/(\d+)\s*seconds/i);
+ if(m)return m[1]+" sec"+(/per (side|leg)/i.test(str)?" / "+RegExp.$1:"");
+ if(isHold(ex)||isPlank(ex)||isMobility(ex))return "30 sec";
+ return null;
+}
+function rxFor(ex,goal){
+ var t=tier(ex);
+ var rx=t==="compound"?goal.compound:(t==="core"||t==="conditioning")?goal.core:goal.isolation;
+ var timed=timedRx(ex),reps=timed||rx[1];
+ if(!timed&&/per (side|leg)/i.test(ex.sets||""))reps=reps+" / "+RegExp.$1;
+ return {sets:t==="conditioning"?Math.min(rx[0],2):(timed?Math.min(rx[0],3):rx[0]),reps:String(reps),tier:t};
+}
+/* Near-identical variants share a family (Pike Push-Up / Pike Push-Up
+   (Elevated), Calf Raise (Tempo) / (Single-Leg), bench-press variants). */
+function family(ex){
+ var n=ex.name.toLowerCase().replace(/\([^)]*\)/g," ");
+ n=n.replace(/\b(dumbbell|barbell|cable|machine|smith|bodyweight|weighted|assisted|standard|alternating|tempo|elevated|seated|standing|incline|decline|wide|narrow|diamond|knee|close-grip|wide-grip|reverse-grip|conventional|sumo|romanian|deficit|single-leg|single-arm|one-arm|bent|straight|body|full|advanced|strict|slow|fast|paused|heavy|light|hold)\b/g," ");
+ n=n.replace(/forearm plank/g,"plank").replace(/[^a-z]+/g," ").trim();
+ return n||ex.slug;
+}
+function mainLiftKind(ex){
+ if(!ex)return null;
+ var n=ex.name.toLowerCase();
+ if(/single-leg|hold|guillotine/.test(n))return null;
+ if(/deadlift|hip thrust|good morning/.test(n)&&["Barbell","Machine","Smith machine","Dumbbell"].includes(ex.equip))return "hinge";
+ if(!["Barbell","Machine","Smith machine"].includes(ex.equip))return null;
+ if(/back squat|front squat|box squat|zercher squat|hack squat|leg press|smith machine squat/.test(n))return "squat";
+ if(/bench press|chest press machine|overhead press|military press|machine shoulder press/.test(n)&&!/close-grip|reverse-grip|single-arm|alternating/.test(n))return "press";
+ return null;
+}
 function tier(ex){
+ if(isPlank(ex))return "core";
+ if(isMobility(ex))return "conditioning";
+ if(/sissy squat|scaption|shoulder tap|fire hydrant|frog pump|donkey kick|clamshell/i.test(ex.name))return "isolation";
+ if(/prone [yt] raise|superman/i.test(ex.name))return "compound";
  if(ex.cat==="Core"||ex.cat==="Kegel")return "core";
  if(ex.cat==="Cardio/HIIT"||ex.cat==="Mobility/Stretching")return "conditioning";
  var n=ex.name.toLowerCase();
@@ -47,15 +87,17 @@ function tier(ex){
 }
 function pattern(ex){
  var n=ex.name.toLowerCase();
- if(ex.cat==="Core")return "core";
+ if(isPlank(ex)||ex.cat==="Core")return "core";
+ if(isMobility(ex))return "mobility";
  if(/squat|lunge|leg press|step-up|split/.test(n))return "squat";
- if(/deadlift|hip thrust|bridge|good morning|swing|hinge/.test(n))return "hinge";
- if(/row|face pull/.test(n))return "pull-horizontal";
+ if(/deadlift|hip thrust|bridge|good morning|swing|hinge|hamstring walkout|glute-ham/.test(n))return "hinge";
+ if(/row|face pull|superman|prone [yt] raise|reverse snow|inverted/.test(n))return "pull-horizontal";
  if(/pull-up|chin-up|pulldown/.test(n))return "pull-vertical";
- if(/overhead|shoulder press|military/.test(n))return "push-vertical";
- if(/press|push-up|dip|fly/.test(n))return "push-horizontal";
+ if(/back extension|cobra/.test(n))return "hinge";
  if(/curl/.test(n))return "elbow-flexion";
  if(/extension|kickback/.test(n))return "elbow-extension";
+ if(/overhead|shoulder press|military/.test(n))return "push-vertical";
+ if(/press|push-up|dip|fly/.test(n))return "push-horizontal";
  if(/calf/.test(n))return "calf";
  return ex.cat.toLowerCase();
 }
@@ -83,7 +125,7 @@ function templates(days,focus){
   return Array.from({length:days},(_,i)=>({title:f+" Focus Day "+(i+1),slots:[[f,"compound"],[f,"compound"],[f,"isolation"],[f,"isolation"],["Core","core"]]}));
  }
  var full=[["Chest","compound"],["Back","compound"],["Legs","compound"],["Shoulders","compound"],["Core","core"],["Arms","isolation"]];
- var upper=[["Chest","compound"],["Back","compound"],["Shoulders","compound"],["Arms","isolation"],["Core","core"],["Arms","isolation"]];
+ var upper=[["Chest","compound"],["Back","compound"],["Shoulders","compound"],["Arms","isolation"],["Core","core"],["Back","isolation"]];
  var lower=[["Legs","compound"],["Glutes","compound"],["Legs","calf"],["Core","core"],["Glutes","isolation"],["Legs","isolation"]];
  var push=[["Chest","compound"],["Shoulders","compound"],["Chest","isolation"],["Arms","isolation"],["Core","core"],["Shoulders","isolation"]];
  var pull=[["Back","compound"],["Back","compound"],["Back","isolation"],["Arms","isolation"],["Core","core"],["Shoulders","isolation"]];
@@ -107,13 +149,13 @@ function generate(input,seedExtra){
  var setsCap=Math.min(level.setsDay,Math.floor(level.weekly/days));
  var all=pool(input.equipment,input.level);
  var rnd=seeded(hashStr(JSON.stringify(input)+(seedExtra||"")));
- var usedWeek={};
+ var usedWeek={},usedFamily={},usedMainKind={};
  var prog={version:2,meta:Object.assign({},input,{days:days}),title:days+"-Day "+goal.label+" Plan",
   generatedAt:new Date().toISOString(),days:[]};
  templates(days,input.focus).forEach(function(tpl,di){
   var slots=tpl.slots.slice(0,exPerDay);
   /* ensure core last if present */
-  var dayUsed=new Set(),exercises=[];
+  var dayUsed=new Set(),dayFamily=new Set(),exercises=[];
   slots.forEach(function(slot){
    var cat=slot[0],want=slot[1];
    var cands=all.filter(ex=>ex.cat===cat&&!dayUsed.has(ex.slug));
@@ -122,6 +164,10 @@ function generate(input,seedExtra){
    else{
     var exact=cands.filter(ex=>tier(ex)===want);
     if(exact.length)cands=exact;
+   }
+   if(want!=="core"){
+    var clean=cands.filter(ex=>!isPlank(ex)&&!isMobility(ex)&&(want!=="compound"||!isHold(ex)));
+    if(clean.length)cands=clean;
    }
    if(!cands.length)cands=all.filter(ex=>!dayUsed.has(ex.slug));
    /* v11: tiny beginner pools (Shoulders/Arms bodyweight = 1 exercise) would
@@ -133,11 +179,38 @@ function generate(input,seedExtra){
       (ex.level==="Intermediate"||(all.includes(ex)&&want!=="core")));
     if(extra.length)cands=cands.concat(extra);
    }
+   if(cands.length&&want!=="calf"&&cands.every(ex=>usedWeek[ex.slug])){
+    var broad=all.filter(ex=>!dayUsed.has(ex.slug)&&!usedWeek[ex.slug]&&tier(ex)===want&&!isPlank(ex)&&!isMobility(ex));
+    if(broad.length)cands=broad;
+   }
    /* score: variety weekly repeat penalty, pattern balance, beginner friendly */
    var patterns=exercises.map(e=>e.pattern);
    cands=cands.map(ex=>{
     var score=rnd()*10;
     if(usedWeek[ex.slug])score-=400*usedWeek[ex.slug];
+    /* Fix #5: near-identical variants count as repeats across the week,
+       and never share a day (push-up + close-grip push-up, calf variants) */
+    if(usedFamily[family(ex)])score-=45*usedFamily[family(ex)];
+    if(dayFamily.has(family(ex)))score-=90;
+    /* Fix #5: mobility/holds/planks are never main lifts */
+    if(isMobility(ex)&&(want==="compound"||want==="isolation"))score-=80;
+    if(isHold(ex)&&want==="compound")score-=50;
+    if(isPlank(ex)&&want!=="core")score-=80;
+    if(/guillotine/i.test(ex.name))score-=40;
+    /* Fix #5: full-gym compound slots go to real squat/hinge/press mains
+       (barbell/machine), not mostly dumbbell/bodyweight */
+    if(input.equipment==="gym"&&want==="compound"){
+     var mk=mainLiftKind(ex);
+     if(mk)score+=(usedMainKind[mk]?5:40)+(["Barbell","Machine","Smith machine"].includes(ex.equip)?6:0);
+     else if(ex.equip==="Bodyweight")score-=12;
+     if(cat==="Back"&&/^pull/.test(pattern(ex)))score+=15;
+    }
+    /* Fix #5: home plans must pull - Back slot prefers a pull pattern
+       (row / superman pull / prone Y-T) over bird-dog/cobra */
+    if(input.equipment!=="gym"&&cat==="Back"){
+     if(/^pull/.test(pattern(ex)))score+=30;
+     if(/bird dog|cobra/i.test(ex.name))score-=30;
+    }
     /* v10 level/slot quality: no stretches as working sets, no knee/incline
        push-ups as advanced strength mains, no wide/decline for beginners */
     if(/stretch|pose|childs|cat-cow|cobra/i.test(ex.name)&&(want==="compound"||want==="isolation"))score-=40;
@@ -152,26 +225,24 @@ function generate(input,seedExtra){
    }).sort((a,b)=>b.score-a.score);
    var pick=cands[0]&&cands[0].ex;
    if(!pick)return;
-   dayUsed.add(pick.slug);usedWeek[pick.slug]=(usedWeek[pick.slug]||0)+1;
-   var t=tier(pick);
-   var rx=t==="compound"?goal.compound:t==="core"?goal.core:goal.isolation;
-   var sets=rx[0],reps=rx[1];
-   /* timed/per-side prescription from meta */
-   var per=pick.setsInfo&&pick.setsInfo.per;
-   if(pick.setsInfo&&pick.setsInfo.unit==="seconds")reps=pick.setsInfo.amount+" sec"+(per?" / "+per:"");
-   else if(per&&!/sec/.test(reps))reps=reps+" / "+per;
+   dayUsed.add(pick.slug);dayFamily.add(family(pick));usedWeek[pick.slug]=(usedWeek[pick.slug]||0)+1;usedFamily[family(pick)]=(usedFamily[family(pick)]||0)+1;if(mainLiftKind(pick))usedMainKind[mainLiftKind(pick)]=1;
+   var rx=rxFor(pick,goal),t=rx.tier,sets=rx.sets,reps=rx.reps;
    exercises.push({slug:pick.slug,name:pick.name,cat:pick.cat,equip:pick.equip,level:pick.level,
     tier:t,pattern:pattern(pick),sets:sets,reps:String(reps),rest:goal.rest,mp4:!!pick.mp4,
     secondary:secondary(pick),note:"",done:false});
   });
   /* compound first, isolation, core last */
   var order={compound:0,isolation:1,core:2,conditioning:3};
-  exercises.sort((a,b)=>order[a.tier]-order[b.tier]);
+  exercises.sort((a,b)=>(order[a.tier]-order[b.tier])||
+   ((mainLiftKind(metaBySlug(a.slug)||a)?0:1)-(mainLiftKind(metaBySlug(b.slug)||b)?0:1)));
   /* sets cap: trim isolation sets first */
   var total=exercises.reduce((s,e)=>s+e.sets,0);
   var guard=0;
   while(total>setsCap&&guard++<50){
-   var cand=[...exercises].reverse().find(e=>e.sets>2);
+   var cand=exercises.filter(e=>e.tier!=="compound"&&e.sets>2)
+     .sort((a,b)=>b.sets-a.sets)[0]||
+    exercises.filter(e=>e.sets>3).sort((a,b)=>b.sets-a.sets)[0]||
+    [...exercises].reverse().find(e=>e.sets>2);
    if(!cand)break;cand.sets--;total--;
   }
   var duration=Math.round(exercises.reduce((s,e)=>s+e.sets*(45+goal.restSec),0)/60)+5;
@@ -208,7 +279,7 @@ function note(html,cls){
 }
 function alternatives(ex){
  return pool(current.meta.equipment,current.meta.level)
-  .filter(c=>c.cat===ex.cat&&c.slug!==ex.slug).slice(0,30);
+  .filter(c=>c.cat===ex.cat&&c.slug!==ex.slug&&!isMobility(c)&&!(isPlank(c)&&c.cat!=="Core")).slice(0,30);
 }
 
 /* v8: poster loading for plan cards (same lazy chunk system as exercise
@@ -285,7 +356,9 @@ function render(){
    day.exercises.map(function(ex,ei){
     var alts=STAGE>=9?alternatives(ex):[];
     var meta=metaBySlug(ex.slug)||{};
-    var muscle=(meta.muscles&&meta.muscles[0])||ex.cat;
+    var muscle=isPlank(ex)?"Core":((meta.muscles&&meta.muscles[0])||ex.cat);
+    var chips=[ex.cat,muscle,ex.equip].filter(function(v,i,a){
+     return v&&a.findIndex(function(x){return String(x).toLowerCase()===String(v).toLowerCase();})===i;});
     return '<div class="gt-wo-row gt-wo-card'+(ex.done?" gt-done":"")+'" data-day="'+di+'" data-ex="'+ei+'">'+
      '<div class="gt-wo-main">'+
       '<button type="button" class="gt-wo-thumb" data-gt-play aria-label="Play Live 3D animation: '+esc(ex.name)+'">'+
@@ -294,9 +367,9 @@ function render(){
        '<span class="gt-wo-live" aria-hidden="true">● LIVE 3D</span></button>'+
       '<div class="gt-wo-info">'+
        '<div class="gt-wo-name"><span class="gt-wo-num">'+(ei+1)+'</span><a href="/exercises/'+esc(ex.slug)+'.html">'+esc(ex.name)+"</a></div>"+
-       '<div class="gt-wo-chips">'+esc(ex.cat)+" • "+esc(muscle)+" • "+esc(ex.equip)+
+       '<div class="gt-wo-chips">'+esc(chips.join(" • "))+
         (ex.secondary.length?" • needs "+esc(ex.secondary.join(", ")):"")+"</div>"+
-       '<div class="gt-wo-rx"><strong>'+ex.sets+" × "+esc(ex.reps)+'</strong><span>sets × reps</span>'+
+       '<div class="gt-wo-rx"><strong>'+ex.sets+" × "+esc(ex.reps)+'</strong><span>'+(/sec/.test(ex.reps)?"sets \u00d7 time":"sets \u00d7 reps")+'</span>'+
         '<span class="gt-wo-rest">Rest '+esc(ex.rest)+"</span></div>"+
        (ex.note?'<div class="gt-wo-savednote">Note: '+esc(ex.note)+"</div>":"")+
        '<div class="gt-wo-actions">'+
@@ -351,7 +424,8 @@ function render(){
   if(swap)swap.addEventListener("change",function(){
    var m=metaBySlug(swap.value);if(!m)return;
    var old=ex();
-   current.days[di].exercises[ei]=Object.assign({},old,{slug:swap.value,name:m.name,cat:m.cat,equip:m.equip,level:m.level,mp4:!!m.mp4,tier:tier(Object.assign({slug:swap.value},m)),pattern:pattern(Object.assign({slug:swap.value},m)),secondary:secondary(Object.assign({slug:swap.value},m))});
+   var mm=Object.assign({slug:swap.value},m),rx=rxFor(mm,GOALS[current.meta.goal]||GOALS.general);
+   current.days[di].exercises[ei]=Object.assign({},old,{slug:swap.value,name:m.name,cat:m.cat,equip:m.equip,level:m.level,mp4:!!m.mp4,tier:rx.tier,reps:rx.reps,pattern:pattern(mm),secondary:secondary(mm)});
    persist();render();
   });
   var up=row.querySelector("[data-gt-up]"),down=row.querySelector("[data-gt-down]"),rem=row.querySelector("[data-gt-remove]");
@@ -524,7 +598,8 @@ document.addEventListener("submit",function(e){
  syncLocationEquipment(); /* reflect any Home + Full Gym correction in the form too */
  current=generate(input,Date.now());
  render();persist();saveHistory(current.title,input.goal);
- var view=$("program-view");if(view)view.scrollIntoView({behavior:"smooth"});
+ var view=$("gtWoNote")||$("program-view");
+ if(view)window.scrollTo({top:Math.max(0,view.getBoundingClientRect().top+window.scrollY-110),behavior:"smooth"});
 },true);
 document.addEventListener("click",function(e){
  if(slug()!=="workoutplanner")return;
@@ -534,7 +609,7 @@ document.addEventListener("click",function(e){
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   if(!current){note("<strong>Generate or restore a plan first</strong> — Adapt adds one rep to compound exercises deterministically.","");return;}
   current.days.forEach(d=>d.exercises.forEach(ex=>{
-   if(ex.tier==="compound"&&/^\d/.test(ex.reps)){
+   if(ex.tier==="compound"&&/^\d/.test(ex.reps)&&!/sec/.test(ex.reps)){
     ex.reps=ex.reps.replace(/^(\d+)(?:-(\d+))?/,function(m,a,b){return (+a+1)+(b?"-"+(+b+1):"");});
    }
   }));

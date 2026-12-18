@@ -1325,7 +1325,8 @@
             document.getElementById('prog-type').textContent = location.toUpperCase() + (targetType === 'challenge' ? " Challenge" : " Routine");
             document.getElementById('prog-level').textContent = data.experience.charAt(0).toUpperCase() + data.experience.slice(1);
             document.getElementById('prog-days').textContent = targetType === 'challenge' ? "30" : data.days;
-            document.getElementById('prog-gender').textContent = data.gender.charAt(0).toUpperCase() + data.gender.slice(1);
+            const progGender = document.getElementById('prog-gender');
+            if (progGender && data.gender) progGender.textContent = data.gender.charAt(0).toUpperCase() + data.gender.slice(1);
 
             // Prepare Program Data
             currentProgram = {
@@ -1839,6 +1840,12 @@
 
         function filterExercises(query) {
             const q = query.toLowerCase().trim();
+            /* engine plan rows (current) */
+            document.querySelectorAll('#schedule-container .gt-wo-row').forEach(row => {
+                const nameEl = row.querySelector('.gt-wo-name');
+                const name = nameEl ? nameEl.textContent.toLowerCase() : row.textContent.toLowerCase();
+                row.style.display = (q === '' || name.includes(q)) ? '' : 'none';
+            });
             const rows = document.querySelectorAll('#schedule-container tr[data-exercise]');
             rows.forEach(row => {
                 const name = row.getAttribute('data-exercise') || '';
@@ -2049,7 +2056,8 @@
     moveStudio(true);
     hydratePosters(document);
     var pv = $("program-view");
-    if (pv) window.scrollTo(0, Math.max(0, pv.offsetTop - 70));
+    var target = document.getElementById("gtWoNote") || pv;
+    if (target) window.scrollTo(0, Math.max(0, target.offsetTop - 110));
   }
   function watchViews() {
     var pv = $("program-view"), hub = $("hub-view");

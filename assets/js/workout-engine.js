@@ -12,6 +12,19 @@ function $(id){return document.getElementById(id);}
 function slug(){var m=location.pathname.match(/\/([\w-]+)\.html/);return m?m[1]:"";}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 var BUCKETS={gym:null,dumbbells:["Dumbbell","Bodyweight"],bodyweight:["Bodyweight"],bands:["Resistance band","Bodyweight"]};
+/* Fix #4: Location and Equipment must agree. "Home" cannot use Full Gym
+   equipment (cables/machines/barbells), so at home the equipment choice
+   is limited to bodyweight/dumbbells/bands. Gym + bodyweight is fine
+   (you can train bodyweight at a gym) and is left alone. */
+var HOME_EQUIPMENT=["bodyweight","dumbbells","bands"];
+var EQUIP_LABELS={gym:"Full Gym",dumbbells:"Dumbbells + Bodyweight",bodyweight:"Bodyweight / Home",bands:"Bodyweight + Bands (mostly bodyweight — only 12 band exercises in the library)"};
+function locationLabel(loc){return loc==="home"?"Home":loc==="gym"?"Gym":"Not recorded (older saved plan)";}
+/* Correct a contradictory Home + Full Gym pair. Returns the equipment
+   to actually use; callers record equipmentCorrected when it changed. */
+function correctedEquipment(location,equipment){
+ if(location==="home"&&HOME_EQUIPMENT.indexOf(equipment)===-1)return "bodyweight";
+ return equipment;
+}
 var GOALS={
  muscle_gain:{label:"Muscle Gain",compound:[4,"8-12"],isolation:[3,"10-15"],core:[3,"12-15"],rest:"60-90 sec",restSec:75},
  strength:{label:"Strength",compound:[5,"4-6"],isolation:[3,"8-10"],core:[3,"10-12"],rest:"2-3 min",restSec:150},
@@ -83,6 +96,11 @@ function templates(days,focus){
  return (map[days]||map[3]).map(([title,slots])=>({title:title,slots:slots}));
 }
 function generate(input,seedExtra){
+ /* Fix #4 defensive: even if a contradictory pair reaches the engine
+    (stale form, programmatic call), Home never generates a Full Gym
+    cable/machine/barbell plan. meta keeps the corrected equipment. */
+ var fixedEquip=correctedEquipment(input.location,input.equipment);
+ if(fixedEquip!==input.equipment)input=Object.assign({},input,{equipment:fixedEquip,equipmentCorrected:true});
  var goal=GOALS[input.goal]||GOALS.general,level=LEVELS[input.level]||LEVELS.beginner;
  var days=Math.min(6,Math.max(1,input.days||3));
  var exPerDay=days>=5?Math.max(4,level.ex-1):level.ex;
@@ -243,7 +261,7 @@ function render(){
  if(view){view.classList.remove("hidden");view.style.display="block";}
  if($("prog-title"))$("prog-title").textContent=current.title;
  if($("prog-goal"))$("prog-goal").textContent=(GOALS[current.meta.goal]||{}).label||current.meta.goal;
- if($("prog-type"))$("prog-type").textContent=current.meta.focus?current.meta.focus+" focus (coverage relaxed by your choice)":"Full plan";
+ if($("prog-type"))$("prog-type").textContent=locationLabel(current.meta.location)+(current.meta.focus?" — "+current.meta.focus+" focus (coverage relaxed by your choice)":" Routine");
  if($("prog-level"))$("prog-level").textContent=(LEVELS[current.meta.level]||{}).label||current.meta.level;
  if($("prog-days"))$("prog-days").textContent=current.days.length+" workout days";
  var totalEx=current.days.reduce((s,d)=>s+d.exercises.length,0);
@@ -251,8 +269,9 @@ function render(){
  if($("stat-total-sets"))$("stat-total-sets").textContent=current.weeklySets+" / week";
  if($("stat-duration"))$("stat-duration").textContent="~"+Math.round(current.days.reduce((s,d)=>s+d.durationMin,0)/current.days.length)+" min / session";
  if($("stat-difficulty"))$("stat-difficulty").textContent=(LEVELS[current.meta.level]||{}).label||"";
- var equipLabel={gym:"Full Gym",dumbbells:"Dumbbells + Bodyweight",bodyweight:"Bodyweight / Home",bands:"Bodyweight + Bands (mostly bodyweight — only 12 band exercises in the library)"}[current.meta.equipment];
- note("<strong>"+esc(equipLabel)+"</strong> • chosen from "+current.poolSize+" eligible exercises in the 500-exercise library (equipment + level filtered). "+
+ var equipLabel=EQUIP_LABELS[current.meta.equipment]||current.meta.equipment;
+ note("<strong>Location: "+esc(locationLabel(current.meta.location))+" • Equipment: "+esc(equipLabel)+"</strong> • chosen from "+current.poolSize+" eligible exercises in the 500-exercise library (equipment + level filtered). "+
+  (current.meta.equipmentCorrected?"<strong>Home + Full Gym do not go together</strong> — Full Gym equipment (cables, machines, barbells) is not available at home, so your equipment was corrected to "+esc(equipLabel)+" before generating. Pick Dumbbells or Bands above if you have them, or switch Location to Gym for a Full Gym plan. ":"")+
   "Weekly sets: "+current.weeklySets+". Rest: "+esc((GOALS[current.meta.goal]||GOALS.general).rest)+" between sets. "+
   (current.meta.focus?"Focus mode: full-body coverage is relaxed because you chose a single muscle.":""),"gt-wo-ok");
  if(!host)return;
@@ -386,10 +405,42 @@ function readInput(){
  if($("target-type-select")&&$("target-type-select").value==="muscle_focus"&&$("wp-target-muscle"))
   focus=$("wp-target-muscle").value;
  var focusMap={chest:"Chest",back:"Back",shoulders:"Shoulders",arms:"Arms",legs:"Legs",glutes:"Glutes",abs:"Core",core:"Core",biceps:"Arms",triceps:"Arms",calves:"Legs"};
- return {goal:goalMap[goalRaw]||"general",
+ /* Fix #4: record the chosen location in meta (additive field, saved
+    gt_custom_routine stays version 2) and correct Home + Full Gym
+    before generation so the summary can restate what was used. */
+ var fixed=correctedEquipment(loc,equipment);
+ var input={goal:goalMap[goalRaw]||"general",
   level:["beginner","intermediate","advanced"].includes(levelRaw)?levelRaw:"beginner",
-  equipment:equipment,days:$("days-slider")?+$("days-slider").value:4,
+  location:loc==="home"?"home":"gym",
+  equipment:fixed,days:$("days-slider")?+$("days-slider").value:4,
   focus:focus?(focusMap[String(focus).toLowerCase()]||null):null};
+ if(fixed!==equipment||(equipmentWasCorrected&&loc==="home"))input.equipmentCorrected=true;
+ return input;
+}
+/* Fix #4 UI sync: when Location = Home, the Full Gym equipment option
+   is disabled and a contradictory selection is corrected to
+   Bodyweight / Home with a visible warning. Switching back to Gym
+   re-enables Full Gym (equipment itself is not auto-changed). */
+var equipmentWasCorrected=false;
+function syncLocationEquipment(){
+ var locSel=$("wp-location"),equipSel=$("gtWoEquipment"),warn=$("gtWoEquipWarn");
+ if(!locSel||!equipSel)return;
+ var loc=locSel.value,gymOption=equipSel.querySelector('option[value="gym"]');
+ if(loc==="home"){
+  if(gymOption)gymOption.disabled=true;
+  var corrected=false;
+  if(HOME_EQUIPMENT.indexOf(equipSel.value)===-1){equipSel.value="bodyweight";corrected=true;equipmentWasCorrected=true;}
+  if(warn){
+   warn.innerHTML=corrected
+    ?"<strong>Home + Full Gym do not go together.</strong> Cables, machines and barbells are gym equipment, so your equipment was set to <strong>Bodyweight / Home</strong>. Choose Dumbbells or Bands if you have them at home, or switch Location to Gym for a Full Gym plan."
+    :"Home selected — equipment is limited to bodyweight, dumbbells or bands. Full Gym (cables, machines, barbells) needs Location = Gym.";
+   warn.style.display="block";
+  }
+ }else{
+  equipmentWasCorrected=false;
+  if(gymOption)gymOption.disabled=false;
+  if(warn){warn.innerHTML="";warn.style.display="none";}
+ }
 }
 function inject(){
  if(slug()==="workout-log"){injectLog();return;}
@@ -404,7 +455,8 @@ function inject(){
    '<option value="gym">Full Gym</option><option value="dumbbells">Dumbbells Only (+ bodyweight)</option>'+
    '<option value="bodyweight">Bodyweight / Home</option>'+
    '<option value="bands">Bodyweight + Bands (mostly bodyweight)</option></select>'+
-   "<small>Only 12 of 500 library exercises use a resistance band, so a bands plan is mostly bodyweight — labelled honestly.</small>";
+   "<small>Only 12 of 500 library exercises use a resistance band, so a bands plan is mostly bodyweight — labelled honestly.</small>"+
+   '<p id="gtWoEquipWarn" role="status" style="display:none"></p>';
   var locField=$("wp-location")&&$("wp-location").closest(".field4");
   if(locField&&locField.parentNode)locField.parentNode.insertBefore(wrap,locField.nextSibling);
   else form.appendChild(wrap);
@@ -412,6 +464,17 @@ function inject(){
   document.querySelectorAll('input[name="gender"]').forEach(function(r){
    var f=r.closest(".field4")||r.parentNode;if(f)f.style.display="none";
   });
+  /* Fix #4: keep Location and Equipment in agreement. The equipment
+     cards (wp4SetLocation) set the select value without firing
+     "change", so sync after their click as well. */
+  var locSel=$("wp-location"),equipSel=$("gtWoEquipment");
+  if(locSel)locSel.addEventListener("change",syncLocationEquipment);
+  if(equipSel)equipSel.addEventListener("change",function(){equipmentWasCorrected=false;syncLocationEquipment();});
+  ["equip-gym","equip-home"].forEach(function(id){
+   var card=$(id);
+   if(card)card.addEventListener("click",function(){setTimeout(syncLocationEquipment,0);});
+  });
+  syncLocationEquipment();
  }
  /* restore saved routine */
  if(STAGE>=9&&current&&$("schedule-container")&&!$("schedule-container").querySelector(".gt-wo-day")){render();}
@@ -458,6 +521,7 @@ document.addEventListener("submit",function(e){
  if(slug()!=="workoutplanner"||e.target.id!=="finder-form")return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
  var input=readInput();
+ syncLocationEquipment(); /* reflect any Home + Full Gym correction in the form too */
  current=generate(input,Date.now());
  render();persist();saveHistory(current.title,input.goal);
  var view=$("program-view");if(view)view.scrollIntoView({behavior:"smooth"});

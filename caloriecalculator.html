@@ -314,30 +314,32 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 <div class="unit">kg/week</div>
 </div>
 </div>
+<div id="calorieSafetyWarning" role="alert" hidden style="margin-top: 20px; padding: 16px 20px; background: #fff3e0; border: 1px solid #e65100; border-left: 6px solid #e65100; border-radius: 12px; color: #6d2c00; line-height: 1.6;"></div>
 <div class="interpretation">
 <p><strong>Results Analysis:</strong> Your Basal Metabolic Rate (BMR) is the calories your body needs at rest. Total Daily Energy Expenditure (TDEE) includes your activity level. For weight loss, we create a calorie deficit of 500-1000 calories/day. For weight gain, add 500-1000 calories/day in a surplus.</p>
 <p style="margin-top: 10px;">Important: Never consume fewer than 1,500 calories/day (men) or 1,200 calories/day (women) without medical supervision. Extreme calorie restriction can slow your metabolism and cause muscle loss.</p>
 </div>
 <h3>Calorie Goals for Fat Loss, Maintenance, and Muscle Gain</h3>
+<p id="mealSplitNote" style="color: #4a5568; line-height: 1.7; margin-bottom: 4px;">Suggested split of your 1,800 cal/day target — breakfast 25%, lunch 30%, dinner 30%, snacks 15%. The four meals total exactly 1,800 cal.</p>
 <div class="macro-grid">
 <div class="macro-card">
 <p><i aria-hidden="true" class="fas fa-egg"></i> Breakfast</p>
-<div class="macro-value">400-500 cal</div>
+<div class="macro-value" id="mealBreakfast">450 cal</div>
 <p>High protein, moderate carbs</p>
 </div>
 <div class="macro-card">
 <p><i aria-hidden="true" class="fas fa-apple-alt"></i> Lunch</p>
-<div class="macro-value">500-600 cal</div>
+<div class="macro-value" id="mealLunch">540 cal</div>
 <p>Lean protein, complex carbs</p>
 </div>
 <div class="macro-card">
 <p><i aria-hidden="true" class="fas fa-drumstick-bite"></i> Dinner</p>
-<div class="macro-value">500-600 cal</div>
+<div class="macro-value" id="mealDinner">540 cal</div>
 <p>Lean protein, vegetables</p>
 </div>
 <div class="macro-card">
 <p><i aria-hidden="true" class="fas fa-seedling"></i> Snacks</p>
-<div class="macro-value">200-300 cal</div>
+<div class="macro-value" id="mealSnacks">270 cal</div>
 <p>Fruits, nuts, yogurt</p>
 </div>
 </div>
@@ -987,6 +989,18 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
             });
         });
 
+        // Split a daily calorie target into meals (25/30/30/15%).
+        // Snacks take the remainder so the four meals always sum
+        // exactly to the displayed target, whatever the rounding.
+        function splitMealCalories(targetCalories) {
+            const target = Math.round(targetCalories);
+            const breakfast = Math.round(target * 0.25);
+            const lunch = Math.round(target * 0.30);
+            const dinner = Math.round(target * 0.30);
+            const snacks = target - breakfast - lunch - dinner;
+            return { breakfast, lunch, dinner, snacks };
+        }
+
         // Calorie Needs Calculator - Enhanced
         function calcCalories() {
             // Get inputs
@@ -1043,9 +1057,40 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
                 shiftValue = 1000;
             }
 
-            // Ensure minimum calories
+            // Safety floor: never prescribe a target below BMR, and never
+            // below 1,500 cal/day (men) / 1,200 cal/day (women). If the
+            // goal would need less, raise the displayed target to the
+            // safer floor and warn specifically instead of silently
+            // showing the unsafe number.
             const minCalories = gender === 'male' ? 1500 : 1200;
-            if (targetCalories < minCalories) targetCalories = minCalories;
+            const bmrRounded = Math.round(bmr);
+            const safeFloor = Math.max(minCalories, bmrRounded);
+            const requestedTarget = targetCalories;
+            let safetyWarning = '';
+            if (requestedTarget < safeFloor) {
+                targetCalories = safeFloor;
+                const reasons = [];
+                if (requestedTarget < bmrRounded) {
+                    reasons.push(`below your BMR of ${bmrRounded.toLocaleString()} cal/day — the energy your body needs at rest`);
+                }
+                if (requestedTarget < minCalories) {
+                    reasons.push(`below the ${minCalories.toLocaleString()} cal/day minimum for ${gender === 'male' ? 'men' : 'women'}`);
+                }
+                // Restate shift and weekly change for the safer target
+                // actually shown, using the same 1,000 cal/day ≈ 1 kg/week
+                // scale as the goal options above.
+                weightChange = Math.round(((targetCalories - tdee) / 1000) * 100) / 100;
+                shiftValue = Math.abs(tdee - targetCalories);
+                shiftType = targetCalories < tdee ? 'Safety-capped deficit' : 'Safety floor';
+                goalText = `${goalText} (safety-capped)`;
+                const outcome = weightChange < 0
+                    ? `Weight loss will be slower (about ${Math.abs(weightChange)} kg/week at this target).`
+                    : 'At this floor you would not lose weight, so this goal is not safely achievable at your current size and activity level.';
+                safetyWarning = `Safety warning: ${goalText.replace(' (safety-capped)', '')} would require about ${requestedTarget.toLocaleString()} cal/day, which is ${reasons.join(' and ')}. ` +
+                    `Eating that little without medical supervision can cause muscle loss, nutrient deficiency and a slower metabolism. ` +
+                    `Safer suggested target: ${safeFloor.toLocaleString()} cal/day, shown as your target above. ${outcome} ` +
+                    `For a faster plan, speak to a qualified healthcare professional.`;
+            }
 
             // Update preview values
             document.getElementById('previewCalories').textContent = targetCalories.toLocaleString();
@@ -1067,14 +1112,34 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
             goalCards[1].querySelector('.goal-text p').textContent = shiftType;
             goalCards[1].querySelector('.goal-value').textContent = shiftValue;
 
-            // Card 3: Minimums
-            goalCards[2].querySelector('.goal-value').textContent = minCalories.toLocaleString();
+            // Card 3: Minimums — the personal safe floor (higher of
+            // BMR and the 1,200/1,500 minimum), not just the generic one
+            goalCards[2].querySelector('.goal-value').textContent = safeFloor.toLocaleString();
+            goalCards[2].querySelectorAll('.goal-text p')[1].textContent =
+                `Safe floor: higher of BMR and ${minCalories.toLocaleString()}`;
 
             // Update results
-            document.getElementById('bmrResult').textContent = Math.round(bmr).toLocaleString();
+            document.getElementById('bmrResult').textContent = bmrRounded.toLocaleString();
             document.getElementById('tdeeResult').textContent = tdee.toLocaleString();
             document.getElementById('targetCalories').textContent = targetCalories.toLocaleString();
             document.getElementById('weightChange').textContent = weightChange;
+
+            // Specific safety warning, only when the goal target had
+            // to be raised to the safe floor
+            const warningEl = document.getElementById('calorieSafetyWarning');
+            warningEl.textContent = safetyWarning;
+            warningEl.hidden = !safetyWarning;
+
+            // Meal split scales from the displayed target and sums
+            // exactly to it (see splitMealCalories)
+            const meals = splitMealCalories(targetCalories);
+            document.getElementById('mealBreakfast').textContent = `${meals.breakfast.toLocaleString()} cal`;
+            document.getElementById('mealLunch').textContent = `${meals.lunch.toLocaleString()} cal`;
+            document.getElementById('mealDinner').textContent = `${meals.dinner.toLocaleString()} cal`;
+            document.getElementById('mealSnacks').textContent = `${meals.snacks.toLocaleString()} cal`;
+            document.getElementById('mealSplitNote').textContent =
+                `Suggested split of your ${targetCalories.toLocaleString()} cal/day target — breakfast 25%, lunch 30%, dinner 30%, snacks 15%. ` +
+                `The four meals total exactly ${targetCalories.toLocaleString()} cal.`;
 
             // Show results section
             document.getElementById('calorieResults').classList.add('active');

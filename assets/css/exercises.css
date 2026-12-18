@@ -4,4 +4,9 @@ a.card[href*="/exercises/"] .thumb{aspect-ratio:4/4.6!important}a.card[href*="/e
 
 .gtvideo-thumb img{width:116px!important;height:72px!important;aspect-ratio:auto!important;object-fit:cover!important}
 .gtvideofig video{max-height:72vh;background:#05080f}
+.exlayout>*{min-width:0}
+#videoPaneWrap,.videopane.has-video{min-width:0;max-width:100%}
+.gtvideofig{min-width:0;max-width:100%}
+.gtvideofig video{width:100%;max-width:100%;display:block}
+.gtvideo-list{max-width:100%;box-sizing:border-box}
 .stage .vp img.posterimg{object-fit:contain!important}

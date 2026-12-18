@@ -480,17 +480,28 @@
           if (profile.healthCondition === 'acidity') { exTags.add('acidic'); exTags.add('spicy'); exTags.add('fried'); }
           if (profile.healthCondition === 'diabetes') { exTags.add('refined-carbs'); exTags.add('high-sugar'); }
           if (profile.healthCondition === 'heart') { exTags.add('high-sat-fat'); exTags.add('fried'); }
-          const filterDB = type => MEALS.filter(m => {
+          /* Fix #8 (fallback path; diet-engine.js is the live engine):
+             selected cuisines filter the pool, including meals whose name
+             claims another cuisine (e.g. Pakistani-named, Indian-tagged). */
+          const nameCuisines = [['pakistani', ['Pakistani']], ['indian', ['Indian']], ['mediterranean', ['Mediterranean']], ['chinese', ['Chinese']], ['japanese', ['Asian']], ['vietnamese', ['Asian']], ['american', ['American']], ['european', ['European']], ['asian', ['Asian']], ['desi', ['Indian', 'Pakistani']]];
+          const cuisineMatch = m => {
+            if (!profile.cuisines.length) return true;
+            if (!m.cuisines.some(c => profile.cuisines.includes(c))) return false;
+            const name = ' ' + m.name.toLowerCase() + ' ';
+            return !nameCuisines.some(([word, cs]) => name.includes(' ' + word + ' ') && !cs.some(c => profile.cuisines.includes(c)));
+          };
+          const filterDB = (type, ignoreCuisine) => MEALS.filter(m => {
             const isType = type.startsWith('snack') ? m.type === 'snack' : m.type === type;
-            const hasCuisine = !profile.cuisines.length || m.cuisines.some(c => profile.cuisines.includes(c));
+            const hasCuisine = ignoreCuisine || cuisineMatch(m);
             const passR = !profile.restrictions.length || profile.restrictions.every(r => m.restrictions.includes(r));
             let passM = true;
             if (m.medicalTags) m.medicalTags.forEach(t => { if (exTags.has(t)) passM = false; });
             return isType && hasCuisine && passR && passM;
           });
           const pools = { breakfast: filterDB('breakfast'), lunch: filterDB('lunch'), dinner: filterDB('dinner'), snack: filterDB('snack') };
+          const hardPools = { breakfast: filterDB('breakfast', true), lunch: filterDB('lunch', true), dinner: filterDB('dinner', true), snack: filterDB('snack', true) };
           const fallbackTypes = [];
-          Object.keys(pools).forEach(k => { if (!pools[k].length) { fallbackTypes.push(k); pools[k] = MEALS.filter(m => m.type === (k === 'snack' ? 'snack' : k)); } });
+          Object.keys(pools).forEach(k => { if (!pools[k].length) { fallbackTypes.push(k); pools[k] = hardPools[k].length ? hardPools[k] : MEALS.filter(m => m.type === (k === 'snack' ? 'snack' : k)); } });
           const getRand = (arr, num) => [...arr].sort(() => 0.5 - Math.random()).slice(0, Math.min(arr.length, Math.max(1, num)));
           const scaleIng = (s, m) => s.replace(/(\d+(\.\d+)?)(g|ml| tsp| tbsp| scoop| pkt| slice| cup| large| small| medium)/g, (match, n, d, u) => { const v = Math.round(parseFloat(n) * m); return (v === 0 ? 1 : v) + u; });
           const scaleMeal = (m, tKcal) => {
@@ -502,20 +513,28 @@
           const days = [];
           for (let d = 1; d <= profile.duration; d++) {
             const dayMeals = [];
+            const usedToday = new Set();
             structure.forEach(slotKey => {
               const tKcal = kcal * mw[slotKey];
               const pool = slotKey.startsWith('snack') ? pools.snack : pools[slotKey] || pools.snack;
               const typeKey = slotKey.startsWith('snack') ? 'snack' : slotKey;
               const fallbackPool = fullPools[typeKey] || fullPools.snack;
-              const chosen = getRand(pool, 1)[0] || getRand(fallbackPool, 1)[0];
+              /* Fix #8: never serve the same meal twice in one day; only
+                 fall back to another cuisine (still passing restrictions)
+                 when the chosen-cuisine pool is exhausted for today. */
+              let avail = pool.filter(m => !usedToday.has(m.id));
+              if (!avail.length && profile.cuisines.length) avail = (hardPools[typeKey] || []).filter(m => !usedToday.has(m.id));
+              if (!avail.length) avail = pool.length ? pool : fallbackPool;
+              const chosen = getRand(avail, 1)[0];
+              usedToday.add(chosen.id);
               const sel = scaleMeal(chosen, tKcal);
-              const filteredAlts = pool.filter(m => m.id !== chosen.id);
-              const fullAlts = fallbackPool.filter(m => m.id !== chosen.id);
-              const altSource = filteredAlts.length >= 3 ? filteredAlts : fullAlts;
-              const altMeals = getRand(altSource, 3).map(m => scaleMeal(m, tKcal));
+              /* Swap options stay inside the cuisine-filtered pool. */
+              const altMeals = getRand(pool.filter(m => m.id !== chosen.id), 3).map(m => scaleMeal(m, tKcal));
               dayMeals.push({ slot: slotKey, label: MEAL_LABELS[slotKey] || slotKey, selected: sel, alternatives: altMeals });
               allIng.push(...sel.ingredients);
             });
+            const dayIds = new Set(dayMeals.map(m => m.selected.id));
+            dayMeals.forEach(m => { m.alternatives = m.alternatives.filter(a => !dayIds.has(a.id)); });
             days.push({ day: d, meals: dayMeals });
           }
           const pItems = (profile.pantry || '').split(',').map(s => s.trim().toLowerCase()).filter(s => s);

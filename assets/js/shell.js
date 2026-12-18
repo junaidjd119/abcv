@@ -23,32 +23,102 @@
   });
   // Lazy images: fade in when loaded (shared CSS starts them transparent
   // only for data-slug/data-img thumbs; plain imgs are unaffected).
-  document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
-    if (img.complete && img.naturalWidth) img.classList.add('loaded');
-    else img.addEventListener('load', function () { img.classList.add('loaded'); });
+  document.querySelectorAll('img[loading="lazy"]:not([data-b64])').forEach(function (img) {
+    /* Fix #11: data-b64 posters manage .loaded themselves -- their
+       placeholder GIF "loading" first used to hide the loading pill
+       and fade in a blank poster before the real image arrived. */
+    if (img.complete && img.naturalWidth > 2) img.classList.add('loaded');
+    else img.addEventListener('load', function () {
+      if (img.naturalWidth > 2) img.classList.add('loaded');
+    });
   });
 })();
 
 /* deploy-push: posters are base64 text files (push-files is UTF-8 only).
-   Hydrate img[data-b64] lazily into data URIs. */
+   Hydrate img[data-b64] lazily into data URIs.
+   Fix #11: a poster must always end in exactly one visible state --
+   loaded (image shown, pill hidden) or poster-failed (fallback visual +
+   "Preview unavailable"). Previously load() never added .loaded (the
+   card CSS keeps the img at opacity:0 and shows "Loading preview…"
+   until .loaded), failures marked only the img while the pill rule
+   expected the class on .thumb, a hung fetch left the pill up forever,
+   and fast scrolling could jump a card past the IntersectionObserver
+   so its poster never started loading at all. */
 (function(){
   if(window.__b64Posters)return; window.__b64Posters=1;
   var cache={};
+  var TIMEOUT_MS=10000;
+  function thumbOf(img){return img.closest?img.closest('.thumb'):null;}
+  function markLoaded(img){
+    img.classList.add('loaded'); img.classList.remove('poster-failed');
+    var t=thumbOf(img); if(t)t.classList.remove('poster-loading','poster-failed');
+  }
+  function markFailed(img){
+    if(img.dataset.fallback&&!img.dataset.fallbackTried){
+      img.dataset.fallbackTried='1';
+      img.onload=function(){markLoaded(img);};
+      img.onerror=function(){markFailed(img);};
+      img.src=img.dataset.fallback; return;
+    }
+    img.classList.add('poster-failed'); img.classList.remove('loaded');
+    var t=thumbOf(img); if(t){t.classList.remove('poster-loading');t.classList.add('poster-failed');}
+  }
+  function fetchB64(u){
+    if(!cache[u])cache[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.text();});
+    return cache[u];
+  }
   function load(img){
     var u=img.getAttribute('data-b64'); if(!u||img.dataset.b64done)return;
     img.dataset.b64done='1';
-    if(!cache[u])cache[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.text();});
-    cache[u].then(function(t){img.src='data:image/webp;base64,'+t.trim();img.style.display='';})
-      .catch(function(){if(img.dataset.fallback){img.src=img.dataset.fallback;}else{img.classList.add('poster-failed');}});
+    var t=thumbOf(img); if(t)t.classList.add('poster-loading');
+    var settled=false;
+    var timer=setTimeout(function(){if(!settled)markFailed(img);},TIMEOUT_MS);
+    fetchB64(u).then(function(txt){
+      img.onload=function(){settled=true;clearTimeout(timer);markLoaded(img);};
+      img.onerror=function(){settled=true;clearTimeout(timer);markFailed(img);};
+      img.src='data:image/webp;base64,'+txt.trim(); img.style.display='';
+      if(img.complete&&img.naturalWidth){settled=true;clearTimeout(timer);markLoaded(img);}
+    }).catch(function(){settled=true;clearTimeout(timer);markFailed(img);});
+  }
+  /* Plain (non-b64) card/related thumbnails: same loaded/failed states,
+     so a broken JPG shows the fallback visual instead of its alt text. */
+  function guardPlain(root){
+    (root||document).querySelectorAll('.card .thumb img:not([data-b64]),.gt-related-card img,.blog-card img,.article-card img').forEach(function(img){
+      if(img.dataset.gtGuard)return; img.dataset.gtGuard='1';
+      if(img.complete){ if(img.naturalWidth)markLoaded(img); else if(img.getAttribute('src'))markFailed(img); }
+      img.addEventListener('load',function(){markLoaded(img);});
+      img.addEventListener('error',function(){markFailed(img);});
+    });
+  }
+  /* Sweep: load any pending poster already in/near the viewport. This
+     catches cards a fast scroll or anchor jump moved past the
+     IntersectionObserver without it ever reporting them visible. */
+  function sweep(){
+    document.querySelectorAll('img[data-b64]:not([data-b64done])').forEach(function(img){
+      var r=img.getBoundingClientRect();
+      if(r.bottom>-600&&r.top<window.innerHeight+600)load(img);
+    });
+    /* Native loading=lazy has the same jump-past failure: a fast scroll
+       can leave a thumbnail unloaded forever. Force eager once near. */
+    document.querySelectorAll('.card .thumb img[loading="lazy"]:not([data-b64]),.gt-related-card img[loading="lazy"]').forEach(function(img){
+      if(img.complete&&img.naturalWidth)return;
+      var r=img.getBoundingClientRect();
+      if(r.bottom>-600&&r.top<window.innerHeight+600)img.loading='eager';
+    });
+  }
+  var sweepQueued=false;
+  function queueSweep(){
+    if(sweepQueued)return; sweepQueued=true;
+    requestAnimationFrame(function(){sweepQueued=false;sweep();});
   }
   function scan(root){
     /* Section E: video poster wahi cache use kare jo img poster ka hai
        (exercise page par same .b64 pehle 2x fetch+decode hota tha). */
     document.querySelectorAll('video[data-b64-poster]:not([data-b64done])').forEach(function(v){
       var u=v.getAttribute('data-b64-poster'); v.dataset.b64done='1';
-      if(!cache[u])cache[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.text();});
-      cache[u].then(function(t){v.poster='data:image/webp;base64,'+t.trim();}).catch(function(){});
+      fetchB64(u).then(function(txt){v.poster='data:image/webp;base64,'+txt.trim();}).catch(function(){});
     });
+    guardPlain(root);
     var imgs=(root||document).querySelectorAll('img[data-b64]:not([data-b64done])');
     /* Section E: LCP poster (hero/exercise) IntersectionObserver ka wait na
        kare — foran load ho. Baqi lazy posters ke liye rootMargin 600->300px
@@ -62,9 +132,13 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:'300px'});
     lazy.forEach(function(i){io.observe(i);});
+    queueSweep();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){scan();});
   else scan();
+  window.addEventListener('scroll',queueSweep,{passive:true});
+  window.addEventListener('resize',queueSweep);
+  setInterval(sweep,2000);
   new MutationObserver(function(ms){ms.forEach(function(m){
     m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n.parentNode||document);});});})
     .observe(document.documentElement,{childList:true,subtree:true});
@@ -132,10 +206,29 @@
   var imgs = document.querySelectorAll('img[data-slug]:not([src]):not([data-b64])');
   if (!imgs.length) return;
   function load(img) {
+    if (img.dataset.slugDone) return; img.dataset.slugDone = '1';
+    var thumb = img.closest ? img.closest('.thumb') : null;
+    if (thumb) thumb.classList.add('poster-loading');
+    var settled = false;
+    var timer = setTimeout(function () { if (!settled) fail(); }, 10000);
+    function fail() {
+      settled = true; clearTimeout(timer);
+      img.classList.add('poster-failed'); img.classList.remove('loaded');
+      if (thumb) { thumb.classList.remove('poster-loading'); thumb.classList.add('poster-failed'); }
+    }
     fetch('/assets/posters/' + img.getAttribute('data-slug') + '.webp.b64')
       .then(function (r) { if (!r.ok) throw 0; return r.text(); })
-      .then(function (t) { img.src = 'data:image/webp;base64,' + t.trim(); img.classList.add('loaded'); })
-      .catch(function () { img.classList.add('poster-failed'); });
+      .then(function (t) {
+        img.onload = function () {
+          settled = true; clearTimeout(timer);
+          img.classList.add('loaded'); img.classList.remove('poster-failed');
+          if (thumb) thumb.classList.remove('poster-loading', 'poster-failed');
+        };
+        img.onerror = fail;
+        img.src = 'data:image/webp;base64,' + t.trim();
+        if (img.complete && img.naturalWidth) img.onload();
+      })
+      .catch(fail);
   }
   if (!('IntersectionObserver' in window)) { imgs.forEach(load); return; }
   var io = new IntersectionObserver(function (es) {

@@ -180,7 +180,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 <section role="tabpanel" aria-labelledby="cal-heading" class="tab-content active" id="calories">
 <h2 id="cal-heading">Calorie &amp; TDEE Calculator</h2>
 <div class="calculator-info">
-<p>Calculate your personalized daily calorie needs based on your body metrics, activity level. Fitness goals. This comprehensive Daily Calorie Calculator helps you determine an estimate of how many calories to aim for to keep. Lose, or gain weight effectively. Perfect for bodybuilders, athletes, and anyone optimizing their nutrition.</p>
+<p>Calculate your personalized daily calorie needs based on your body metrics, activity level and fitness goals. This comprehensive Daily Calorie Calculator helps you estimate how many calories to aim for to keep, lose, or gain weight effectively. Perfect for bodybuilders, athletes, and anyone optimizing their nutrition.</p>
 </div>
 <div class="calorie-calculator-container">
 <div class="calorie-input-section">
@@ -211,20 +211,24 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 <input aria-label="Height in inches" id="calInches" max="11" min="0" type="number" value="7">
 </div>
 </div>
+<label for="calHeightCm">Height in cm (optional alternative)</label>
+<input aria-label="Height in centimetres (optional alternative)" id="calHeightCm" max="244" min="122" step="0.1" type="number" value="170.2">
 </div>
 <div class="input-group">
 <label for="calWeight">Weight: <span class="range-value" id="calWeightVal">70</span> kg</label>
-<input aria-label="Weight in kilograms" id="calWeight" max="200" min="30" oninput="document.getElementById('calWeightVal').innerText=this.value" type="range" value="70">
+<input aria-label="Weight in kilograms" id="calWeight" max="200" min="30" step="0.1" oninput="document.getElementById('calWeightVal').innerText=this.value" type="range" value="70">
+<label for="calWeightLb">Weight in lb (optional alternative)</label>
+<input aria-label="Weight in pounds (optional alternative)" id="calWeightLb" max="441" min="66" step="0.1" type="number" value="154.3">
 </div>
 </div>
 <label>Activity Level</label>
 <div class="input-group">
 <select aria-label="Select Activity Level" id="calActivity">
-<option value="1.2">Sedentary (little or no exercise)</option>
-<option value="1.375">Lightly active (light exercise 1-3 days/week)</option>
-<option selected="" value="1.55">Moderately active (moderate exercise 3-5 days/week)</option>
-<option value="1.725">Very active (hard exercise 6-7 days/week)</option>
-<option value="1.9">Extra active (very hard exercise &amp; physical job)</option>
+<option value="1.2">Sedentary (little/no exercise)</option>
+<option value="1.375">Lightly active (1–3 days/week)</option>
+<option selected="" value="1.55">Moderately active (3–5 days/week)</option>
+<option value="1.725">Very active (6–7 days/week)</option>
+<option value="1.9">Extra active (hard exercise + physical job)</option>
 </select>
 </div>
 <label>Fitness Goal</label>
@@ -383,11 +387,11 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 <div class="input-group">
 <label for="bmrActivity">Activity Level</label>
 <select aria-label="Select Activity Level" id="bmrActivity">
-<option value="1.2">Sedentary (little or no exercise)</option>
-<option value="1.375">Lightly active (light exercise 1-3 days/week)</option>
-<option selected="" value="1.55">Moderately active (moderate exercise 3-5 days/week)</option>
-<option value="1.725">Very active (hard exercise 6-7 days/week)</option>
-<option value="1.9">Extra active (very hard exercise &amp; physical job)</option>
+<option value="1.2">Sedentary (little/no exercise)</option>
+<option value="1.375">Lightly active (1–3 days/week)</option>
+<option selected="" value="1.55">Moderately active (3–5 days/week)</option>
+<option value="1.725">Very active (6–7 days/week)</option>
+<option value="1.9">Extra active (hard exercise + physical job)</option>
 </select>
 </div>
 <button aria-label="Calculate BMR" class="btn-calculate" onclick="calcBMR()">
@@ -581,7 +585,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 </div>
 </div>
 <div class="interpretation">
-<p>Note:Ideal weight is an estimation based on height and gender. A healthy weight range is typically ±10% of the ideal weight. Individual factors like muscle mass. Body composition can affect what weight is ideal for you.</p>
+<p>Note:Ideal weight is an estimation based on height and gender. A healthy weight range is typically ±10% of the ideal weight. Individual factors like muscle mass and body composition can affect what weight is ideal for you.</p>
 </div>
 </div>
 <h3>How to Use Ideal Weight Safely</h3>
@@ -611,7 +615,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 <i aria-hidden="true" class="fas fa-calculator"></i> Calculate Macros
                         </button>
 <div class="results" id="macrosResults" aria-live="polite" tabindex="-1">
-<h3>Macros for Fat Loss</h3>
+<h3>Your Macro Targets</h3>
 <div class="macro-grid">
 <div class="macro-card">
 <p><i aria-hidden="true" class="fas fa-drumstick-bite"></i> Protein</p>
@@ -639,7 +643,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 </div>
 </div>
 <div class="interpretation">
-<p>Recommendations:Adjust your macro ratios based on your fitness goals. Athletes may need more protein for muscle recovery. While endurance athletes benefit from higher carb intake. Consult a nutritionist for personalized advice.</p>
+<p>Recommendations:Adjust your macro ratios based on your fitness goals. Athletes may need more protein for muscle recovery, while endurance athletes benefit from higher carb intake. Consult a nutritionist for personalized advice.</p>
 </div>
 </div>
 <h3>Macros for Muscle Gain</h3>
@@ -813,7 +817,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
             </ol>
 
             <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
-            <p>Employs the Mifflin-St Jeor equation: $\text{BMR} = 10 \times \text{weight (kg)} + 6.25 \times \text{height (cm)} - 5 \times \text{age (y)} + s$ ($s = +5$ for men, $-161$ for women). TDEE is computed by multiplying BMR by physical activity factors (1.2 to 1.9). Calorie deficits or surpluses are applied based on your fitness goals.</p>
+            <p>It uses the Mifflin-St Jeor equation: BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age in years), then add 5 for men or subtract 161 for women. TDEE is computed by multiplying BMR by physical activity factors (1.2 to 1.9). Calorie deficits or surpluses are applied based on your fitness goals.</p>
 
             <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
             <p>Your maintenance calories indicate the daily energy needed to maintain your current weight. A deficit of 500 kcal/day targets approximately 1 lb of fat loss per week, while a 250–500 kcal surplus supports hypertrophic muscle gain without excessive adiposity.</p>
@@ -1453,6 +1457,61 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
         }
 
         window.addEventListener('hashchange', handleHash);
+
+
+        /* Fix #12 polish: typeable numeric value beside every slider, plus
+           cm / lb alternatives for the main calorie tab. Canonical inputs
+           (feet+inches, kg slider) are what calcCalories() reads, so the
+           maths is unchanged; conversions only write into those inputs. */
+        (function () {
+            document.querySelectorAll('input[type="range"][id]').forEach(function (slider) {
+                var num = document.createElement('input');
+                num.type = 'number'; num.className = 'gt-num-input';
+                num.id = slider.id + 'Num';
+                num.min = slider.min; num.max = slider.max;
+                num.step = slider.step && slider.step !== 'any' ? slider.step : '1';
+                num.value = slider.value;
+                num.setAttribute('aria-label', (slider.getAttribute('aria-label') || slider.id) + ' — type a value (optional)');
+                num.style.cssText = 'width:110px;margin-top:6px';
+                slider.insertAdjacentElement('afterend', num);
+                slider.addEventListener('input', function () { if (document.activeElement !== num) num.value = slider.value; });
+                num.addEventListener('input', function () {
+                    var v = parseFloat(num.value);
+                    if (!isFinite(v) || v < parseFloat(slider.min) || v > parseFloat(slider.max)) return;
+                    slider.value = v;
+                    var valEl = document.getElementById(slider.id + 'Val');
+                    if (valEl) valEl.textContent = v;
+                    slider.dispatchEvent(new Event('input', { bubbles: true }));
+                });
+            });
+            var feet = document.getElementById('calFeet'), inches = document.getElementById('calInches'),
+                cm = document.getElementById('calHeightCm'), kg = document.getElementById('calWeight'),
+                lb = document.getElementById('calWeightLb');
+            if (feet && inches && cm) {
+                var syncCm = function () { cm.value = convertToCm(+feet.value || 0, +inches.value || 0).toFixed(1); };
+                feet.addEventListener('input', syncCm); inches.addEventListener('input', syncCm);
+                cm.addEventListener('input', function () {
+                    var v = parseFloat(cm.value); if (!isFinite(v) || v < 122 || v > 244) return;
+                    var totalIn = v / 2.54, f = Math.floor(totalIn / 12), i = Math.round(totalIn - f * 12);
+                    if (i === 12) { f += 1; i = 0; }
+                    feet.value = Math.min(7, Math.max(4, f)); inches.value = i;
+                });
+            }
+            if (kg && lb) {
+                var fromLb = false;
+                kg.addEventListener('input', function () { if (!fromLb) lb.value = (+kg.value * 2.20462262).toFixed(1); });
+                lb.addEventListener('input', function () {
+                    var v = parseFloat(lb.value); if (!isFinite(v)) return;
+                    var k = Math.min(200, Math.max(30, v * 0.45359237));
+                    kg.value = k.toFixed(1);
+                    var valEl = document.getElementById('calWeightVal');
+                    if (valEl) valEl.textContent = kg.value;
+                    fromLb = true;
+                    kg.dispatchEvent(new Event('input', { bubbles: true }));
+                    fromLb = false;
+                });
+            }
+        })();
 
         // Initialize with Calorie calculation and handle deep links
         window.onload = function () {

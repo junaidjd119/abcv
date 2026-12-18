@@ -505,6 +505,35 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 </div>
 </div>
 </div>
+<!-- Card 2: Message form (opens the visitor's email app; nothing is sent or stored by this site) -->
+<div class="video-card">
+<div class="video-header">
+<span class="video-number"><i aria-hidden="true" class="fas fa-pen"></i></span>
+<h2 class="video-title">Send Us a Message</h2>
+</div>
+<div class="video-body">
+<p style="margin-top:0">Fill this in and press the button: it opens your own email app with the message ready to send to gymtranning@gmail.com. Nothing is sent or stored by this website.</p>
+<form id="gtContactForm">
+<p><label for="gtContactName">Your name</label><br>
+<input id="gtContactName" type="text" autocomplete="name" style="width:100%;max-width:480px;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></p>
+<p><label for="gtContactSubject">Subject</label><br>
+<input id="gtContactSubject" type="text" style="width:100%;max-width:480px;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></p>
+<p><label for="gtContactMessage">Message</label><br>
+<textarea id="gtContactMessage" rows="6" required style="width:100%;max-width:640px;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></textarea></p>
+<button type="submit" style="background:#0F766E;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-weight:700;cursor:pointer">Open in my email app</button>
+</form>
+<script>
+document.getElementById('gtContactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('gtContactName').value.trim();
+    var subject = document.getElementById('gtContactSubject').value.trim() || 'Message from GymTranning contact page';
+    var message = document.getElementById('gtContactMessage').value.trim();
+    var body = message + (name ? '\n\n— ' + name : '');
+    window.location.href = 'mailto:gymtranning@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</div>
+</div>
 <!-- Card 3: Business Hours -->
 <div class="video-card">
 <div class="video-header">
@@ -570,7 +599,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 </ul>
 <h3 style="font-size:1.15rem; font-weight:700; color:#0f172a; margin:1.5rem 0 0.75rem;">Our Commitment to You</h3>
 <p>We take every message seriously. Your questions, feedback and ideas help us grow and improve the quality of the resources we provide. Messages are read by members of the GymTranning editorial team, who use them to fix errors, improve guides and plan new content.</p>
-<p>We also keep strict privacy standards. Any personal information you share in your message—including your name. Email address—is kept entirely confidential and is never shared with third parties for marketing purposes.</p>
+<p>We also keep strict privacy standards. Any personal information you share in your message—including your name and email address—is kept entirely confidential and is never shared with third parties for marketing purposes.</p>
 <h3 style="font-size:1.15rem; font-weight:700; color:#0f172a; margin:1.5rem 0 0.75rem;">Before You Write</h3>
 <p>To get the most helpful response. Please include as much relevant detail as possible in your message. For example, if you are asking about a training program, let us know your current fitness level, how many days per week you can train. What your primary goal is. The more context you provide, the more specific. Useful our advice will be. We look forward to hearing from you!</p>
 </div>

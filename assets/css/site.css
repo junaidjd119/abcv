@@ -4262,3 +4262,23 @@ body:has(#gt-consent-banner[style*="display: block"]){padding-bottom:200px}
 @media(max-width:640px){
   body:has(#gt-consent-banner[style*="display: block"]){padding-bottom:260px}
 }
+
+/* Correct-spelling badge overlay: covers the burned-in "GYM TANNING"
+   watermark on workout videos with "GYM TRANNING" branding.
+   Positions match the measured watermark boxes (big logo lower-right,
+   small MVI corner logo). Wrapper is the video box, so % = frame %. */
+.gtwrap{position:relative;container-type:inline-size;line-height:0}
+.gtwrap>video{width:100%}
+.gtbadge{position:absolute;z-index:3;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:.35em;background:#000;border:.45cqw solid #ff7a1a;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-style:italic;letter-spacing:.02em;line-height:1;white-space:nowrap;box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.45)}
+.gtbadge .gtb-gym{color:#fff}
+.gtbadge .gtb-name{color:#ff8c1a}
+.gtbadge svg{flex:0 0 auto}
+.gtbadge-big{left:62%;top:59.5%;width:32.5%;aspect-ratio:200/92;font-size:3.1cqw}
+.gtbadge-big svg{width:4.6cqw;height:4.6cqw}
+.gtbadge-small{left:79.5%;top:76%;width:17.5%;aspect-ratio:110/51;font-size:1.75cqw;border-width:.3cqw}
+.gtbadge-small svg{width:2.6cqw;height:2.6cqw}
+.gtbadge-none{display:none}
+.gtfsbtn{position:absolute;z-index:4;top:8px;left:8px;width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+.gtwrap:fullscreen{background:#000;display:flex;align-items:center;justify-content:center}
+.gtwrap:fullscreen>video{width:100%;height:100%;object-fit:contain}
+.vidrow4 .gtwrap{max-width:640px;margin:0 auto}

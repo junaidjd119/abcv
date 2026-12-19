@@ -1569,13 +1569,14 @@
             if (sb) sb.classList.remove('anim-pulse');
 
             // Add interactive checkboxes to all workout tables
-            const rows = document.querySelectorAll('.workout-table tbody tr.mobile-card-row');
-            totalSets = rows.length;
+            const rows = document.querySelectorAll('#schedule-container .gt-wo-row, .workout-table tbody tr.mobile-card-row');
+            totalSets = 0;
+            rows.forEach(row => { totalSets += rowSets(row); });
             completedSets = 0;
             updateProgress();
 
             rows.forEach((row, idx) => {
-                const lastCell = row.cells[row.cells.length - 1];
+                const lastCell = row.cells ? row.cells[row.cells.length - 1] : (row.querySelector('.gt-wo-actions') || row);
                 if (lastCell && !lastCell.querySelector('.done-label')) {
                     const doneHTML = `
                         <label class="done-label">
@@ -1613,15 +1614,20 @@
             location.reload();
         }
 
+        function rowSets(row) {
+            const rx = row.querySelector('.gt-wo-rx strong, .pill');
+            const m = rx && rx.textContent.match(/\d+/);
+            return m ? parseInt(m[0], 10) : 1;
+        }
         function toggleSet(cb) {
-            const row = cb.closest('tr');
+            const row = cb.closest('.gt-wo-row, tr');
             if (cb.checked) {
                 row.classList.add('row-completed');
-                completedSets++;
+                completedSets += rowSets(row);
                 playBeep(800, 150, "sine"); // Success beep
             } else {
                 row.classList.remove('row-completed');
-                completedSets--;
+                completedSets = Math.max(0, completedSets - rowSets(row));
             }
             updateProgress();
         }
@@ -1702,6 +1708,39 @@
             localStorage.setItem('gt_workout_history', JSON.stringify(history));
         }
 
+
+        // P0 fix: new engine saves gt_custom_routine v2
+        // ({version:2, meta:{goal,level,location}, days:[{title,exercises}]})
+        // while these legacy buttons expected
+        // ({title, meta:{goal,experience,days}, days:[{title,data}]}).
+        // Normalize both shapes so Copy / Saved Routine / Adapt work
+        // with plans the current engine actually generates.
+        function normalizeProgram(raw) {
+            if (!raw || !Array.isArray(raw.days)) return null;
+            const meta = raw.meta || {};
+            const days = raw.days.map(d => ({
+                title: d.title || 'Workout day',
+                data: (d.data || d.exercises || []).map(ex => ({ ...ex }))
+            })).filter(d => d.data.length || raw.version === 2);
+            if (!days.length) return null;
+            return {
+                title: raw.title || 'Saved Custom Routine',
+                meta: {
+                    goal: meta.goal || 'general',
+                    location: meta.location || 'gym',
+                    experience: meta.experience || meta.level || 'beginner',
+                    days: meta.days || days.length,
+                    target_type: meta.target_type || (meta.focus ? 'muscle_focus' : 'full_body'),
+                    gender: meta.gender
+                },
+                days
+            };
+        }
+        function savedProgram() {
+            try { return normalizeProgram(JSON.parse(localStorage.getItem('gt_custom_routine') || 'null')); }
+            catch (e) { return null; }
+        }
+
         function renderHistory() {
             const grid = document.getElementById('history-grid');
             const history = JSON.parse(localStorage.getItem('gt_workout_history') || '[]');
@@ -1710,7 +1749,7 @@
             let html = '';
 
             if (custom) {
-                const cData = JSON.parse(custom);
+                const cData = savedProgram() || { title: 'Saved Custom Routine' };
                 html += `
                     <div class="saved4">
                         <button type="button" onclick="loadCustomRoutine()" class="savedbtn4">
@@ -1733,7 +1772,7 @@
             html += history.map(h => `
                 <div class="histcard" onclick="quickFind('${h.goal}')">
                     <h5>${h.title}</h5>
-                    <div class="row"><b>${h.goal.replace('_', ' ')}</b><span>${h.date}</span></div>
+                    <div class="row"><b>${String(h.goal || '').replace('_', ' ')}</b><span>${h.date}</span></div>
                 </div>
             `).join('');
 
@@ -1741,9 +1780,9 @@
         }
 
         function loadCustomRoutine() {
-            const custom = localStorage.getItem('gt_custom_routine');
-            if (custom) {
-                currentProgram = JSON.parse(custom);
+            const prog = savedProgram();
+            if (prog) {
+                currentProgram = prog;
                 document.getElementById('hub-view').classList.add('hidden');
                 document.getElementById('program-view').classList.remove('hidden');
 
@@ -1765,9 +1804,9 @@
         }
 
         function adaptCustomRoutine() {
-            const custom = localStorage.getItem('gt_custom_routine');
-            if (custom) {
-                currentProgram = JSON.parse(custom);
+            const prog = savedProgram();
+            if (prog) {
+                currentProgram = prog;
 
                 // Progressive Overload Logic
                 let changesMade = 0;
@@ -1861,7 +1900,9 @@
         }
 
         function copyRoutine() {
-            if (!currentProgram) return;
+            const prog = normalizeProgram(currentProgram) || savedProgram();
+            if (!prog) { alert('Generate a workout plan first, then copy it.'); return; }
+            currentProgram = prog;
             let text = `${currentProgram.title}\n${'='.repeat(40)}\n\n`;
             currentProgram.days.forEach((day, i) => {
                 text += `Day ${i + 1}: ${day.title}\n${'-'.repeat(30)}\n`;
@@ -1870,13 +1911,25 @@
                 });
                 text += '\n';
             });
-            navigator.clipboard.writeText(text).then(() => {
-                const btn = event.target.closest('button');
+            const btn = document.getElementById('copy-btn');
+            const done = () => {
+                if (!btn) return;
                 const orig = btn.innerHTML;
                 btn.innerHTML = '<i class="fas fa-check mr-2" aria-hidden="true"></i> Copied!';
                 btn.classList.add('copied');
                 setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 2000);
-            }).catch(() => {});
+            };
+            const fallback = () => {
+                const ta = document.createElement('textarea');
+                ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); done(); }
+                catch (e) { alert(text); }
+                ta.remove();
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(fallback);
+            } else fallback();
         }
 
         // Init (also runs immediately when the page script is injected

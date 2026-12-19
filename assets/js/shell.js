@@ -253,3 +253,62 @@
 (function(){document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#tabVideo'))return;
  document.querySelectorAll('.gtvideo-thumb img[data-b64]').forEach(function(img){if(img.dataset.vdone)return;img.dataset.vdone='1';
   fetch(img.getAttribute('data-b64')).then(function(r){return r.text()}).then(function(t){img.src='data:image/webp;base64,'+t.trim()}).catch(function(){});});});})();
+
+/* Correct-spelling badge overlay for workout videos: the burned-in
+   watermark reads "GYM TANNING"; cover it with a "GYM TRANNING" badge.
+   Big logo on named/animated clips, small corner logo on MVI_* clips,
+   no badge on the one no-logo clip. Mute/audio untouched. Native video
+   fullscreen would hide the overlay, so covered videos get a wrapper
+   fullscreen button instead. */
+(function(){
+  var DUMB='<svg viewBox="0 0 24 24" fill="none" stroke="#ff8c1a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>';
+  function kind(src){
+    if(!src)return null;
+    var s=decodeURIComponent(src).split('?')[0];
+    if(/(^|\/)animated-videos\/Abs\/1\.mp4$/i.test(s))return 'none';
+    if(/\/(MVI_[^\/]*)\.mp4$/i.test(s))return 'small';
+    if(/(^|\/)(downloads|animated-videos)\//i.test(s))return 'big';
+    return null;
+  }
+  function srcOf(v){
+    if(v.getAttribute('src'))return v.getAttribute('src');
+    var so=v.querySelector('source[src]');
+    return so?so.getAttribute('src'):null;
+  }
+  function apply(v){
+    var k=kind(srcOf(v));
+    if(!k)return;
+    var wrap=v.parentElement;
+    if(!wrap||!wrap.classList.contains('gtwrap')){
+      wrap=document.createElement('div');wrap.className='gtwrap';
+      v.parentNode.insertBefore(wrap,v);wrap.appendChild(v);
+      var badge=document.createElement('div');badge.className='gtbadge';
+      badge.setAttribute('aria-hidden','true');
+      badge.innerHTML=DUMB+'<span class="gtb-gym">GYM</span><span class="gtb-name">TRANNING</span>';
+      wrap.appendChild(badge);
+      var btn=document.createElement('button');
+      btn.type='button';btn.className='gtfsbtn';btn.textContent='\u26F6';
+      btn.setAttribute('aria-label','Video fullscreen');
+      btn.addEventListener('click',function(){
+        if(document.fullscreenElement)document.exitFullscreen();
+        else if(wrap.requestFullscreen)wrap.requestFullscreen();
+      });
+      wrap.appendChild(btn);
+      v.setAttribute('controlsList','nofullscreen');
+    }
+    var b=wrap.querySelector('.gtbadge,.gtbadge-big,.gtbadge-small,.gtbadge-none');
+    if(b)b.className='gtbadge gtbadge-'+k;
+    v.dataset.gtbadge=k;
+  }
+  function scan(root){
+    (root.querySelectorAll?root.querySelectorAll('video'):[]).forEach(apply);
+    if(root.tagName==='VIDEO')apply(root);
+  }
+  scan(document);
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){
+      if(m.type==='attributes'&&m.target.tagName==='VIDEO')apply(m.target);
+      m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});
+    });
+  }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+})();

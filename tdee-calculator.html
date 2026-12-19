@@ -346,6 +346,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
                     <div class="result-score" id="tdeeScore">-- kcal</div>
                     <div class="result-badge" id="tdeeBadge">Daily Energy Expenditure</div>
                     <p class="result-desc" id="tdeeDesc"></p>
+                    <div id="tdeeSafetyWarning" role="alert" hidden style="margin-top:12px;padding:14px 16px;background:#fff3e0;border:1px solid #e65100;border-left:6px solid #e65100;border-radius:10px;color:#6d2c00;line-height:1.6;text-align:left"></div>
                     <div class="metric-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 1rem;">
                         <div class="metric-card" style="background: white; padding: 0.75rem; border-radius: 8px; border: 1px solid #e2e8f0;">
                             <small style="color: #64748b; display: block;">Basal Metabolic Rate (BMR)</small>
@@ -473,7 +474,11 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
             bmr += (gender === 'male' ? 5 : -161);
 
             const tdee = Math.round(bmr * act);
-            const deficit = Math.max(1200, tdee - 500);
+            // Safety floor (same rule as calorie calculator): never
+            // prescribe a fat-loss target below BMR or below 1,200.
+            const requestedDeficit = tdee - 500;
+            const safeFloor = Math.max(1200, Math.round(bmr));
+            const deficit = Math.max(safeFloor, requestedDeficit);
             const surplus = tdee + 300;
 
             const resBox = document.getElementById('tdeeResultBox');
@@ -482,12 +487,21 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
             document.getElementById('tdeeBmr').textContent = Math.round(bmr).toLocaleString() + ' kcal';
             document.getElementById('tdeeDeficit').textContent = deficit.toLocaleString() + ' kcal';
             document.getElementById('tdeeSurplus').textContent = surplus.toLocaleString() + ' kcal';
-            document.getElementById('tdeeDesc').textContent = 'To maintain current weight, consume ' + tdee.toLocaleString() + ' kcal daily. For sustainable fat loss (approx 0.5 kg/week), target ' + deficit.toLocaleString() + ' kcal.';
+            document.getElementById('tdeeDesc').textContent = 'To maintain current weight, consume ' + tdee.toLocaleString() + ' kcal daily. For sustainable fat loss, target ' + deficit.toLocaleString() + ' kcal.';
+            const warnEl = document.getElementById('tdeeSafetyWarning');
+            if (requestedDeficit < safeFloor) {
+                warnEl.hidden = false;
+                warnEl.textContent = 'Safety warning: a 500 kcal deficit would be about ' + requestedDeficit.toLocaleString() + ' kcal/day, which is below your BMR of ' + Math.round(bmr).toLocaleString() + ' kcal/day — the energy your body needs at rest. Eating below BMR can slow metabolism and cause muscle loss, so the fat-loss target above is raised to the safer floor of ' + safeFloor.toLocaleString() + ' kcal/day. For a faster result, increase activity instead of eating less, and talk to a doctor or dietitian for personal advice.';
+            } else {
+                warnEl.hidden = true;
+                warnEl.textContent = '';
+            }
             resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
         function resetTDEE() {
             document.getElementById('tdeeForm').reset();
             document.getElementById('tdeeResultBox').style.display = 'none';
+            document.getElementById('tdeeSafetyWarning').hidden = true;
         }
         window.addEventListener('DOMContentLoaded', () => {
             calculateTDEE(new Event('submit'));

@@ -6,7 +6,7 @@
    Challenge retired truthfully (fake 30-day stats removed from generated view). */
 (function(){
 "use strict";
-var STAGE=11;
+var STAGE=12;
 if(window.__gtWo)return;window.__gtWo=STAGE;
 function $(id){return document.getElementById(id);}
 function slug(){var m=location.pathname.match(/\/([\w-]+)\.html/);return m?m[1]:"";}
@@ -556,7 +556,24 @@ function inject(){
   try{
    var raw=localStorage.getItem("gt_custom_routine");
    if(raw){var saved=JSON.parse(raw);
-    if(saved&&saved.version===2&&Array.isArray(saved.days)&&saved.days.length){current=saved;render();}
+    if(saved&&saved.version===2&&Array.isArray(saved.days)&&saved.days.length){
+    current=saved;
+    /* Saved plan: one clear banner at the top of the hub instead of
+       silently rendering the whole plan below the fold. */
+    if(!$("gtSavedBanner")){
+     var banner=document.createElement("div");banner.id="gtSavedBanner";banner.className="gt-wo-note gt-wo-ok";
+     var when=saved.generatedAt?new Date(saved.generatedAt).toLocaleDateString():"";
+     banner.innerHTML="<strong>Saved plan ready:</strong> "+esc(saved.title||"Your plan")+(when?" ("+esc(when)+")":"")+
+      ' <button type="button" id="gtOpenSaved" style="min-height:44px;margin-left:8px">Open my saved plan</button>';
+     var hub=$("hub-view");if(hub)hub.parentNode.insertBefore(banner,hub);
+     var openBtn=$("gtOpenSaved");
+     if(openBtn)openBtn.addEventListener("click",function(){
+      render();
+      var view=$("program-view");
+      if(view)window.scrollTo({top:Math.max(0,view.getBoundingClientRect().top+window.scrollY-110),behavior:"smooth"});
+     });
+    }
+   }
     else if(saved&&Array.isArray(saved.days)&&saved.days.length){
      note("<strong>An older saved routine was found.</strong> It is kept in storage untouched; generate a new plan to use the new engine, or restore it from backup.","gt-wo-ok");
     }

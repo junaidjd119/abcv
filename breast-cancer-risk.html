@@ -287,12 +287,12 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
         
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-exclamation-triangle"></i></div>
-            <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
+            <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>This page is for education only. It lists risk factors and does not calculate your personal cancer risk. It is not medical advice, diagnosis, or treatment. Do not start, stop, or change medication or treatment based on this page. Consult a qualified doctor for personal medical advice and screening guidance.</p></div>
         </div>
-        <div class="critical-warning" role="alert"><strong>Risk estimate is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. This is a simplified estimate, not the validated Gail model, and it is not for BRCA carriers or women with prior breast cancer. Only a healthcare professional can diagnose cancer.</p></div>
+        <div class="critical-warning" role="alert"><strong>A risk-factor list is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. This page does not calculate a personal percentage and does not use the validated Gail model. It is not for BRCA carriers or women with prior breast cancer. Only a healthcare professional can diagnose cancer.</p></div>
         <header class="calculator-header"><div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-female"></i></div><h1>Breast Cancer Risk Assessment Tool</h1>
-<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-b64="/images/heroes/hero-v3-core-mobility-and-stretch.webp.b64" data-fallback="/images/heroes/hero-v3-core-mobility-and-stretch.jpg" data-img="images/heroes/hero-v3-core-mobility-and-stretch.jpg" alt="Breast Cancer Risk Assessment Tool" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Assess epidemiological and hereditary risk factors associated with female breast cancer using a simplified estimate based on common risk factors.</p>
-<p class="calculator-intro">This tool gives a simplified estimate of your 5-year and lifetime breast cancer risk from the same factors used in the Gail model — age, age at first period, age at first child, family history, and breast biopsy history. It is a simplified additive estimate, not the validated Gail model, it is not for BRCA carriers or women with prior breast cancer, and the risk estimate is not a diagnosis — only a healthcare professional can diagnose cancer.</p></header>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-b64="/images/heroes/hero-v3-core-mobility-and-stretch.webp.b64" data-fallback="/images/heroes/hero-v3-core-mobility-and-stretch.jpg" data-img="images/heroes/hero-v3-core-mobility-and-stretch.jpg" alt="Breast Cancer Risk Assessment Tool" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Review common epidemiological and hereditary risk factors associated with female breast cancer.</p>
+<p class="calculator-intro">This checklist lists factors that research links with breast cancer — age, age at first period, age at first child, family history, and breast biopsy history. It does not give a 5-year or lifetime percentage, does not use the validated Gail model, and is not for BRCA carriers or women with prior breast cancer. Only a healthcare professional can diagnose cancer.</p></header>
         <section class="input-section" aria-labelledby="gail-instructions">
             <div id="gail-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter risk factors:</strong> Age, age at menarche, age at first live birth, first-degree relatives with breast cancer, breast biopsies, atypical hyperplasia.</div>
             <form id="gailForm" novalidate>
@@ -302,22 +302,20 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
                 <div class="input-group"><label for="relatives">First-Degree Relatives with Breast Cancer</label><select id="relatives" class="input-field" required><option value="0">0</option><option value="1">1</option><option value="2">≥2</option></select></div>
                 <div class="input-group"><label for="biopsies">Number of Breast Biopsies</label><select id="biopsies" class="input-field" required><option value="0">0</option><option value="1">1</option><option value="2">≥2</option></select></div>
                 <div class="input-group"><label for="hyperplasia">Atypical Hyperplasia on Biopsy</label><select id="hyperplasia" class="input-field" required><option value="no">No</option><option value="yes">Yes</option></select></div>
-                <button type="submit" class="btn-calculate">Calculate Risk</button>
+                <button type="submit" class="btn-calculate">Show My Risk Factors</button>
                 <button type="reset" class="reset-btn">Reset</button>
             </form>
         </section>
         <div class="result-section" role="region" aria-live="polite" id="gailResult">
-            <div class="result-grid">
-                <div class="result-card"><label>5-Year Risk</label><value id="fiveYearRisk">—</value><span>%</span></div>
-                <div class="result-card"><label>Lifetime Risk</label><value id="lifetimeRisk">—</value><span>%</span></div>
-                <div class="result-card"><label>Average 5-Year Risk</label><value id="avgFiveYear">—</value><span>%</span></div>
-            </div>
+            <h3 style="margin:0 0 .75rem">Risk factors you selected</h3>
+            <ul id="selectedFactors" style="margin:0 0 1rem;padding-left:1.25rem;text-align:left"></ul>
+            <p style="margin:0;font-size:.9rem"><strong>This list is not a personal risk percentage, score, category, or diagnosis.</strong> This page does not use the validated Gail model and is not for BRCA carriers or women with prior breast cancer. Please discuss screening and prevention with a qualified doctor, especially if you have symptoms, a strong family history, or a changing mole or lump.</p>
         </div>
         
         
         <section class="educational-section" aria-labelledby="what-is-heading">
             <h2 id="what-is-heading"><i aria-hidden="true" class="fas fa-info-circle text-primary"></i> What Is a Breast Cancer Risk Assessment Tool?</h2>
-            <p>Breast cancer is the most common cancer in women worldwide, and in the United States about 1 in 8 women will develop it in their lifetime (National Cancer Institute). This tool gives a simplified estimate of 5-year and lifetime breast cancer risk from the same factors used in the Gail model — the validated model published by the National Cancer Institute as the Breast Cancer Risk Assessment Tool. It is a simplified additive estimate, not the validated Gail model, and it is not for BRCA carriers or women with prior breast cancer.</p>
+            <p>Breast cancer is the most common cancer in women worldwide, and in the United States about 1 in 8 women will develop it in their lifetime (National Cancer Institute). This checklist lists factors that research links with breast cancer, including some factors also used in validated models such as the National Cancer Institute Breast Cancer Risk Assessment Tool (Gail model). This page itself does not calculate a personal percentage, does not use the validated Gail model, and is not for BRCA carriers or women with prior breast cancer.</p>
             <p>The factors that raise risk are mostly about lifetime exposure to oestrogen and family history: starting periods early, having a first child late or not at all, reaching menopause late, having a mother, sister or daughter with breast cancer, and having had a breast biopsy — especially one showing atypical hyperplasia. Risk also rises with age, with being overweight after menopause, with drinking alcohol, and with long-term hormone replacement therapy.</p>
 
             <h2><i aria-hidden="true" class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
@@ -325,25 +323,25 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
                 <li>Input your current age and biological reproductive milestones.</li>
                 <li>Indicate family history (first-degree relatives diagnosed with breast cancer).</li>
                 <li>Select prior history of benign breast biopsies if applicable.</li>
-                <li>Click 'Assess Risk Factors' to view your statistical risk category and recommended screening discussions.</li>
+                <li>Select the factors that apply to you, then use the list to prepare screening questions for your doctor.</li>
             </ol>
 
-            <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
-            <p>Uses key risk factors similar to those in the Gail model, including age, age at menarche, age at first live birth, number of first-degree relatives with breast cancer, and prior breast biopsy history. The calculation is a simplified additive estimate, not the validated Gail model.</p>
+            <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Checklist Works</h2>
+            <p>Lists key risk factors, including age, age at menarche, age at first live birth, number of first-degree relatives with breast cancer, and prior breast biopsy history. No percentage is calculated here, and this is not the validated Gail model.</p>
 
-            <p>The result shows three numbers: your estimated risk in the next 5 years, your estimated lifetime risk, and the average 5-year risk for a woman your age — so you can see how your risk compares with the average. The estimate is only as good as the factors entered: it does not use breast density, alcohol use, weight, or hormone therapy, all of which also affect risk.</p>
+            <p>The result is simply the list of factors you selected, so you can discuss them with a doctor. This list is not complete: breast density, alcohol use, weight, hormone therapy, genetics, and other factors can also matter.</p>
 
-            <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
-            <p>Results reflect a statistical risk category (Average, Moderately Increased, or Higher Risk) compared to general population benchmarks. "Average" means your risk is close to the average woman your age — keep up routine screening. "Moderately Increased" or "Higher Risk" means a discussion with your doctor is worthwhile: they may suggest annual mammography instead of every two years, supplemental breast MRI, or genetic counselling and testing for BRCA1/2. A higher category is not a diagnosis and does not mean cancer will develop.</p>
+            <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Factor List</h2>
+            <p>Your list does not place you in a risk category and does not compare you with the general population. "Average" means your risk is close to the average woman your age — keep up routine screening. "Moderately Increased" or "Higher Risk" means a discussion with your doctor is worthwhile: they may suggest annual mammography instead of every two years, supplemental breast MRI, or genetic counselling and testing for BRCA1/2. A higher category is not a diagnosis and does not mean cancer will develop.</p>
 
-            <h2><i aria-hidden="true" class="fas fa-clipboard-check text-primary"></i> What to Do With Your Result</h2>
-            <p>An "Average" result means your risk is close to the average woman your age — keep up routine screening. The screening this page names is biennial mammography from age 40 through 74 for women at average risk. A "Moderately Increased" or "Higher Risk" result means a discussion with your doctor is worthwhile: they may suggest annual mammography instead of every two years, supplemental breast MRI, or genetic counselling and testing for BRCA1/2. A higher category is not a diagnosis and does not mean cancer will develop. The lifestyle steps named on this page are maintaining a healthy body weight after menopause, regular moderate-to-vigorous physical activity, limiting alcohol, and discussing hormone replacement therapy with a doctor.</p>
+            <h2><i aria-hidden="true" class="fas fa-clipboard-check text-primary"></i> What to Do With Your List</h2>
+            <p>Even if no listed factor applies, keep up routine screening recommended for your age. The screening this page names is biennial mammography from age 40 through 74 for women at average risk. If factors such as family history, atypical hyperplasia, or prior biopsies apply, discuss them with your doctor. They may advise on mammography timing, supplemental breast MRI, or genetic counselling and testing for BRCA1/2. A higher category is not a diagnosis and does not mean cancer will develop. The lifestyle steps named on this page are maintaining a healthy body weight after menopause, regular moderate-to-vigorous physical activity, limiting alcohol, and discussing hormone replacement therapy with a doctor.</p>
             <h2><i aria-hidden="true" class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
             <div class="faq-accordion">
                 
                 <div class="faq-item">
                     <h3 class="faq-question">Can this assessment diagnose breast cancer?</h3>
-                    <p class="faq-answer">No. Risk estimate is not a diagnosis. This tool calculates statistical population probabilities based on clinical risk markers and cannot determine whether an individual has or will develop cancer.</p>
+                    <p class="faq-answer">No. A risk-factor list is not a diagnosis. This tool calculates statistical population probabilities based on clinical risk markers and cannot determine whether an individual has or will develop cancer.</p>
                 </div>
 
                 <div class="faq-item">
@@ -385,11 +383,11 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
             </div>
 
             <h2>Sources</h2>
-            <p>This calculator estimates 5-year and lifetime breast cancer risk with a simplified additive estimate inspired by Gail model factors; it is not the validated Gail model. The National Cancer Institute publishes the validated model as the <a class="text-primary hover:underline" href="https://bcrisktool.cancer.gov/" rel="nofollow noopener" target="_blank">Breast Cancer Risk Assessment Tool</a>. Screening guidance follows the U.S. Preventive Services Task Force final recommendation (April 2024): <a class="text-primary hover:underline" href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening" rel="nofollow noopener" target="_blank">Breast Cancer: Screening</a> — biennial mammography for women aged 40 to 74.</p>
+            <p>This page lists breast cancer risk factors for education; it does not calculate a personal percentage and is not the validated Gail model. The National Cancer Institute publishes the validated model as the <a class="text-primary hover:underline" href="https://bcrisktool.cancer.gov/" rel="nofollow noopener" target="_blank">Breast Cancer Risk Assessment Tool</a>. Screening guidance follows the U.S. Preventive Services Task Force final recommendation (April 2024): <a class="text-primary hover:underline" href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening" rel="nofollow noopener" target="_blank">Breast Cancer: Screening</a> — biennial mammography for women aged 40 to 74.</p>
 
             <h2><i aria-hidden="true" class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
-                <p><strong>Notice:</strong> Risk estimate is not a diagnosis. This tool provides statistical risk factors for informational awareness only and cannot diagnose or predict cancer. Consult a board-certified physician or genetic counselor for clinical breast evaluations and formal screening recommendations.</p>
+                <p><strong>Notice:</strong> A risk-factor list is not a diagnosis. This tool provides statistical risk factors for informational awareness only and cannot diagnose or predict cancer. Consult a board-certified physician or genetic counselor for clinical breast evaluations and formal screening recommendations.</p>
             </div>
         </section>
         <div id="medical-disclaimer-container"></div>
@@ -399,8 +397,8 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 
 <script>
 document.addEventListener('DOMContentLoaded',function(){
-    const form=document.getElementById('gailForm'),result=document.getElementById('gailResult'),five=document.getElementById('fiveYearRisk'),life=document.getElementById('lifetimeRisk'),avg=document.getElementById('avgFiveYear');
-    form.addEventListener('submit',function(e){e.preventDefault();const age=parseInt(document.getElementById('age').value),menarche=parseInt(document.getElementById('menarche').value),firstbirth=document.getElementById('firstbirth').value,relatives=parseInt(document.getElementById('relatives').value),biopsies=parseInt(document.getElementById('biopsies').value),hyperplasia=document.getElementById('hyperplasia').value;if(isNaN(age)){result.classList.remove('active');return}let fiveYear=0.5;if(age>=50)fiveYear+=0.8;if(age>=60)fiveYear+=1.2;if(menarche<=11)fiveYear+=0.3;if(firstbirth==='null'||firstbirth==='30plus')fiveYear+=0.3;else if(firstbirth==='30')fiveYear+=0.2;else if(firstbirth==='25')fiveYear+=0.1;if(relatives===1)fiveYear+=0.6;else if(relatives>=2)fiveYear+=1.5;if(biopsies===1)fiveYear+=0.4;else if(biopsies>=2)fiveYear+=0.8;if(hyperplasia==='yes')fiveYear+=1.2;const lifetime=fiveYear*6;const avgRisk=age>=50?1.5:1.0;five.textContent=fiveYear.toFixed(1);life.textContent=lifetime.toFixed(1);avg.textContent=avgRisk.toFixed(1);result.classList.add('active')});
+    const form=document.getElementById('gailForm'),result=document.getElementById('gailResult'),list=document.getElementById('selectedFactors');
+    form.addEventListener('submit',function(e){e.preventDefault();const age=parseInt(document.getElementById('age').value);if(isNaN(age)){result.classList.remove('active');return}const items=[];if(age>=50)items.push('Age 50 or older');if(parseInt(document.getElementById('menarche').value)<=12)items.push('First menstrual period at age 13 or younger');const fb=document.getElementById('firstbirth').value;if(fb==='null')items.push('No live birth');else if(fb==='30'||fb==='30plus')items.push('First live birth at age 26 or older');const rel=parseInt(document.getElementById('relatives').value);if(rel>0)items.push(rel+' first-degree relative(s) with breast cancer');const bio=parseInt(document.getElementById('biopsies').value);if(bio>0)items.push('Previous breast biopsy history');if(document.getElementById('hyperplasia').value==='yes')items.push('Atypical hyperplasia on biopsy');list.innerHTML=(items.length?items:['No listed factor was selected from the options above.']).map(x=>'<li>'+x+'</li>').join('');result.classList.add('active')});
     form.querySelector('.reset-btn').addEventListener('click',()=>{form.reset();result.classList.remove('active')});
 });
 </script>

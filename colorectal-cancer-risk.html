@@ -287,12 +287,12 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
         
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-exclamation-triangle"></i></div>
-            <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
+            <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>This page is for education only. It lists risk factors and does not calculate your personal cancer risk. It is not medical advice, diagnosis, or treatment. Do not start, stop, or change medication or treatment based on this page. Consult a qualified doctor for personal medical advice and screening guidance.</p></div>
         </div>
-        <div class="critical-warning" role="alert"><strong>Risk estimate is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. Only a healthcare professional can diagnose cancer through appropriate medical tests.</p></div>
+        <div class="critical-warning" role="alert"><strong>A risk-factor list is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. Only a healthcare professional can diagnose cancer through appropriate medical tests.</p></div>
         <header class="calculator-header"><div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-intestine"></i></div><h1>Colorectal Cancer Risk Assessment</h1>
 <p class="gt-dates" style="font-size:0.875rem;color:#64748b;margin:0.5rem 0 1rem;">Published 4 September 2026 &middot; Updated 8 December 2026</p>
-<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-b64="/images/heroes/hero-v3-hip-and-ankle-mobility.webp.b64" data-fallback="/images/heroes/hero-v3-hip-and-ankle-mobility.jpg" data-img="images/heroes/hero-v3-hip-and-ankle-mobility.jpg" alt="Colorectal Cancer Risk Assessment" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Assess clinical and lifestyle risk markers associated with colorectal cancer to support timely preventive screening conversations.</p><p class="calculator-intro">Colorectal cancer is one of the most common cancers, but also one of the most preventable: most cases develop slowly from polyps over 10 to 15 years, and screening can find and remove polyps before they turn into cancer. This tool weighs your age, personal and family history, and lifestyle factors to estimate your risk category and the screening you should discuss with your doctor — and the risk estimate is not a diagnosis.</p></header>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-b64="/images/heroes/hero-v3-hip-and-ankle-mobility.webp.b64" data-fallback="/images/heroes/hero-v3-hip-and-ankle-mobility.jpg" data-img="images/heroes/hero-v3-hip-and-ankle-mobility.jpg" alt="Colorectal Cancer Risk Assessment" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Assess clinical and lifestyle risk markers associated with colorectal cancer to support timely preventive screening conversations.</p><p class="calculator-intro">Colorectal cancer is one of the most common cancers, but also one of the most preventable: most cases develop slowly from polyps over 10 to 15 years, and screening can find and remove polyps before they turn into cancer. This checklist lists age, personal and family history, and lifestyle factors to discuss with your doctor when planning screening. It does not calculate a personal percentage or risk category, and the list is not a diagnosis.</p></header>
         <section class="input-section" aria-labelledby="crc-instructions">
             <div id="crc-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter:</strong> Age, sex, family history, personal polyps, IBD, lifestyle factors.</div>
             <form id="crcForm" novalidate>
@@ -303,21 +303,20 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
                 <div class="input-group"><label for="ibd">Inflammatory Bowel Disease (Crohn's/Ulcerative Colitis)</label><select id="ibd" class="input-field" required><option value="no">No</option><option value="yes">Yes</option></select></div>
                 <div class="input-group"><label for="smoking">Smoking Status</label><select id="smoking" class="input-field" required><option value="never">Never</option><option value="former">Former</option><option value="current">Current</option></select></div>
                 <div class="input-group"><label for="bmi">BMI Category</label><select id="bmi" class="input-field" required><option value="normal">Normal (< 25)</option><option value="overweight">Overweight (25-29.9)</option><option value="obese">Obese (≥ 30)</option></select></div>
-                <button type="submit" class="btn-calculate">Calculate Risk</button>
+                <button type="submit" class="btn-calculate">Show My Risk Factors</button>
                 <button type="reset" class="reset-btn">Reset</button>
             </form>
         </section>
         <div class="result-section" role="region" aria-live="polite" id="crcResult">
-            <div class="result-grid">
-                <div class="result-card"><label>10-Year Risk</label><value id="tenYearRisk">—</value><span>%</span></div>
-                <div class="result-card"><label>Risk Category</label><value id="riskCategory">—</value><span></span></div>
-            </div>
+            <h3 style="margin:0 0 .75rem">Risk factors you selected</h3>
+            <ul id="selectedFactors" style="margin:0 0 1rem;padding-left:1.25rem;text-align:left"></ul>
+            <p style="margin:0;font-size:.9rem"><strong>This list is not a personal risk percentage, score, category, or diagnosis.</strong> Only screening tests and a clinician can assess polyps or diagnose colorectal cancer. Please discuss screening and prevention with a qualified doctor, especially if you have symptoms, a strong family history, or a changing mole or lump.</p>
         </div>
         
         
         <section class="educational-section" aria-labelledby="what-is-heading">
             <h2 id="what-is-heading"><i aria-hidden="true" class="fas fa-info-circle text-primary"></i> What Is a Colorectal Cancer Risk Assessment?</h2>
-            <p>Colorectal cancer is one of the most common cancers, but it is also one of the most preventable: most cases develop slowly from polyps — small growths on the bowel lining — over 10 to 15 years, and screening can find and remove polyps before they turn into cancer. This tool weighs your age, personal and family history, and lifestyle factors to estimate your risk category and the screening you should discuss with your doctor.</p>
+            <p>Colorectal cancer is one of the most common cancers, but it is also one of the most preventable: most cases develop slowly from polyps — small growths on the bowel lining — over 10 to 15 years, and screening can find and remove polyps before they turn into cancer. This checklist lists age, personal and family history, and lifestyle factors to discuss with your doctor when planning screening. It does not calculate a personal percentage or risk category.</p>
             <p>Risk rises with age — most cases are diagnosed after 50 — and with a first-degree relative with colorectal cancer, a personal history of adenomatous polyps, or inflammatory bowel disease (ulcerative colitis or Crohn's disease). Lifestyle matters too: smoking, heavy alcohol use, a diet high in red or processed meat, obesity and little physical activity all raise risk.</p>
 
             <h2><i aria-hidden="true" class="fas fa-tasks text-primary"></i> How to Use This Calculator</h2>
@@ -325,7 +324,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
                 <li>Enter your age and select any personal history of polyps or IBD.</li>
                 <li>Indicate family history of colorectal cancer in first-degree relatives.</li>
                 <li>Input lifestyle factors including exercise, diet, and tobacco use.</li>
-                <li>Click 'Calculate Risk Score' to view evidence-based screening benchmarks.</li>
+                <li>Click 'Show My Risk Factors' to view evidence-based screening benchmarks.</li>
             </ol>
 
             <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
@@ -333,17 +332,17 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 
             <p>Screening is the key point of this assessment: for average-risk adults, screening should begin at age 45. The main options are a colonoscopy every 10 years, a yearly stool test for hidden blood (FIT), or a stool DNA test (FIT-DNA) every 1 to 3 years. People with a first-degree family history or chronic IBD usually need to start earlier and be screened more often.</p>
 
-            <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
-            <p>Output categorizes risk into Average, Moderate, or Elevated. Average risk means starting regular screening at age 45 and repeating it on schedule. Moderate or Elevated risk — for example, a parent or sibling with colorectal cancer, a personal history of polyps, or ulcerative colitis or Crohn's disease — usually means starting earlier, having colonoscopies more often, and discussing the plan with a gastroenterologist. A higher category is a prompt to screen, not a diagnosis: only a colonoscopy or stool test can detect cancer or precancerous polyps.</p>
+            <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Factor List</h2>
+            <p>The output is only the list of factors you selected; it does not categorize your risk. Average risk means starting regular screening at age 45 and repeating it on schedule. Moderate or Elevated risk — for example, a parent or sibling with colorectal cancer, a personal history of polyps, or ulcerative colitis or Crohn's disease — usually means starting earlier, having colonoscopies more often, and discussing the plan with a gastroenterologist. A higher category is a prompt to screen, not a diagnosis: only a colonoscopy or stool test can detect cancer or precancerous polyps.</p>
 
             <h2><i aria-hidden="true" class="fas fa-clipboard-check text-primary"></i> Screening Options at a Glance</h2>
-            <p>For average-risk adults, screening should begin at age 45. The main options are a colonoscopy every 10 years, a yearly stool test for hidden blood (FIT), or a stool DNA test (FIT-DNA) every 1 to 3 years. People with a first-degree family history or chronic IBD usually need to start earlier and be screened more often. The recommended start age was lowered from 50 to 45 because of a rise in early-onset colorectal cancers among adults under age 50. A higher risk category is a prompt to screen, not a diagnosis: only a colonoscopy or stool test can detect cancer or precancerous polyps. Symptoms that warrant immediate medical evaluation are persistent changes in bowel habits, rectal bleeding or dark/black stool, persistent abdominal cramps or bloating, unexplained weight loss, and iron-deficiency anemia.</p>
+            <p>For average-risk adults, screening should begin at age 45. The main options are a colonoscopy every 10 years, a yearly stool test for hidden blood (FIT), or a stool DNA test (FIT-DNA) every 1 to 3 years. People with a first-degree family history or chronic IBD usually need to start earlier and be screened more often. The recommended start age was lowered from 50 to 45 because of a rise in early-onset colorectal cancers among adults under age 50. Factors such as polyps, inflammatory bowel disease, or family history are a prompt to discuss screening, not a diagnosis: only appropriate tests can detect cancer or precancerous polyps. Symptoms that warrant immediate medical evaluation are persistent changes in bowel habits, rectal bleeding or dark/black stool, persistent abdominal cramps or bloating, unexplained weight loss, and iron-deficiency anemia.</p>
             <h2><i aria-hidden="true" class="fas fa-question-circle text-primary"></i> Frequently Asked Questions</h2>
             <div class="faq-accordion">
                 
                 <div class="faq-item">
                     <h3 class="faq-question">Does this risk assessment replace a colonoscopy or stool test?</h3>
-                    <p class="faq-answer">No. Risk estimate is not a diagnosis. Definitive detection requires clinical screening modalities such as optical colonoscopy, fecal immunochemical testing (FIT), or stool DNA-FIT (Cologuard).</p>
+                    <p class="faq-answer">No. A risk-factor list is not a diagnosis. Definitive detection requires clinical screening modalities such as optical colonoscopy, fecal immunochemical testing (FIT), or stool DNA-FIT (Cologuard).</p>
                 </div>
 
                 <div class="faq-item">
@@ -389,7 +388,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 
             <h2><i aria-hidden="true" class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
-                <p><strong>Notice:</strong> Risk estimate is not a diagnosis. This tool provides statistical risk factors for informational awareness only and cannot diagnose or predict cancer. Always consult a gastroenterologist or primary care physician for clinical screening guidance.</p>
+                <p><strong>Notice:</strong> A risk-factor list is not a diagnosis. This tool provides statistical risk factors for informational awareness only and cannot diagnose or predict cancer. Always consult a gastroenterologist or primary care physician for clinical screening guidance.</p>
             </div>
         </section>
         <div id="medical-disclaimer-container"></div>
@@ -399,8 +398,8 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 
 <script>
 document.addEventListener('DOMContentLoaded',function(){
-    const form=document.getElementById('crcForm'),result=document.getElementById('crcResult'),ten=document.getElementById('tenYearRisk'),cat=document.getElementById('riskCategory');
-    form.addEventListener('submit',function(e){e.preventDefault();const age=parseInt(document.getElementById('age').value),sex=document.getElementById('sex').value,family=parseInt(document.getElementById('family').value),polyps=document.getElementById('polyps').value,ibd=document.getElementById('ibd').value,smoking=document.getElementById('smoking').value,bmi=document.getElementById('bmi').value;if(isNaN(age)){result.classList.remove('active');return}let risk=0.01;if(age>=60)risk+=0.02;if(age>=70)risk+=0.03;if(sex==='male')risk+=0.01;if(family===1)risk+=0.04;else if(family>=2)risk+=0.08;if(polyps==='yes')risk+=0.06;if(ibd==='yes')risk+=0.05;if(smoking==='current')risk+=0.03;else if(smoking==='former')risk+=0.01;if(bmi==='obese')risk+=0.02;else if(bmi==='overweight')risk+=0.01;const tenYear=risk*100;ten.textContent=tenYear.toFixed(2);if(tenYear<2)cat.textContent='Low';else if(tenYear<5)cat.textContent='Moderate';else cat.textContent='High';result.classList.add('active')});
+    const form=document.getElementById('crcForm'),result=document.getElementById('crcResult'),list=document.getElementById('selectedFactors');
+    form.addEventListener('submit',function(e){e.preventDefault();const age=parseInt(document.getElementById('age').value);if(isNaN(age)){result.classList.remove('active');return}const items=[];if(age>=45)items.push('Age 45 or older — the age when routine colorectal screening is commonly discussed');const fam=parseInt(document.getElementById('family').value);if(fam>0)items.push(fam+' first-degree relative(s) with colorectal cancer');if(document.getElementById('polyps').value==='yes')items.push('Personal history of adenomatous polyps');if(document.getElementById('ibd').value==='yes')items.push("Inflammatory bowel disease (Crohn's disease or ulcerative colitis)");const sm=document.getElementById('smoking').value;if(sm!=='never')items.push((sm==='current'?'Current':'Former')+' smoking');const bmi=document.getElementById('bmi').value;if(bmi==='overweight'||bmi==='obese')items.push('Overweight or obesity (BMI category selected)');list.innerHTML=(items.length?items:['No listed factor was selected from the options above.']).map(x=>'<li>'+x+'</li>').join('');result.classList.add('active')});
     form.querySelector('.reset-btn').addEventListener('click',()=>{form.reset();result.classList.remove('active')});
 });
 </script>

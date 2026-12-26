@@ -289,12 +289,12 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
         
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-exclamation-triangle"></i></div>
-            <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
+            <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>This page is for education only. It lists risk factors and does not calculate your personal cancer risk. It is not medical advice, diagnosis, or treatment. Do not start, stop, or change medication or treatment based on this page. Consult a qualified doctor for personal medical advice and screening guidance.</p></div>
         </div>
-        <div class="critical-warning" role="alert"><strong>Risk estimate is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. Only a healthcare professional can diagnose cancer through appropriate medical tests.</p></div>
+        <div class="critical-warning" role="alert"><strong>A risk-factor list is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. Only a healthcare professional can diagnose cancer through appropriate medical tests.</p></div>
         <header class="calculator-header"><div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-clipboard-check"></i></div><h1>Cancer Risk Factors: Comprehensive Assessment</h1>
 <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-b64="/images/heroes/hero-v3-lower-body-deep-stretch.webp.b64" data-fallback="/images/heroes/hero-v3-lower-body-deep-stretch.jpg" data-img="images/heroes/hero-v3-lower-body-deep-stretch.jpg" alt="Comprehensive Cancer Risk Factor Assessment" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Evaluate cancer risk factors — the major modifiable lifestyle and environmental risk factors identified by global oncology research that influence overall cancer incidence.</p>
-<p class="gt-dates" style="font-size:0.875rem;color:#64748b;margin:0.5rem 0 1rem;">Published 4 September 2026 &middot; Updated 8 December 2026</p><p class="calculator-intro">Cancer is a leading cause of death worldwide — nearly 10 million deaths in 2024, or nearly one in six deaths — yet about 38% of cancers can currently be prevented by avoiding risk factors and using existing evidence-based prevention strategies. This tool counts the risk factors that apply to you — the ones you can change and the ones you cannot — and shows where action will help most; the risk estimate is not a diagnosis.</p></header>        <form id="riskForm" novalidate>
+<p class="gt-dates" style="font-size:0.875rem;color:#64748b;margin:0.5rem 0 1rem;">Published 4 September 2026 &middot; Updated 8 December 2026</p><p class="calculator-intro">Cancer is a leading cause of death worldwide — nearly 10 million deaths in 2024, or nearly one in six deaths — yet about 38% of cancers can currently be prevented by avoiding risk factors and using existing evidence-based prevention strategies. This tool counts the risk factors that apply to you — the ones you can change and the ones you cannot — and shows where action will help most; the risk-factor list is not a diagnosis.</p></header>        <form id="riskForm" novalidate>
             <div class="risk-category category-modifiable">
                 <h2><i class="fas fa-user-edit" aria-hidden="true" style="margin-right:0.5rem;color:#f59e0b"></i>Modifiable Risk Factors (Can Be Changed)</h2>
                 <div class="checklist-group">
@@ -328,8 +328,9 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 
             <div class="result-section" role="region" aria-live="polite" id="riskResult">
                 <div class="result-value" id="totalRisk">—</div>
-                <div class="result-label">Risk Factors Identified</div>
+                <div class="result-label">Risk Factors You Selected</div>
                 <div style="margin-top:1rem;text-align:center;font-size:0.9rem;color:var(--text)"><span id="modifiableCount">0</span> modifiable, <span id="nonmodifiableCount">0</span> non-modifiable</div>
+                <p style="margin:1rem 0 0;font-size:.9rem"><strong>This count is not a personal risk percentage, score, category, or diagnosis.</strong> Discuss screening and prevention with a qualified doctor.</p>
             </div>
         </form>
         
@@ -349,10 +350,10 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
             <h2><i aria-hidden="true" class="fas fa-cogs text-primary"></i> How This Calculator Works</h2>
             <p>Synthesizes evidence-based epidemiological risk factors established by the World Health Organization (WHO) and American Association for Cancer Research (AACR): tobacco use, alcohol intake, body mass index (BMI), physical inactivity, ultra-processed diet, sun/UV exposure, and occupational exposures.</p>
 
-            <p>The checklist on this page is the working part of the tool: each factor you tick adds to your count, split into modifiable factors (tobacco, alcohol, diet, inactivity, weight, UV, infections, workplace exposures, radiation) and non-modifiable factors (age, sex, family history, inherited mutations, ancestry, previous cancer, immunosuppression). The result is a count of factors, not a probability of getting cancer — it shows which parts of your risk you can act on.</p>
+            <p>The checklist on this page is the working part of the tool: each factor you tick adds to your count, split into modifiable factors (tobacco, alcohol, diet, inactivity, weight, UV, infections, workplace exposures, radiation) and non-modifiable factors (age, sex, family history, inherited mutations, ancestry, previous cancer, immunosuppression). The result is a count of the factors you selected, not a probability of getting cancer — it shows which habits you can act on.</p>
 
-            <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
-            <p>Generates an evidence-based modifiable risk score highlighting positive protective habits and identifying lifestyle areas where actionable interventions can substantially lower long-term oncologic risk. A higher count of modifiable factors means more room to reduce risk: stopping smoking is the single most powerful step, followed by limiting alcohol, keeping a healthy weight, being physically active, eating more fruit, vegetables and fibre and less processed meat, and protecting your skin from UV. Non-modifiable factors cannot be changed, but they matter for screening — a strong family history or an inherited mutation such as BRCA1/2 or Lynch syndrome is a reason to talk to your doctor about earlier or more frequent screening and genetic counselling.</p>
+            <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Factor Count</h2>
+            <p>Counts the modifiable and non-modifiable factors you selected, so you can focus on lifestyle areas you can change and discuss the rest with a doctor. A higher count of modifiable factors means more room to reduce risk: stopping smoking is the single most powerful step, followed by limiting alcohol, keeping a healthy weight, being physically active, eating more fruit, vegetables and fibre and less processed meat, and protecting your skin from UV. Non-modifiable factors cannot be changed, but they matter for screening — a strong family history or an inherited mutation such as BRCA1/2 or Lynch syndrome is a reason to talk to your doctor about earlier or more frequent screening and genetic counselling.</p>
 
             <h2><i aria-hidden="true" class="fas fa-clipboard-check text-primary"></i> Where to Start</h2>
             <p>A higher count of modifiable factors means more room to reduce risk. Stopping smoking is the single most powerful step, followed by limiting alcohol, keeping a healthy weight, being physically active, eating more fruit, vegetables and fibre and less processed meat, and protecting your skin from UV. That room is large: epidemiological research cited on this page puts approximately 40% to 50% of all cancer diagnoses, and nearly half of cancer deaths, as preventable through modifiable lifestyle changes. Physical activity helps in several ways at once: it reduces circulating insulin and insulin-like growth factor 1 (IGF-1), lowers chronic inflammation, regulates sex hormone metabolism, enhances gastrointestinal motility, and boosts immune surveillance. Non-modifiable factors cannot be changed, but they matter for screening — a strong family history or an inherited mutation such as BRCA1/2 or Lynch syndrome is a reason to talk to your doctor about earlier or more frequent screening. The checklist on this page splits the factors into the ones you can change and the ones you cannot, so the count itself shows where the room to act is.</p>
@@ -361,7 +362,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
                 
                 <div class="faq-item">
                     <h3 class="faq-question">Can this tool diagnose or predict if I will get cancer?</h3>
-                    <p class="faq-answer">No. Risk estimate is not a diagnosis. This educational assessment examines statistical population risk factors and cannot diagnose, predict, or confirm cancer.</p>
+                    <p class="faq-answer">No. A risk-factor list is not a diagnosis. This educational assessment examines statistical population risk factors and cannot diagnose, predict, or confirm cancer.</p>
                 </div>
 
                 <div class="faq-item">
@@ -407,7 +408,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 
             <h2><i aria-hidden="true" class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
-                <p><strong>Notice:</strong> Risk estimate is not a diagnosis. This tool provides statistical risk factors for informational awareness only and cannot diagnose or predict cancer. Consult a physician for individualized health screening and preventative medical care.</p>
+                <p><strong>Notice:</strong> A risk-factor list is not a diagnosis. This tool provides statistical risk factors for informational awareness only and cannot diagnose or predict cancer. Consult a physician for individualized health screening and preventative medical care.</p>
             </div>
         </section>
         <div id="medical-disclaimer-container"></div>

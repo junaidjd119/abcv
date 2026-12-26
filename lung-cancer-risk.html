@@ -287,12 +287,12 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
         
         <div class="medical-disclaimer-banner" role="region" aria-labelledby="disclaimer-title">
             <div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-exclamation-triangle"></i></div>
-            <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>These calculators are provided for educational and informational purposes only. They are not medical advice, diagnosis, or treatment. Results are estimates and may not apply to every person. Do not use calculator results to start, stop, or change medication or treatment. Consult a qualified healthcare professional for personal medical advice.</p></div>
+            <div class="content"><strong id="disclaimer-title">Medical Disclaimer</strong><p>This page is for education only. It lists risk factors and does not calculate your personal cancer risk. It is not medical advice, diagnosis, or treatment. Do not start, stop, or change medication or treatment based on this page. Consult a qualified doctor for personal medical advice and screening guidance.</p></div>
         </div>
-        <div class="critical-warning" role="alert"><strong>Risk estimate is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. Only a healthcare professional can diagnose cancer through appropriate medical tests.</p></div>
+        <div class="critical-warning" role="alert"><strong>A risk-factor list is not a diagnosis.</strong><p>This tool cannot determine whether you have cancer. Only a healthcare professional can diagnose cancer through appropriate medical tests.</p></div>
         <header class="calculator-header"><div class="icon" aria-hidden="true"><i aria-hidden="true" class="fas fa-lungs"></i></div><h1>Lung Cancer Risk & Screening Assessment</h1>
 <p class="gt-dates" style="font-size:0.875rem;color:#64748b;margin:0.5rem 0 1rem;">Published 4 September 2026 &middot; Updated 8 December 2026</p>
-<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-b64="/images/heroes/hero-v3-dynamic-back-stretches-for-flexibility.webp.b64" data-fallback="/images/heroes/hero-v3-dynamic-back-stretches-for-flexibility.jpg" data-img="images/heroes/hero-v3-dynamic-back-stretches-for-flexibility.jpg" alt="Lung Cancer Risk &amp; Screening Assessment" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Calculate your cumulative cigarette smoking pack-years and assess your eligibility for annual low-dose computed tomography (LDCT) lung screening.</p><p class="calculator-intro">Smoking is the main cause of lung cancer — tobacco causes about 70% of lung cancer deaths worldwide — and this tool turns your smoking history into pack-years to check whether you meet the criteria for annual low-dose CT (LDCT) screening. One pack-year means smoking one pack (20 cigarettes) a day for one year, and screening is recommended for adults aged 50–80 with a 20 or more pack-year history who currently smoke or quit within the past 15 years; the risk estimate is not a diagnosis.</p></header>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-b64="/images/heroes/hero-v3-dynamic-back-stretches-for-flexibility.webp.b64" data-fallback="/images/heroes/hero-v3-dynamic-back-stretches-for-flexibility.jpg" data-img="images/heroes/hero-v3-dynamic-back-stretches-for-flexibility.jpg" alt="Lung Cancer Risk &amp; Screening Assessment" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" class="hero-img rounded-xl mb-6"><p class="calculator-intro">Review smoking pack-years and other factors to discuss annual low-dose computed tomography (LDCT) lung screening with a doctor.</p><p class="calculator-intro">Smoking is the main cause of lung cancer — tobacco causes about 70% of lung cancer deaths worldwide — and this checklist records the pack-years you enter and lists factors relevant to annual low-dose CT (LDCT) screening discussions. One pack-year means smoking one pack (20 cigarettes) a day for one year, and screening is recommended for adults aged 50–80 with a 20 or more pack-year history who currently smoke or quit within the past 15 years; the risk-factor list is not a diagnosis.</p></header>
         <section class="input-section" aria-labelledby="lung-instructions">
             <div id="lung-instructions" style="margin-bottom:1.5rem;font-size:0.9rem;color:var(--text)"><strong>Enter:</strong> Age, smoking status, pack-years, COPD history, education level.</div>
             <form id="lungForm" novalidate>
@@ -301,16 +301,14 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
                 <div class="input-group"><label for="packyears">Pack-Years (cigarettes/day × years smoked / 20)</label><input type="number" id="packyears" class="input-field" placeholder="e.g., 30" min="0" max="200" step="0.5" required></div>
                 <div class="input-group"><label for="copd">COPD Diagnosis</label><select id="copd" class="input-field" required><option value="no">No</option><option value="yes">Yes</option></select></div>
                 <div class="input-group"><label for="education">Education Level</label><select id="education" class="input-field" required><option value="1">Less than high school</option><option value="2">High school graduate</option><option value="3">Some college</option><option value="4">College graduate or higher</option></select></div>
-                <button type="submit" class="btn-calculate">Calculate Risk</button>
+                <button type="submit" class="btn-calculate">Show My Risk Factors</button>
                 <button type="reset" class="reset-btn">Reset</button>
             </form>
         </section>
         <div class="result-section" role="region" aria-live="polite" id="lungResult">
-            <div class="result-grid">
-                <div class="result-card"><label>6-Year Risk</label><value id="sixYearRisk">—</value><span>%</span></div>
-                <div class="result-card"><label>Risk Category</label><value id="riskCategory">—</value><span></span></div>
-            </div>
-            <div style="margin-top:1rem;font-size:0.85rem;color:var(--text);text-align:center">A simple risk estimate based on the factors you entered — not a clinical prediction, and not the validated PLCOm2012 model.</div>
+            <h3 style="margin:0 0 .75rem">Risk factors you selected</h3>
+            <ul id="selectedFactors" style="margin:0 0 1rem;padding-left:1.25rem;text-align:left"></ul>
+            <p style="margin:0;font-size:.9rem"><strong>This list is not a personal risk percentage, score, category, or diagnosis.</strong> This page does not use the validated PLCOm2012 model. Pack-years are shown only as the history you entered. Please discuss screening and prevention with a qualified doctor, especially if you have symptoms, a strong family history, or a changing mole or lump.</p>
         </div>
         
         
@@ -332,8 +330,8 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 
             <p>Screening should stop once a person has not smoked for 15 years, or develops a health problem that substantially limits life expectancy or the ability to have curative lung surgery. In the National Lung Screening Trial, annual LDCT reduced lung cancer deaths by about 20% compared with chest X-ray.</p>
 
-            <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Results</h2>
-            <p>The calculator outputs your total pack-years and indicates whether you meet USPSTF eligibility criteria for annual low-dose CT chest screening. If you are eligible, talk to your doctor about a shared decision on screening: LDCT finds tiny nodules and early-stage tumours, and finding lung cancer early significantly reduces the chance of dying from it. If you are not eligible — for example, you smoked fewer than 20 pack-years, or you quit more than 15 years ago — routine LDCT screening is not recommended, but a new persistent cough, coughing blood or breathlessness still needs prompt medical attention.</p>
+            <h2><i aria-hidden="true" class="fas fa-chart-line text-primary"></i> Understanding Your Factor List</h2>
+            <p>The checklist repeats the pack-years you entered and flags when age and smoking history are in the range where USPSTF low-dose CT screening is commonly discussed. A doctor must confirm full eligibility, including quit timing. If you are eligible, talk to your doctor about a shared decision on screening: LDCT finds tiny nodules and early-stage tumours, and finding lung cancer early significantly reduces the chance of dying from it. If you are not eligible — for example, you smoked fewer than 20 pack-years, or you quit more than 15 years ago — routine LDCT screening is not recommended, but a new persistent cough, coughing blood or breathlessness still needs prompt medical attention.</p>
 
             <h2><i aria-hidden="true" class="fas fa-clipboard-check text-primary"></i> If You Meet the Screening Criteria</h2>
             <p>The calculator checks the criteria for annual low-dose CT (LDCT) screening: adults aged 50 to 80 with a smoking history of 20 pack-years or more who currently smoke or quit within the past 15 years. One pack-year means smoking one pack — 20 cigarettes — a day for one year, so 20 cigarettes a day for 20 years is 20 pack-years, and so is 40 cigarettes a day for 10 years. If you are eligible, talk to your doctor about a shared decision on screening: LDCT finds tiny nodules and early-stage tumours, and in the National Lung Screening Trial annual LDCT reduced lung cancer deaths by about 20% compared with chest X-ray. Screening should stop once a person has not smoked for 15 years, or develops a health problem that substantially limits life expectancy or the ability to have curative lung surgery. If you are not eligible, routine LDCT is not recommended — but a new persistent cough, coughing blood or breathlessness still needs prompt medical attention. And quitting helps at any point: within 10 to 15 years of stopping, the risk of lung cancer drops by approximately 50% compared with continuing to smoke.</p>
@@ -342,7 +340,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
                 
                 <div class="faq-item">
                     <h3 class="faq-question">Can this assessment diagnose lung cancer?</h3>
-                    <p class="faq-answer">No. Risk estimate is not a diagnosis. This tool determines cumulative exposure metrics and clinical screening eligibility. A diagnosis requires high-resolution imaging and tissue biopsy by a medical team.</p>
+                    <p class="faq-answer">No. A risk-factor list is not a diagnosis. This tool determines cumulative exposure metrics and clinical screening eligibility. A diagnosis requires high-resolution imaging and tissue biopsy by a medical team.</p>
                 </div>
 
                 <div class="faq-item">
@@ -388,7 +386,7 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 
             <h2><i aria-hidden="true" class="fas fa-shield-alt text-amber-500"></i> Important Limitations &amp; Medical Disclaimer</h2>
             <div class="educational-disclaimer">
-                <p><strong>Notice:</strong> Risk estimate is not a diagnosis. This tool provides statistical risk factors for informational awareness only and cannot diagnose or predict cancer. If you experience persistent cough, hemoptysis (coughing blood), or shortness of breath, consult a pulmonologist immediately.</p>
+                <p><strong>Notice:</strong> A risk-factor list is not a diagnosis. This tool provides statistical risk factors for informational awareness only and cannot diagnose or predict cancer. If you experience persistent cough, hemoptysis (coughing blood), or shortness of breath, consult a pulmonologist immediately.</p>
             </div>
         </section>
         <div id="medical-disclaimer-container"></div>
@@ -398,8 +396,8 @@ addEventListener(e,function(){allow=true},{once:true,passive:true})});})();</scr
 
 <script>
 document.addEventListener('DOMContentLoaded',function(){
-    const form=document.getElementById('lungForm'),result=document.getElementById('lungResult'),six=document.getElementById('sixYearRisk'),cat=document.getElementById('riskCategory');
-    form.addEventListener('submit',function(e){e.preventDefault();const age=parseInt(document.getElementById('age').value),smoking=document.getElementById('smoking').value,py=parseFloat(document.getElementById('packyears').value),copd=document.getElementById('copd').value,edu=parseInt(document.getElementById('education').value);if(isNaN(age)||isNaN(py)){result.classList.remove('active');return}let risk=0.01;if(smoking==='current')risk+=0.08;else if(smoking==='former')risk+=0.04;if(smoking!=='never')risk+=py*0.003;if(copd==='yes')risk+=0.05;if(edu<=2)risk+=0.02;if(age>=70)risk+=0.03;const sixYear=risk*100;six.textContent=sixYear.toFixed(2);if(sixYear<=1)cat.textContent='Low';else if(sixYear<3)cat.textContent='Moderate';else cat.textContent='High';result.classList.add('active')});
+    const form=document.getElementById('lungForm'),result=document.getElementById('lungResult'),list=document.getElementById('selectedFactors');
+    form.addEventListener('submit',function(e){e.preventDefault();const age=parseInt(document.getElementById('age').value),py=parseFloat(document.getElementById('packyears').value),smoking=document.getElementById('smoking').value;if(isNaN(age)||isNaN(py)){result.classList.remove('active');return}const items=[];if(age>=50)items.push('Age 50 or older');if(smoking==='current')items.push('Current smoking');else if(smoking==='former')items.push('Former smoking');if(py>0)items.push('Smoking history entered: '+py+' pack-years');if(document.getElementById('copd').value==='yes')items.push('COPD diagnosis');if(age>=50&&age<=80&&py>=20&&smoking!=='never')items.push('Your age and pack-years are in the range where annual low-dose CT screening is commonly discussed — ask a doctor whether you meet the full criteria, including when you quit.');list.innerHTML=(items.length?items:['No listed factor was selected from the options above.']).map(x=>'<li>'+x+'</li>').join('');result.classList.add('active')});
     form.querySelector('.reset-btn').addEventListener('click',()=>{form.reset();result.classList.remove('active')});
 });
 </script>

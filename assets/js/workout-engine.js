@@ -6,7 +6,7 @@
    Challenge retired truthfully (fake 30-day stats removed from generated view). */
 (function(){
 "use strict";
-var STAGE=11;
+var STAGE=12;
 if(window.__gtWo)return;window.__gtWo=STAGE;
 function $(id){return document.getElementById(id);}
 function slug(){var m=location.pathname.match(/\/([\w-]+)\.html/);return m?m[1]:"";}
@@ -137,7 +137,52 @@ function templates(days,focus){
   6:[["Push",push],["Pull",pull],["Legs",legs],["Push",push],["Pull",pull],["Legs",legs]]};
  return (map[days]||map[3]).map(([title,slots])=>({title:title,slots:slots}));
 }
+
+/* Real Stretching / Warmup / HIIT modes. Previously these UI choices
+   fell through focusMap/challenge handling and silently produced a
+   generic strength plan. Each mode now draws only from its own
+   category pool with timed prescriptions. */
+var MODES={
+ stretching:{label:"Stretching & Mobility",cats:["Mobility/Stretching"],sets:2,reps:"30 sec",rest:"15-30 sec",warmup:"Move gently into each stretch — no bouncing",cooldown:"Breathe slowly for 1-2 min when you finish"},
+ warmup:{label:"Warm-Up",cats:["Mobility/Stretching","Cardio/HIIT"],sets:1,reps:"30 sec",rest:"15 sec",warmup:"Start easy and build up gradually",cooldown:"You are warm — start your main workout, or walk 2 min to cool down"},
+ hiit:{label:"HIIT",cats:["Cardio/HIIT"],sets:3,reps:"40 sec",rest:"20 sec",warmup:"3 min easy marching + arm circles before round 1",cooldown:"Walk slowly 3-5 min until breathing settles"}
+};
+function modePool(mode,level){
+ var allow=LEVELS[level].allow;
+ return metaList().filter(ex=>MODES[mode].cats.includes(ex.cat)&&allow.includes(ex.level))
+  .filter(ex=>{
+   if(mode==="warmup")return /circles|cat-cow|sun salutation|thoracic|hip & ankle|full-body stretch|chest opener|jumping jack$|butt kicks|lateral shuffle|shadow boxing|high knees$/i.test(ex.name);
+   return true;
+  });
+}
+function generateMode(input){
+ var cfg=MODES[input.mode],level=LEVELS[input.level]||LEVELS.beginner;
+ var days=Math.min(6,Math.max(1,input.days||3));
+ var all=modePool(input.mode,input.level);
+ var rnd=seeded(hashStr(JSON.stringify(input)+Date.now()));
+ var usedWeek={};
+ var prog={version:2,meta:Object.assign({},input,{days:days}),title:days+"-Day "+cfg.label+" Plan",
+  generatedAt:new Date().toISOString(),days:[],poolSize:all.length};
+ for(var di=0;di<days;di++){
+  var cands=all.slice().sort((a,b)=>((usedWeek[a.slug]||0)-(usedWeek[b.slug]||0))||(rnd()-0.5));
+  var exercises=cands.slice(0,Math.min(6,cands.length)).map(pick=>{
+   usedWeek[pick.slug]=(usedWeek[pick.slug]||0)+1;
+   var sets=input.mode==="hiit"&&input.level==="beginner"?2:cfg.sets;
+   var reps=input.mode==="hiit"&&input.level==="beginner"?"30 sec":cfg.reps;
+   return {slug:pick.slug,name:pick.name,cat:pick.cat,equip:pick.equip,level:pick.level,
+    tier:"conditioning",pattern:pattern(pick),sets:sets,reps:reps,
+    rest:input.mode==="hiit"&&input.level==="beginner"?"30 sec":cfg.rest,
+    mp4:!!pick.mp4,secondary:secondary(pick),note:"",done:false};
+  });
+  var total=exercises.reduce((sum,e)=>sum+e.sets,0);
+  prog.days.push({title:cfg.label+" Day "+(di+1),exercises:exercises,totalSets:total,
+   durationMin:Math.max(5,Math.round(total*0.75)+3),warmup:cfg.warmup,cooldown:cfg.cooldown});
+ }
+ prog.weeklySets=prog.days.reduce((sum,d)=>sum+d.totalSets,0);
+ return prog;
+}
 function generate(input,seedExtra){
+ if(input.mode&&MODES[input.mode])return generateMode(input);
  /* Fix #4 defensive: even if a contradictory pair reaches the engine
     (stale form, programmatic call), Home never generates a Full Gym
     cable/machine/barbell plan. meta keeps the corrected equipment. */
@@ -278,6 +323,8 @@ function note(html,cls){
  n.className="gt-wo-note "+(cls||"");n.innerHTML=html;n.style.display=html?"block":"none";
 }
 function alternatives(ex){
+ if(current.meta.mode&&MODES[current.meta.mode])
+  return modePool(current.meta.mode,current.meta.level).filter(c=>c.slug!==ex.slug).slice(0,30);
  return pool(current.meta.equipment,current.meta.level)
   .filter(c=>c.cat===ex.cat&&c.slug!==ex.slug&&!isMobility(c)&&!(isPlank(c)&&c.cat!=="Core")).slice(0,30);
 }
@@ -332,7 +379,7 @@ function render(){
  if(view){view.classList.remove("hidden");view.style.display="block";}
  if($("prog-title"))$("prog-title").textContent=current.title;
  if($("prog-goal"))$("prog-goal").textContent=(GOALS[current.meta.goal]||{}).label||current.meta.goal;
- if($("prog-type"))$("prog-type").textContent=locationLabel(current.meta.location)+(current.meta.focus?" — "+current.meta.focus+" focus (coverage relaxed by your choice)":" Routine");
+ if($("prog-type"))$("prog-type").textContent=locationLabel(current.meta.location)+(current.meta.mode&&MODES[current.meta.mode]?" — "+MODES[current.meta.mode].label:current.meta.focus?" — "+current.meta.focus+" focus (coverage relaxed by your choice)":" Routine");
  if($("prog-level"))$("prog-level").textContent=(LEVELS[current.meta.level]||{}).label||current.meta.level;
  if($("prog-days"))$("prog-days").textContent=current.days.length+" workout days";
  var totalEx=current.days.reduce((s,d)=>s+d.exercises.length,0);
@@ -475,9 +522,14 @@ function readInput(){
  var goalRaw=$("wp-goal")?$("wp-goal").value:"general";
  var goalMap={muscle_gain:"muscle_gain",strength:"strength",fat_loss:"fat_loss",weight_loss:"fat_loss",endurance:"endurance",general:"general",general_fitness:"general",athletic:"endurance"};
  var levelRaw=($("wp-experience")?$("wp-experience").value:"beginner").toLowerCase();
- var focus=null;
- if($("target-type-select")&&$("target-type-select").value==="muscle_focus"&&$("wp-target-muscle"))
+ var focus=null,mode=null;
+ var targetType=$("target-type-select")?$("target-type-select").value:"";
+ if(targetType==="challenge")mode="hiit";
+ if(targetType==="muscle_focus"&&$("wp-target-muscle")){
   focus=$("wp-target-muscle").value;
+  if(focus==="stretch"){mode="stretching";focus=null;}
+  else if(focus==="warmup"){mode="warmup";focus=null;}
+ }
  var focusMap={chest:"Chest",back:"Back",shoulders:"Shoulders",arms:"Arms",legs:"Legs",glutes:"Glutes",abs:"Core",core:"Core",biceps:"Arms",triceps:"Arms",calves:"Legs"};
  /* Fix #4: record the chosen location in meta (additive field, saved
     gt_custom_routine stays version 2) and correct Home + Full Gym
@@ -487,7 +539,7 @@ function readInput(){
   level:["beginner","intermediate","advanced"].includes(levelRaw)?levelRaw:"beginner",
   location:loc==="home"?"home":"gym",
   equipment:fixed,days:$("days-slider")?+$("days-slider").value:4,
-  focus:focus?(focusMap[String(focus).toLowerCase()]||null):null};
+  focus:focus?(focusMap[String(focus).toLowerCase()]||null):null,mode:mode};
  if(fixed!==equipment||(equipmentWasCorrected&&loc==="home"))input.equipmentCorrected=true;
  return input;
 }
